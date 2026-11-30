@@ -151,7 +151,7 @@ class PriceListRepository
         [$class] = ItemPrice::ITEM_TYPES[$type];
         $default = PriceList::defaultList();
         $listIds = PriceList::pluck('id')->all();
-        $rules = ['*.*' => 'nullable|numeric|min:0', '*.doctor' => 'nullable|numeric|min:0|max:100', '*.assistant' => 'nullable|numeric|min:0|max:100'];
+        $rules = ['*.*' => 'nullable|numeric|min:0', '*.not_covered' => 'nullable|boolean', '*.doctor' => 'nullable|numeric|min:0|max:100', '*.assistant' => 'nullable|numeric|min:0|max:100'];
         Validator::make($rows, $rules, [], ['*.*' => __('messages.price_list.price')])->validate();
 
         DB::transaction(function () use ($class, $type, $rows, $default, $listIds) {
@@ -164,7 +164,8 @@ class PriceListRepository
                     if ($default && $listId === $default->id) {
                         // The default list's price is the item's own base price; its row keeps the shares.
                         $values = ['price' => null, 'doctor_share_percent' => $this->number($row['doctor'] ?? null),
-                            'assistant_share_percent' => $this->number($row['assistant'] ?? null)];
+                            'assistant_share_percent' => $this->number($row['assistant'] ?? null),
+                            'not_covered' => empty($row['not_covered']) ? null : true];
                     } elseif (array_key_exists($listId, $row)) {
                         $values = ['price' => $this->number($row[$listId])];
                     } else {

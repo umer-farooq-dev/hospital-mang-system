@@ -57,6 +57,7 @@ class Ledger
         }
         $date = Carbon::parse($date);
         $lines = array_values(array_filter(array_map(fn ($l) => ['account_id' => (int) ($l['account_id'] ?? 0), 'label' => $l['label'] ?? null,
+            'third_party' => filled($l['third_party'] ?? null) ? mb_substr((string) $l['third_party'], 0, 30) : null,
             'debit' => round(max(0, (float) ($l['debit'] ?? 0)), 2), 'credit' => round(max(0, (float) ($l['credit'] ?? 0)), 2)], $lines),
             fn ($l) => $l['account_id'] && ($l['debit'] > 0 || $l['credit'] > 0)));
         if (count($lines) < 2) {
@@ -104,7 +105,7 @@ class Ledger
         if ($entry->reversal_of || $entry->reversedBy()) {
             self::fail('already_reversed');
         }
-        $lines = $entry->lines->map(fn ($l) => ['account_id' => $l->account_id, 'label' => $l->label, 'debit' => $l->credit, 'credit' => $l->debit])->all();
+        $lines = $entry->lines->map(fn ($l) => ['account_id' => $l->account_id, 'third_party' => $l->third_party, 'label' => $l->label, 'debit' => $l->credit, 'credit' => $l->debit])->all();
 
         return self::post($entry->journal, $date ?? now(), __('messages.accounting.reversal_of', ['number' => $entry->number]).' · '.$entry->label, $lines,
             $entry->reference, ['type' => $entry->source_type, 'id' => $entry->source_id, 'event' => $entry->source_event, 'reversal_of' => $entry->id], $userId);

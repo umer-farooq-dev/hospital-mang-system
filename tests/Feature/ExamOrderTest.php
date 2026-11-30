@@ -21,7 +21,7 @@ class ExamOrderTest extends TestCase
                 $t->boolean('is_default')->default(false), $t->boolean('is_active')->default(true), $t->unsignedInteger('sort_order')->default(0), $t->timestamps()],
             'price_periods' => fn ($t) => [$t->string('name'), $t->string('days')->nullable(), $t->time('start_time')->nullable(), $t->time('end_time')->nullable(),
                 $t->decimal('surcharge_percent', 6, 2)->default(0), $t->boolean('is_active')->default(true), $t->timestamps()],
-            'item_prices' => fn ($t) => [$t->string('priceable_type'), $t->unsignedBigInteger('priceable_id'), $t->unsignedBigInteger('price_list_id'),
+            'item_prices' => fn ($t) => [$t->string('priceable_type'), $t->boolean('not_covered')->nullable(), $t->unsignedBigInteger('priceable_id'), $t->unsignedBigInteger('price_list_id'),
                 $t->decimal('price', 15, 2)->nullable(), $t->decimal('doctor_share_percent', 5, 2)->nullable(), $t->decimal('assistant_share_percent', 5, 2)->nullable(), $t->timestamps()],
             'pathology_tests' => fn ($t) => [$t->string('test_name'), $t->unsignedInteger('charge_category_id'), $t->double('standard_charge'), $t->timestamps()],
             'insurances' => fn ($t) => [$t->string('name'), $t->string('insurance_code')->default('X'), $t->decimal('coverage_percent', 5, 2)->nullable(),
@@ -85,6 +85,12 @@ class ExamOrderTest extends TestCase
         DB::table('packages')->insert(['id' => 1, 'name' => 'Check-up adulte', 'total_amount' => 20000]);
         $checkup = ExamOrder::priceTests(['package:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id]);
         $this->assertSame(['Check-up adulte', 23000.0, 18400.0], [$checkup[0]['description'], $checkup[0]['split']['gross'], $checkup[0]['split']['payer_amount']], 'a check-up package is priced and split like an exam');
+
+        // an exam no insurer covers (tariff screen): cash price, all for the patient
+        DB::table('item_prices')->insert(['priceable_type' => 'pathology_test', 'priceable_id' => 1, 'price_list_id' => 1, 'not_covered' => true]);
+        $excluded = ExamOrder::priceTests(['pathology_test:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id]);
+        $this->assertSame([3500.0, 0.0, ['not_covered']], [$excluded[0]['split']['patient_amount'], $excluded[0]['split']['payer_amount'], $excluded[0]['split']['warnings']]);
+        DB::table('item_prices')->where('not_covered', true)->delete();
 
         $selfPay = ExamOrder::priceTests(['pathology_test:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id + 50]);
         $this->assertSame([3500.0, 3500.0], [$selfPay[0]['split']['gross'], $selfPay[0]['split']['patient_amount']], "another patient's policy is ignored: cash price");

@@ -54,6 +54,7 @@
                                         <th class="text-end">{{ $default?->label ?? __('messages.price_list.base_price') }}</th>
                                         <th style="width: 110px">{{ __('messages.price_list.doctor_share') }} %</th>
                                         <th style="width: 110px">{{ __('messages.price_list.assistant_share') }} %</th>
+                                        <th class="text-center" style="width: 110px" title="{{ __('messages.price_list.not_covered_hint') }}">{{ __('messages.price_list.not_covered') }}</th>
                                         @foreach ($lists as $list)
                                             <th style="width: 150px">
                                                 {{ $list->label }}
@@ -74,6 +75,7 @@
                                             <td class="text-end text-nowrap">{{ formatMoney($base) }}</td>
                                             <td><input type="number" class="form-control form-control-sm" name="rows[{{ $item->id }}][doctor]" value="{{ $shares?->doctor_share_percent !== null ? $shares->doctor_share_percent + 0 : '' }}" min="0" max="100" step="0.01" {{ $canEdit ? '' : 'disabled' }}></td>
                                             <td><input type="number" class="form-control form-control-sm" name="rows[{{ $item->id }}][assistant]" value="{{ $shares?->assistant_share_percent !== null ? $shares->assistant_share_percent + 0 : '' }}" min="0" max="100" step="0.01" {{ $canEdit ? '' : 'disabled' }}></td>
+                                            <td class="text-center"><input type="checkbox" class="form-check-input" name="rows[{{ $item->id }}][not_covered]" value="1" {{ $shares?->not_covered ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}></td>
                                             @foreach ($lists as $list)
                                                 @php($price = $own->get($list->id)?->price)
                                                 <td>

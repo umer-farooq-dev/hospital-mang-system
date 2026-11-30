@@ -21,7 +21,7 @@ class StartingDataTest extends TestCase
                 $t->unsignedInteger('sort_order')->default(0), $t->boolean('is_active')->default(true)],
             'price_lists' => fn ($t) => [$t->string('name'), $t->string('lang_key')->nullable(), $t->decimal('adjustment_percent', 6, 2)->default(0), $t->decimal('k_value', 15, 2)->nullable(),
                 $t->boolean('is_default')->default(false), $t->boolean('is_active')->default(true), $t->unsignedInteger('sort_order')->default(0)],
-            'item_prices' => fn ($t) => [$t->string('priceable_type'), $t->unsignedBigInteger('priceable_id'), $t->unsignedBigInteger('price_list_id'), $t->decimal('price', 15, 2)->nullable(),
+            'item_prices' => fn ($t) => [$t->string('priceable_type'), $t->boolean('not_covered')->nullable(), $t->unsignedBigInteger('priceable_id'), $t->unsignedBigInteger('price_list_id'), $t->decimal('price', 15, 2)->nullable(),
                 $t->decimal('doctor_share_percent', 5, 2)->nullable(), $t->decimal('assistant_share_percent', 5, 2)->nullable()],
             'charge_categories' => fn ($t) => [$t->string('name'), $t->text('description')->nullable(), $t->integer('charge_type')],
             'charges' => fn ($t) => [$t->integer('charge_type'), $t->unsignedInteger('charge_category_id'), $t->string('code'), $t->string('standard_charge'), $t->text('description')->nullable(),
@@ -59,7 +59,7 @@ class StartingDataTest extends TestCase
 
     public function test_the_tariff_template_has_one_column_per_active_price_list_and_creates_then_updates_acts(): void
     {
-        $this->assertSame(['Type', 'Act', 'Category', 'Charge type', 'Price', 'Doctor share %', 'Assistant share %', 'Prise en charge', 'Week-end'], DataImport::template('tariff'));
+        $this->assertSame(['Type', 'Act', 'Category', 'Charge type', 'Price', 'Doctor share %', 'Assistant share %', 'Not covered', 'Prise en charge', 'Week-end'], DataImport::template('tariff'));
         DB::table('pathology_tests')->insert(['test_name' => 'NFS', 'standard_charge' => '3000']);
         $rows = [
             ['Type' => 'Acte', 'Acte' => 'Pansement simple', 'Catégorie' => 'Soins', 'Type de charge' => 'procedures', 'Prix' => '1 500', 'Prise en charge' => '1725', 'Part médecin %' => '10'],

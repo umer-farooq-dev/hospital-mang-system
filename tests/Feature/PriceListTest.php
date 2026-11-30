@@ -51,6 +51,7 @@ class PriceListTest extends TestCase
             $table->decimal('price', 15, 2)->nullable();
             $table->decimal('doctor_share_percent', 5, 2)->nullable();
             $table->decimal('assistant_share_percent', 5, 2)->nullable();
+            $table->boolean('not_covered')->nullable();
             $table->timestamps();
         });
         Schema::create('insurances', function (Blueprint $table) {

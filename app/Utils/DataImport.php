@@ -54,7 +54,7 @@ class DataImport
         'tariff' => ['type' => ['type', 'nature'], 'act' => ['act', 'name', 'acte', 'libelle', 'designation', 'code', 'prestation', 'soin', 'examen'],
             'category' => ['category', 'categorie', 'charge_category', 'specialite_soin', 'specialite', 'service'], 'charge_type' => ['charge_type', 'type_de_charge'],
             'price' => ['price', 'prix', 'tarif', 'comptant', 'cash', 'standard_charge'], 'doctor_share' => ['doctor_share', 'part_medecin'],
-            'assistant_share' => ['assistant_share', 'part_assistant']],
+            'assistant_share' => ['assistant_share', 'part_assistant'], 'not_covered' => ['not_covered', 'non_pris_en_charge', 'non_couvert', 'exclu']],
         'surgical_acts' => ['name' => ['name', 'nom', 'acte', 'intervention'], 'category' => ['category', 'categorie'],
             'k_surgeon' => ['k_surgeon', 'k_chirurgien', 'k'], 'k_assistant' => ['k_assistant'], 'k_anaesthetist' => ['k_anaesthetist', 'k_anesthesiste']],
         'coverage_rules' => ['insurer' => ['insurer', 'insurance', 'assureur', 'assurance', 'societe'], 'department' => ['department', 'service', 'specialite'],
@@ -750,7 +750,10 @@ class DataImport
             }
             $default = PriceList::defaultList();
             $shares = array_filter($shares, fn ($v) => $v !== null);
-            if ($default && $shares) {
+            if (isset($data['not_covered'])) {
+                $shares['not_covered'] = $this->yes($data['not_covered']) ?: null;
+            }
+            if ($default && ($shares || isset($data['not_covered']))) {
                 ItemPrice::updateOrCreate(['priceable_type' => $type, 'priceable_id' => $item->id, 'price_list_id' => $default->id], $shares);
             }
             foreach ($prices as $listId => $price) {

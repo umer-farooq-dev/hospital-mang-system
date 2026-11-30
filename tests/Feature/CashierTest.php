@@ -174,6 +174,12 @@ class CashierTest extends TestCase
             $t->unsignedBigInteger('user_id');
             $t->unsignedBigInteger('doctor_department_id')->nullable();
         });
+        Schema::create('doctor_opd_charges', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('doctor_id');
+            $t->double('standard_charge');
+            $t->timestamps();
+        });
         Schema::create('doctor_departments', function (Blueprint $t) {
             $t->id();
             $t->string('title');

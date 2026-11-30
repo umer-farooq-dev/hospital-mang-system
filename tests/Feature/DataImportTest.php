@@ -41,7 +41,7 @@ class DataImportTest extends TestCase
             'journal_entries' => fn ($t) => [$t->unsignedBigInteger('journal_id'), $t->unsignedBigInteger('fiscal_year_id'), $t->string('number'), $t->date('entry_date'),
                 $t->string('reference')->nullable(), $t->string('label'), $t->string('source_type')->nullable(), $t->unsignedBigInteger('source_id')->nullable(),
                 $t->string('source_event')->nullable(), $t->unsignedBigInteger('reversal_of')->nullable(), $t->dateTime('exported_at')->nullable(), $t->unsignedBigInteger('created_by')->nullable()],
-            'journal_lines' => fn ($t) => [$t->unsignedBigInteger('journal_entry_id'), $t->unsignedInteger('account_id'), $t->string('label')->nullable(),
+            'journal_lines' => fn ($t) => [$t->unsignedBigInteger('journal_entry_id'), $t->unsignedInteger('account_id'), $t->string('third_party', 30)->nullable(), $t->string('label')->nullable(),
                 $t->decimal('debit', 15, 2)->default(0), $t->decimal('credit', 15, 2)->default(0)],
             'data_import_runs' => fn ($t) => [$t->string('kind'), $t->string('file_name'), $t->unsignedBigInteger('user_id')->nullable(), $t->json('options')->nullable(),
                 $t->unsignedInteger('created')->default(0), $t->unsignedInteger('updated')->default(0), $t->unsignedInteger('existing')->default(0), $t->unsignedInteger('failed')->default(0), $t->json('errors')->nullable(), $t->string('note')->nullable()],

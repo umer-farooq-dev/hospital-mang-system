@@ -13,7 +13,7 @@ class ItemPrice extends Model
 {
     protected $table = 'item_prices';
 
-    protected $fillable = ['priceable_type', 'priceable_id', 'price_list_id', 'price', 'doctor_share_percent', 'assistant_share_percent'];
+    protected $fillable = ['priceable_type', 'priceable_id', 'price_list_id', 'price', 'doctor_share_percent', 'assistant_share_percent', 'not_covered'];
 
     protected $casts = [
         'priceable_id' => 'integer',
@@ -59,6 +59,14 @@ class ItemPrice extends Model
     }
 
     /** Doctor share % of an act in a list: the list's own value, else the default list's, else 0. */
+    /** No insurer covers this act or exam (tariff screen): the patient pays it at the default list's price. */
+    public static function notCovered(?Model $item): bool
+    {
+        $default = $item ? PriceList::defaultList() : null;
+
+        return $default && (bool) self::where(['priceable_type' => self::typeOf($item), 'priceable_id' => $item->getKey(), 'price_list_id' => $default->id])->value('not_covered');
+    }
+
     public static function doctorShare(Model $item, PriceList $list): float
     {
         $own = self::for($item, $list->id)?->doctor_share_percent;

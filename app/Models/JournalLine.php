@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class JournalLine extends Model
 {
-    protected $fillable = ['journal_entry_id', 'account_id', 'label', 'debit', 'credit'];
+    protected $fillable = ['journal_entry_id', 'account_id', 'third_party', 'label', 'debit', 'credit'];
 
     protected $casts = ['debit' => 'float', 'credit' => 'float'];
 

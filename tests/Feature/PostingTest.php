@@ -31,7 +31,7 @@ class PostingTest extends TestCase
         $this->table('journal_entries', fn ($t) => [$t->unsignedBigInteger('journal_id'), $t->unsignedBigInteger('fiscal_year_id'), $t->string('number'), $t->date('entry_date'),
             $t->string('reference')->nullable(), $t->string('label'), $t->string('source_type')->nullable(), $t->unsignedBigInteger('source_id')->nullable(),
             $t->string('source_event')->nullable(), $t->unsignedBigInteger('reversal_of')->nullable(), $t->dateTime('exported_at')->nullable(), $t->unsignedBigInteger('created_by')->nullable()]);
-        $this->table('journal_lines', fn ($t) => [$t->unsignedBigInteger('journal_entry_id'), $t->unsignedInteger('account_id'), $t->string('label')->nullable(),
+        $this->table('journal_lines', fn ($t) => [$t->unsignedBigInteger('journal_entry_id'), $t->unsignedInteger('account_id'), $t->string('third_party', 30)->nullable(), $t->string('label')->nullable(),
             $t->decimal('debit', 15, 2)->default(0), $t->decimal('credit', 15, 2)->default(0)]);
         $this->table('master_list_items', fn ($t) => [$t->string('type'), $t->unsignedInteger('code'), $t->string('name'), $t->string('lang_key')->nullable(),
             $t->unsignedInteger('quantity')->nullable(), $t->unsignedInteger('sort_order')->default(0), $t->boolean('is_active')->default(true)]);

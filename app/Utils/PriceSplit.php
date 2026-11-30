@@ -82,7 +82,7 @@ class PriceSplit
         $coverage = 0.0;
         $payer = 0.0;
         if ($policy) {
-            if ($rule?->not_covered) {
+            if ($rule?->not_covered || ! empty($options['not_covered'])) {
                 $warnings[] = 'not_covered';
             } elseif ($rule?->needs_approval && blank($options['voucher_number'] ?? null)) {
                 $warnings[] = 'approval_needed';

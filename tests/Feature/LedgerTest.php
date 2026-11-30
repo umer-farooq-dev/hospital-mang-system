@@ -71,6 +71,7 @@ class LedgerTest extends TestCase
             $t->id();
             $t->unsignedBigInteger('journal_entry_id');
             $t->unsignedInteger('account_id');
+            $t->string('third_party', 30)->nullable();
             $t->string('label')->nullable();
             $t->decimal('debit', 15, 2)->default(0);
             $t->decimal('credit', 15, 2)->default(0);
@@ -153,5 +154,10 @@ class LedgerTest extends TestCase
         \App\Models\JournalEntry::whereKey($entry->id)->update(['exported_at' => now()]);
         $this->assertCount(0, \App\Utils\SageExport::entries($from, $to, true));
         $this->assertCount(1, \App\Utils\SageExport::entries($from, $to, false));
+
+        // the insurer's or supplier's own code goes in the "third party" column (Sage N° tiers)
+        Ledger::post('CA', '2026-11-06', 'Virement MCI', [['account_id' => $this->acc['5711'], 'debit' => 100], ['account_id' => $this->acc['4111'], 'credit' => 100, 'third_party' => 'C00047']]);
+        $tiers = \App\Utils\SageExport::rows(\App\Utils\SageExport::entries($from, $to, true), ['columns' => ['account', 'third_party', 'amount']] + $options);
+        $this->assertSame([['5711', '', '100,00'], ['4111', 'C00047', '100,00']], $tiers);
     }
 }

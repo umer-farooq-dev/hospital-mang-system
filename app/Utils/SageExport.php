@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
  */
 class SageExport
 {
-    const COLUMNS = ['journal', 'date', 'number', 'reference', 'account', 'label', 'debit', 'credit', 'amount', 'direction', 'year'];
+    const COLUMNS = ['journal', 'date', 'number', 'reference', 'account', 'third_party', 'label', 'debit', 'credit', 'amount', 'direction', 'year'];
 
     const DEFAULTS = ['columns' => ['journal', 'date', 'number', 'account', 'reference', 'label', 'debit', 'credit'], 'separator' => ';',
         'date_format' => 'd/m/Y', 'decimal' => ',', 'header' => true, 'encoding' => 'UTF-8', 'extension' => 'csv', 'group' => 'none'];
@@ -55,13 +55,14 @@ class SageExport
             foreach ($entry->lines as $line) {
                 $side = $line->debit > 0 ? 'D' : 'C';
                 $account = (string) ($line->account->code ?? '');
+                $tier = (string) ($line->third_party ?? '');
                 $key = match ($group) {
-                    'entry' => $entry->id.'|'.$account.'|'.$side,
-                    'day' => $journal.'|'.$day->toDateString().'|'.$account.'|'.$side,
+                    'entry' => $entry->id.'|'.$account.'|'.$tier.'|'.$side,
+                    'day' => $journal.'|'.$day->toDateString().'|'.$account.'|'.$tier.'|'.$side,
                     default => $line->id,
                 };
                 $items[$key] ??= ['journal' => $journal, 'day' => $day, 'number' => $group === 'day' ? $journal.$day->format('ymd') : $entry->number,
-                    'reference' => $group === 'day' ? '' : (string) $entry->reference, 'account' => $account, 'side' => $side, 'debit' => 0.0, 'credit' => 0.0,
+                    'reference' => $group === 'day' ? '' : (string) $entry->reference, 'account' => $account, 'third_party' => $tier, 'side' => $side, 'debit' => 0.0, 'credit' => 0.0,
                     'label' => $group === 'day' ? __('messages.sage.day_label', ['journal' => $journal, 'date' => $day->format('d/m/Y')])
                         : ($group === 'entry' ? $entry->label : ($line->label ?: $entry->label))];
                 $items[$key]['debit'] += (float) $line->debit;
@@ -72,7 +73,7 @@ class SageExport
         foreach ($items as $item) {
             $values = [
                 'journal' => $item['journal'], 'date' => $item['day']->format($options['date_format']), 'number' => $item['number'],
-                'reference' => $item['reference'], 'account' => $item['account'], 'label' => mb_substr((string) $item['label'], 0, 255),
+                'reference' => $item['reference'], 'account' => $item['account'], 'third_party' => $item['third_party'], 'label' => mb_substr((string) $item['label'], 0, 255),
                 'debit' => $number(round($item['debit'], 2)), 'credit' => $number(round($item['credit'], 2)), 'amount' => $number(round($item['debit'] ?: $item['credit'], 2)),
                 'direction' => $item['side'], 'year' => $item['day']->format('Y'),
             ];
