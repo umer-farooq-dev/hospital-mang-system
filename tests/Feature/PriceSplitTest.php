@@ -52,7 +52,9 @@ class PriceSplitTest extends TestCase
             $t->unsignedInteger('insurance_id');
             $t->unsignedBigInteger('doctor_department_id')->nullable();
             $t->unsignedInteger('charge_category_id')->nullable();
+            $t->string('item_kind', 20)->nullable();
             $t->decimal('coverage_percent', 5, 2)->nullable();
+            $t->decimal('discount_percent', 5, 2)->nullable();
             $t->boolean('not_covered')->default(false);
             $t->boolean('needs_approval')->default(false);
             $t->decimal('max_amount', 15, 2)->nullable();
@@ -177,6 +179,26 @@ class PriceSplitTest extends TestCase
         $this->assertEqualsWithDelta($insured['net'], $insured['payer_amount'] + $insured['patient_amount'], 0.001);
         $this->assertSame(1125.0, PriceSplit::roundTo(1115, 25, 'nearest'));
         $this->assertSame(1100.0, PriceSplit::roundTo(1110, 25, 'down'));
+    }
+
+    public function test_rules_by_kind_of_service_and_their_own_reduction(): void
+    {
+        // retirees: 25 % off consultations and lab, nothing else; the payer pays nothing
+        $retirees = Insurance::create(['name' => 'Retraités', 'insurance_code' => 'RET', 'coverage_percent' => 0, 'status' => 1]);
+        CoverageRule::create(['insurance_id' => $retirees->id, 'item_kind' => 'consultation', 'discount_percent' => 25]);
+        CoverageRule::create(['insurance_id' => $retirees->id, 'item_kind' => 'laboratory', 'discount_percent' => 25]);
+        $policy = PatientInsurance::create(['patient_id' => 1, 'insurance_id' => $retirees->id]);
+
+        $consultation = PriceSplit::compute(10000, $policy, null, ['item_kind' => 'consultation']);
+        $this->assertSame([7500.0, 0.0, 2500.0], [$consultation['patient_amount'], $consultation['payer_amount'], $consultation['discount_amount']]);
+        $this->assertSame(7500.0, PriceSplit::compute(10000, $policy, null, ['item_kind' => 'laboratory'])['patient_amount']);
+        $this->assertSame(10000.0, PriceSplit::compute(10000, $policy, null, ['item_kind' => 'imaging'])['patient_amount'], 'imaging: no reduction');
+
+        // a kind rule beats the payer default, a category rule beats a kind rule
+        CoverageRule::create(['insurance_id' => $this->insurer->id, 'item_kind' => 'imaging', 'coverage_percent' => 50]);
+        CoverageRule::create(['insurance_id' => $this->insurer->id, 'item_kind' => 'imaging', 'charge_category_id' => 5, 'not_covered' => true]);
+        $this->assertSame(5000.0, PriceSplit::compute(10000, $this->policy(), null, ['item_kind' => 'imaging'])['payer_amount']);
+        $this->assertSame(['not_covered'], PriceSplit::compute(10000, $this->policy(), null, ['item_kind' => 'imaging', 'charge_category_id' => 5])['warnings']);
     }
 
     public function test_desk_discount_is_one_more_reduction(): void

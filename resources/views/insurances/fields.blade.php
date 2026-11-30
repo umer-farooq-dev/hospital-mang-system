@@ -1,3 +1,4 @@
+@php $coverageKinds = collect(\App\Models\CoverageRule::KINDS)->mapWithKeys(fn ($k) => [$k => __('messages.coverage.kinds.'.$k)])->all(); @endphp
 <div class="row">
     <div class="form-group col-sm-6 mb-5">
         {{ Form::label('name', __('messages.insurance.insurance') . ':', ['class' => 'form-label']) }}
@@ -146,7 +147,9 @@
                     <tr class="text-muted fw-bolder fs-7 text-uppercase">
                         <th>{{ __('messages.coverage.department') }}</th>
                         <th>{{ __('messages.coverage.charge_category') }}</th>
-                        <th style="width: 130px">{{ __('messages.coverage.percent') }} %</th>
+                        <th>{{ __('messages.coverage.kind') }}</th>
+                        <th style="width: 120px">{{ __('messages.coverage.percent') }} %</th>
+                        <th style="width: 120px">{{ __('messages.coverage.discount') }} %</th>
                         <th class="text-center">{{ __('messages.coverage.not_covered') }}</th>
                         <th class="text-center">{{ __('messages.coverage.needs_approval') }}</th>
                         <th style="width: 140px">{{ __('messages.coverage.max_amount') }}</th>
@@ -158,7 +161,9 @@
 <tr class="coverage-row">
     <td>{{ Form::select('coverage[' . $loop->index . '][doctor_department_id]', $departments, $rule->doctor_department_id, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.all_departments')]) }}</td>
     <td>{{ Form::select('coverage[' . $loop->index . '][charge_category_id]', $chargeCategories, $rule->charge_category_id, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_category')]) }}</td>
+    <td>{{ Form::select('coverage[' . $loop->index . '][item_kind]', $coverageKinds, $rule->item_kind, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_kind')]) }}</td>
     <td><input type="number" class="form-control form-control-sm" name="coverage[{{ $loop->index }}][coverage_percent]" value="{{ $rule->coverage_percent !== null ? $rule->coverage_percent + 0 : '' }}" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_percent') }}"></td>
+    <td><input type="number" class="form-control form-control-sm" name="coverage[{{ $loop->index }}][discount_percent]" value="{{ $rule->discount_percent !== null ? $rule->discount_percent + 0 : '' }}" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_discount') }}"></td>
     <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[{{ $loop->index }}][not_covered]" value="1" {{ $rule->not_covered ? 'checked' : '' }}></td>
     <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[{{ $loop->index }}][needs_approval]" value="1" {{ $rule->needs_approval ? 'checked' : '' }}></td>
     <td><input type="number" class="form-control form-control-sm" name="coverage[{{ $loop->index }}][max_amount]" value="{{ $rule->max_amount !== null ? $rule->max_amount + 0 : '' }}" min="0" step="any"></td>
@@ -172,7 +177,9 @@
 <tr class="coverage-row">
     <td>{{ Form::select('coverage[__INDEX__][doctor_department_id]', $departments, null, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.all_departments')]) }}</td>
     <td>{{ Form::select('coverage[__INDEX__][charge_category_id]', $chargeCategories, null, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_category')]) }}</td>
+    <td>{{ Form::select('coverage[__INDEX__][item_kind]', $coverageKinds, null, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_kind')]) }}</td>
     <td><input type="number" class="form-control form-control-sm" name="coverage[__INDEX__][coverage_percent]" value="" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_percent') }}"></td>
+    <td><input type="number" class="form-control form-control-sm" name="coverage[__INDEX__][discount_percent]" value="" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_discount') }}"></td>
     <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[__INDEX__][not_covered]" value="1" ></td>
     <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[__INDEX__][needs_approval]" value="1" ></td>
     <td><input type="number" class="form-control form-control-sm" name="coverage[__INDEX__][max_amount]" value="" min="0" step="any"></td>

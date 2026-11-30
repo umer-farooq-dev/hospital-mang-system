@@ -467,6 +467,8 @@ class CashierTest extends TestCase
         $this->assertSame(0.5, \App\Models\OpdPatientDepartment::followupFactor($input));
         $this->assertNull(\App\Models\OpdPatientDepartment::followupFactor(['appointment_date' => '2026-12-07 10:00'] + $input), 'after 14 days');
         $this->assertNull(\App\Models\OpdPatientDepartment::followupFactor(['doctor_id' => 2] + $input), 'another doctor');
+        $this->assertNull(\App\Models\OpdPatientDepartment::followupFactor(['same_condition' => false] + $input), 'the desk says: new condition');
+        $this->assertSame(0.5, \App\Models\OpdPatientDepartment::followupFactor(['same_condition' => true] + $input));
     }
 
     public function test_patient_flow_reports_from_the_receipts(): void

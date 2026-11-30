@@ -33,6 +33,7 @@ class StartingDataTest extends TestCase
                 $t->decimal('k_assistant', 10, 2)->nullable(), $t->decimal('k_anaesthetist', 10, 2)->nullable()],
             'insurances' => fn ($t) => [$t->string('name'), $t->string('insurance_code')->nullable()],
             'coverage_rules' => fn ($t) => [$t->unsignedInteger('insurance_id'), $t->unsignedInteger('doctor_department_id')->nullable(), $t->unsignedInteger('charge_category_id')->nullable(),
+                $t->string('item_kind', 20)->nullable(), $t->decimal('discount_percent', 5, 2)->nullable(),
                 $t->decimal('coverage_percent', 5, 2)->nullable(), $t->boolean('not_covered')->default(false), $t->boolean('needs_approval')->default(false), $t->decimal('max_amount', 15, 2)->nullable()],
             'data_import_runs' => fn ($t) => [$t->string('kind'), $t->string('file_name'), $t->unsignedBigInteger('user_id')->nullable(), $t->json('options')->nullable(),
                 $t->unsignedInteger('created')->default(0), $t->unsignedInteger('updated')->default(0), $t->unsignedInteger('existing')->default(0), $t->unsignedInteger('failed')->default(0),

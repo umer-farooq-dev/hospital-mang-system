@@ -74,6 +74,7 @@ class InsuranceRepository extends BaseRepository
             $row = array_map(fn ($v) => $v === '' ? null : $v, (array) $row);
             $validator = Validator::make($row, CoverageRule::rules(), [], [
                 'coverage_percent' => __('messages.coverage.percent'), 'max_amount' => __('messages.coverage.max_amount'),
+                'discount_percent' => __('messages.coverage.discount'), 'item_kind' => __('messages.coverage.kind'),
             ]);
             if ($validator->fails()) {
                 throw new UnprocessableEntityHttpException($validator->errors()->first());
@@ -82,7 +83,9 @@ class InsuranceRepository extends BaseRepository
                 'insurance_id' => $insurance->id,
                 'doctor_department_id' => $row['doctor_department_id'] ?? null,
                 'charge_category_id' => $row['charge_category_id'] ?? null,
+                'item_kind' => $row['item_kind'] ?? null,
                 'coverage_percent' => $row['coverage_percent'] ?? null,
+                'discount_percent' => $row['discount_percent'] ?? null,
                 'not_covered' => ! empty($row['not_covered']),
                 'needs_approval' => ! empty($row['needs_approval']),
                 'max_amount' => $row['max_amount'] ?? null,

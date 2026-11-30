@@ -133,6 +133,7 @@ class OpdPatientDepartment extends Model
             'voucher_number' => $input['voucher_number'] ?? null,
             'ignore_visit_id' => $visitId,
             'extra_discount' => $input['extra_discount'] ?? null,
+            'item_kind' => 'consultation',
         ]);
         if ($followup !== null) {
             $split['warnings'][] = $followup == 0 ? 'followup_free' : 'followup_reduced';
@@ -153,6 +154,10 @@ class OpdPatientDepartment extends Model
         $mode = $settings['followup_mode'] ?? 'off';
         $days = (int) ($settings['receipt_followup_days'] ?? 0);
         if (! in_array($mode, ['free', 'percent']) || $days <= 0 || empty($input['patient_id']) || empty($input['doctor_id'])) {
+            return null;
+        }
+        // the visit page asks the desk: a new condition with the same doctor is paid
+        if (array_key_exists('same_condition', $input) && ! $input['same_condition']) {
             return null;
         }
         $date = Carbon::parse($input['appointment_date'] ?? now());

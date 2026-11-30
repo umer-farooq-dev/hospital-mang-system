@@ -71,6 +71,8 @@ class ReceptionDeskController extends AppBaseController
             'totals' => ['gross' => formatMoney($total('gross')), 'discount' => formatMoney($total('discount_amount')),
                 'payer' => formatMoney($total('payer_amount')), 'patient' => formatMoney($total('patient_amount'))],
             'patient_due' => $total('patient_amount'),
+            // a paid consultation with this doctor is still valid: the desk asks whether it is the same condition
+            'followup_available' => $this->receptionDeskRepository->followupAvailable($patient, $this->visitInput($request, false)),
             'warnings' => array_map(fn ($w) => __('messages.split.warnings.'.$w), $warnings),
         ], '');
     }
@@ -96,6 +98,7 @@ class ReceptionDeskController extends AppBaseController
         return $request->validate([
             'doctor_id' => 'nullable|integer|exists:doctors,id',
             'consultation' => 'nullable|boolean',
+            'same_condition' => 'nullable|boolean',
             'tests' => 'nullable|array',
             'tests.*' => ['string', 'regex:/^(pathology_test|radiology_test|package|charge):\d+$/'],
             'patient_insurance_id' => 'nullable|integer|exists:patient_insurances,id',

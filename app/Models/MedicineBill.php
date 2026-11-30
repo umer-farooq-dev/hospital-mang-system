@@ -170,7 +170,7 @@ class MedicineBill extends Model
         $policy = PatientInsurance::with('insurance')->where('patient_id', $this->patient_id)->validOn($this->bill_date ?? now())->orderBy('id')->first();
         $departmentId = $this->doctor_id ? Doctor::whereKey($this->doctor_id)->value('doctor_department_id') : null;
         $category = (int) \App\Utils\Stock::setting('pharmacy_charge_category', 0);
-        $split = \App\Utils\PriceSplit::compute((float) $this->net_amount, $policy, $departmentId, ['date' => $this->bill_date ?? now(), 'charge_category_id' => $category ?: null]);
+        $split = \App\Utils\PriceSplit::compute((float) $this->net_amount, $policy, $departmentId, ['date' => $this->bill_date ?? now(), 'charge_category_id' => $category ?: null, 'item_kind' => 'pharmacy']);
         $this->forceFill(['patient_insurance_id' => $policy?->id, 'payer_amount' => $split['payer_amount'], 'patient_amount' => $split['patient_amount']])->saveQuietly();
     }
 
