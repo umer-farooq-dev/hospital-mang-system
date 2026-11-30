@@ -32,6 +32,9 @@ class ExamOrder extends Model
         'charge' => Charge::class, // acts of the tariff (dental, surgery, consultations...)
     ];
 
+    // test type => kind of service for the payer's rules (CoverageRule::KINDS)
+    const ITEM_KINDS = ['pathology_test' => 'laboratory', 'radiology_test' => 'imaging', 'package' => 'laboratory', 'charge' => 'act'];
+
     public static function rules(): array
     {
         return [
@@ -95,7 +98,7 @@ class ExamOrder extends Model
                 continue;
             }
             $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'charge_category_id' => $test->charge_category_id,
-                'extra_discount' => $input['extra_discount'] ?? null];
+                'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null];
             $gross = $list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test);
             $split = PriceSplit::compute($gross, $policy, $departmentId, $options);
             // an exam the insurer does not cover is paid by the patient at the cash (default list) price

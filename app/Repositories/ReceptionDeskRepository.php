@@ -128,6 +128,16 @@ class ReceptionDeskRepository
         return $input;
     }
 
+    /** A paid consultation with the chosen doctor is still within the receipt's validity. */
+    public function followupAvailable(Patient $patient, array $input): bool
+    {
+        if (empty($input['consultation']) || empty($input['doctor_id'])) {
+            return false;
+        }
+
+        return OpdPatientDepartment::followupFactor(['patient_id' => $patient->id, 'doctor_id' => $input['doctor_id'], 'same_condition' => true]) !== null;
+    }
+
     /** Fee of the doctor's consultation in the chosen price list. */
     private function consultationFee(int $doctorId, ?int $priceListId): float
     {
@@ -148,7 +158,7 @@ class ReceptionDeskRepository
         $input['patient_id'] = $patient->id;
         $lines = [];
         if (! empty($input['consultation']) && ! empty($input['doctor_id'])) {
-            $visitInput = $input + ['standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null), 'appointment_date' => now()];
+            $visitInput = $input + ['same_condition' => false, 'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null), 'appointment_date' => now()];
             [, $split] = OpdPatientDepartment::splitFor($visitInput);
             $doctor = Doctor::with('doctorUser')->find($input['doctor_id']);
             $lines[] = ['type' => 'consultation', 'description' => __('messages.cashier.consultation').' · '.($doctor?->doctorUser->full_name ?? ''), 'split' => $split];
@@ -196,6 +206,7 @@ class ReceptionDeskRepository
                     'price_list_id' => $input['price_list_id'] ?? null,
                     'voucher_number' => $input['voucher_number'] ?? null,
                     'extra_discount' => $input['extra_discount'] ?? null,
+                    'same_condition' => ! empty($input['same_condition']),
                     'is_old_patient' => OpdPatientDepartment::where('patient_id', $patient->id)->exists(),
                 ]));
             }

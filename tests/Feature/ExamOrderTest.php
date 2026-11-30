@@ -30,7 +30,7 @@ class ExamOrderTest extends TestCase
                 $t->decimal('coverage_percent', 5, 2)->nullable(), $t->decimal('annual_limit', 15, 2)->nullable(), $t->decimal('visit_limit', 15, 2)->nullable(),
                 $t->unsignedTinyInteger('priority')->default(1), $t->boolean('is_active')->default(true), $t->timestamps()],
             'coverage_rules' => fn ($t) => [$t->unsignedInteger('insurance_id'), $t->unsignedBigInteger('doctor_department_id')->nullable(), $t->unsignedInteger('charge_category_id')->nullable(),
-                $t->decimal('coverage_percent', 5, 2)->nullable(), $t->boolean('not_covered')->default(false), $t->boolean('needs_approval')->default(false),
+                $t->string('item_kind', 20)->nullable(), $t->decimal('discount_percent', 5, 2)->nullable(), $t->decimal('coverage_percent', 5, 2)->nullable(), $t->boolean('not_covered')->default(false), $t->boolean('needs_approval')->default(false),
                 $t->decimal('max_amount', 15, 2)->nullable(), $t->timestamps()],
             'doctor_departments' => fn ($t) => [$t->string('title'), $t->decimal('discount_percent', 5, 2)->nullable()],
             'packages' => fn ($t) => [$t->string('name'), $t->double('total_amount'), $t->timestamps()],

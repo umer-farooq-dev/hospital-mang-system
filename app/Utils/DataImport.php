@@ -80,7 +80,7 @@ class DataImport
             'email' => ['email', 'e_mail', 'mail'], 'gender' => ['gender', 'sex', 'sexe'], 'phone' => ['phone', 'telephone', 'tel', 'mobile'],
             'dob' => ['dob', 'birth_date', 'date_naissance'], 'designation' => ['designation', 'titre', 'fonction'], 'qualification' => ['qualification', 'diplome']],
         'insurers' => ['name' => ['name', 'nom', 'raison_sociale', 'nom_assureur'], 'code' => ['code', 'insurance_code'], 'payer_type' => ['payer_type', 'type'],
-            'coverage_percent' => ['coverage', 'coverage_percent', 'taux'], 'discount' => ['discount', 'reduction', 'remise', 'taux_reduction'],
+            'coverage_percent' => ['coverage', 'coverage_percent', 'taux', 'taux_reduction', 'taux_de_prise_en_charge'], 'discount' => ['discount', 'reduction', 'remise'],
             'contact_person' => ['contact_person', 'contact', 'interlocuteur', 'personne_contact'],
             'phone' => ['phone', 'telephone', 'tel'], 'email' => ['email', 'e_mail', 'mail'], 'address' => ['address', 'adresse', 'adresse_assureur'],
             'credit_days' => ['credit_days', 'delai', 'delai_paiement'], 'claim_note' => ['claim_note', 'note', 'observations'],

@@ -64,9 +64,11 @@ class PriceSplit
         }
 
         $rules = self::rules();
+        $rule = $policy ? CoverageRule::match($policy->insurance_id, $departmentId, $options['charge_category_id'] ?? null, $options['item_kind'] ?? null) : null;
         // Reduction: compound ("réduction sur réduction", each applies to what is left) or added up.
         $discounts = array_filter([
-            $policy?->insurance->discount,
+            // a rule's own reduction (e.g. retirees 25 % on consultations) replaces the payer's general one
+            $rule?->discount_percent ?? $policy?->insurance->discount,
             $departmentId ? DoctorDepartment::whereKey($departmentId)->value('discount_percent') : null,
             // reduction granted at the desk (Reception: one visit), capped in Settings > Reception
             $options['extra_discount'] ?? null,
@@ -80,7 +82,6 @@ class PriceSplit
         $coverage = 0.0;
         $payer = 0.0;
         if ($policy) {
-            $rule = CoverageRule::match($policy->insurance_id, $departmentId, $options['charge_category_id'] ?? null);
             if ($rule?->not_covered) {
                 $warnings[] = 'not_covered';
             } elseif ($rule?->needs_approval && blank($options['voucher_number'] ?? null)) {

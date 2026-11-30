@@ -84,6 +84,19 @@
                                     <span class="form-check-label fw-bold">{{ __('messages.reception_visit.consultation') }}</span>
                                 </label>
                             </div>
+                            {{-- shown when a paid consultation with this doctor is still valid (Settings > Cash registers: follow-up) --}}
+                            <div class="col-12 d-none" id="visitFollowup">
+                                <div class="alert alert-info d-flex align-items-center gap-3 py-3 mb-0">
+                                    <i class="fa-solid fa-rotate-left fs-2"></i>
+                                    <label class="form-check form-check-custom mb-0">
+                                        <input class="form-check-input" type="checkbox" name="same_condition" value="1" id="visitSameCondition">
+                                        <span class="form-check-label">
+                                            <span class="fw-bold d-block">{{ __('messages.reception_visit.same_condition') }}</span>
+                                            <span class="fs-7">{{ __('messages.reception_visit.same_condition_hint') }}</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
                             <div class="col-12">
                                 <label class="form-label">{{ __('messages.reception_visit.exams') }}</label>
                                 <select name="tests[]" id="visitTests" class="form-select" data-control="select2" multiple data-placeholder="{{ __('messages.reception_visit.choose_exams') }}">
@@ -226,6 +239,10 @@
                     $.get(form.data('quote-url'), $.param(data)).done((res) => {
                         const r = res.data;
                         due = r.patient_due;
+                        $('#visitFollowup').toggleClass('d-none', !r.followup_available);
+                        if (!r.followup_available) {
+                            $('#visitSameCondition').prop('checked', false);
+                        }
                         $('#visitLines').html(r.lines.length ? r.lines.map((l) =>
                             '<tr><td>' + money(l.description) + '</td>'
                             + '<td class="text-end text-nowrap">' + money(l.gross) + '</td>'
