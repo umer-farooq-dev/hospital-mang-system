@@ -480,7 +480,7 @@ return [
         'trade_register' => 'RCCM',
         'tax_regime' => 'Régime d\'imposition',
         'tax_division' => 'Division fiscale',
-        'account_code' => 'N° compte comptable',
+        'account_code' => 'N° tiers (Sage)',
     ],
 
     //doctor department
@@ -2978,6 +2978,8 @@ return [
             'affiliate' => 'Affilié',
             'weekend' => 'Week-end',
         ],
+        'not_covered' => 'Non pris en charge',
+        'not_covered_hint' => 'Aucune assurance ne prend en charge cet acte ou examen : le patient le paie au prix comptant.',
     ],
     'split' => [
         'rules' => 'Partage assureur / patient',
@@ -3701,6 +3703,7 @@ return [
         'email' => 'E-mail',
         'address' => 'Adresse',
         'tax_number' => 'N° fiscal',
+        'account_code' => 'N° tiers (Sage)',
         'receive_into' => 'Réceptionner dans le dépôt',
         'common_name' => 'DCI',
         'barcode' => 'Code-barres',
@@ -4307,7 +4310,7 @@ return [
         'encoding' => 'Encodage',
         'extension' => 'Fichier',
         'header' => 'Ligne de titres',
-        'columns' => ['journal' => 'Journal', 'date' => 'Date', 'number' => 'N° écriture', 'reference' => 'N° pièce', 'account' => 'Compte', 'label' => 'Libellé',
+        'columns' => ['third_party' => 'N° tiers', 'journal' => 'Journal', 'date' => 'Date', 'number' => 'N° écriture', 'reference' => 'N° pièce', 'account' => 'Compte', 'label' => 'Libellé',
             'debit' => 'Débit', 'credit' => 'Crédit', 'amount' => 'Montant', 'direction' => 'Sens', 'year' => 'Exercice'],
     ],
     'data_import' => [
@@ -4331,7 +4334,7 @@ return [
         ],
         'kinds' => ['patient_balances' => 'Soldes patients', 'payer_balances' => 'Factures assureurs dues', 'departments' => 'Services', 'tariff' => 'Tarifs', 'surgical_acts' => 'Actes chirurgicaux (K)', 'coverage_rules' => 'Règles de prise en charge', 'patients' => 'Patients', 'policies' => "Contrats d'assurance", 'doctors' => 'Médecins', 'staff' => 'Personnel', 'insurers' => 'Assureurs',
             'suppliers' => 'Fournisseurs', 'opening_stock' => 'Stock initial', 'opening_balances' => "Soldes d'ouverture"],
-        'fields' => ['tax_id' => 'N° IFU', 'trade_register' => 'RCCM', 'tax_regime' => "Régime d'imposition", 'tax_division' => 'Division fiscale', 'account_code' => 'N° compte comptable', 'price_list' => 'Grille tarifaire', 'amount' => 'Montant', 'description' => 'Description', 'discount_percent' => 'Réduction %', 'discount' => 'Réduction %', 'type' => 'Type', 'act' => 'Acte',
+        'fields' => ['not_covered' => 'Non pris en charge', 'tax_id' => 'N° IFU', 'trade_register' => 'RCCM', 'tax_regime' => "Régime d'imposition", 'tax_division' => 'Division fiscale', 'account_code' => 'N° compte comptable', 'price_list' => 'Grille tarifaire', 'amount' => 'Montant', 'description' => 'Description', 'discount_percent' => 'Réduction %', 'discount' => 'Réduction %', 'type' => 'Type', 'act' => 'Acte',
             'category' => 'Catégorie', 'charge_type' => 'Type de charge', 'price' => 'Prix', 'doctor_share' => 'Part médecin %', 'assistant_share' => 'Part assistant %',
             'k_surgeon' => 'K chirurgien', 'k_assistant' => 'K assistant', 'k_anaesthetist' => 'K anesthésiste', 'not_covered' => 'Non couvert', 'needs_approval' => 'Accord préalable',
             'max_amount' => 'Montant maximum', 'pay_type' => 'Mode de rémunération', 'pay_rate' => 'Taux de rémunération', 'withholding_exempt' => 'Sans retenue', 'number' => 'Numéro', 'last_name' => 'Nom', 'first_name' => 'Prénom', 'gender' => 'Sexe', 'dob' => 'Date de naissance',

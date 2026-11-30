@@ -135,7 +135,7 @@ class Posting
 
         // Invoices brought from before go-live are already in the opening balances: only their payments post.
         foreach (ClaimInvoice::with('lines', 'insurance')->where('is_opening', false)->whereBetween('issued_on', [$from->toDateString(), $to->toDateString()])->get() as $c) {
-            $lines = [['payers', (float) $c->total_claimed, 0]];
+            $lines = [['payers', (float) $c->total_claimed, 0, $c->insurance->account_code ?? null]];
             foreach ($c->lines->groupBy('source_type') as $type => $group) {
                 $lines[] = ['revenue.'.$type, 0, (float) $group->sum('payer_amount')];
             }
@@ -147,17 +147,17 @@ class Posting
         foreach (ClaimPayment::with('invoice.insurance')->whereBetween('paid_on', [$from->toDateString(), $to->toDateString()])->get() as $p) {
             $plans->push($plan('claim_payment', $p->id, 'claim_payment', $p->paid_on, 'claim_payments',
                 __('messages.posting.labels.claim_payment', ['number' => $p->invoice->number ?? '', 'payer' => $p->invoice->insurance->name ?? '']), $p->reference,
-                [[$p->payment_method ? 'method.'.$p->payment_method : 'payer_payment', (float) $p->amount, 0], ['payers', 0, (float) $p->amount]]));
+                [[$p->payment_method ? 'method.'.$p->payment_method : 'payer_payment', (float) $p->amount, 0], ['payers', 0, (float) $p->amount, $p->invoice->insurance->account_code ?? null]]));
         }
         foreach (ClaimLine::with('invoice')->whereIn('status', [ClaimLine::WRITTEN_OFF, ClaimLine::TO_PATIENT])->whereBetween('settled_on', [$from->toDateString(), $to->toDateString()])->get() as $l) {
             $event = $l->status === ClaimLine::WRITTEN_OFF ? 'claim_write_off' : 'claim_to_patient';
             $plans->push($plan('claim_line', $l->id, $event, $l->settled_on, 'claims', __('messages.posting.labels.'.$event, ['number' => $l->invoice->number ?? '']).' · '.$l->description,
-                $l->invoice->number ?? null, [[$event === 'claim_write_off' ? 'write_off' : 'patients', $l->rejectedAmount(), 0], ['payers', 0, $l->rejectedAmount()]]));
+                $l->invoice->number ?? null, [[$event === 'claim_write_off' ? 'write_off' : 'patients', $l->rejectedAmount(), 0], ['payers', 0, $l->rejectedAmount(), $l->invoice->insurance->account_code ?? null]]));
         }
 
         foreach (PurchaseMedicine::with('supplier')->whereBetween('created_at', [$from, $to])->get() as $p) {
             $plans->push($plan('purchase', $p->id, 'purchase', $p->created_at, 'purchases', __('messages.posting.labels.purchase', ['number' => $p->purchase_no, 'supplier' => $p->supplier->name ?? '']),
-                $p->purchase_no, [['stock.medicines', (float) $p->net_amount, 0], [$p->payment_status ? 'purchase_paid' : 'suppliers', 0, (float) $p->net_amount]]));
+                $p->purchase_no, [['stock.medicines', (float) $p->net_amount, 0], [$p->payment_status ? 'purchase_paid' : 'suppliers', 0, (float) $p->net_amount, $p->payment_status ? null : ($p->supplier->account_code ?? null)]]));
         }
         foreach (ItemStock::whereBetween('created_at', [$from, $to])->get() as $s) {
             $amount = round((float) $s->quantity * (float) $s->purchase_price, 2);
@@ -294,12 +294,13 @@ class Posting
                     continue;
                 }
                 $lines = [];
-                foreach ($p['lines'] as [$key, $debit, $credit]) {
+                foreach ($p['lines'] as $planLine) {
+                    [$key, $debit, $credit] = $planLine;
                     $id = is_array($key) ? $key['id'] : ($accounts[$key] ?? ($codes[self::defaultCode($key)] ?? null));
                     if (! $id) {
                         throw new \RuntimeException(__('messages.posting.missing_account', ['key' => is_array($key) ? '#' : (self::accountKeys()[$key] ?? $key)]));
                     }
-                    $lines[] = ['account_id' => $id, 'debit' => $debit, 'credit' => $credit];
+                    $lines[] = ['account_id' => $id, 'debit' => $debit, 'credit' => $credit, 'third_party' => $planLine[3] ?? null];
                 }
                 $journalId = (isset($p['method']) ? ($journals['method.'.$p['method']] ?? null) : null) ?? $journals[$p['journal']] ?? $journalCodes[self::JOURNALS[$p['journal']]] ?? null;
                 $journal = \App\Models\Journal::find($journalId);

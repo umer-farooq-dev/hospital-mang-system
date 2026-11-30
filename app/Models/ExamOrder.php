@@ -98,7 +98,8 @@ class ExamOrder extends Model
                 continue;
             }
             $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'charge_category_id' => $test->charge_category_id,
-                'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null];
+                'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null,
+                'not_covered' => ItemPrice::notCovered($test)];
             $gross = $list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test);
             $split = PriceSplit::compute($gross, $policy, $departmentId, $options);
             // an exam the insurer does not cover is paid by the patient at the cash (default list) price

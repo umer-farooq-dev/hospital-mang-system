@@ -484,7 +484,7 @@ return [
         'trade_register' => 'Trade register (RCCM)',
         'tax_regime' => 'Tax regime',
         'tax_division' => 'Tax division',
-        'account_code' => 'Accounting account',
+        'account_code' => 'Third-party code (Sage)',
     ],
 
     //doctor department
@@ -2968,6 +2968,8 @@ return [
             'affiliate' => 'Affiliate',
             'weekend' => 'Weekend',
         ],
+        'not_covered' => 'Not covered',
+        'not_covered_hint' => 'No insurer covers this act or exam: the patient pays it at the cash price.',
     ],
     'split' => [
         'rules' => 'Insurance split',
@@ -3691,6 +3693,7 @@ return [
         'email' => 'E-mail',
         'address' => 'Address',
         'tax_number' => 'Tax number',
+        'account_code' => 'Third-party code (Sage)',
         'receive_into' => 'Receive into store',
         'common_name' => 'Common name (INN)',
         'barcode' => 'Barcode',
@@ -4295,7 +4298,7 @@ return [
         'encoding' => 'Encoding',
         'extension' => 'File',
         'header' => 'Title row',
-        'columns' => ['journal' => 'Journal', 'date' => 'Date', 'number' => 'Entry no.', 'reference' => 'Document no.', 'account' => 'Account', 'label' => 'Label',
+        'columns' => ['third_party' => 'Third party', 'journal' => 'Journal', 'date' => 'Date', 'number' => 'Entry no.', 'reference' => 'Document no.', 'account' => 'Account', 'label' => 'Label',
             'debit' => 'Debit', 'credit' => 'Credit', 'amount' => 'Amount', 'direction' => 'D/C', 'year' => 'Year'],
     ],
     'data_import' => [
@@ -4319,7 +4322,7 @@ return [
         ],
         'kinds' => ['patient_balances' => 'Patient balances', 'payer_balances' => 'Insurer invoices due', 'departments' => 'Departments', 'tariff' => 'Prices', 'surgical_acts' => 'Surgical acts (K)', 'coverage_rules' => 'Coverage rules', 'patients' => 'Patients', 'policies' => 'Insurance policies', 'doctors' => 'Doctors', 'staff' => 'Staff', 'insurers' => 'Insurers',
             'suppliers' => 'Suppliers', 'opening_stock' => 'Opening stock', 'opening_balances' => 'Opening balances'],
-        'fields' => ['tax_id' => 'Tax ID (IFU)', 'trade_register' => 'Trade register (RCCM)', 'tax_regime' => 'Tax regime', 'tax_division' => 'Tax division', 'account_code' => 'Account number', 'price_list' => 'Price list', 'amount' => 'Amount', 'description' => 'Description', 'discount_percent' => 'Discount %', 'discount' => 'Discount %', 'type' => 'Type', 'act' => 'Act',
+        'fields' => ['not_covered' => 'Not covered', 'tax_id' => 'Tax ID (IFU)', 'trade_register' => 'Trade register (RCCM)', 'tax_regime' => 'Tax regime', 'tax_division' => 'Tax division', 'account_code' => 'Account number', 'price_list' => 'Price list', 'amount' => 'Amount', 'description' => 'Description', 'discount_percent' => 'Discount %', 'discount' => 'Discount %', 'type' => 'Type', 'act' => 'Act',
             'category' => 'Category', 'charge_type' => 'Charge type', 'price' => 'Price', 'doctor_share' => 'Doctor share %', 'assistant_share' => 'Assistant share %',
             'k_surgeon' => 'K surgeon', 'k_assistant' => 'K assistant', 'k_anaesthetist' => 'K anaesthetist', 'not_covered' => 'Not covered', 'needs_approval' => 'Prior approval',
             'max_amount' => 'Maximum amount', 'pay_type' => 'Pay type', 'pay_rate' => 'Pay rate', 'withholding_exempt' => 'No withholding', 'number' => 'Number', 'last_name' => 'Last name', 'first_name' => 'First name', 'gender' => 'Gender', 'dob' => 'Date of birth',

@@ -12,7 +12,7 @@
 @section('content')
     @php
         $canEdit = canAccessRoute('suppliers.update');
-        $fields = ['name' => 150, 'contact_person' => 150, 'phone' => 50, 'email' => 150, 'address' => 255, 'tax_number' => 50];
+        $fields = ['name' => 150, 'contact_person' => 150, 'phone' => 50, 'email' => 150, 'address' => 255, 'tax_number' => 50, 'account_code' => 30];
     @endphp
     <div class="container-fluid">
         @include('flash::message')

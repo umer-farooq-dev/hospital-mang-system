@@ -24,7 +24,7 @@ class DoctorFeeTest extends TestCase
             'doctors' => fn ($t) => [$t->unsignedBigInteger('user_id')->nullable()],
             'doctor_opd_charges' => fn ($t) => [$t->unsignedBigInteger('doctor_id'), $t->double('standard_charge')->default(0), $t->timestamps()],
             'price_lists' => fn ($t) => [$t->string('name'), $t->boolean('is_default')->default(false), $t->unsignedInteger('sort_order')->default(0), $t->timestamps()],
-            'item_prices' => fn ($t) => [$t->string('priceable_type'), $t->unsignedBigInteger('priceable_id'), $t->unsignedBigInteger('price_list_id'),
+            'item_prices' => fn ($t) => [$t->string('priceable_type'), $t->boolean('not_covered')->nullable(), $t->unsignedBigInteger('priceable_id'), $t->unsignedBigInteger('price_list_id'),
                 $t->decimal('price', 15, 2)->nullable(), $t->decimal('doctor_share_percent', 5, 2)->nullable(), $t->decimal('assistant_share_percent', 5, 2)->nullable(), $t->timestamps()],
             'opd_patient_departments' => fn ($t) => [$t->unsignedInteger('patient_id'), $t->unsignedBigInteger('doctor_id'), $t->unsignedBigInteger('price_list_id')->nullable(),
                 $t->dateTime('appointment_date'), $t->double('standard_charge')],

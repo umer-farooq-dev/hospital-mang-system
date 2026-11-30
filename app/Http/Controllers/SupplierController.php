@@ -11,7 +11,7 @@ use Laracasts\Flash\Flash;
 class SupplierController extends AppBaseController
 {
     const RULES = ['name' => 'required|string|max:150', 'contact_person' => 'nullable|string|max:150', 'phone' => 'nullable|string|max:50',
-        'email' => 'nullable|email|max:150', 'address' => 'nullable|string|max:255', 'tax_number' => 'nullable|string|max:50'];
+        'email' => 'nullable|email|max:150', 'address' => 'nullable|string|max:255', 'tax_number' => 'nullable|string|max:50', 'account_code' => 'nullable|string|max:30'];
 
     public function index()
     {
