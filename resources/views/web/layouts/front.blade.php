@@ -22,6 +22,12 @@
     <link rel="stylesheet" href="{{ asset('web_front/kliniko/css/animate.min.css') }}">
     <link rel="stylesheet" href="{{ asset('web_front/kliniko/css/style.css') }}">
     <style>{!! frontThemeCss() !!}</style>
+    {{-- the hospital's logo may have any size or shape --}}
+    <style>
+        .vs-header__logo { padding: 12px 0; }
+        .vs-header__logo img { max-height: 70px; max-width: 220px; width: auto; border-radius: 8px; }
+        .vs-menu-wrapper .mobile-logo img, .vs-footer__logo img { max-height: 80px; max-width: 100%; width: auto; border-radius: 8px; }
+    </style>
     <link rel="stylesheet" href="{{ mix('css/front-third-party.css') }}">
     <link rel="stylesheet" href="{{ mix('css/front-pages.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css" />
