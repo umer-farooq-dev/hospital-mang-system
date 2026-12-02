@@ -3,11 +3,13 @@
 namespace App\Utils;
 
 use App\Models\CashCounter;
+use App\Models\ChargeCategory;
 use App\Models\ClaimInvoice;
 use App\Models\ClaimLine;
 use App\Models\ClaimPayment;
 use App\Models\DoctorStatement;
 use App\Models\EmployeePayroll;
+use App\Models\ExamOrderItem;
 use App\Models\Expense;
 use App\Models\FundTransfer;
 use App\Models\Income;
@@ -41,9 +43,9 @@ class Posting
     ];
 
     // Journal per kind of event: key => default journal code.
-    const JOURNALS = ['receipts' => 'CA', 'claims' => 'TP', 'claim_payments' => 'BQ', 'purchases' => 'AC', 'stock' => 'OD', 'fees' => 'OD', 'finance' => 'CA', 'transfers' => 'CA', 'payroll' => 'OD'];
+    const JOURNALS = ['receipts' => 'CA', 'receipt_sales' => 'VT', 'claims' => 'TP', 'claim_payments' => 'BQ', 'purchases' => 'AC', 'stock' => 'OD', 'fees' => 'OD', 'finance' => 'CA', 'transfers' => 'CA', 'payroll' => 'OD'];
 
-    const EVENTS = ['receipt', 'receipt_void', 'receipt_refund', 'claim_invoice', 'claim_cancel', 'claim_payment', 'claim_write_off', 'claim_to_patient',
+    const EVENTS = ['receipt', 'receipt_sale', 'receipt_void', 'receipt_sale_void', 'receipt_refund', 'receipt_sale_refund', 'claim_invoice', 'claim_cancel', 'claim_payment', 'claim_write_off', 'claim_to_patient',
         'purchase', 'item_stock', 'stock', 'doctor_fees', 'referrer_fees', 'expense', 'income', 'payment', 'fund_transfer', 'payroll'];
 
     public static function accounts(): array
@@ -60,6 +62,12 @@ class Posting
     public static function accountKeys(): array
     {
         $keys = array_combine(array_keys(self::ACCOUNTS), array_map(fn ($k) => __('messages.posting.keys.'.$k), array_keys(self::ACCOUNTS)));
+        // set: a receipt posts the sale against this account, then the money clears it; empty: money against revenue in one entry
+        $keys['receipt_clearing'] = __('messages.posting.receipt_clearing');
+        // revenue of exams and acts of one speciality; empty: the exams account
+        foreach (ChargeCategory::orderBy('name')->get() as $category) {
+            $keys['category.'.$category->id] = __('messages.posting.category', ['name' => $category->name]);
+        }
         foreach (MasterListItem::labels('payment_method') as $code => $label) {
             $keys['method.'.$code] = __('messages.posting.method', ['name' => $label]);
         }
@@ -97,6 +105,19 @@ class Posting
         };
     }
 
+    /** Revenue key of something paid or claimed: exams and acts go to their speciality's account when it has one. */
+    private static function revenueKey(string $type, $id): string
+    {
+        if ($type === 'exam_item' && $id && preg_grep('/^category\./', array_keys(self::accounts()))) {
+            $category = ExamOrderItem::find($id)?->testable()?->charge_category_id;
+            if ($category && isset(self::accounts()['category.'.$category])) {
+                return 'category.'.$category;
+            }
+        }
+
+        return 'revenue.'.$type;
+    }
+
     /** Account of the money taken in or paid out: the register's own cash account for cash, else the payment method's. */
     private static function money(?int $method, ?int $counterId = null): string
     {
@@ -118,26 +139,39 @@ class Posting
             + ['date' => Carbon::parse($date)->toDateString()];
         $undo = fn (string $type, int $id, string $event, $date, string $undoEvent) => ['type' => $type, 'id' => $id, 'event' => $undoEvent, 'date' => Carbon::parse($date)->toDateString(), 'reverse' => $event];
 
+        $clearing = self::accounts()['receipt_clearing'] ?? null;
         foreach (Receipt::with('lines')->whereBetween('created_at', [$from, $to])->get() as $r) {
-            $lines = [[self::money($r->payment_method, $r->cash_counter_id), (float) $r->amount, 0]];
-            foreach ($r->lines->groupBy('payable_type') as $type => $group) {
-                $lines[] = ['revenue.'.$type, 0, (float) $group->sum('amount')];
+            $money = [self::money($r->payment_method, $r->cash_counter_id), (float) $r->amount, 0];
+            $revenue = $r->lines->groupBy(fn ($l) => self::revenueKey($l->payable_type, $l->payable_id))
+                ->map(fn ($group, $key) => [$key, 0, (float) $group->sum('amount')])->values()->all();
+            $label = __('messages.posting.labels.receipt', ['number' => $r->receipt_number]);
+            $push = fn (string $event, string $journal, array $lines, array $extra = []) => $plans->push($plan('receipt', $r->id, $event, $r->created_at, $journal, $label, (string) $r->receipt_number, $lines) + $extra);
+            if (! $clearing) {
+                $push('receipt', 'receipts', array_merge([$money], $revenue), ['method' => $r->payment_method]);
+            } elseif ($posted = self::entryLines($r->id)) {
+                // already posted: the sale follows only if the money went through the clearing account
+                if ($posted->contains('account_id', $clearing)) {
+                    $push('receipt_sale', 'receipt_sales', array_merge([['receipt_clearing', (float) $r->amount, 0]], $revenue));
+                }
+            } else {
+                $push('receipt_sale', 'receipt_sales', array_merge([['receipt_clearing', (float) $r->amount, 0]], $revenue));
+                $push('receipt', 'receipts', [$money, ['receipt_clearing', 0, (float) $r->amount]], ['method' => $r->payment_method]);
             }
-            $plans->push($plan('receipt', $r->id, 'receipt', $r->created_at, 'receipts', __('messages.posting.labels.receipt', ['number' => $r->receipt_number]), (string) $r->receipt_number, $lines)
-                + ['method' => $r->payment_method]);
         }
         foreach (Receipt::whereNotNull('voided_at')->whereBetween('voided_at', [$from, $to])->get() as $r) {
             $plans->push($undo('receipt', $r->id, 'receipt', $r->voided_at, 'receipt_void'));
+            $plans->push($undo('receipt', $r->id, 'receipt_sale', $r->voided_at, 'receipt_sale_void'));
         }
         foreach (Refund::whereBetween('created_at', [$from, $to])->get() as $refund) {
             $plans->push($undo('receipt', $refund->receipt_id, 'receipt', $refund->created_at, 'receipt_refund'));
+            $plans->push($undo('receipt', $refund->receipt_id, 'receipt_sale', $refund->created_at, 'receipt_sale_refund'));
         }
 
         // Invoices brought from before go-live are already in the opening balances: only their payments post.
         foreach (ClaimInvoice::with('lines', 'insurance')->where('is_opening', false)->whereBetween('issued_on', [$from->toDateString(), $to->toDateString()])->get() as $c) {
             $lines = [['payers', (float) $c->total_claimed, 0, $c->insurance->account_code ?? null]];
-            foreach ($c->lines->groupBy('source_type') as $type => $group) {
-                $lines[] = ['revenue.'.$type, 0, (float) $group->sum('payer_amount')];
+            foreach ($c->lines->groupBy(fn ($l) => self::revenueKey($l->source_type, $l->source_id)) as $key => $group) {
+                $lines[] = [$key, 0, (float) $group->sum('payer_amount')];
             }
             $plans->push($plan('claim_invoice', $c->id, 'claim_invoice', $c->issued_on, 'claims', __('messages.posting.labels.claim', ['number' => $c->number, 'payer' => $c->insurance->name ?? '']), $c->number, $lines));
         }
@@ -253,6 +287,12 @@ class Posting
         }
 
         return $lines;
+    }
+
+    /** Lines of a receipt's money entry, null when it is not posted yet. */
+    private static function entryLines(int $receiptId): ?Collection
+    {
+        return JournalEntry::with('lines')->where('source_type', 'receipt')->where('source_id', $receiptId)->where('source_event', 'receipt')->first()?->lines;
     }
 
     private static function liveEntry(string $type, int $id, string $event): ?JournalEntry

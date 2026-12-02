@@ -3,6 +3,7 @@
 namespace App\Utils;
 
 use App\Models\JournalEntry;
+use App\Models\Receipt;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -19,7 +20,8 @@ class SageExport
 
     // none: every line; entry: lines of an entry on the same account and side are added up;
     // day: all entries of a journal on one day become one entry, one line per account and side.
-    const GROUPS = ['none', 'entry', 'day'];
+    // cashier: like day for the receipts, one entry per cashier; the other entries stay as they are.
+    const GROUPS = ['none', 'entry', 'day', 'cashier'];
 
     const SEPARATORS = [';' => ';', ',' => ',', 'tab' => 'Tab', '|' => '|'];
 
@@ -49,21 +51,28 @@ class SageExport
         $number = fn (float $v) => $v ? number_format($v, 2, $options['decimal'], '') : '';
         $group = in_array($options['group'] ?? 'none', self::GROUPS, true) ? ($options['group'] ?? 'none') : 'none';
         $items = [];
+        // receipt id => cashier who took it
+        $cashiers = $group === 'cashier' ? Receipt::with('user')->whereIn('id', $entries->where('source_type', 'receipt')->pluck('source_id'))->get()->keyBy('id') : collect();
         foreach ($entries as $entry) {
             $journal = $entry->journal->code ?? '';
             $day = $entry->entry_date;
+            $cashier = $entry->source_type === 'receipt' ? ($cashiers[$entry->source_id] ?? null) : null;
+            $byDay = $group === 'day' || $cashier;
+            $dayLabel = $cashier ? __('messages.sage.cashier_label', ['name' => $cashier->user->full_name ?? '', 'date' => $day->format('d/m/Y')])
+                : __('messages.sage.day_label', ['journal' => $journal, 'date' => $day->format('d/m/Y')]);
+            $dayNumber = $journal.$day->format('ymd').($cashier ? '-'.$cashier->user_id : '');
             foreach ($entry->lines as $line) {
                 $side = $line->debit > 0 ? 'D' : 'C';
                 $account = (string) ($line->account->code ?? '');
                 $tier = (string) ($line->third_party ?? '');
-                $key = match ($group) {
-                    'entry' => $entry->id.'|'.$account.'|'.$tier.'|'.$side,
-                    'day' => $journal.'|'.$day->toDateString().'|'.$account.'|'.$tier.'|'.$side,
+                $key = match (true) {
+                    $group === 'entry' => $entry->id.'|'.$account.'|'.$tier.'|'.$side,
+                    $byDay => $dayNumber.'|'.$day->toDateString().'|'.$account.'|'.$tier.'|'.$side,
                     default => $line->id,
                 };
-                $items[$key] ??= ['journal' => $journal, 'day' => $day, 'number' => $group === 'day' ? $journal.$day->format('ymd') : $entry->number,
-                    'reference' => $group === 'day' ? '' : (string) $entry->reference, 'account' => $account, 'third_party' => $tier, 'side' => $side, 'debit' => 0.0, 'credit' => 0.0,
-                    'label' => $group === 'day' ? __('messages.sage.day_label', ['journal' => $journal, 'date' => $day->format('d/m/Y')])
+                $items[$key] ??= ['journal' => $journal, 'day' => $day, 'number' => $byDay ? $dayNumber : $entry->number,
+                    'reference' => $byDay ? '' : (string) $entry->reference, 'account' => $account, 'third_party' => $tier, 'side' => $side, 'debit' => 0.0, 'credit' => 0.0,
+                    'label' => $byDay ? $dayLabel
                         : ($group === 'entry' ? $entry->label : ($line->label ?: $entry->label))];
                 $items[$key]['debit'] += (float) $line->debit;
                 $items[$key]['credit'] += (float) $line->credit;
