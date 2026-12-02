@@ -36,13 +36,17 @@ class PostingTest extends TestCase
         $this->table('master_list_items', fn ($t) => [$t->string('type'), $t->unsignedInteger('code'), $t->string('name'), $t->string('lang_key')->nullable(),
             $t->unsignedInteger('quantity')->nullable(), $t->unsignedInteger('sort_order')->default(0), $t->boolean('is_active')->default(true)]);
         $this->table('cash_counters', fn ($t) => [$t->string('code'), $t->string('name')]);
-        $this->table('receipts', fn ($t) => [$t->unsignedBigInteger('receipt_number'), $t->unsignedBigInteger('cash_counter_id'), $t->unsignedInteger('payment_method'),
+        $this->table('charge_categories', fn ($t) => [$t->string('name')]);
+        $this->table('pathology_tests', fn ($t) => [$t->string('test_name'), $t->unsignedInteger('charge_category_id')]);
+        $this->table('exam_order_items', fn ($t) => [$t->string('testable_type'), $t->unsignedBigInteger('testable_id')]);
+        $this->table('users', fn ($t) => [$t->string('first_name'), $t->string('last_name')]);
+        $this->table('receipts', fn ($t) => [$t->unsignedBigInteger('user_id')->default(1), $t->unsignedBigInteger('receipt_number'), $t->unsignedBigInteger('cash_counter_id'), $t->unsignedInteger('payment_method'),
             $t->decimal('amount', 15, 2), $t->dateTime('voided_at')->nullable()]);
         $this->table('receipt_lines', fn ($t) => [$t->unsignedBigInteger('receipt_id'), $t->string('payable_type'), $t->unsignedBigInteger('payable_id'), $t->decimal('amount', 15, 2)]);
         $this->table('refunds', fn ($t) => [$t->unsignedBigInteger('receipt_id'), $t->decimal('amount', 15, 2)]);
         $this->table('insurances', fn ($t) => [$t->string('name')]);
         $this->table('claim_invoices', fn ($t) => [$t->string('number'), $t->unsignedInteger('insurance_id'), $t->date('issued_on'), $t->decimal('total_claimed', 15, 2), $t->string('status'), $t->boolean('is_opening')->default(false), $t->dateTime('cancelled_at')->nullable()]);
-        $this->table('claim_lines', fn ($t) => [$t->unsignedBigInteger('claim_invoice_id'), $t->string('source_type'), $t->string('description')->default(''), $t->decimal('payer_amount', 15, 2),
+        $this->table('claim_lines', fn ($t) => [$t->unsignedBigInteger('claim_invoice_id'), $t->string('source_type'), $t->unsignedBigInteger('source_id')->nullable(), $t->string('description')->default(''), $t->decimal('payer_amount', 15, 2),
             $t->decimal('paid_amount', 15, 2)->default(0), $t->string('status')->default('pending'), $t->date('settled_on')->nullable()]);
         $this->table('claim_payments', fn ($t) => [$t->unsignedBigInteger('claim_invoice_id'), $t->date('paid_on'), $t->decimal('amount', 15, 2), $t->unsignedInteger('payment_method')->nullable(), $t->string('reference')->nullable()]);
         $this->table('suppliers', fn ($t) => [$t->string('name')]);
@@ -126,6 +130,39 @@ class PostingTest extends TestCase
 
         $again = Posting::generate(now()->subDays(2), now());
         $this->assertSame([0, 0], [$again['posted'], count($again['errors'])], 'nothing posted twice');
+    }
+
+    public function test_receipts_can_post_the_sale_then_the_money_with_an_account_per_speciality(): void
+    {
+        foreach (['412200', '706102'] as $code) {
+            DB::table('accounts')->insert(['code' => $code, 'name' => $code]);
+        }
+        $id = fn ($code) => DB::table('accounts')->where('code', $code)->value('id');
+        DB::table('charge_categories')->insert(['id' => 14, 'name' => 'Laboratoire']);
+        DB::table('pathology_tests')->insert(['id' => 5, 'test_name' => 'NFS', 'charge_category_id' => 14]);
+        DB::table('exam_order_items')->insert(['id' => 1, 'testable_type' => 'pathology_test', 'testable_id' => 5]);
+        DB::table('users')->insert(['id' => 1, 'first_name' => 'Awa', 'last_name' => 'K']);
+
+        // day 1: posted in one entry before the rules were set
+        DB::table('receipts')->insert(['id' => 1, 'receipt_number' => 1, 'cash_counter_id' => 1, 'payment_method' => 1, 'amount' => 1000, 'created_at' => now()->subDays(2)]);
+        DB::table('receipt_lines')->insert(['receipt_id' => 1, 'payable_type' => 'opd_visit', 'payable_id' => 1, 'amount' => 1000]);
+        Posting::generate(now()->subDays(3), now());
+
+        \App\Models\Setting::updateOrCreate(['key' => 'posting_accounts'], ['value' => json_encode(['receipt_clearing' => $id('412200'), 'category.14' => $id('706102')])]);
+        DB::table('receipts')->insert([['id' => 2, 'receipt_number' => 2, 'cash_counter_id' => 1, 'payment_method' => 1, 'amount' => 3500, 'voided_at' => null, 'created_at' => now()->subDay()],
+            ['id' => 3, 'receipt_number' => 3, 'cash_counter_id' => 1, 'payment_method' => 1, 'amount' => 700, 'voided_at' => now()->subDay(), 'created_at' => now()->subDay()]]);
+        DB::table('receipt_lines')->insert([['receipt_id' => 2, 'payable_type' => 'exam_item', 'payable_id' => 1, 'amount' => 3500],
+            ['receipt_id' => 3, 'payable_type' => 'opd_visit', 'payable_id' => 2, 'amount' => 700]]);
+        $result = Posting::generate(now()->subDays(3), now());
+        $this->assertSame([6, []], [$result['posted'], $result['errors']], 'sale and money of 2 receipts, both undone for the void; day 1 is left alone');
+        $this->assertEquals([0, -3500, -1000, 4500], [$this->balance('412200'), $this->balance('706102'), $this->balance('706100'), $this->balance('5711')]);
+        $this->assertSame(0, Posting::generate(now()->subDays(3), now())['posted']);
+        $this->assertSame('VT', JournalEntry::with('journal')->where('source_event', 'receipt_sale')->first()->journal->code);
+
+        $entries = \App\Utils\SageExport::entries(now()->subDays(1), now(), false)->whereNull('reversal_of')->where('source_id', 2);
+        $rows = \App\Utils\SageExport::rows($entries, ['columns' => ['journal', 'account', 'label', 'direction', 'amount'], 'decimal' => '.', 'date_format' => 'dmy', 'group' => 'cashier']);
+        $this->assertSame(['VT', '412200', 'D', '3500.00'], [$rows[0][0], $rows[0][1], $rows[0][3], $rows[0][4]]);
+        $this->assertStringContainsString('Awa K', $rows[0][2]);
     }
 
     public function test_a_missing_rule_is_reported_and_the_rest_is_posted(): void
