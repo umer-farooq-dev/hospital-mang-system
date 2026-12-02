@@ -296,6 +296,7 @@ function renderOpdPrescriptionData(id) {
                 $("#opdEditPrescriptionId").val(opdPrescriptionData.id);
                 $("#editOpdHeaderNote").val(opdPrescriptionData.header_note);
                 $("#editOpdFooterNote").val(opdPrescriptionData.footer_note);
+                $("#editOpdOtherMedicines").val(opdPrescriptionData.other_medicines);
 
                 $.each(opdPrescriptionItemsData, function (i, v) {
                     $("#addOpdPrescriptionItemOnEdit").trigger("click");

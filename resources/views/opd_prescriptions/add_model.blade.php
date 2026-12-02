@@ -54,16 +54,16 @@
                                     <tr>
                                         <td class="text-center opd-prescription-item-number" data-item-number="1">1</td>
                                         <td>
-                                            {{ Form::select('category_id[]', $medicineCategories, null, ['class' => 'form-select opdCategoryId select2Selector','required', 'placeholder' => __('messages.medicine.select_category'), 'data-id' => '1']) }}
+                                            {{ Form::select('category_id[]', $medicineCategories, null, ['class' => 'form-select opdCategoryId select2Selector', 'placeholder' => __('messages.medicine.select_category'), 'data-id' => '1']) }}
                                         </td>
                                         <td>
                                             <div class="medicinqtyclass" style="width:180px !important;">
-                                                {{ Form::select('medicine_id[]', [null], null, ['class' => 'form-select medicineId select2Selector custom-selector', 'disabled', 'data-medicine-id' => '1', 'required', 'placeholder' => __('messages.medicine_bills.select_medicine')]) }}
+                                                {{ Form::select('medicine_id[]', [null], null, ['class' => 'form-select medicineId select2Selector custom-selector', 'disabled', 'data-medicine-id' => '1', 'placeholder' => __('messages.medicine_bills.select_medicine')]) }}
                                                 <small class="availableQty"></small>
                                             </div>
                                         </td>
                                         <td>
-                                            {{ Form::text('dosage[]', null, ['placeholder' => __('messages.ipd_patient_prescription.dosage'),'class' => 'form-control opddosage', 'required', 'onkeypress' => 'return avoidSpace(event);']) }}
+                                            {{ Form::text('dosage[]', null, ['placeholder' => __('messages.ipd_patient_prescription.dosage'),'class' => 'form-control opddosage', 'onkeypress' => 'return avoidSpace(event);']) }}
                                         </td>
                                         <td>
                                             {{ Form::select('day[]', \App\Models\MasterListItem::options('dose_duration'), null, ['placeholder' => __('messages.purchase_medicine.dose_duration'),'class' => 'form-select select2Selector opdDoseDuration']) }}
@@ -75,7 +75,7 @@
                                             {{ Form::select('time[]', \App\Models\MasterListItem::options('meal_timing'), null, ['placeholder' => __('messages.prescription.time'),'class' => 'form-select opdPrescriptionMedicineMealId']) }}
                                         </td>
                                         <td>
-                                            {{ Form::textarea('instruction[]', null, ['placeholder' => __('messages.ipd_patient_prescription.instruction'),'class' => 'form-control instruction', 'rows' => 1, 'required', 'onkeypress' => 'return avoidSpace(event);']) }}
+                                            {{ Form::textarea('instruction[]', null, ['placeholder' => __('messages.ipd_patient_prescription.instruction'),'class' => 'form-control instruction', 'rows' => 1, 'onkeypress' => 'return avoidSpace(event);']) }}
                                         </td>
                                         <td class="text-center">
                                             <i class="fa fa-trash text-danger deleteopdPrescription cursor-pointer"></i>
@@ -87,6 +87,12 @@
                     </div>
                 </div>
                 <hr class="py-0 my-0 mb-3">
+                <div class="row">
+                    <div class="form-group col-sm-12 mb-5">
+                        {{ Form::label('opdOtherMedicines', __('messages.opd_prescription.other_medicines') . ':', ['class' => 'form-label']) }}
+                        {{ Form::textarea('other_medicines', null, ['id' => 'opdOtherMedicines', 'class' => 'form-control', 'rows' => 3, 'maxlength' => 3000, 'placeholder' => __('messages.opd_prescription.other_medicines_hint')]) }}
+                    </div>
+                </div>
                 <div class="row">
                     <div class="form-group col-sm-12 mb-5">
                         {{ Form::label('footer_note', __('messages.ipd_patient_prescription.footer_note') . ':', ['class' => 'form-label']) }}

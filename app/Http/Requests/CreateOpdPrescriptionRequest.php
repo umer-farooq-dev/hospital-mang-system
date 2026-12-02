@@ -15,6 +15,11 @@ class CreateOpdPrescriptionRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge(OpdPrescription::cleanLines($this->all()));
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -36,5 +41,10 @@ class CreateOpdPrescriptionRequest extends FormRequest
         'day.*.required' => __('messages.purchase_medicine.dose_duration').' '. __('messages.common.field_required'),
         'time.*.required' => __('messages.prescription.time').' '. __('messages.common.field_required'),
         ];
+    }
+
+    public function attributes(): array
+    {
+        return ['other_medicines' => __('messages.opd_prescription.other_medicines')];
     }
 }

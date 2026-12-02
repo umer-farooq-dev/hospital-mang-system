@@ -3205,6 +3205,10 @@ return [
         'print' => 'Print the journal',
         'all_registers' => 'All registers (cumulative)',
     ],
+    'opd_prescription' => [
+        'other_medicines' => 'Other medicines (not in the list)',
+        'other_medicines_hint' => 'One medicine per line, with how to take it',
+    ],
     'exam_requests' => [
         'title' => 'Prescribed exams',
         'number' => 'No.',

@@ -3215,6 +3215,10 @@ return [
         'print' => 'Imprimer le brouillard',
         'all_registers' => 'Toutes les caisses (cumul)',
     ],
+    'opd_prescription' => [
+        'other_medicines' => 'Autres médicaments (hors liste)',
+        'other_medicines_hint' => 'Un médicament par ligne, avec la posologie',
+    ],
     'exam_requests' => [
         'title' => 'Examens prescrits',
         'number' => 'N°',
