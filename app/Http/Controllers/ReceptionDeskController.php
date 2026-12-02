@@ -49,8 +49,10 @@ class ReceptionDeskController extends AppBaseController
         $form = $this->receptionDeskRepository->visitForm($patient);
         $session = app(\App\Repositories\CashierRepository::class)->openSessionFor(auth()->user());
         $hasCounter = (bool) auth()->user()->cash_counter_id;
+        // opened from a prescribed request: its exams are chosen, no new consultation
+        $examRequest = $form['examRequests']->firstWhere('id', (int) request('request'));
 
-        return view('reception_desk.visit', array_merge($form, compact('patient', 'session', 'hasCounter')));
+        return view('reception_desk.visit', array_merge($form, compact('patient', 'session', 'hasCounter', 'examRequest')));
     }
 
     /** Live price of the visit while the form is filled in. */
@@ -100,7 +102,8 @@ class ReceptionDeskController extends AppBaseController
             'consultation' => 'nullable|boolean',
             'same_condition' => 'nullable|boolean',
             'tests' => 'nullable|array',
-            'tests.*' => ['string', 'regex:/^(pathology_test|radiology_test|package|charge):\d+$/'],
+            'tests.*' => ['string', 'regex:'.\App\Models\ExamOrder::TEST_KEY],
+            'exam_request_id' => 'nullable|integer',
             'patient_insurance_id' => 'nullable|integer|exists:patient_insurances,id',
             'price_list_id' => 'nullable|integer|exists:price_lists,id',
             'voucher_number' => 'nullable|string|max:50',

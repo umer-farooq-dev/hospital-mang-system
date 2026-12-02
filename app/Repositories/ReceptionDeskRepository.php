@@ -7,6 +7,7 @@ use App\Models\Doctor;
 use App\Models\DoctorDepartment;
 use App\Models\DoctorOPDCharge;
 use App\Models\ExamOrder;
+use App\Models\ExamRequest;
 use App\Models\OpdPatientDepartment;
 use App\Models\PathologyTest;
 use App\Models\Patient;
@@ -92,21 +93,13 @@ class ReceptionDeskRepository
         $doctors = Doctor::with('doctorUser', 'department')->whereHas('doctorUser', fn (Builder $q) => $q->where('status', 1))->get()
             ->sortBy('doctorUser.full_name');
         $policies = $patient->insurances()->with('insurance')->get()->filter(fn (PatientInsurance $p) => $p->is_active && $p->isValidOn());
-        // acts of the tariff by speciality, then lab, imaging and check-ups
-        $tests = \App\Models\Charge::with('chargeCategory:id,name')->orderBy('code')->get(['id', 'code', 'charge_category_id'])
-            ->groupBy(fn ($c) => $c->chargeCategory->name ?? __('messages.exam_orders.acts'))->sortKeys()
-            ->map(fn ($acts) => $acts->mapWithKeys(fn ($c) => ['charge:'.$c->id => $c->code])->all())->all();
-        $tests += [
-            __('messages.exam_orders.laboratory') => PathologyTest::orderBy('test_name')->pluck('test_name', 'id')->mapWithKeys(fn ($n, $id) => ['pathology_test:'.$id => $n])->all(),
-            __('messages.exam_orders.imaging') => RadiologyTest::orderBy('test_name')->pluck('test_name', 'id')->mapWithKeys(fn ($n, $id) => ['radiology_test:'.$id => $n])->all(),
-            __('messages.exam_orders.packages') => \App\Models\Package::orderBy('name')->pluck('name', 'id')->mapWithKeys(fn ($n, $id) => ['package:'.$id => $n])->all(),
-        ];
-
         return [
             'departments' => DoctorDepartment::orderBy('title')->pluck('title', 'id')->all(),
             // doctor id => [name, department id] for the department filter
             'doctors' => $doctors->mapWithKeys(fn ($d) => [$d->id => ['name' => $d->doctorUser->full_name, 'department' => $d->doctor_department_id, 'specialist' => $d->specialist]])->all(),
-            'tests' => array_filter($tests),
+            'tests' => ExamOrder::catalogue(),
+            // exams the doctor prescribed and the patient has not paid yet
+            'examRequests' => ExamRequest::pendingFor($patient->id),
             'policies' => $policies->mapWithKeys(fn ($p) => [$p->id => $p->option_label])->all(),
             'defaultPolicy' => PatientInsurance::defaultFor($policies)?->id,
             'priceLists' => PriceList::options(),
@@ -215,6 +208,8 @@ class ReceptionDeskRepository
                 if ($lines) {
                     \App\Utils\PriceSplit::assertPolicyAllowed($lines[0]['split']);
                     $order = ExamOrder::place($input, $lines, $user->id);
+                    // exams taken from the doctor's request are no longer waiting
+                    ExamRequest::where('patient_id', $patient->id)->find($input['exam_request_id'] ?? null)?->markPlaced($input['tests']);
                 }
             }
 

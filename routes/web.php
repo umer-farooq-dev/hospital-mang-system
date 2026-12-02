@@ -101,6 +101,7 @@ use App\Http\Controllers\PatientInsuranceController;
 use App\Http\Controllers\CashCounterController;
 use App\Http\Controllers\CashierController;
 use App\Http\Controllers\ExamOrderController;
+use App\Http\Controllers\ExamRequestController;
 use App\Http\Controllers\CashJournalController;
 use App\Http\Controllers\PatientFlowController;
 use App\Http\Controllers\ReceiptController;
@@ -512,6 +513,13 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('receipts/{receipt}/method', [ReceiptController::class, 'changeMethod'])->name('receipts.method');
         Route::post('receipts/{receipt}/doctor', [ReceiptController::class, 'changeDoctor'])->name('receipts.doctor');
     });
+
+    // Exams prescribed by the doctor during the consultation
+    Route::middleware('access:Admin|Doctor')->group(function () {
+        Route::post('opds/{opdPatientDepartment}/exam-requests', [ExamRequestController::class, 'store'])->name('exam-requests.store');
+        Route::delete('exam-requests/{examRequest}', [ExamRequestController::class, 'destroy'])->name('exam-requests.destroy');
+    });
+    Route::get('exam-requests/{examRequest}', [ExamRequestController::class, 'show'])->name('exam-requests.show')->middleware('access:Admin|Doctor|Receptionist|Nurse');
 
     Route::middleware('access:Admin|Receptionist')->group(function () {
         // Exam requests from reception, paid at the cashier

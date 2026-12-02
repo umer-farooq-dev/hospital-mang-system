@@ -56,6 +56,7 @@ return [
         'opd_patients' => 'opd',
         'opd_diagnoses' => 'opd',
         'opd_prescriptions' => 'opd',
+        'exam_requests' => 'opd',
         'opd_timelines' => 'opd',
 
         // ipd
@@ -274,6 +275,7 @@ return [
         Controllers\OpdDiagnosisController::class => 'opd_diagnoses',
         Controllers\OpdPrescriptionController::class => 'opd_prescriptions',
         Controllers\OpdTimelineController::class => 'opd_timelines',
+        Controllers\ExamRequestController::class => 'exam_requests',
         Controllers\IpdPatientDepartmentController::class => 'ipd_patients',
         Controllers\IpdDiagnosisController::class => 'ipd_diagnoses',
         Controllers\IpdConsultantRegisterController::class => 'ipd_consultant_registers',

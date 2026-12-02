@@ -51,9 +51,14 @@
             <div class="alert alert-info">{{ __('messages.reception_visit.no_counter') }}</div>
         @endif
 
+        @include('exam_requests.pending', ['requests' => $examRequests, 'patient' => $patient, 'current' => $examRequest])
+
         <form method="POST" action="{{ route('reception-desk.visit.store', $patient->id) }}" id="receptionVisitForm"
             data-quote-url="{{ route('reception-desk.visit.quote', $patient->id) }}">
             @csrf
+            @if ($examRequest)
+                <input type="hidden" name="exam_request_id" value="{{ $examRequest->id }}">
+            @endif
             <div class="row g-5">
                 <div class="col-xl-7">
                     {{-- 1. service --}}
@@ -74,13 +79,13 @@
                                 <select name="doctor_id" id="visitDoctor" class="form-select" data-control="select2">
                                     <option value="">{{ __('messages.reception_visit.choose_doctor') }}</option>
                                     @foreach ($doctors as $id => $doctor)
-                                        <option value="{{ $id }}" data-department="{{ $doctor['department'] }}">{{ $doctor['name'] }}{{ $doctor['specialist'] ? ' · '.$doctor['specialist'] : '' }}</option>
+                                        <option value="{{ $id }}" data-department="{{ $doctor['department'] }}" @selected($examRequest?->doctor_id === $id)>{{ $doctor['name'] }}{{ $doctor['specialist'] ? ' · '.$doctor['specialist'] : '' }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="col-12">
                                 <label class="form-check form-switch form-check-custom">
-                                    <input class="form-check-input" type="checkbox" name="consultation" value="1" id="visitConsultation" checked>
+                                    <input class="form-check-input" type="checkbox" name="consultation" value="1" id="visitConsultation" @checked(! $examRequest)>
                                     <span class="form-check-label fw-bold">{{ __('messages.reception_visit.consultation') }}</span>
                                 </label>
                             </div>
@@ -103,7 +108,7 @@
                                     @foreach ($tests as $group => $options)
                                         <optgroup label="{{ $group }}">
                                             @foreach ($options as $key => $name)
-                                                <option value="{{ $key }}">{{ $name }}</option>
+                                                <option value="{{ $key }}" @selected($examRequest && in_array($key, $examRequest->remaining(), true))>{{ $name }}</option>
                                             @endforeach
                                         </optgroup>
                                     @endforeach

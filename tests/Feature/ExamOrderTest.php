@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\CoverageRule;
 use App\Models\ExamOrder;
+use App\Models\ExamRequest;
 use App\Models\Insurance;
 use App\Models\PatientInsurance;
 use Illuminate\Database\Schema\Blueprint;
@@ -91,6 +92,29 @@ class ExamOrderTest extends TestCase
         $excluded = ExamOrder::priceTests(['pathology_test:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id]);
         $this->assertSame([3500.0, 0.0, ['not_covered']], [$excluded[0]['split']['patient_amount'], $excluded[0]['split']['payer_amount'], $excluded[0]['split']['warnings']]);
         DB::table('item_prices')->where('not_covered', true)->delete();
+
+        // the doctor's request: priced only when the patient takes the exams at the desk
+        Schema::create('exam_requests', function (Blueprint $t) {
+            $t->id();
+            $t->string('number');
+            $t->unsignedInteger('patient_id');
+            $t->unsignedBigInteger('doctor_id')->nullable();
+            $t->text('tests')->nullable();
+            $t->text('placed_tests')->nullable();
+            $t->dateTime('cancelled_at')->nullable();
+            $t->timestamps();
+        });
+        Schema::create('doctors', function (Blueprint $t) {
+            $t->id();
+        });
+        $request = ExamRequest::create(['number' => ExamRequest::newNumber(), 'patient_id' => 7, 'tests' => ['pathology_test:1', 'pathology_test:2', 'charge:1']]);
+        $this->assertSame('EX-'.now()->format('Y').'-0001', $request->number);
+        $request->markPlaced(['pathology_test:1', 'package:1']);
+        $this->assertSame([['pathology_test:2', 'charge:1'], ['pathology_test:1']], [$request->fresh()->remaining(), $request->fresh()->placed_tests], 'only exams of the request count');
+        $this->assertSame(['G.E. avec frottis', 'Consultation de gynécologue'], array_values(ExamRequest::names($request->remaining())));
+        $this->assertCount(1, ExamRequest::pendingFor(7));
+        $request->markPlaced(['pathology_test:2', 'charge:1']);
+        $this->assertCount(0, ExamRequest::pendingFor(7));
 
         $selfPay = ExamOrder::priceTests(['pathology_test:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id + 50]);
         $this->assertSame([3500.0, 3500.0], [$selfPay[0]['split']['gross'], $selfPay[0]['split']['patient_amount']], "another patient's policy is ignored: cash price");

@@ -34,7 +34,7 @@
                                 <tr>
                                     <td class="text-nowrap">{{ $item->order?->ordered_at?->format('d/m/Y H:i') }}@if ($item->order?->ipd_patient_department_id)<div><span class="badge bg-light-info">IPD</span></div>@endif</td>
                                     <td class="fw-bold">{{ $item->sample_number }}</td>
-                                    <td>{{ $item->order?->patient?->patientUser?->full_name }}<div class="text-muted fs-7">{{ $item->order?->doctor?->doctorUser?->full_name }}</div></td>
+                                    <td>{{ $item->order?->patient?->patientUser?->full_name }} <span class="text-muted fs-7">{{ $item->order?->patient?->patient_unique_id }}</span><div class="text-muted fs-7">{{ $item->order?->doctor?->doctorUser?->full_name }}</div></td>
                                     <td>{{ $item->description }}<div class="text-muted fs-7">{{ $item->is_lab ? __('messages.lab.lab') : __('messages.lab.imaging') }}</div></td>
                                     <td>@include('lab_worklist.status', ['status' => $item->status])
                                         @if ($requirePayment && $item->status === 'ordered' && ! $item->isPaid())<div class="text-danger fs-7">{{ __('messages.lab.unpaid') }}</div>@endif</td>

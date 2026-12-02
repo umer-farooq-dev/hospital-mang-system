@@ -50,6 +50,11 @@
             </div>
             <div class="d-flex flex-wrap gap-2">
                 @canroute('reception-desk.visit')
+                    @foreach (\App\Models\ExamRequest::pendingFor($patient->id) as $examRequest)
+                        <a href="{{ route('reception-desk.visit', ['patient' => $patient->id, 'request' => $examRequest->id]) }}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-vial me-1"></i>{{ __('messages.exam_requests.waiting', ['count' => count($examRequest->remaining())]) }}
+                        </a>
+                    @endforeach
                     <a href="{{ route('reception-desk.visit', $patient->id) }}" class="btn btn-sm btn-success">
                         <i class="fas fa-file-invoice-dollar me-1"></i>{{ __('messages.reception_visit.button') }}
                     </a>
