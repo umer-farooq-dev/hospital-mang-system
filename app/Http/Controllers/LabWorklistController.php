@@ -21,12 +21,17 @@ class LabWorklistController extends AppBaseController
         $from = $request->filled('from') ? Carbon::parse($request->input('from')) : now()->subDays(7);
         $to = $request->filled('to') ? Carbon::parse($request->input('to')) : now();
         $search = trim((string) $request->input('search'));
+        // the QR code of a receipt or exam request is a link ending with the patient number
+        if (filter_var($search, FILTER_VALIDATE_URL)) {
+            $search = basename(parse_url($search, PHP_URL_PATH) ?: $search);
+        }
         $items = ExamOrderItem::with('order.patient.patientUser', 'order.doctor.doctorUser')
             ->whereIn('testable_type', $type === 'all' ? ExamOrderItem::WORK_TYPES : [$type])
             ->when($status === 'open', fn ($q) => $q->where('status', '!=', 'released'))
             ->when(in_array($status, ExamOrderItem::STATUSES, true), fn ($q) => $q->where('status', $status))
             ->whereHas('order', fn ($q) => $q->whereBetween('ordered_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]))
             ->when($search, fn ($q) => $q->where(fn ($q) => $q->where('sample_number', 'like', "%$search%")->orWhere('description', 'like', "%$search%")
+                ->orWhereHas('order.patient', fn ($p) => $p->where('patient_unique_id', $search))
                 ->orWhereHas('order.patient.patientUser', fn ($u) => $u->where(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', "%$search%"))))
             ->orderBy('id')->paginate(50)->withQueryString();
 

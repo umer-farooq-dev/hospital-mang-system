@@ -32,6 +32,8 @@ class ExamOrder extends Model
         'charge' => Charge::class, // acts of the tariff (dental, surgery, consultations...)
     ];
 
+    const TEST_KEY = '/^(pathology_test|radiology_test|package|charge):\d+$/';
+
     // test type => kind of service for the payer's rules (CoverageRule::KINDS)
     const ITEM_KINDS = ['pathology_test' => 'laboratory', 'radiology_test' => 'imaging', 'package' => 'laboratory', 'charge' => 'act'];
 
@@ -45,8 +47,24 @@ class ExamOrder extends Model
             'voucher_number' => 'nullable|string|max:50',
             'notes' => 'nullable|string|max:1000',
             'tests' => 'required|array|min:1',
-            'tests.*' => ['string', 'regex:/^(pathology_test|radiology_test|package|charge):\d+$/'],
+            'tests.*' => ['string', 'regex:'.self::TEST_KEY],
         ];
+    }
+
+    /** Everything that can be requested, by group: "charge:3" => name. */
+    public static function catalogue(): array
+    {
+        // acts of the tariff by speciality, then lab, imaging and check-ups
+        $tests = Charge::with('chargeCategory:id,name')->orderBy('code')->get(['id', 'code', 'charge_category_id'])
+            ->groupBy(fn ($c) => $c->chargeCategory->name ?? __('messages.exam_orders.acts'))->sortKeys()
+            ->map(fn ($acts) => $acts->mapWithKeys(fn ($c) => ['charge:'.$c->id => $c->code])->all())->all();
+        $tests += [
+            __('messages.exam_orders.laboratory') => PathologyTest::orderBy('test_name')->pluck('test_name', 'id')->mapWithKeys(fn ($n, $id) => ['pathology_test:'.$id => $n])->all(),
+            __('messages.exam_orders.imaging') => RadiologyTest::orderBy('test_name')->pluck('test_name', 'id')->mapWithKeys(fn ($n, $id) => ['radiology_test:'.$id => $n])->all(),
+            __('messages.exam_orders.packages') => Package::orderBy('name')->pluck('name', 'id')->mapWithKeys(fn ($n, $id) => ['package:'.$id => $n])->all(),
+        ];
+
+        return array_filter($tests);
     }
 
     public function items(): HasMany

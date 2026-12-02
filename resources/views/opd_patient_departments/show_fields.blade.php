@@ -90,6 +90,14 @@
                     {{ __('messages.ipd_prescription') }}
                 </button>
             </li>
+            @canroute('exam-requests.show')
+            <li class="nav-item position-relative me-7 mb-3" role="presentation">
+                <button class="nav-link p-0" id="opdExamRequestsTab" data-bs-toggle="tab" data-bs-target="#opdExamRequests"
+                        type="button" role="tab" aria-selected="false">
+                    {{ __('messages.exam_requests.title') }}
+                </button>
+            </li>
+            @endcanroute
         </ul>
 
         <div class="tab-content" id="myTabContent">
@@ -227,6 +235,11 @@ checkNumberFormat($opdPatientDepartment->standard_charge, strtoupper(getCurrentC
                     <livewire:opd-prescription-table opdPrescriptionId="{{ $opdPatientDepartment->id }}"/>
                 </div>
             </div>
+            @canroute('exam-requests.show')
+            <div class="tab-pane fade" id="opdExamRequests" role="tabpanel" aria-labelledby="opdExamRequestsTab">
+                @include('exam_requests.tab')
+            </div>
+            @endcanroute
         </div>
     </div>
 </div>

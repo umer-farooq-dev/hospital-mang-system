@@ -17,7 +17,7 @@
     <div>{!! QrCode::size(80)->margin(0)->generate($item->sample_number) !!}</div>
     <div class="text">
         <b>{{ $item->sample_number }}</b>
-        {{ $item->order?->patient?->patientUser?->full_name }}<br>
+        {{ $item->order?->patient?->patientUser?->full_name }} · {{ $item->order?->patient?->patient_unique_id }}<br>
         {{ \Illuminate\Support\Str::limit($item->description, 40) }}<br>
         {{ $item->collected_at?->format('d/m/Y H:i') }}
     </div>

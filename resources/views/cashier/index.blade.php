@@ -54,6 +54,9 @@
                         <div class="card h-100">
                             <div class="card-body">
                                 <h3 class="mb-5">{{ __('messages.cashier.collect') }}</h3>
+                                @if (request('patient'))
+                                    @include('exam_requests.pending', ['requests' => \App\Models\ExamRequest::pendingFor((int) request('patient')), 'patient' => (object) ['id' => (int) request('patient')]])
+                                @endif
                                 <form method="GET" action="{{ route('cashier.index') }}" class="mb-5">
                                     <select name="patient" id="cashierPatient" class="form-select" data-control="select2" data-placeholder="{{ __('messages.cashier.choose_patient') }}">
                                         <option value=""></option>
