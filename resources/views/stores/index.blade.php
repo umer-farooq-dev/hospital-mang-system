@@ -63,6 +63,47 @@
             </div>
         </div>
 
+        <div class="card mb-7">
+            <div class="card-body">
+                <h5 class="mb-2">{{ __('messages.price_rule.title') }}</h5>
+                <div class="form-text mb-5">{{ __('messages.price_rule.hint') }}</div>
+                {{ Form::open(['route' => 'stores.price-rules', 'method' => 'post']) }}
+                <div class="table-responsive">
+                    <table class="table table-row-dashed align-middle">
+                        <thead>
+                            <tr class="text-muted fs-7 text-uppercase">
+                                <th>{{ __('messages.price_rule.name') }}</th>
+                                <th>{{ __('messages.price_rule.coefficient') }}</th>
+                                <th>{{ __('messages.price_rule.limit') }}</th>
+                                <th>{{ __('messages.price_rule.above') }}</th>
+                                <th>{{ __('messages.price_rule.rounding') }}</th>
+                                <th>{{ __('messages.common.active') }}</th>
+                            </tr>
+                        </thead>
+                        @foreach ($priceRules->push(null) as $rule)
+                            @continue(! $rule && ! $canEdit)
+                            @php
+                                $f = 'rules[' . ($rule->id ?? 'new') . ']';
+                                $off = $canEdit ? [] : ['disabled' => 'disabled'];
+                            @endphp
+                            <tr class="{{ $rule ? '' : 'bg-light-primary' }}">
+                                <td>{{ Form::text($f . '[name]', $rule?->name, ['class' => 'form-control form-control-sm', 'maxlength' => 100, 'placeholder' => $rule ? '' : __('messages.price_rule.new')] + $off) }}</td>
+                                <td>{{ Form::number($f . '[coefficient]', $rule?->coefficient, ['class' => 'form-control form-control-sm', 'min' => 0.01, 'step' => 'any', 'placeholder' => __('messages.price_rule.typed')] + $off) }}</td>
+                                <td>{{ Form::number($f . '[limit_price]', $rule?->limit_price, ['class' => 'form-control form-control-sm', 'min' => 0, 'step' => 'any'] + $off) }}</td>
+                                <td>{{ Form::number($f . '[coefficient_above]', $rule?->coefficient_above, ['class' => 'form-control form-control-sm', 'min' => 0.01, 'step' => 'any'] + $off) }}</td>
+                                <td>{{ Form::number($f . '[rounding]', $rule?->rounding ?? 1, ['class' => 'form-control form-control-sm w-100px', 'min' => 1, 'max' => 1000] + $off) }}</td>
+                                <td>@if ($rule)<input type="checkbox" class="form-check-input" name="{{ $f }}[is_active]" value="1" {{ $rule->is_active ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}>@endif</td>
+                            </tr>
+                        @endforeach
+                    </table>
+                </div>
+                @if ($canEdit)
+                    <div class="d-flex justify-content-end">{{ Form::submit(__('messages.common.save'), ['class' => 'btn btn-primary']) }}</div>
+                @endif
+                {{ Form::close() }}
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-body">
                 <h5 class="mb-5">{{ __('messages.stock.settings') }}</h5>

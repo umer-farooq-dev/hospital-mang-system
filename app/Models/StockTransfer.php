@@ -92,6 +92,7 @@ class StockTransfer extends Model
                 'requested_by' => $userId, 'requested_at' => now()] + ($approved ? ['approved_by' => $userId, 'approved_at' => now()] : []));
             foreach ($lines as [$item, $qty]) {
                 $transfer->items()->create(['stockable_type' => $item->getMorphClass(), 'stockable_id' => $item->getKey(),
+                    'quantity_remaining' => $kind === 'requisition' && $toStoreId ? Stock::onHand($item, $toStoreId) : null,
                     'quantity_requested' => (int) $qty, 'quantity_approved' => $approved ? (int) $qty : null]);
             }
 

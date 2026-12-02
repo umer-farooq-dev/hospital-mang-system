@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\MasterListItem;
+use App\Models\Medicine;
+use App\Models\MedicinePriceRule;
 use App\Models\Setting;
 use App\Models\Store;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Laracasts\Flash\Flash;
@@ -26,6 +29,7 @@ class StoreController extends AppBaseController
             'marStatuses' => MasterListItem::options('mar_status'),
             'users' => User::whereDoesntHave('roles', fn ($q) => $q->where('name', 'Patient'))->orderBy('first_name')->get()
                 ->mapWithKeys(fn ($u) => [$u->id => $u->full_name])->all(),
+            'priceRules' => MedicinePriceRule::orderBy('id')->get(),
             'settings' => Setting::whereIn('key', self::SETTINGS)->pluck('value', 'key'),
         ]);
     }
@@ -48,6 +52,36 @@ class StoreController extends AppBaseController
         if (trim((string) ($new['name'] ?? '')) !== '') {
             $save(new Store(), $new);
         }
+        Flash::success(__('messages.stock.saved'));
+
+        return redirect()->route('stores.index');
+    }
+
+    /** Selling price rules of the pharmacy; changing one recomputes the prices of its products. */
+    public function updatePriceRules(Request $request)
+    {
+        DB::transaction(function () use ($request) {
+            foreach ((array) $request->input('rules', []) as $id => $row) {
+                $rule = $id === 'new' ? new MedicinePriceRule() : MedicinePriceRule::findOrFail($id);
+                if (! $rule->exists && trim((string) ($row['name'] ?? '')) === '') {
+                    continue;
+                }
+                $data = Validator::make((array) $row, [
+                    'name' => ['required', 'string', 'max:100', Rule::unique('medicine_price_rules', 'name')->ignore($rule->id)],
+                    'coefficient' => 'nullable|numeric|min:0.01|max:100',
+                    'limit_price' => 'nullable|numeric|min:0',
+                    'coefficient_above' => 'nullable|numeric|min:0.01|max:100',
+                    'rounding' => 'required|integer|min:1|max:1000',
+                ], [], ['name' => __('messages.price_rule.name'), 'coefficient' => __('messages.price_rule.coefficient'), 'limit_price' => __('messages.price_rule.limit'),
+                    'coefficient_above' => __('messages.price_rule.above'), 'rounding' => __('messages.price_rule.rounding')])->validate();
+                $rule->fill($data + ['coefficient' => null, 'limit_price' => null, 'coefficient_above' => null])->fill(['is_active' => ! $rule->exists || ! empty($row['is_active'])]);
+                $changed = $rule->exists && $rule->isDirty(['coefficient', 'limit_price', 'coefficient_above', 'rounding']);
+                $rule->save();
+                if ($changed) {
+                    Medicine::where('price_rule_id', $rule->id)->get()->each(fn ($m) => $m->update(['selling_price' => $rule->sellingPrice((float) $m->buying_price) ?? $m->selling_price]));
+                }
+            }
+        });
         Flash::success(__('messages.stock.saved'));
 
         return redirect()->route('stores.index');
