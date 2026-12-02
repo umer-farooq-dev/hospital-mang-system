@@ -51,6 +51,12 @@
     </div>
 @endforeach
 
+<div class="form-group col-md-12 mb-5">
+    {{ Form::label('price_rule_id', __('messages.price_rule.rule') . ':', ['class' => 'form-label']) }}
+    {{ Form::select('price_rule_id', \App\Models\MedicinePriceRule::options($medicine->price_rule_id ?? null), $medicine->price_rule_id ?? null, ['class' => 'form-select', 'placeholder' => __('messages.price_rule.typed')]) }}
+    <div class="form-text">{{ __('messages.price_rule.medicine_hint') }}</div>
+</div>
+
 <!-- Buying Price Field -->
 <div class="form-group col-md-6 mb-5">
     {{ Form::label('buying_price', __('messages.medicine.buying_price') . ':', ['class' => 'form-label']) }}

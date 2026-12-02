@@ -1311,6 +1311,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('certificate-templates', [\App\Http\Controllers\CertificateTemplateController::class, 'update'])->name('certificate-templates.update');
         Route::get('stores', [\App\Http\Controllers\StoreController::class, 'index'])->name('stores.index')->middleware('modules');
         Route::post('stores', [\App\Http\Controllers\StoreController::class, 'update'])->name('stores.update');
+        Route::post('stores/price-rules', [\App\Http\Controllers\StoreController::class, 'updatePriceRules'])->name('stores.price-rules');
         Route::post('stores/settings', [\App\Http\Controllers\StoreController::class, 'updateSettings'])->name('stores.settings');
         Route::get('lab-import-profiles', [\App\Http\Controllers\LabImportProfileController::class, 'index'])->name('lab-import-profiles.index')->middleware('modules');
         Route::post('lab-import-profiles', [\App\Http\Controllers\LabImportProfileController::class, 'update'])->name('lab-import-profiles.update');

@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class StockTransferItem extends Model
 {
-    protected $fillable = ['stock_transfer_id', 'stockable_type', 'stockable_id', 'quantity_requested', 'quantity_approved', 'quantity_sent'];
+    protected $fillable = ['stock_transfer_id', 'stockable_type', 'stockable_id', 'quantity_requested', 'quantity_remaining', 'quantity_approved', 'quantity_sent'];
 
-    protected $casts = ['quantity_requested' => 'integer', 'quantity_approved' => 'integer', 'quantity_sent' => 'integer'];
+    protected $casts = ['quantity_requested' => 'integer', 'quantity_remaining' => 'integer', 'quantity_approved' => 'integer', 'quantity_sent' => 'integer'];
 
     public function transfer(): BelongsTo
     {

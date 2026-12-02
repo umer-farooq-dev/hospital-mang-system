@@ -48,6 +48,7 @@
                     <thead>
                         <tr class="text-muted fs-7 text-uppercase">
                             <th>{{ __('messages.medicine.medicine') }}</th>
+                            @if ($transfer->kind === 'requisition')<th class="text-end">{{ __('messages.stock_transfer.remaining') }}</th>@endif
                             <th class="text-end">{{ __('messages.stock_transfer.requested') }}</th>
                             <th class="text-end">{{ __('messages.stock_transfer.approved') }}</th>
                             <th class="text-end">{{ __('messages.stock_transfer.sent') }}</th>
@@ -57,6 +58,7 @@
                     @foreach ($transfer->items as $line)
                         <tr>
                             <td>{{ $line->stockable->name ?? '' }}</td>
+                            @if ($transfer->kind === 'requisition')<td class="text-end">{{ $line->quantity_remaining ?? '—' }}</td>@endif
                             <td class="text-end">{{ $line->quantity_requested }}</td>
                             <td class="text-end">
                                 @if ($editable === 'approve')
@@ -79,6 +81,11 @@
                 @if ($editable)
                     {{ Form::close() }}
                 @endif
+                <div class="d-none d-print-flex justify-content-between mt-10 mb-15">
+                    @foreach (['requester', 'stock_manager', 'pharmacy_head'] as $signature)
+                        <div>{{ __('messages.stock_transfer.signatures.' . $signature) }}</div>
+                    @endforeach
+                </div>
                 <div class="d-flex justify-content-end gap-3">
                     @if ($editable === 'approve')
                         <button type="submit" form="transferStep" class="btn btn-primary">{{ __('messages.stock_transfer.approve') }}</button>

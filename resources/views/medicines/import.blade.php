@@ -43,8 +43,8 @@
             <div class="card">
                 <div class="card-body">
                     @foreach ($summary['unknown'] as $list => $values)
-                        <div class="mb-3"><b>{{ __('messages.medicine_import.unknown', ['list' => __('messages.master_list.types.' . $list)]) }}</b> {{ implode(', ', $values) }}
-                            @canroute('master-lists.index') · <a href="{{ route('master-lists.index', ['type' => $list]) }}">{{ __('messages.master_list.types.' . $list) }}</a>@endcanroute
+                        <div class="mb-3"><b>{{ __('messages.medicine_import.unknown', ['list' => $list === 'price_rule' ? __('messages.price_rule.rule') : __('messages.master_list.types.' . $list)]) }}</b> {{ implode(', ', $values) }}
+                            @if ($list !== 'price_rule')@canroute('master-lists.index') · <a href="{{ route('master-lists.index', ['type' => $list]) }}">{{ __('messages.master_list.types.' . $list) }}</a>@endcanroute @endif
                         </div>
                     @endforeach
                     @foreach ($summary['errors'] as $error)

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Medicine;
 use App\Models\MedicineBill;
+use App\Models\MedicinePriceRule;
 use App\Models\PurchasedMedicine;
 use App\Models\PurchaseMedicine;
 use App\Models\SaleMedicine;
@@ -73,6 +74,8 @@ class StockTest extends TestCase
             $t->id();
             $t->string('name');
             $t->double('buying_price')->default(0);
+            $t->double('selling_price')->default(0);
+            $t->unsignedBigInteger('price_rule_id')->nullable();
             $t->integer('quantity')->default(0);
             $t->integer('available_quantity')->default(0);
             $t->timestamps();
@@ -177,6 +180,7 @@ class StockTest extends TestCase
             $t->string('stockable_type');
             $t->unsignedBigInteger('stockable_id');
             $t->integer('quantity_requested');
+            $t->integer('quantity_remaining')->nullable();
             $t->integer('quantity_approved')->nullable();
             $t->integer('quantity_sent')->nullable();
             $t->timestamps();
@@ -367,6 +371,26 @@ class StockTest extends TestCase
         $this->assertSame('2030-05-31', $batch->expiry_date);
         $this->assertEquals(250.0, $batch->unit_cost);
         $this->assertSame(10, (int) $m->fresh()->available_quantity);
+
+        // a product with a price rule follows its purchase price; free units change nothing
+        Schema::create('medicine_price_rules', function (Blueprint $t) {
+            $t->id();
+            $t->string('name');
+            $t->decimal('coefficient', 8, 4)->nullable();
+            $t->decimal('limit_price', 15, 2)->nullable();
+            $t->decimal('coefficient_above', 8, 4)->nullable();
+            $t->unsignedInteger('rounding')->default(1);
+            $t->boolean('is_active')->default(true);
+            $t->timestamps();
+        });
+        $rule = MedicinePriceRule::create(['name' => 'Consommable vendu', 'coefficient' => 1.5, 'limit_price' => 1000, 'coefficient_above' => 1.48, 'rounding' => 5]);
+        $this->assertSame([375.0, 1500.0, 1480.0, null], [$rule->sellingPrice(250), $rule->sellingPrice(1000), $rule->sellingPrice(1001), MedicinePriceRule::make(['name' => 'fixed'])->sellingPrice(250)]);
+        $other = Medicine::create(['name' => 'Seringue 10cc', 'price_rule_id' => $rule->id, 'buying_price' => 0, 'selling_price' => 0]);
+        $second = PurchaseMedicine::create(['purchase_no' => 'P-2', 'store_id' => $this->ward]);
+        foreach ([[10, 2500], [2, 0]] as [$qty, $amount]) {
+            PurchasedMedicine::create(['purchase_medicines_id' => $second->id, 'medicine_id' => $other->id, 'lot_no' => 'S1', 'quantity' => $qty, 'amount' => $amount, 'tax' => 0]);
+        }
+        $this->assertSame([250.0, 375.0], [(float) $other->fresh()->buying_price, (float) $other->fresh()->selling_price]);
 
         $bill = $this->bill();
         Stock::issue($m, $this->ward, 4, $bill);

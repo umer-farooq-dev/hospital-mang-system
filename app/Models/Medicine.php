@@ -67,6 +67,7 @@ class Medicine extends Model
         'common_name',
         'barcode',
         'cis_code',
+        'price_rule_id',
         'unit',
         'dosage_form',
         'route',
@@ -100,10 +101,26 @@ class Medicine extends Model
         'common_name' => 'nullable|string|max:191',
         'barcode' => 'nullable|string|max:100',
         'cis_code' => 'nullable|string|max:50',
+        'price_rule_id' => 'nullable|integer|exists:medicine_price_rules,id',
         'unit' => 'nullable|integer',
         'dosage_form' => 'nullable|integer',
         'route' => 'nullable|integer',
     ];
+
+    public function priceRule(): BelongsTo
+    {
+        return $this->belongsTo(MedicinePriceRule::class, 'price_rule_id');
+    }
+
+    /** With a coefficient rule the selling price always follows the purchase price. */
+    protected static function booted(): void
+    {
+        static::saving(function (self $medicine) {
+            if ($medicine->price_rule_id && $medicine->isDirty(['price_rule_id', 'buying_price', 'selling_price'])) {
+                $medicine->selling_price = MedicinePriceRule::find($medicine->price_rule_id)?->sellingPrice((float) $medicine->buying_price) ?? $medicine->selling_price;
+            }
+        });
+    }
 
     public function category(): BelongsTo
     {
@@ -135,7 +152,8 @@ class Medicine extends Model
         'inn' => 'common_name', 'cis' => 'cis_code', 'cis_code' => 'cis_code', 'code_cis' => 'cis_code', 'barcode' => 'barcode',
         'code_barre' => 'barcode', 'form' => 'dosage_form', 'forme' => 'dosage_form', 'route' => 'route', 'voie' => 'route', 'unit' => 'unit',
         'unite' => 'unit', 'category' => 'category', 'categorie' => 'category', 'brand' => 'brand', 'laboratoire' => 'brand',
-        'selling_price' => 'selling_price', 'prix_vente' => 'selling_price', 'buying_price' => 'buying_price', 'prix_achat' => 'buying_price'];
+        'selling_price' => 'selling_price', 'prix_vente' => 'selling_price', 'buying_price' => 'buying_price', 'prix_achat' => 'buying_price',
+        'price_rule' => 'price_rule', 'regle_de_prix' => 'price_rule', 'type_de_produit' => 'price_rule'];
 
     // Fields whose text is matched to a master list label.
     const IMPORT_LISTS = ['dosage_form' => 'dosage_form', 'route' => 'medicine_route', 'unit' => 'medicine_unit'];
@@ -186,6 +204,15 @@ class Medicine extends Model
                     }
                     unset($data[$field]);
                 }
+            }
+            if (isset($data['price_rule'])) {
+                $rules ??= MedicinePriceRule::pluck('id', 'name')->mapWithKeys(fn ($id, $name) => [$key($name) => $id])->all();
+                if (isset($rules[$key($data['price_rule'])])) {
+                    $data['price_rule_id'] = $rules[$key($data['price_rule'])];
+                } else {
+                    $summary['unknown']['price_rule'][$data['price_rule']] = $data['price_rule'];
+                }
+                unset($data['price_rule']);
             }
             foreach (['selling_price', 'buying_price'] as $field) {
                 if (isset($data[$field])) {
