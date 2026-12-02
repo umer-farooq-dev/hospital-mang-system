@@ -50,8 +50,14 @@ class OpdPresciptionRepository extends BaseRepository
             $opdPrescription = OpdPrescription::create([
                 'opd_patient_department_id' => $input['opd_patient_department_id'],
                 'header_note' => $input['header_note'],
-                'footer_note' => $input['footer_note']
+                'footer_note' => $input['footer_note'],
+                'other_medicines' => $input['other_medicines'] ?? null,
             ]);
+
+            // nothing from the hospital's stock: nothing to bill
+            if (empty($input['category_id'])) {
+                return true;
+            }
 
             $medicineBill = MedicineBill::create([
                 'bill_number' => generateUniqueBillNumber(),
@@ -144,7 +150,7 @@ class OpdPresciptionRepository extends BaseRepository
     {
         try {
             $medicineBill = MedicineBill::whereModelType(\App\Models\OpdPrescription::class)->whereModelId($opdPrescription->id)->first();
-            $medicineBill->saleMedicine()->delete();
+            $medicineBill?->saleMedicine()->delete();
 
             $opdPrescriptionArr = Arr::only($input, $this->model->getFillable());
             $opdPrescription->update($opdPrescriptionArr);
@@ -153,6 +159,18 @@ class OpdPresciptionRepository extends BaseRepository
             $opdDepartment = OpdPatientDepartment::with('patient', 'doctor')->whereId($input['opd_patient_department_id'])->first();
             $amount = 0;
             $qty = 0;
+            if (! $medicineBill && empty($input['category_id'])) {
+                return true;
+            }
+            $medicineBill ??= MedicineBill::create([
+                'bill_number' => generateUniqueBillNumber(),
+                'patient_id' => $opdDepartment->patient->id,
+                'doctor_id' => $opdDepartment->doctor->id,
+                'model_type' => \App\Models\OpdPrescription::class,
+                'model_id' => $opdPrescription->id,
+                'bill_date' => Carbon::now(),
+                'payment_status' => MedicineBill::UNPAID,
+            ]);
             foreach ($input['category_id'] as $key => $value) {
                 $opdPrescriptionItem = [
                     'opd_prescription_id' => $opdPrescription->id,

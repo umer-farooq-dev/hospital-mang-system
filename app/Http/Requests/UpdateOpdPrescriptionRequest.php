@@ -15,6 +15,11 @@ class UpdateOpdPrescriptionRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge(OpdPrescription::cleanLines($this->all()));
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -25,5 +30,10 @@ class UpdateOpdPrescriptionRequest extends FormRequest
         $rules = OpdPrescription::$rules;
 
         return $rules;
+    }
+
+    public function attributes(): array
+    {
+        return ['other_medicines' => __('messages.opd_prescription.other_medicines')];
     }
 }

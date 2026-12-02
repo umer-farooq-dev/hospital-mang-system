@@ -56,6 +56,12 @@
                 <hr class="py-0 my-0 mb-3">
                 <div class="row">
                     <div class="form-group col-sm-12 mb-5">
+                        {{ Form::label('editOpdOtherMedicines', __('messages.opd_prescription.other_medicines') . ':', ['class' => 'form-label']) }}
+                        {{ Form::textarea('other_medicines', null, ['id' => 'editOpdOtherMedicines', 'class' => 'form-control', 'rows' => 3, 'maxlength' => 3000, 'placeholder' => __('messages.opd_prescription.other_medicines_hint')]) }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-sm-12 mb-5">
                         {{ Form::label('footer_note', __('messages.ipd_patient_prescription.footer_note').':', ['class' => 'form-label']) }}
                         {{ Form::textarea('footer_note', null, ['placeholder' => __('messages.ipd_patient_prescription.footer_note'),'class' => 'form-control', 'id' => 'editOpdFooterNote', 'rows' => 4]) }}
                     </div>

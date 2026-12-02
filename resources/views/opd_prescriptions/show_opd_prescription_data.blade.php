@@ -137,9 +137,9 @@
                         <td class="{{getCurrentLoginUserLanguageName() == 'ar' ? 'text-end' : 'text-start'}} pt-6">
                             {{ $opdPrescriptionItem->dosage }}
                             @if ($opdPrescriptionItem->time == 0)
-                                (After Meal)
+                                ({{ __('messages.prescription.after_meal') }})
                             @else
-                                (Before Meal)
+                                ({{ __('messages.prescription.before_meal') }})
                             @endif
                         </td>
                         <td class="{{getCurrentLoginUserLanguageName() == 'ar' ? 'text-end' : 'text-start'}} pt-6">
@@ -153,6 +153,12 @@
             </tbody>
         </table>
     </div>
+    @if ($opdPrescription->other_medicines)
+        <div class="mb-5">
+            <b>{{ __('messages.opd_prescription.other_medicines') }} :</b><br>
+            {!! nl2br(e($opdPrescription->other_medicines)) !!}
+        </div>
+    @endif
     <hr class="py-0 my-0 mb-3">
     <div class="row">
         <div class="form-group col-sm-12 my-0">

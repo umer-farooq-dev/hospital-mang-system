@@ -226,6 +226,12 @@
         </tr>
     </table>
 
+    @if ($opdPrescription->other_medicines)
+        <div class="mb-5">
+            <b>{{ __('messages.opd_prescription.other_medicines') }} :</b><br>
+            {!! nl2br(e($opdPrescription->other_medicines)) !!}
+        </div>
+    @endif
     <div class="footer-note bg-light">
         <table class="table w-100">
             <tbody>
