@@ -24,6 +24,20 @@
         @endcanroute
 
         @php
+            $reports = \App\Models\ExamOrder::where('patient_id', $opdPatientDepartment->patient_id)
+                ->whereHas('items', fn ($q) => $q->whereIn('status', ['validated', 'released']))->with('items')->latest('id')->limit(20)->get();
+        @endphp
+        @if ($reports->isNotEmpty() && canAccessRoute('exam-orders.report'))
+            <h5 class="mb-3">{{ __('messages.lab.results_title') }}</h5>
+            <div class="d-flex flex-wrap gap-2 mb-7">
+                @foreach ($reports as $report)
+                    <a href="{{ route('exam-orders.report', $report->id) }}" target="_blank" class="btn btn-sm btn-light-success">
+                        <i class="fas fa-file-medical me-1"></i>{{ $report->ordered_at?->format('d/m/Y') }} · {{ \Illuminate\Support\Str::limit($report->items->whereIn('status', ['validated', 'released'])->pluck('description')->implode(', '), 60) }}
+                    </a>
+                @endforeach
+            </div>
+        @endif
+        @php
             $examRequests = \App\Models\ExamRequest::with('doctor.doctorUser')->where('patient_id', $opdPatientDepartment->patient_id)->latest('id')->get();
         @endphp
         <div class="table-responsive">

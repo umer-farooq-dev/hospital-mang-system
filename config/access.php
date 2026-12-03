@@ -440,6 +440,8 @@ return [
         Controllers\LabWorklistController::class.'@importResults' => ['lab_worklist', 'edit'],
         Controllers\LabWorklistController::class.'@storeCatalogue' => ['lab_worklist', 'edit'],
         Controllers\LabWorklistController::class.'@destroyFile' => ['lab_worklist', 'edit'],
+        // whoever may read a report may send it (the doctor to a colleague, the desk to the patient)
+        Controllers\LabWorklistController::class.'@sendReport' => ['lab_worklist', 'view'],
         // Importing replaces titles in bulk: same right as editing the list.
         Controllers\Icd10Controller::class.'@import' => ['icd10', 'edit'],
         // Post-op notes are written on the operation sheet.

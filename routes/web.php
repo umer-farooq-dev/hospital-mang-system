@@ -1565,6 +1565,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('lab-worklist/{item}/files/{media}/delete', [\App\Http\Controllers\LabWorklistController::class, 'destroyFile'])->name('lab-worklist.files.destroy');
         Route::post('lab-worklist/{item}/release', [\App\Http\Controllers\LabWorklistController::class, 'releaseResults'])->name('lab-worklist.release');
         Route::get('exam-orders/{order}/report', [\App\Http\Controllers\LabWorklistController::class, 'report'])->name('exam-orders.report');
+        Route::post('exam-orders/{order}/report/send', [\App\Http\Controllers\LabWorklistController::class, 'sendReport'])->name('exam-orders.report.send');
         Route::get('icd10-search', [\App\Http\Controllers\Icd10Controller::class, 'getSearch'])->name('icd10.search');
         Route::get('ipds/{ipdPatientDepartment}/nursing', [\App\Http\Controllers\NursingChartController::class, 'show'])->name('ipd.nursing.show')->middleware('modules');
         Route::post('ipds/{ipdPatientDepartment}/nursing/vitals', [\App\Http\Controllers\NursingChartController::class, 'storeVitals'])->name('ipd.nursing.vitals');

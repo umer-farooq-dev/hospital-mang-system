@@ -178,6 +178,29 @@ class LabWorklistController extends AppBaseController
         ]);
     }
 
+    /** Send the validated results by e-mail (PDF of the report and the attached files). */
+    public function sendReport(Request $request, ExamOrder $order)
+    {
+        $data = $request->validate(['email' => 'required|email:filter|max:191', 'note' => 'nullable|string|max:1000']);
+        $order->load('patient.patientUser', 'doctor.doctorUser', 'items.results');
+        $items = $order->items->filter(fn ($i) => in_array($i->status, ['validated', 'released'], true));
+        if ($items->isEmpty()) {
+            return back()->with('report_error', __('messages.lab.nothing_validated'));
+        }
+        $pdf = \PDF::loadView('lab_worklist.report', ['order' => $order, 'items' => $items, 'settings' => getSettingValue(), 'pdf' => true])->output();
+        try {
+            \Illuminate\Support\Facades\Mail::to($data['email'])->send(new \App\Mail\ExamResultMail($order, $pdf, $data['note'] ?? null));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->withInput()->with('report_error', __('messages.lab.mail_failed'));
+        }
+        \App\Models\AuditLog::create(['user_id' => auth()->id(), 'event' => 'sent', 'auditable_type' => ExamOrder::class, 'auditable_id' => $order->id,
+            'new_values' => ['email' => $data['email']]]);
+
+        return back()->with('report_sent', __('messages.lab.mail_sent', ['email' => $data['email']]));
+    }
+
     /** Writes analyser values onto collected exams found by sample number; they still need validation. */
     public function importResults(Request $request)
     {

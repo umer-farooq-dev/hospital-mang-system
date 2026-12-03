@@ -18,7 +18,21 @@
     </style>
 </head>
 <body>
-<div class="no-print" style="text-align:right"><button onclick="window.print()">{{ __('messages.ot.print') }}</button></div>
+@if (empty($pdf))
+    <div class="no-print" style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:10px">
+        @if ($items->isNotEmpty() && canAccessRoute('exam-orders.report.send'))
+            <form method="POST" action="{{ route('exam-orders.report.send', $order->id) }}" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center">
+                @csrf
+                <input type="email" name="email" required maxlength="191" value="{{ old('email', $order->patient?->patientUser?->email) }}" placeholder="{{ __('messages.lab.mail_to') }}" style="padding:5px; min-width:240px">
+                <input type="text" name="note" maxlength="1000" value="{{ old('note') }}" placeholder="{{ __('messages.lab.mail_note') }}" style="padding:5px; min-width:240px">
+                <button>{{ __('messages.lab.send_mail') }}</button>
+            </form>
+        @endif
+        <button onclick="window.print()">{{ __('messages.ot.print') }}</button>
+    </div>
+    @if (session('report_sent'))<div class="no-print" style="color:#047857; margin-bottom:8px">{{ session('report_sent') }}</div>@endif
+    @if (session('report_error') || $errors->any())<div class="no-print" style="color:#b91c1c; margin-bottom:8px">{{ session('report_error') ?? $errors->first() }}</div>@endif
+@endif
 <h1>{{ $settings['company_name']->value ?? getAppName() }}</h1>
 <div class="muted">{{ $settings['hospital_address']->value ?? '' }} · {{ $settings['hospital_phone']->value ?? '' }}</div>
 <table style="margin-top:12px">
