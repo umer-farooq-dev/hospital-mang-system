@@ -3015,7 +3015,7 @@ return [
         'any_kind' => 'Any kind',
         'discount' => 'Reduction',
         'payer_discount' => "Payer's reduction",
-        'kinds' => ['consultation' => 'Consultations', 'laboratory' => 'Laboratory', 'imaging' => 'Imaging', 'act' => 'Acts and care', 'pharmacy' => 'Pharmacy'],
+        'kinds' => ['consultation' => 'Consultations', 'laboratory' => 'Laboratory', 'imaging' => 'Imaging', 'act' => 'Acts and care', 'hospitalisation' => 'Hospitalisation (bed, package)', 'pharmacy' => 'Pharmacy'],
         'payer_percent' => 'Payer\'s %',
     ],
     'cashier' => [
@@ -4147,7 +4147,7 @@ return [
         'detail' => 'Detail',
         'base' => 'Act amount',
         'amount' => 'Doctor\'s part',
-        'kinds' => ['consultation' => 'Consultation', 'exam' => 'Exam', 'operation' => 'Operation', 'fixed' => 'Fixed pay', 'hours' => 'Hours', 'other' => 'Other income', 'withholding' => 'Withholding'],
+        'kinds' => ['consultation' => 'Consultation', 'act' => 'Act', 'exam' => 'Exam', 'operation' => 'Operation', 'fixed' => 'Fixed pay', 'hours' => 'Hours', 'other' => 'Other income', 'withholding' => 'Withholding'],
         'roles' => ['surgeon_fee' => 'surgeon', 'assistant_fee' => 'assistant', 'anaesthetist_fee' => 'anaesthetist'],
         'operation' => 'Operation',
         'monthly_line' => 'Fixed monthly pay × :months',

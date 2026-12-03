@@ -96,6 +96,21 @@ class DoctorStatement extends Model
             }
         }
 
+        // Acts of the tariff (dental, care...) paid by the patient or billed, for the doctor named on the request; the share is taken on the cash price.
+        $acts = in_array($plan->pay_type, ['share', 'per_exam'], true)
+            ? ExamOrderItem::with('order')->where('testable_type', 'charge')
+                ->whereHas('order', fn ($q) => $q->where('doctor_id', $doctor->id)->whereBetween('ordered_at', [$from, $to]))->orderBy('id')->get()->filter->isPaid() : collect();
+        foreach ($acts as $a) {
+            $act = $a->testable();
+            if ($plan->pay_type === 'per_exam') {
+                $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $a->description, $a->total, null, $plan->rate);
+            } else {
+                $base = $act ? ItemPrice::basePrice($act) : (float) $a->total;
+                $percent = $act && $default ? ItemPrice::doctorShare($act, $default) : 0.0;
+                $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $a->description, $base, $percent, $base * $percent / 100);
+            }
+        }
+
         if ($plan->pay_type === 'monthly') {
             $months = (int) $from->copy()->startOfMonth()->diffInMonths($to->copy()->startOfMonth()) + 1;
             $lines[] = $line('fixed', null, null, null, __('messages.doctor_fees.monthly_line', ['months' => $months]), $plan->rate, null, $plan->rate * $months);

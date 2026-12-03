@@ -28,9 +28,12 @@ class DoctorFeeTest extends TestCase
                 $t->decimal('price', 15, 2)->nullable(), $t->decimal('doctor_share_percent', 5, 2)->nullable(), $t->decimal('assistant_share_percent', 5, 2)->nullable(), $t->timestamps()],
             'opd_patient_departments' => fn ($t) => [$t->unsignedInteger('patient_id'), $t->unsignedBigInteger('doctor_id'), $t->unsignedBigInteger('price_list_id')->nullable(),
                 $t->dateTime('appointment_date'), $t->double('standard_charge')],
-            'exam_orders' => fn ($t) => [$t->unsignedBigInteger('price_list_id')->nullable()],
+            'exam_orders' => fn ($t) => [$t->unsignedBigInteger('price_list_id')->nullable(), $t->unsignedBigInteger('doctor_id')->nullable(), $t->unsignedBigInteger('ipd_patient_department_id')->nullable(), $t->dateTime('ordered_at')->nullable()],
+            'charges' => fn ($t) => [$t->unsignedInteger('charge_category_id')->nullable(), $t->string('code'), $t->double('standard_charge'), $t->timestamps()],
+            'receipts' => fn ($t) => [$t->dateTime('voided_at')->nullable()],
+            'receipt_lines' => fn ($t) => [$t->unsignedBigInteger('receipt_id'), $t->string('payable_type'), $t->unsignedBigInteger('payable_id')],
             'exam_order_items' => fn ($t) => [$t->unsignedBigInteger('exam_order_id'), $t->string('testable_type'), $t->unsignedBigInteger('testable_id'), $t->string('description'),
-                $t->decimal('total', 15, 2), $t->unsignedBigInteger('validated_by')->nullable(), $t->dateTime('validated_at')->nullable(), $t->timestamps()],
+                $t->decimal('total', 15, 2), $t->decimal('patient_amount', 15, 2)->default(0), $t->unsignedBigInteger('validated_by')->nullable(), $t->dateTime('validated_at')->nullable(), $t->timestamps()],
             'operations' => fn ($t) => [$t->string('name')],
             'ipd_operation' => fn ($t) => [$t->unsignedBigInteger('operation_id')->nullable(), $t->date('operation_date'), $t->unsignedBigInteger('doctor_id'),
                 $t->unsignedBigInteger('assistant_doctor_id')->nullable(), $t->unsignedBigInteger('anaesthetist_doctor_id')->nullable(), $t->unsignedInteger('status')->nullable(),
@@ -84,6 +87,23 @@ class DoctorFeeTest extends TestCase
             $this->fail('overlapping days are paid once');
         } catch (UnprocessableEntityHttpException $e) {
         }
+    }
+
+    public function test_dental_acts_pay_the_share_of_the_cash_price_when_paid(): void
+    {
+        DB::table('charges')->insert(['id' => 1, 'code' => 'Couronne coulée/dent', 'standard_charge' => 125000]);
+        DB::table('item_prices')->insert(['priceable_type' => 'charge', 'priceable_id' => 1, 'price_list_id' => 1, 'doctor_share_percent' => 40]);
+        DB::table('exam_orders')->insert([['id' => 1, 'doctor_id' => 1, 'price_list_id' => 2, 'ordered_at' => '2026-11-05 10:00'], ['id' => 2, 'doctor_id' => 1, 'price_list_id' => 1, 'ordered_at' => '2026-11-06 10:00']]);
+        DB::table('exam_order_items')->insert([
+            ['id' => 1, 'exam_order_id' => 1, 'testable_type' => 'charge', 'testable_id' => 1, 'description' => 'Couronne coulée/dent', 'total' => 143750, 'patient_amount' => 14375],
+            ['id' => 2, 'exam_order_id' => 2, 'testable_type' => 'charge', 'testable_id' => 1, 'description' => 'Couronne coulée/dent', 'total' => 125000, 'patient_amount' => 125000],
+        ]);
+        DB::table('receipts')->insert(['id' => 1]);
+        DB::table('receipt_lines')->insert(['receipt_id' => 1, 'payable_type' => 'exam_item', 'payable_id' => 1]);
+
+        $acts = collect(DoctorStatement::compute(Doctor::find(1), Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30')))->where('kind', 'act')->values();
+        $this->assertCount(1, $acts, 'the unpaid act is not paid to the doctor');
+        $this->assertEquals([125000, 40, 50000], [$acts[0]['base_amount'], $acts[0]['percent'], $acts[0]['amount']], '40 % of the cash price, also for an insured patient');
     }
 
     public function test_other_plans_and_the_statement_steps(): void
