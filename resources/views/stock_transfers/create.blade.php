@@ -20,6 +20,7 @@
         <div class="card">
             <div class="card-body">
                 <div class="form-text mb-5">{{ __('messages.stock_transfer.hints.' . $kind) }}</div>
+                @include('stock.scanner', ['mode' => 'transfer'])
                 {{ Form::open(['route' => 'stock-transfers.store', 'method' => 'post']) }}
                 {{ Form::hidden('kind', $kind) }}
                 <div class="row">

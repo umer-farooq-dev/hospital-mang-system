@@ -29,6 +29,7 @@
                     {{ Form::hidden('payment-status', $medicineBill->payment_status, ['class' => 'payment-status']) }}
                     {{ Form::model($medicineBill, ['route' => ['medicine-bills.update', $medicineBill->id], 'method' => 'patch', 'id' => 'MedicinebillForm']) }}
                     <div class="row">
+                        @include('stock.scanner', ['mode' => 'bill'])
                         @include('medicine-bills.medicine-table')
                     </div>
                     {{ Form::close() }}
