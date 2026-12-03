@@ -72,19 +72,19 @@ class IpdBillRepository extends BaseRepository
         $lines = collect();
         $admitted = \Illuminate\Support\Carbon::parse($ipd->admission_date);
         if ($ipd->package) {
-            $lines->push(['type' => __('messages.ipd_patient.package'), 'description' => $ipd->package->name, 'date' => $admitted,
+            $lines->push(['type' => __('messages.ipd_patient.package'), 'description' => $ipd->package->name, 'date' => $admitted, 'kind' => 'hospitalisation',
                 'amount' => $list ? $list->priceFor($ipd->package, $admitted) : (float) $ipd->package->total_amount]);
         }
         // Operations priced by K (not cancelled).
         foreach (\App\Models\IpdOperation::with('operations')->where('ipd_patient_department_id', $ipd->id)->orderBy('operation_date')->get() as $operation) {
             if ($operation->isBillable() && $operation->total_fee > 0) {
                 $lines->push(['type' => __('messages.ot.operation'), 'description' => ($operation->operations->name ?? '') . ' (' . $operation->ref_no . ')',
-                    'date' => \Illuminate\Support\Carbon::parse($operation->operation_date), 'amount' => $operation->total_fee]);
+                    'date' => \Illuminate\Support\Carbon::parse($operation->operation_date), 'amount' => $operation->total_fee, 'kind' => 'act']);
             }
         }
         foreach (self::medicineBillsFor($ipd)->orderBy('bill_date')->get() as $medicineBill) {
             $lines->push(['type' => __('messages.ipd_bill_extra.pharmacy'), 'description' => $medicineBill->bill_number,
-                'date' => \Illuminate\Support\Carbon::parse($medicineBill->bill_date), 'amount' => (float) $medicineBill->net_amount]);
+                'date' => \Illuminate\Support\Carbon::parse($medicineBill->bill_date), 'amount' => (float) $medicineBill->net_amount, 'kind' => 'pharmacy']);
         }
 
         return $lines;
@@ -256,9 +256,10 @@ class IpdBillRepository extends BaseRepository
         $options = ['voucher_number' => $ipd->voucher_number];
         $cover = 0;
         $payer = 0;
-        $split = fn ($amount, $category, $date) => \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId, $options + ['charge_category_id' => $category, 'date' => $date]);
+        // each line with its kind of service, so a payer's rules per kind (e.g. staff: never on medicines) apply
+        $split = fn ($amount, $category, $date, $kind) => \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId, $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind]);
         foreach ($bill['charges'] as $charge) {
-            $s = $split($charge->applied_charge, $charge->charge_category_id, $charge->date);
+            $s = $split($charge->applied_charge, $charge->charge_category_id, $charge->date, 'act');
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
         }
@@ -267,12 +268,12 @@ class IpdBillRepository extends BaseRepository
             $payer += $item->payer_amount;
         }
         foreach ($bill['bed_lines'] as $line) {
-            $s = $split($line['total'], null, $line['from']);
+            $s = $split($line['total'], null, $line['from'], 'hospitalisation');
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
         }
         foreach ($bill['extra_lines'] as $line) {
-            $s = $split($line['amount'], null, $line['date']);
+            $s = $split($line['amount'], null, $line['date'], $line['kind'] ?? null);
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
         }

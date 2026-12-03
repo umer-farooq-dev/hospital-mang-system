@@ -3025,7 +3025,7 @@ return [
         'any_kind' => 'Tout type',
         'discount' => 'Remise',
         'payer_discount' => 'Remise du payeur',
-        'kinds' => ['consultation' => 'Consultations', 'laboratory' => 'Laboratoire', 'imaging' => 'Imagerie', 'act' => 'Actes et soins', 'pharmacy' => 'Pharmacie'],
+        'kinds' => ['consultation' => 'Consultations', 'laboratory' => 'Laboratoire', 'imaging' => 'Imagerie', 'act' => 'Actes et soins', 'hospitalisation' => 'Hospitalisation (lit, forfait)', 'pharmacy' => 'Pharmacie'],
         'payer_percent' => '% du payeur',
     ],
     'cashier' => [
@@ -4157,7 +4157,7 @@ return [
         'detail' => 'Détail',
         'base' => "Montant de l'acte",
         'amount' => 'Part du médecin',
-        'kinds' => ['consultation' => 'Consultation', 'exam' => 'Examen', 'operation' => 'Intervention', 'fixed' => 'Forfait', 'hours' => 'Heures', 'other' => 'Autres revenus', 'withholding' => 'Retenue'],
+        'kinds' => ['consultation' => 'Consultation', 'act' => 'Acte', 'exam' => 'Examen', 'operation' => 'Intervention', 'fixed' => 'Forfait', 'hours' => 'Heures', 'other' => 'Autres revenus', 'withholding' => 'Retenue'],
         'roles' => ['surgeon_fee' => 'chirurgien', 'assistant_fee' => 'aide', 'anaesthetist_fee' => 'anesthésiste'],
         'operation' => 'Intervention',
         'monthly_line' => 'Forfait mensuel × :months',

@@ -68,9 +68,9 @@ class PurchasedMedicine extends Model
                 'batch_no' => $line->lot_no, 'expiry_date' => $line->expiry_date,
                 'unit_cost' => (float) $line->amount / (int) $line->quantity, 'supplier_id' => $purchase->supplier_id,
             ], $purchase);
-            // a product with a price rule follows its last purchase price (free units do not count)
+            // a product with a price rule follows its last purchase price, taxes of the line (BIC) included; free units do not count
             if ($medicine->price_rule_id && (float) $line->amount > 0) {
-                $medicine->update(['buying_price' => round((float) $line->amount / (int) $line->quantity, 2)]);
+                $medicine->update(['buying_price' => round((float) $line->amount * (1 + (float) $line->tax / 100) / (int) $line->quantity, 2)]);
             }
         });
     }

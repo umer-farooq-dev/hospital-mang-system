@@ -16,7 +16,7 @@ class CoverageRule extends Model
     protected $fillable = ['insurance_id', 'doctor_department_id', 'charge_category_id', 'item_kind', 'coverage_percent', 'discount_percent', 'not_covered', 'needs_approval', 'max_amount'];
 
     // kinds of service a rule can target (labels: messages.coverage.kinds.*)
-    const KINDS = ['consultation', 'laboratory', 'imaging', 'act', 'pharmacy'];
+    const KINDS = ['consultation', 'laboratory', 'imaging', 'act', 'hospitalisation', 'pharmacy'];
 
     protected $casts = [
         'insurance_id' => 'integer',
