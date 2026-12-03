@@ -3695,6 +3695,10 @@ return [
         ],
     ],
     'stock' => [
+        'scan_placeholder' => 'Scan the product barcode or QR code',
+        'scan_added' => 'Product added.',
+        'scan_unknown' => 'Unknown code (enter it on the medicine page):',
+        'scan_no_line' => 'No free line left: save, then continue.',
         'stock' => 'Stock',
         'stores' => 'Stores',
         'store' => 'Store',

@@ -3705,6 +3705,10 @@ return [
         ],
     ],
     'stock' => [
+        'scan_placeholder' => 'Scanner le code-barres ou QR du produit',
+        'scan_added' => 'Produit ajouté.',
+        'scan_unknown' => 'Code inconnu (à saisir dans la fiche du médicament) :',
+        'scan_no_line' => 'Plus de ligne libre : enregistrez puis continuez.',
         'stock' => 'Stock',
         'stores' => 'Dépôts',
         'store' => 'Dépôt',

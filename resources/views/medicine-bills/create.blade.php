@@ -28,6 +28,7 @@
                     {{ Form::hidden('associateMedicines', json_encode($medicineList), ['class' => 'associatePurchaseMedicines']) }}
                     {{ Form::hidden('medicineCategories', json_encode($medicineCategoriesList), ['id' => 'showMedicineCategoriesMedicineBill']) }}
 
+                    @include('stock.scanner', ['mode' => 'bill'])
                     {{ Form::open(['id' => 'createMedicinebillFormId']) }}
                         @include('medicine-bills.medicine-table')
                     {{ Form::close() }}

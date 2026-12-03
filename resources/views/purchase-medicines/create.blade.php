@@ -23,6 +23,7 @@
                 <div class="card-body">
                     {{ Form::hidden('uniqueId', 2, ['id' => 'purchaseUniqueId']) }}
                     {{ Form::hidden('associateMedicines', json_encode($medicineList), ['class' => 'associatePurchaseMedicines']) }}
+                    @include('stock.scanner', ['mode' => 'purchase'])
                     {{ Form::open(['id' => 'purchaseMedicineFormId']) }}
                     <div class="row">
                         @include('purchase-medicines.fields')
