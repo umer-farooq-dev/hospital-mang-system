@@ -13,8 +13,8 @@
                                     <i class="fa-solid fa-money-check fs-1 text-white"></i>
                                 </div>
                                 <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ getCurrencySymbol() }}
-                                        {{ formatCurrency($invoiceAmount) }}</h2>
+                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                        {{ formatMoney($invoiceAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
                                         {{ __('messages.dashboard.total_invoices') }}
                                     </h3>
@@ -34,8 +34,8 @@
                                     <i class="fa-solid fa-file-invoice fs-1 text-white"></i>
                                 </div>
                                 <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ getCurrencySymbol() }}
-                                        {{ formatCurrency($billAmount) }}</h2>
+                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                        {{ formatMoney($billAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
                                         {{ __('messages.dashboard.total_bills') }}</h3>
                                 </div>
@@ -54,8 +54,8 @@
                                     <i class="fa-solid fa-money-bill fs-1 text-white"></i>
                                 </div>
                                 <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ getCurrencySymbol() }}
-                                        {{ formatCurrency($paymentAmount) }}</h2>
+                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                        {{ formatMoney($paymentAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
                                         {{ __('messages.dashboard.total_payments') }}</h3>
                                 </div>
@@ -74,8 +74,8 @@
                                     <i class="fa-solid fa-money-bills fs-1 text-white"></i>
                                 </div>
                                 <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ getCurrencySymbol() }}
-                                        {{ formatCurrency($advancePaymentAmount) }}</h2>
+                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                        {{ formatMoney($advancePaymentAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
                                         {{ __('messages.dashboard.total_advance_payments') }}</h3>
                                 </div>
