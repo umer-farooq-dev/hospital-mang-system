@@ -13,6 +13,7 @@
 @section('content')
 <div class="container-fluid">
     <div class="d-flex flex-column">
+        @include('dashboard.greeting')
         <livewire:patient-dashboard />
     </div>
 </div>

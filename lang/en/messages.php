@@ -1141,6 +1141,9 @@ return [
     ],
 
     'dashboard' => [
+        'good_morning' => 'Good morning',
+        'good_afternoon' => 'Good afternoon',
+        'good_evening' => 'Good evening',
         'dashboard' => 'Dashboard',
         'total_invoices' => 'Invoice Amount',
         'total_bills' => 'Bill Amount',
