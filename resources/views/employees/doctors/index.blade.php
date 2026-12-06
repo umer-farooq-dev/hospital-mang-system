@@ -5,6 +5,7 @@
 @section('content')
     <div class="container-fluid">
         <div class="d-flex flex-column">
+            @include('dashboard.greeting')
             @include('flash::message')
             <livewire:doctor-table/>
         </div>

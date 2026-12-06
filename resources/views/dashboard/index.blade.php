@@ -12,6 +12,7 @@
 @section('content')
     <div class="container-fluid">
         <div class="d-flex flex-column">
+            @include('dashboard.greeting')
             <livewire:dashboard />
             {{ Form::hidden('incomeExpenseReportUrl', route('income-expense-report'), ['id' => 'dashboardIncomeExpenseReportUrl', 'class' => 'incomeExpenseReportUrl']) }}
             {{ Form::hidden('currentCurrencyName', getCurrencySymbol(), ['id' => 'dashboardCurrentCurrencyName', 'class' => 'currentCurrencyName']) }}

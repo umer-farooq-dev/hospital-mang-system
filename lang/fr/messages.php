@@ -1147,6 +1147,9 @@ return [
     ],
 
     'dashboard' => [
+        'good_morning' => 'Bonjour',
+        'good_afternoon' => 'Bon après-midi',
+        'good_evening' => 'Bonsoir',
         'dashboard' => 'Tableau de bord',
         'total_invoices' => 'Montant de la facture',
         'total_bills' => 'Montant de la facture',

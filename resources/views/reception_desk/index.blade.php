@@ -17,6 +17,7 @@
 @section('content')
     <div class="container-fluid">
         <div class="d-flex flex-column">
+            @include('dashboard.greeting')
             @include('flash::message')
             @if (request('printed'))
                 @php($printUrl = route('receipts.print', ['receipt' => request()->integer('printed'), 'autoprint' => 1]))
