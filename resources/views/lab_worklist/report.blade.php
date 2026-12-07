@@ -33,6 +33,14 @@
     @if (session('report_sent'))<div class="no-print" style="color:#047857; margin-bottom:8px">{{ session('report_sent') }}</div>@endif
     @if (session('report_error') || $errors->any())<div class="no-print" style="color:#b91c1c; margin-bottom:8px">{{ session('report_error') ?? $errors->first() }}</div>@endif
 @endif
+@php
+    $reportLogo = getLogoUrl();
+    if (! empty($pdf)) {
+        $logoFile = public_path(ltrim((string) parse_url($reportLogo, PHP_URL_PATH), '/'));
+        $reportLogo = is_file($logoFile) ? 'data:'.(mime_content_type($logoFile) ?: 'image/png').';base64,'.base64_encode(file_get_contents($logoFile)) : null;
+    }
+@endphp
+@if ($reportLogo)<img src="{{ $reportLogo }}" alt="" style="max-height:55px; max-width:90px; float:left; margin-right:12px">@endif
 <h1>{{ $settings['company_name']->value ?? getAppName() }}</h1>
 <div class="muted">{{ $settings['hospital_address']->value ?? '' }} · {{ $settings['hospital_phone']->value ?? '' }}</div>
 <table style="margin-top:12px">

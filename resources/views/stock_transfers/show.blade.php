@@ -102,7 +102,7 @@
                         {{ Form::close() }}
                     @endif
                     @if (in_array($status, ['requested', 'approved', 'sent'], true) && canAccessRoute('stock-transfers.cancel'))
-                        {{ Form::open(['route' => ['stock-transfers.cancel', $transfer->id], 'method' => 'post']) }}
+                        {{ Form::open(['route' => ['stock-transfers.cancel', $transfer->id], 'method' => 'post', 'onsubmit' => 'return confirm(' . json_encode(__('messages.stock_transfer.confirm_cancel')) . ')']) }}
                         <button type="submit" class="btn btn-light-danger">{{ $status === 'requested' ? __('messages.stock_transfer.reject') : __('messages.stock_transfer.cancel') }}</button>
                         {{ Form::close() }}
                     @endif

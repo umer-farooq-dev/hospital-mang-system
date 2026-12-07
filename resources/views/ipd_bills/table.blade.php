@@ -200,7 +200,7 @@
                                     (<span id="billStatus"></span>)
                                 </td>
                                 <td class="d-flex justify-content-end me-5 font-weight-bold netPayabelAmount">
-                                    {{ checkNumberFormat(round($bill['net_payable_amount'],2), strtoupper($bill['payment_currency']->currency_symbol ?? getCurrentCurrency())) }}
+                                    {{ formatMoney(round($bill['net_payable_amount'], 2)) }}
                                 </td>
                             </tr>
                         </tbody>

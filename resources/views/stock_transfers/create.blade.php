@@ -11,6 +11,17 @@
     </div>
 @endsection
 @section('content')
+    <script>
+        // the product list is written in the first lines only; a line gets it when it is opened (keeps the page light)
+        window.fillProductOptions = function (select) {
+            if (select && select.options.length <= 1) {
+                const source = select.form.querySelector('select[name="medicine[]"]');
+                select.innerHTML = source.innerHTML;
+                select.value = '';
+            }
+        };
+    </script>
+
     @php
         $isRequisition = in_array($kind, ['requisition', 'consumption'], true);
         $rows = 40;
@@ -47,15 +58,15 @@
                 </div>
                 @if ($kits)
                     <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
-                        <select id="kitPick" class="form-select w-auto">
+                        <select id="kitPick" class="form-select" style="max-width:320px">
                             <option value="">{{ __('messages.stock_kit.choose') }}</option>
                             @foreach ($kits as $id => $kit)
                                 <option value="{{ $id }}">{{ $kit['name'] }}</option>
                             @endforeach
                         </select>
                         <span>×</span>
-                        <input type="number" id="kitCount" class="form-control w-80px" value="1" min="1">
-                        <button type="button" class="btn btn-light-primary" id="kitAdd">{{ __('messages.stock_kit.add') }}</button>
+                        <input type="number" id="kitCount" class="form-control" style="width:90px" value="1" min="1">
+                        <button type="button" class="btn btn-primary" id="kitAdd">{{ __('messages.stock_kit.add') }}</button>
                     </div>
                     <script>
                         document.addEventListener('DOMContentLoaded', function () {
@@ -70,6 +81,7 @@
                                     const row = rows.find((r) => r.querySelector('select').value === String(id)) || rows.find((r) => !r.querySelector('select').value);
                                     if (!row) { return; }
                                     const select = row.querySelector('select');
+                                    fillProductOptions(select);
                                     const input = row.querySelector('input');
                                     row.classList.remove('d-none');
                                     input.value = (select.value === String(id) ? (parseInt(input.value, 10) || 0) : 0) + qty * count;
@@ -89,14 +101,14 @@
                     <tbody>
                         @for ($i = 0; $i < $rows; $i++)
                             <tr class="transfer-line {{ $i >= 3 && ! old('medicine.' . $i) ? 'd-none' : '' }}">
-                                <td>{{ Form::select('medicine[]', $medicines, old('medicine.' . $i), ['class' => 'form-select', 'placeholder' => __('messages.medicine_bills.select_medicine')]) }}</td>
+                                <td>{{ Form::select('medicine[]', $i < 3 || old('medicine.' . $i) ? $medicines : [], old('medicine.' . $i), ['class' => 'form-select', 'placeholder' => __('messages.medicine_bills.select_medicine')]) }}</td>
                                 <td>{{ Form::number('quantity[]', old('quantity.' . $i), ['class' => 'form-control', 'min' => 0]) }}</td>
                             </tr>
                         @endfor
                     </tbody>
                 </table>
                 <div class="d-flex justify-content-between">
-                    <button type="button" class="btn btn-light-primary" onclick="var r=document.querySelector('.transfer-line.d-none'); if (r) { r.classList.remove('d-none'); }">{{ __('messages.stock_transfer.add_line') }}</button>
+                    <button type="button" class="btn btn-light-primary" onclick="var r=document.querySelector('.transfer-line.d-none'); if (r) { r.classList.remove('d-none'); fillProductOptions(r.querySelector('select')); }">{{ __('messages.stock_transfer.add_line') }}</button>
                     {{ Form::submit(__('messages.common.save'), ['class' => 'btn btn-primary']) }}
                 </div>
                 {{ Form::close() }}

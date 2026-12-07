@@ -49,7 +49,7 @@
     {{Form::hidden('ipdChargesCreateUrl',route('ipd.charge.store'),['id'=>'showIpdChargesCreateUrl'])}}
     {{Form::hidden('defaultDocumentImageUrl',asset('assets/img/default_image.jpg'),['id'=>'showDefaultDocumentImageUrl', 'class' => 'showDefaultDocumentImageUrl'])}}
     {{Form::hidden('ipdPatientDepartmentId',$ipdPatientDepartment->id,['id'=>'showIpdPatientDepartmentId'])}}
-    {{Form::hidden('ipdPatientCaseDate',$ipdPatientDepartment->patientCase ? $ipdPatientDepartment->patientCase->date : '',['id'=>'showIpdPatientCaseDate'])}}
+    {{Form::hidden('ipdPatientCaseDate', \Illuminate\Support\Carbon::parse($ipdPatientDepartment->admission_date)->toDateString(), ['id'=>'showIpdPatientCaseDate'])}}
     {{Form::hidden('doctorUrl',url('doctors'),['id'=>'showIpdDoctorUrl'])}}
 
     {{Form::hidden('doctors',json_encode($doctorsList),['id'=>'showIpdDoctors'])}}

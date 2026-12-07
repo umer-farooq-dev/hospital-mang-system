@@ -3891,6 +3891,7 @@ return [
         'medicine_hint' => 'With a coefficient, the selling price is computed from the purchase price and follows every new purchase.',
     ],
     'stock_kit' => [
+        'confirm_delete' => 'Delete this kit?',
         'kits' => 'Kits',
         'new' => 'New kit',
         'edit' => 'Edit :name',
@@ -3904,6 +3905,7 @@ return [
         'deleted' => 'Kit deleted.',
     ],
     'stock_transfer' => [
+        'confirm_cancel' => 'Undo this document? The goods go back to the store.',
         'service' => 'Service',
         'give_service' => 'Give to the service',
         'remaining' => 'Stock left',
