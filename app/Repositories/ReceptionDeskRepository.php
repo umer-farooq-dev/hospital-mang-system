@@ -87,6 +87,14 @@ class ReceptionDeskRepository
         return max(0, min(100, (float) (Setting::where('key', 'reception_max_discount')->value('value') ?? 0)));
     }
 
+    /** The direction (Admin, or the right to approve receipt cancellations) may give any discount; others up to the desk maximum. */
+    public static function maxDiscountFor(?User $user): float
+    {
+        $direction = $user && ($user->hasRole('Admin') || $user->getAllPermissions()->contains('name', 'receipts.approve'));
+
+        return $direction ? 100.0 : self::maxDiscount();
+    }
+
     /** Everything the one-page visit form offers for this patient. */
     public function visitForm(Patient $patient): array
     {
@@ -106,7 +114,8 @@ class ReceptionDeskRepository
             'defaultList' => PriceList::defaultList()?->id,
             'paymentMethods' => PaymentMethod::options(),
             'cashMethod' => CashierRepository::cashMethod(),
-            'maxDiscount' => self::maxDiscount(),
+            'maxDiscount' => self::maxDiscountFor(auth()->user()),
+            'deskMaxDiscount' => self::maxDiscount(),
         ];
     }
 
@@ -177,8 +186,8 @@ class ReceptionDeskRepository
         if (! empty($input['consultation']) && empty($input['doctor_id'])) {
             throw ValidationException::withMessages(['doctor_id' => __('messages.reception_visit.doctor_needed')]);
         }
-        if ((float) ($input['extra_discount'] ?? 0) > self::maxDiscount()) {
-            throw ValidationException::withMessages(['extra_discount' => __('messages.reception_visit.discount_too_high', ['max' => formatPercent(self::maxDiscount())])]);
+        if ((float) ($input['extra_discount'] ?? 0) > self::maxDiscountFor($user)) {
+            throw ValidationException::withMessages(['extra_discount' => __('messages.reception_visit.discount_too_high', ['max' => formatPercent(self::maxDiscountFor($user))])]);
         }
         $input = $this->withPriceList($patient, $input);
         $input['patient_id'] = $patient->id;
@@ -225,6 +234,12 @@ class ReceptionDeskRepository
                         'cheque_number' => $input['cheque_number'] ?? null,
                     ]);
                 }
+            }
+
+            // every desk discount is written down with its author (Cashier > Control)
+            if (($percent = (float) ($input['extra_discount'] ?? 0)) > 0 && ($visit || $order)) {
+                \App\Models\AuditLog::create(['user_id' => $user->id, 'event' => 'discount', 'auditable_type' => $visit ? OpdPatientDepartment::class : ExamOrder::class,
+                    'auditable_id' => $visit?->id ?? $order->id, 'new_values' => ['percent' => $percent, 'receipt' => $receipt?->receipt_number]]);
             }
 
             return ['visit' => $visit, 'order' => $order, 'receipt' => $receipt];

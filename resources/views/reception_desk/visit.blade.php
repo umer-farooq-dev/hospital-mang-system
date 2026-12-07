@@ -153,7 +153,7 @@
                                 <div class="col-md-6">
                                     <label class="form-label">{{ __('messages.reception_visit.discount') }} (%)</label>
                                     <input type="number" name="extra_discount" min="0" max="{{ $maxDiscount }}" step="0.5" class="form-control" placeholder="0">
-                                    <div class="form-text">{{ __('messages.reception_visit.discount_max', ['max' => formatPercent($maxDiscount)]) }}</div>
+                                    <div class="form-text">{{ $maxDiscount > $deskMaxDiscount ? __('messages.reception_visit.discount_direction') : __('messages.reception_visit.discount_max', ['max' => formatPercent($maxDiscount)]) }}</div>
                                 </div>
                             @endif
                         </div>
