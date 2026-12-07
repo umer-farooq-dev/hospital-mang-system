@@ -2,13 +2,20 @@
 @section('title')
     {{ __('messages.imaging_count.title') }}
 @endsection
+@section('header_toolbar')
+    <div class="container-fluid">
+        <div class="mb-7">
+            <h1 class="mb-4">@yield('title')</h1>
+            @include('cashier.nav')
+        </div>
+    </div>
+@endsection
 @section('content')
     @php
         $periods = collect($rows)->groupBy('period');
         $show = fn ($p) => $group === 'month' ? \Illuminate\Support\Carbon::parse($p . '-01')->translatedFormat('F Y') : \Illuminate\Support\Carbon::parse($p)->translatedFormat('D d/m/Y');
     @endphp
     <div class="container-fluid">
-        <div class="mb-5">@include('cashier.nav')</div>
         <div class="card">
             <div class="card-body">
                 <div class="form-text mb-5">{{ __('messages.imaging_count.hint') }}</div>

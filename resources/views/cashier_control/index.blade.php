@@ -2,13 +2,20 @@
 @section('title')
     {{ __('messages.cashier_control.title') }}
 @endsection
+@section('header_toolbar')
+    <div class="container-fluid">
+        <div class="mb-7">
+            <h1 class="mb-4">@yield('title')</h1>
+            @include('cashier.nav')
+        </div>
+    </div>
+@endsection
 @section('content')
     @php
         $columns = \App\Utils\CashierControl::COLUMNS;
         $withAmount = ['receipts', 'void_requests', 'voids', 'refunds'];
     @endphp
     <div class="container-fluid">
-        <div class="mb-5">@include('cashier.nav')</div>
         <div class="card mb-7">
             <div class="card-body">
                 <div class="form-text mb-5">{{ __('messages.cashier_control.hint') }}</div>

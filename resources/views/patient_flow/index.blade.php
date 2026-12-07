@@ -4,9 +4,11 @@
 @endsection
 @section('header_toolbar')
     <div class="container-fluid">
-        <div class="d-md-flex align-items-center justify-content-between mb-7">
-            <h1 class="mb-0">@yield('title')</h1>
-            @include('layouts.export_button')
+        <div class="mb-7">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <h1 class="mb-0">@yield('title')</h1>
+                @include('layouts.export_button')
+            </div>
             @include('cashier.nav')
         </div>
     </div>
