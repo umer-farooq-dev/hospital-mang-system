@@ -3035,6 +3035,8 @@ return [
         'payer_percent' => '% du payeur',
     ],
     'cashier' => [
+        'receipt_payer' => 'Assureur / payeur',
+        'receipt_voucher' => 'N° bon',
         'opening_balance' => 'Solde antérieur',
         'count_hint' => 'Comptez la caisse par mode de paiement (montant attendu à gauche). Les espèces sont obligatoires.',
         'counted' => 'Compté',

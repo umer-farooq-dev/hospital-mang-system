@@ -79,6 +79,9 @@
         @if ($doctor)
             <tr><td colspan="2"><b>{{ __('messages.cashier.doctor') }}:</b> {{ $doctor }}</td></tr>
         @endif
+        @if ($policy)
+            <tr><td colspan="2"><b>{{ __('messages.cashier.receipt_payer') }}:</b> {{ $policy->option_label }}@if ($voucher) · <b>{{ __('messages.cashier.receipt_voucher') }}:</b> {{ $voucher }}@endif</td></tr>
+        @endif
     </table>
 
     <table class="lines" style="margin-top:8px">
