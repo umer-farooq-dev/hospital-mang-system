@@ -72,6 +72,9 @@ class CashierRepository
         // What the patient owed on the first day (Data import > Patient balances).
         $opening = \App\Models\PatientOpeningBalance::where('patient_id', $patientId)->get();
         $paidOpening = $this->paid('opening_balance', $opening->pluck('id')->all());
+        // Admission bills still owed (after the payer's cover, advances and payments already taken).
+        $stays = \App\Models\IpdBill::with('ipdPatient')->where('net_payable_amount', '>', 0.004)
+            ->whereHas('ipdPatient', fn ($q) => $q->where('patient_id', $patientId))->get();
 
         $items = $visits->map(fn ($v) => [
             'type' => 'opd_visit', 'id' => $v->id, 'date' => $v->appointment_date,
@@ -102,6 +105,11 @@ class CashierRepository
             'description' => __('messages.cashier.opening_balance').' · '.$o->label, 'detail' => '',
             'total' => $o->amount, 'discount' => 0.0, 'payer' => 0.0,
             'outstanding' => round($o->amount - (float) ($paidOpening[$o->id] ?? 0), 2),
+        ]))->concat($stays->map(fn ($b) => [
+            'type' => 'ipd_bill', 'id' => $b->id, 'date' => $b->updated_at,
+            'description' => __('messages.cashier.ipd_payment').' · '.$b->ipdPatient->ipd_number, 'detail' => '',
+            'total' => (float) $b->gross_total, 'discount' => (float) $b->reduction_amount, 'payer' => (float) $b->payer_amount,
+            'outstanding' => round((float) $b->net_payable_amount, 2),
         ]));
 
         return $items->filter(fn ($i) => $i['outstanding'] > 0)
@@ -121,6 +129,7 @@ class CashierRepository
             ->merge(MedicineBill::where('bill_date', '>=', $since)->whereNull('ipd_patient_department_id')->where('payment_status', MedicineBill::UNPAID)->pluck('patient_id'))
             ->merge(\App\Models\ClaimLine::where('status', \App\Models\ClaimLine::TO_PATIENT)->where('settled_on', '>=', $since)->pluck('patient_id'))
             ->merge(\App\Models\PatientOpeningBalance::pluck('patient_id'))
+            ->merge(\App\Models\IpdBill::where('net_payable_amount', '>', 0.004)->with('ipdPatient')->get()->pluck('ipdPatient.patient_id'))
             ->unique();
         $patientIds = $candidates->filter(fn ($id) => $this->unpaidItems((int) $id)->isNotEmpty());
 
@@ -161,6 +170,9 @@ class CashierRepository
                 'cheque_drawer' => $payment['cheque_drawer'] ?? null,
             ]);
             foreach ($items as $item) {
+                if ($item['type'] === 'ipd_bill') {
+                    $item = ['type' => 'ipd_payment', 'id' => $this->payStay((int) $item['id'], (float) $item['outstanding'], (int) $payment['payment_method'], $receipt)] + $item;
+                }
                 $receipt->lines()->create([
                     'payable_type' => $item['type'],
                     'payable_id' => $item['id'],
@@ -241,6 +253,38 @@ class CashierRepository
             $bill->update(['payment_status' => $status, 'payment_type' => MedicineBill::MEDICINE_BILL_CASH]);
             $bill->syncStock();
         }
+        if ($status !== MedicineBill::UNPAID) {
+            return;
+        }
+        // A cancelled or refunded receipt undoes the admission payment or advance it recorded: the balance is owed again.
+        foreach (\App\Models\IpdPayment::whereIn('id', $receipt->lines()->where('payable_type', 'ipd_payment')->pluck('payable_id'))->get() as $paid) {
+            $this->moveStayBalance((int) $paid->ipd_patient_department_id, -(float) $paid->amount);
+            $paid->delete();
+        }
+        foreach (\App\Models\AdvancedPayment::whereIn('id', $receipt->lines()->where('payable_type', 'advance_payment')->pluck('payable_id'))->get() as $advance) {
+            if ($advance->ipd_patient_department_id) {
+                $this->moveStayBalance((int) $advance->ipd_patient_department_id, -(float) $advance->amount);
+            }
+            $advance->delete();
+        }
+    }
+
+    /** Record money taken at the cashier on an admission bill (same as its Payments tab) and return the payment id. */
+    private function payStay(int $billId, float $amount, int $method, Receipt $receipt): int
+    {
+        $bill = \App\Models\IpdBill::lockForUpdate()->findOrFail($billId);
+        $paid = \App\Models\IpdPayment::create(['ipd_patient_department_id' => $bill->ipd_patient_department_id, 'payment_mode' => $method,
+            'date' => now()->toDateString(), 'amount' => $amount, 'notes' => __('messages.cashier.receipt_no').' '.$receipt->receipt_number]);
+        $this->moveStayBalance((int) $bill->ipd_patient_department_id, (float) $amount);
+
+        return $paid->id;
+    }
+
+    /** Payments on an admission bill: +amount paid, -amount cancelled. */
+    private function moveStayBalance(int $ipdId, float $amount): void
+    {
+        $bill = \App\Models\IpdBill::where('ipd_patient_department_id', $ipdId)->lockForUpdate()->first();
+        $bill?->forceFill(['total_payments' => round($bill->total_payments + $amount, 2), 'net_payable_amount' => round($bill->net_payable_amount - $amount, 2)])->save();
     }
 
     /** Correct the payment method of a receipt of a session still open. */

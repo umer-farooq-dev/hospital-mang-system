@@ -82,7 +82,7 @@ class IpdPatientDepartment extends Model
         'doctor_id' => 'required',
         'bed_type_id' => 'required',
         'bed_id' => 'required',
-        'case_id' => 'required',
+        'case_id' => 'nullable',
         'weight' => 'numeric|max:200|nullable',
         'height' => 'numeric|nullable',
         'bp' => 'numeric|max:200|nullable',

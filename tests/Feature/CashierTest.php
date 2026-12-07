@@ -272,6 +272,46 @@ class CashierTest extends TestCase
             $t->date('settled_on')->nullable();
             $t->timestamps();
         });
+        Schema::create('ipd_patient_departments', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedInteger('patient_id');
+            $t->string('ipd_number')->nullable();
+            $t->timestamps();
+        });
+        Schema::create('ipd_bills', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('ipd_patient_department_id');
+            $t->double('total_payments')->default(0);
+            $t->double('gross_total')->default(0);
+            $t->double('net_payable_amount')->default(0);
+            $t->decimal('payer_amount', 15, 2)->nullable();
+            $t->decimal('reduction_amount', 15, 2)->nullable();
+            $t->timestamps();
+        });
+        Schema::create('ipd_payments', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('ipd_patient_department_id');
+            $t->integer('payment_mode')->nullable();
+            $t->date('date')->nullable();
+            $t->string('notes')->nullable();
+            $t->double('amount')->default(0);
+            $t->string('transaction_id')->nullable();
+            $t->timestamps();
+        });
+        Schema::create('media', function (Blueprint $t) {
+            $t->id();
+            $t->string('model_type');
+            $t->unsignedBigInteger('model_id');
+        });
+        Schema::create('advanced_payments', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedInteger('patient_id');
+            $t->unsignedBigInteger('ipd_patient_department_id')->nullable();
+            $t->string('receipt_no')->nullable();
+            $t->double('amount')->default(0);
+            $t->date('date')->nullable();
+            $t->timestamps();
+        });
         (require base_path('database/migrations/2026_11_20_120000_create_audit_logs_table.php'))->up();
 
         $counter = CashCounter::create(['code' => 'C04', 'name' => 'Caisse accueil']);
@@ -595,5 +635,30 @@ class CashierTest extends TestCase
         $session = $this->cashier->open($this->user, 0);
         $this->cashier->collect($session, $this->user, 7, [$item['key']], ['payment_method' => 1]);
         $this->assertNull($this->cashier->unpaidItems(7)->firstWhere('type', 'opening_balance'), 'paid');
+    }
+
+    public function test_an_admission_balance_is_collected_at_the_cashier_and_a_void_makes_it_owed_again(): void
+    {
+        DB::table('ipd_patient_departments')->insert(['id' => 4, 'patient_id' => 7, 'ipd_number' => 'IPD4']);
+        DB::table('ipd_bills')->insert(['id' => 9, 'ipd_patient_department_id' => 4, 'gross_total' => 46000, 'payer_amount' => 36800, 'net_payable_amount' => 9200]);
+        $item = $this->cashier->unpaidItems(7)->firstWhere('type', 'ipd_bill');
+        $this->assertEquals([9200, 'ipd_bill:9'], [$item['outstanding'], $item['key']]);
+        $this->assertArrayHasKey(7, $this->cashier->patientsToCollect(), 'the patient is on the cashier list');
+
+        $session = $this->cashier->open($this->user, 0);
+        $receipt = $this->cashier->collect($session, $this->user, 7, ['ipd_bill:9'], ['payment_method' => 1]);
+        $this->assertSame('ipd_payment', $receipt->lines->first()->payable_type, 'recorded as a payment on the admission');
+        $this->assertEquals([0, 9200], [DB::table('ipd_bills')->value('net_payable_amount'), DB::table('ipd_payments')->sum('amount')]);
+        $this->assertNull($this->cashier->unpaidItems(7)->firstWhere('type', 'ipd_bill'), 'paid');
+
+        $this->cashier->void($receipt->fresh(), $this->user, 1);
+        $this->assertEquals([9200, 0], [DB::table('ipd_bills')->value('net_payable_amount'), DB::table('ipd_payments')->count()], 'the cancelled payment is undone');
+        $this->assertEquals(9200, $this->cashier->unpaidItems(7)->firstWhere('type', 'ipd_bill')['outstanding']);
+
+        // an advance whose receipt is cancelled disappears
+        DB::table('advanced_payments')->insert(['id' => 3, 'patient_id' => 7, 'amount' => 20000]);
+        $advanceReceipt = $this->cashier->recordPayment($this->user, 7, 'advance_payment', 3, 'Avance', 20000, 1);
+        $this->cashier->void($advanceReceipt, $this->user, 1);
+        $this->assertSame(0, DB::table('advanced_payments')->count());
     }
 }
