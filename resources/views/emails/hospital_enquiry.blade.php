@@ -10,14 +10,14 @@
         $sAdmin = App\Models\User::orderBy('created_at')->first();
     @endphp
 
-    <p><b>Hello {{$sAdmin->first_name.' '.$sAdmin->last_name }},</b></p>
-    <p>This is a enquiry notification from <b>{{ $data['full_name'] }}</b></p>
-    <p>Purpose: {{$data['purpose']}}</p>
-    <p>Phone: {{$data['contact_no']}}</p>
-    <p>Email: {{$data['email']}}</p>
-    <p>Message: {{$data['message']}}</p>
+    <p><b>{{ __('messages.enquiry_mail.hello', ['name' => $sAdmin->first_name.' '.$sAdmin->last_name]) }}</b></p>
+    <p>{{ __('messages.enquiry_mail.from') }} <b>{{ $data['full_name'] }}</b></p>
+    <p>{{ __('messages.enquiry_mail.purpose') }} : {{$data['purpose']}}</p>
+    <p>{{ __('messages.enquiry_mail.phone') }} : {{$data['contact_no']}}</p>
+    <p>{{ __('messages.enquiry_mail.email') }} : {{$data['email']}}</p>
+    <p>{{ __('messages.enquiry_mail.message') }} : {{$data['message']}}</p>
     <br>
-    <p>Thanks & Regards,</p>
+    <p>{{ __('messages.enquiry_mail.regards') }}</p>
     <p>{{ getAppName() }}</p>
     {{-- Footer --}}
     @slot('footer')

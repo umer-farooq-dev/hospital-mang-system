@@ -3024,6 +3024,15 @@ return [
         'kinds' => ['consultation' => 'Consultations', 'laboratory' => 'Laboratory', 'imaging' => 'Imaging', 'act' => 'Acts and care', 'hospitalisation' => 'Hospitalisation (bed, package)', 'pharmacy' => 'Pharmacy'],
         'payer_percent' => 'Payer\'s %',
     ],
+    'enquiry_mail' => [
+        'hello' => 'Hello :name,',
+        'from' => 'New enquiry from',
+        'purpose' => 'Purpose',
+        'phone' => 'Phone',
+        'email' => 'E-mail',
+        'message' => 'Message',
+        'regards' => 'Kind regards,',
+    ],
     'cashier' => [
         'receipt_payer' => 'Payer',
         'receipt_voucher' => 'Voucher no.',
