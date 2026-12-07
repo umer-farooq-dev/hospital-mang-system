@@ -11,7 +11,7 @@
     <div class="col-lg-3 col-md-6 col-sm-12">
         <div class="mb-5">
             <div class="mb-5">
-                {{ Form::label('case_id', __('messages.ipd_patient.case_id') . ':', ['class' => 'form-label required']) }}
+                {{ Form::label('case_id', __('messages.ipd_patient.case_id') . ':', ['class' => 'form-label']) }}
                 {{ Form::select('case_id', [null], null, ['class' => 'form-select ipdDepartmentCaseId', 'id' => 'ipdDepartmentCaseId', 'disabled', 'data-control' => 'select2', 'placeholder' => __('messages.common.choose') . __('messages.cases')]) }}
             </div>
         </div>
