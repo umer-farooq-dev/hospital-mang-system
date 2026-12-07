@@ -167,6 +167,7 @@ class StockTest extends TestCase
             $t->unsignedBigInteger('from_store_id')->nullable();
             $t->unsignedBigInteger('to_store_id')->nullable();
             $t->unsignedBigInteger('supplier_id')->nullable();
+            $t->unsignedInteger('service')->nullable();
             $t->string('note')->nullable();
             foreach (['requested', 'approved', 'sent', 'received', 'cancelled'] as $step) {
                 $t->unsignedBigInteger($step.'_by')->nullable();
@@ -465,6 +466,28 @@ class StockTest extends TestCase
         $this->assertSame(15, Stock::onHand($m, $this->pharmacy));
         $this->assertSame(15, (int) $m->fresh()->available_quantity);
         $this->assertSame('supplier_return', StockMovement::forDocument($toSupplier)->value('movement_type'));
+    }
+
+    public function test_goods_given_to_a_service_leave_the_stock_as_used_and_are_never_received(): void
+    {
+        \App\Models\Setting::create(['key' => 'stock_transfer_approval', 'value' => '1']);
+        $m = $this->medicine();
+        Stock::receive($m, $this->pharmacy, 50, ['batch_no' => 'G', 'unit_cost' => 100], $this->bill());
+
+        $use = \App\Models\StockTransfer::open('consumption', $this->pharmacy, $this->ward, null, [[$m, 12]], 'gloves', 1, 3);
+        $this->assertSame(['requested', null, 3], [$use->status, $use->to_store_id, $use->service], 'no receiving store, the service is kept');
+        $use->approve([], 1);
+        $use->fresh()->send([], 1);
+        $this->assertSame(38, Stock::onHand($m, $this->pharmacy));
+        $this->assertSame(0, Stock::onHand($m, $this->ward));
+        $this->assertSame(Stock::ISSUE, StockMovement::forDocument($use)->value('movement_type'));
+        try {
+            $use->fresh()->receive(1);
+            $this->fail('a service use has nothing to receive');
+        } catch (\Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException) {
+        }
+        $use->fresh()->cancel(1);
+        $this->assertSame(50, Stock::onHand($m, $this->pharmacy), 'cancelling puts the goods back');
     }
 
     public function test_after_a_ward_requisition_the_ward_count_shows_no_difference(): void

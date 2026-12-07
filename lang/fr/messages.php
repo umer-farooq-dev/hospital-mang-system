@@ -2775,6 +2775,7 @@ return [
             'dosage_form' => 'Formes galéniques',
             'medicine_route' => "Voies d'administration",
             'claim_rejection_reason' => 'Motifs de rejet des tiers payants',
+            'hospital_service' => 'Services de l\'hôpital (consommation)',
         ],
     ],
 
@@ -3802,6 +3803,7 @@ return [
         'no_store' => 'Aucun dépôt actif. Ajoutez-en un dans Pharmacie > Dépôts.',
         'quantity_positive' => 'La quantité doit être supérieure à zéro.',
         'lists' => [
+            'hospital_service' => ['lab' => 'Laboratoire', 'medicine' => 'Médecine', 'endoscopy' => 'Endoscopie', 'paediatrics' => 'Pédiatrie', 'neonatology' => 'Néonatologie', 'gynaecology' => 'Gynécologie', 'surgery' => 'Chirurgie', 'dental' => 'Dentaire', 'anaesthesia' => 'Anesthésie-réanimation / bloc', 'radiology' => 'Radiologie', 'maintenance' => 'Maintenance', 'admissions' => 'Admissions', 'hr' => 'Ressources humaines', 'accounting' => 'Comptabilité'],
             'store_type' => ['main' => 'Magasin central', 'pharmacy' => 'Pharmacie', 'ward' => 'Service', 'theatre' => 'Bloc opératoire', 'other' => 'Autre'],
             'medicine_unit' => ['tablet' => 'Comprimé', 'capsule' => 'Gélule', 'bottle' => 'Flacon', 'ampoule' => 'Ampoule', 'vial' => 'Flacon injectable',
                 'sachet' => 'Sachet', 'tube' => 'Tube', 'box' => 'Boîte', 'ml' => 'ml', 'piece' => 'Pièce'],
@@ -3824,7 +3826,22 @@ return [
         'typed' => 'Prix saisi',
         'medicine_hint' => 'Avec un coefficient, le prix de vente est calculé à partir du prix d\'achat et suit chaque nouvel achat.',
     ],
+    'stock_kit' => [
+        'kits' => 'Kits',
+        'new' => 'Nouveau kit',
+        'edit' => 'Modifier :name',
+        'name' => 'Nom du kit',
+        'none' => 'Aucun kit. Un kit est une liste de produits préparés ensemble (kit de chirurgie, kit d\'anesthésie...).',
+        'inactive' => 'Inactif',
+        'active' => 'Actif',
+        'choose' => 'Ajouter un kit...',
+        'add' => 'Ajouter le kit',
+        'saved' => 'Kit :name enregistré.',
+        'deleted' => 'Kit supprimé.',
+    ],
     'stock_transfer' => [
+        'service' => 'Service',
+        'give_service' => 'Remettre au service',
         'remaining' => 'Stock restant',
         'signatures' => [
             'requester' => 'Chef de service demandeur',
@@ -3840,18 +3857,21 @@ return [
         'all_statuses' => 'Tous les statuts',
         'none' => 'Aucun transfert.',
         'kinds' => [
+            'consumption' => 'Consommation service',
             'requisition' => 'Demande',
             'transfer' => 'Transfert',
             'return' => 'Retour',
             'supplier_return' => 'Retour fournisseur',
         ],
         'new' => [
+            'consumption' => 'Sortie pour un service',
             'requisition' => 'Nouvelle demande',
             'transfer' => 'Nouveau transfert',
             'return' => 'Nouveau retour',
             'supplier_return' => 'Retour fournisseur',
         ],
         'hints' => [
+            'consumption' => 'Un service (laboratoire, chirurgie, maintenance...) demande à un dépôt des produits qu\'il utilise lui-même (gants, coton...). Après approbation le dépôt les remet ; ils sortent du stock comme consommés par ce service.',
             'requisition' => "Votre dépôt (arrivée) demande des produits à un autre dépôt (départ). Après validation, l'autre dépôt les envoie et vous confirmez la réception.",
             'transfer' => "Votre dépôt (départ) envoie des produits à un autre dépôt, qui confirme la réception.",
             'return' => 'Les produits reviennent de votre dépôt (départ) vers un autre dépôt, par exemple du service vers la pharmacie ou de la pharmacie vers le magasin central.',

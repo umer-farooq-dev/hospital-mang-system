@@ -342,6 +342,7 @@ return [
         Controllers\MedicineBillController::class => 'medicine_bills',
         Controllers\StockController::class => 'stock',
         Controllers\StockTransferController::class => 'stock_transfers',
+        Controllers\StockKitController::class => 'stock_transfers',
         Controllers\StockCountController::class => 'stock_counts',
         Controllers\PurchaseOrderController::class => 'purchase_orders',
         Controllers\StockReportController::class => 'stock_reports',
