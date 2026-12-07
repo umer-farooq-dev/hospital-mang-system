@@ -466,6 +466,8 @@ return [
         Controllers\ReceiptController::class.'@refund' => ['receipts', 'delete'],
         Controllers\ReceiptController::class.'@changeMethod' => ['receipts', 'edit'],
         Controllers\ReceiptController::class.'@changeDoctor' => ['receipts', 'edit'],
+        // the direction's control of corrections per user
+        Controllers\CashierControlController::class.'@index' => ['receipts', 'approve'],
         Controllers\CashJournalController::class.'@print' => ['cash_journal', 'list'],
         Controllers\PatientFlowController::class.'@print' => ['patient_flow', 'list'],
 
