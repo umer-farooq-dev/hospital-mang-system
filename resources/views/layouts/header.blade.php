@@ -1,6 +1,10 @@
 @php
     $notifications = getNotification(Auth::user()->roles->pluck('name')->first());
     $notificationCount = count($notifications);
+    $sectionMenu = view('layouts.sub_menu')->render();
+    // a section button is shown when its item is not hidden with d-none
+    $hasSectionButtons = (bool) preg_match('/<li\s+class="nav-item(?![^"]*d-none)[^"]*"/', $sectionMenu);
+    $showHeaderTools = Request::is('dashboard', 'patient-dashboard') || ! $hasSectionButtons;
 @endphp
 <header class='d-flex align-items-center justify-content-between flex-grow-1 header px-3 px-xl-0'>
     @include('layouts.back_button', ['fallback' => url('/home'), 'class' => 'me-3'])
@@ -12,11 +16,13 @@
         <div class="container-fluid pe-0">
             <div class="navbar-collapse">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    @include('layouts.sub_menu')
+                    {!! $sectionMenu !!}
                 </ul>
             </div>
         </div>
     </nav>
+    {{-- Language, theme, notifications, install and profile: on the dashboard, and on pages without section buttons (so the buttons keep the whole width) --}}
+    @if ($showHeaderTools)
     <ul class="nav align-items-center flex-nowrap">
         @role('Patient')
             @php
@@ -272,5 +278,6 @@
             </button>
         </li>
     </ul>
+    @endif
 </header>
 <div class="bg-overlay" id="nav-overly"></div>
