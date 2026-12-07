@@ -4,14 +4,14 @@
 @endsection
 @section('header_toolbar')
     <div class="container-fluid">
-        <div class="d-md-flex align-items-center justify-content-between mb-7">
-            <h1 class="mb-0">@yield('title')</h1>
-            <div class="d-flex flex-wrap gap-2 align-items-center">
+        <div class="mb-7">
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                <h1 class="mb-0">@yield('title')</h1>
                 @if ($session)
-                    <span class="badge bg-light-success fs-6">{{ $session->counter->code }} · {{ $session->counter->name }}</span>
+                    <span class="badge bg-light-success text-success fs-6 py-2 px-3"><i class="fas fa-cash-register me-1"></i>{{ $session->counter->code }} · {{ $session->counter->name }}</span>
                 @endif
-                @include('cashier.nav')
             </div>
+            @include('cashier.nav')
         </div>
     </div>
 @endsection
