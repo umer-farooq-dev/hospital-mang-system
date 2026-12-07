@@ -515,6 +515,15 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('cashier-control', [\App\Http\Controllers\CashierControlController::class, 'index'])->name('cashier-control.index');
     });
 
+    // Doctors' register (department secretaries): lines of a doctor, moved to the right doctor or removed while unpaid
+    Route::middleware('access:Admin')->group(function () {
+        Route::get('doctor-register', [\App\Http\Controllers\DoctorRegisterController::class, 'index'])->name('doctor-register.index');
+        Route::put('doctor-register/visits/{visit}', [\App\Http\Controllers\DoctorRegisterController::class, 'updateVisit'])->name('doctor-register.visit.update');
+        Route::delete('doctor-register/visits/{visit}', [\App\Http\Controllers\DoctorRegisterController::class, 'destroyVisit'])->name('doctor-register.visit.destroy');
+        Route::put('doctor-register/orders/{order}', [\App\Http\Controllers\DoctorRegisterController::class, 'updateOrder'])->name('doctor-register.order.update');
+        Route::delete('doctor-register/orders/{order}', [\App\Http\Controllers\DoctorRegisterController::class, 'destroyOrder'])->name('doctor-register.order.destroy');
+    });
+
     // Exams prescribed by the doctor during the consultation
     Route::middleware('access:Admin|Doctor')->group(function () {
         Route::post('opds/{opdPatientDepartment}/exam-requests', [ExamRequestController::class, 'store'])->name('exam-requests.store');

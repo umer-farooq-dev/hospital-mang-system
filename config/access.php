@@ -82,6 +82,7 @@ return [
         // doctors
         'doctors' => 'doctors',
         'doctor_departments' => 'doctors',
+        'doctor_register' => 'doctors',
         'schedules' => 'doctors',
         'doctor_holidays' => 'doctors',
         'lunch_breaks' => 'doctors',
@@ -276,6 +277,7 @@ return [
         Controllers\OpdPrescriptionController::class => 'opd_prescriptions',
         Controllers\OpdTimelineController::class => 'opd_timelines',
         Controllers\ExamRequestController::class => 'exam_requests',
+        Controllers\DoctorRegisterController::class => 'doctor_register',
         Controllers\IpdPatientDepartmentController::class => 'ipd_patients',
         Controllers\IpdDiagnosisController::class => 'ipd_diagnoses',
         Controllers\IpdConsultantRegisterController::class => 'ipd_consultant_registers',
@@ -468,6 +470,11 @@ return [
         Controllers\ReceiptController::class.'@changeDoctor' => ['receipts', 'edit'],
         // the direction's control of corrections per user
         Controllers\CashierControlController::class.'@index' => ['receipts', 'approve'],
+        Controllers\DoctorRegisterController::class.'@index' => ['doctor_register', 'list'],
+        Controllers\DoctorRegisterController::class.'@updateVisit' => ['doctor_register', 'edit'],
+        Controllers\DoctorRegisterController::class.'@updateOrder' => ['doctor_register', 'edit'],
+        Controllers\DoctorRegisterController::class.'@destroyVisit' => ['doctor_register', 'delete'],
+        Controllers\DoctorRegisterController::class.'@destroyOrder' => ['doctor_register', 'delete'],
         Controllers\CashJournalController::class.'@print' => ['cash_journal', 'list'],
         Controllers\PatientFlowController::class.'@print' => ['patient_flow', 'list'],
 
