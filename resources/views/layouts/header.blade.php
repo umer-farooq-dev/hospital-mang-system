@@ -26,7 +26,7 @@
             @if (!is_null($isPatientIdCard))
                 <li class="px-xxl-3 px-2">
                     <div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-trigger="hover"
-                        title="" data-bs-original-title="Patient Smart Card">
+                        title="" data-bs-original-title="{{ __('messages.patient_id_card.patient_id_card') }}">
                         <button type="button" class="btn px-1 text-primary fs-3 ShowPatientCardData"
                             data-id="{{ $patientUniqueId }}" data-bs-toggle="modal"
                             data-bs-target="#ShowPatientCardDataModal">

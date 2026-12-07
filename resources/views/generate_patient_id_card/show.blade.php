@@ -85,7 +85,7 @@
                                         <div class="text-center mt-5">
                                             <a href="{{ route('patient.id.card.pdf', Auth::user()->patient->id) }}"
                                                 target="_blank" class="btn px-1 pe-3 fs-1 download-icon"
-                                                data-bs-toggle="tooltip" data-bs-original-title="Download">
+                                                data-bs-toggle="tooltip" data-bs-original-title="{{ __('messages.document.download') }}">
                                                 <i class="fa fa-download" aria-hidden="true"></i>
                                             </a>
                                         </div>

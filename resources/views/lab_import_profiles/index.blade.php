@@ -34,7 +34,7 @@
                         <div class="col-md-2 mb-4"><label class="form-label">{{ __('messages.lab_import.header_row') }}</label>
                             <input type="number" name="{{ $f }}[header_row]" value="{{ $profile?->header_row ?? 1 }}" class="form-control" min="1" max="100" {{ $canEdit ? '' : 'disabled' }}></div>
                         <div class="col-md-4 mb-4"><label class="form-label">{{ __('messages.lab_import.sample_column') }}</label>
-                            <input type="text" name="{{ $f }}[sample_column]" value="{{ $profile?->sample_column }}" class="form-control" maxlength="100" placeholder="Sample ID" {{ $profile ? 'required' : '' }} {{ $canEdit ? '' : 'disabled' }}></div>
+                            <input type="text" name="{{ $f }}[sample_column]" value="{{ $profile?->sample_column }}" class="form-control" maxlength="100" placeholder="{{ __('messages.lab_import.sample_column') }}" {{ $profile ? 'required' : '' }} {{ $canEdit ? '' : 'disabled' }}></div>
                         <div class="col-md-2 mb-4 d-flex align-items-end">
                             @if ($profile)<label class="form-check form-switch"><input type="checkbox" class="form-check-input" name="{{ $f }}[is_active]" value="1" {{ $profile->is_active ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}><span class="form-check-label">{{ __('messages.common.active') }}</span></label>@endif
                         </div>

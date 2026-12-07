@@ -3034,6 +3034,15 @@ return [
         'kinds' => ['consultation' => 'Consultations', 'laboratory' => 'Laboratoire', 'imaging' => 'Imagerie', 'act' => 'Actes et soins', 'hospitalisation' => 'Hospitalisation (lit, forfait)', 'pharmacy' => 'Pharmacie'],
         'payer_percent' => '% du payeur',
     ],
+    'enquiry_mail' => [
+        'hello' => 'Bonjour :name,',
+        'from' => 'Nouvelle demande de',
+        'purpose' => 'Objet',
+        'phone' => 'Téléphone',
+        'email' => 'E-mail',
+        'message' => 'Message',
+        'regards' => 'Cordialement,',
+    ],
     'cashier' => [
         'receipt_payer' => 'Assureur / payeur',
         'receipt_voucher' => 'N° bon',
