@@ -264,7 +264,7 @@
                 <span class="d-none">{{ __('messages.employee_payrolls') }}</span>
                 <span class="d-none">{{ __('messages.invoices') }}</span>
                 <span class="d-none">{{ __('messages.payments') }}</span>
-                <span class="d-none">{{ __('messages.payment_reports') }}</span>
+                <span class="d-none">{{ __('messages.payment.payment_reports') }}</span>
                 <span class="d-none">{{ __('messages.advanced_payments') }}</span>
                 <span class="d-none">{{ __('messages.bills') }}</span>
                 <span class="d-none">{{ __('messages.bill.manual_bill') }}</span>
@@ -1166,7 +1166,7 @@
                         <span class="d-none">{{ __('messages.employee_payrolls') }}</span>
                         <span class="d-none">{{ __('messages.invoices') }}</span>
                         <span class="d-none">{{ __('messages.payments') }}</span>
-                        <span class="d-none">{{ __('messages.payment_reports') }}</span>
+                        <span class="d-none">{{ __('messages.payment.payment_reports') }}</span>
                         <span class="d-none">{{ __('messages.advanced_payments') }}</span>
                         <span class="d-none">{{ __('messages.bills') }}</span>
                         <span class="d-none">{{ __('messages.bill.manual_bill') }}</span>

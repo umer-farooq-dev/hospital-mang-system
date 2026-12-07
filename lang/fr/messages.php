@@ -3901,6 +3901,7 @@ return [
         'medicine_hint' => 'Avec un coefficient, le prix de vente est calculé à partir du prix d\'achat et suit chaque nouvel achat.',
     ],
     'stock_kit' => [
+        'confirm_delete' => 'Supprimer ce kit ?',
         'kits' => 'Kits',
         'new' => 'Nouveau kit',
         'edit' => 'Modifier :name',
@@ -3914,6 +3915,7 @@ return [
         'deleted' => 'Kit supprimé.',
     ],
     'stock_transfer' => [
+        'confirm_cancel' => 'Annuler ce document ? Les produits reviennent dans le dépôt.',
         'service' => 'Service',
         'give_service' => 'Remettre au service',
         'remaining' => 'Stock restant',

@@ -53,6 +53,7 @@
                 }
             } else {
                 const [select, found] = lineFor('select[name="medicine[]"]', null, product.id);
+                window.fillProductOptions && select.length && window.fillProductOptions(select[0]);
                 if (!select.length) {
                     return message(@json(__('messages.stock.scan_no_line')), false);
                 }

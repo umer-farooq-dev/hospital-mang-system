@@ -192,6 +192,7 @@
                             <th>{{ __('messages.ipd_patient_prescription.category_id') }}</th>
                             <th>{{ __('messages.ipd_patient_prescription.medicine_id') }}</th>
                             <th>{{ __('messages.ipd_patient_prescription.dosage') }}</th>
+                            <th>{{ __('messages.purchase_medicine.dose_duration') }}</th>
                             <th>{{ __('messages.medicine_bills.dose_interval') }}</th>
                             <th>{{ __('messages.ipd_patient_prescription.instruction') }}</th>
                         </tr>
@@ -200,16 +201,14 @@
                         @if (isset($opdPrescription->opdPrescriptionItems))
                             @foreach ($opdPrescription->opdPrescriptionItems as $opdPrescriptionItem)
                                 <tr>
-                                    <td>{{ $opdPrescriptionItem->medicineCategory->name }} -
-                                        {{ $loop->iteration }}
-                                    </td>
+                                    <td>{{ $opdPrescriptionItem->medicineCategory->name ?? '' }}</td>
                                     <td>{{ $opdPrescriptionItem->medicine->name }}</td>
-                                    <td>{{ $opdPrescriptionItem->dosage }}@if ($opdPrescriptionItem->time == 0)
-                                            ({{ __('messages.prescription.after_meal') }})
-                                        @else
-                                            ({{ __('messages.prescription.before_meal') }})
+                                    <td>{{ $opdPrescriptionItem->dosage }}
+                                        @if (filled(\App\Models\MasterListItem::label('meal_timing', $opdPrescriptionItem->time)))
+                                            ({{ \App\Models\MasterListItem::label('meal_timing', $opdPrescriptionItem->time) }})
                                         @endif
                                     </td>
+                                    <td>{{ \App\Models\MasterListItem::label('dose_duration', $opdPrescriptionItem->day, '') }}</td>
                                     <td>
                                         {{ \App\Models\MasterListItem::label('dose_interval', $opdPrescriptionItem->dose_interval, 'N\A') }}
                                     </td>

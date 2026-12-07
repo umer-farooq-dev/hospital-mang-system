@@ -11,6 +11,17 @@
     </div>
 @endsection
 @section('content')
+    <script>
+        // the product list is written in the first lines only; a line gets it when it is opened (keeps the page light)
+        window.fillProductOptions = function (select) {
+            if (select && select.options.length <= 1) {
+                const source = select.form.querySelector('select[name="medicine[]"]');
+                select.innerHTML = source.innerHTML;
+                select.value = '';
+            }
+        };
+    </script>
+
     @php
         $lines = $edit ? $edit->items->map(fn ($i) => [$i->medicine_id, $i->quantity])->values()->all() : [];
     @endphp
@@ -34,7 +45,7 @@
                                             <a href="{{ route('stock-kits.index', ['edit' => $kit->id]) }}" class="btn btn-sm btn-light-primary">{{ __('messages.common.edit') }}</a>
                                         @endcanroute
                                         @canroute('stock-kits.destroy')
-                                            {{ Form::open(['route' => ['stock-kits.destroy', $kit->id], 'method' => 'delete']) }}
+                                            {{ Form::open(['route' => ['stock-kits.destroy', $kit->id], 'method' => 'delete', 'onsubmit' => 'return confirm(' . json_encode(__('messages.stock_kit.confirm_delete')) . ')']) }}
                                             <button class="btn btn-sm btn-light-danger">{{ __('messages.common.delete') }}</button>
                                             {{ Form::close() }}
                                         @endcanroute
@@ -83,14 +94,14 @@
                                             $line = $lines[$i] ?? [null, null];
                                         @endphp
                                         <tr class="kit-line {{ $i >= max(3, count($lines)) && ! old('medicine.' . $i) ? 'd-none' : '' }}">
-                                            <td>{{ Form::select('medicine[]', $medicines, old('medicine.' . $i, $line[0]), ['class' => 'form-select', 'placeholder' => __('messages.medicine_bills.select_medicine')]) }}</td>
+                                            <td>{{ Form::select('medicine[]', $i < max(3, count($lines)) || old('medicine.' . $i) ? $medicines : [], old('medicine.' . $i, $line[0]), ['class' => 'form-select', 'placeholder' => __('messages.medicine_bills.select_medicine')]) }}</td>
                                             <td>{{ Form::number('quantity[]', old('quantity.' . $i, $line[1]), ['class' => 'form-control', 'min' => 0]) }}</td>
                                         </tr>
                                     @endfor
                                 </tbody>
                             </table>
                             <div class="d-flex justify-content-between">
-                                <button type="button" class="btn btn-light-primary" onclick="var r=document.querySelector('.kit-line.d-none'); if (r) { r.classList.remove('d-none'); }">{{ __('messages.stock_transfer.add_line') }}</button>
+                                <button type="button" class="btn btn-light-primary" onclick="var r=document.querySelector('.kit-line.d-none'); if (r) { r.classList.remove('d-none'); fillProductOptions(r.querySelector('select')); }">{{ __('messages.stock_transfer.add_line') }}</button>
                                 <div>
                                     @if ($edit)<a href="{{ route('stock-kits.index') }}" class="btn btn-light me-2">{{ __('messages.common.cancel') }}</a>@endif
                                     {{ Form::submit(__('messages.common.save'), ['class' => 'btn btn-primary']) }}
