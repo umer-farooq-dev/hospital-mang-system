@@ -150,8 +150,13 @@ class CashierController extends AppBaseController
         $paper = Setting::where('key', 'receipt_paper')->value('value') ?: 'a5';
         $footerText = trim((string) Setting::where('key', 'receipt_footer_text')->value('value'));
         $doctor = $receipt->lines->map(fn ($line) => $line->payable?->doctor?->doctorUser?->full_name)->filter()->first();
+        // insured receipt: the payer with its rate and the voucher number, as on the clinic's receipts
+        $sources = $receipt->lines->map(fn ($line) => $line->payable instanceof \App\Models\ExamOrderItem ? $line->payable->order : $line->payable)->filter();
+        $policyId = $sources->map(fn ($s) => $s->patient_insurance_id ?? null)->filter()->first();
+        $policy = $policyId ? \App\Models\PatientInsurance::with('insurance')->find($policyId) : null;
+        $voucher = $sources->map(fn ($s) => $s->voucher_number ?? null)->filter()->first();
 
-        return view('cashier.receipt', compact('receipt', 'settings', 'followupDays', 'paper', 'doctor', 'footerText'));
+        return view('cashier.receipt', compact('receipt', 'settings', 'followupDays', 'paper', 'doctor', 'footerText', 'policy', 'voucher'));
     }
 
     public function printSession(CashSession $cashSession)

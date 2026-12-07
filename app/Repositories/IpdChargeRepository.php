@@ -53,6 +53,13 @@ class IpdChargeRepository extends BaseRepository
         $charge = null;
         if (! $isEdit) {
             $charge = Charge::where('id', $chargeId)->value('standard_charge');
+            // an insured stay: the act at the price of the stay's list (e.g. Prise en charge), unless no insurer covers it
+            $ipd = request()->integer('ipd') ? IpdPatientDepartment::with('priceList', 'patientInsurance.insurance.priceList')->find(request()->integer('ipd')) : null;
+            $list = $ipd ? ($ipd->priceList ?? $ipd->patientInsurance?->insurance?->priceList) : null;
+            $act = $list && ! $list->is_default ? Charge::find($chargeId) : null;
+            if ($act && ! \App\Models\ItemPrice::notCovered($act)) {
+                $charge = $list->priceFor($act);
+            }
         } else {
             if ($onceOnEditRender != null) {
                 $charge = IpdCharge::where('id', $ipdChargeId)->first();

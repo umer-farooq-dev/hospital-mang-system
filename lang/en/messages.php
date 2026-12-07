@@ -3025,6 +3025,8 @@ return [
         'payer_percent' => 'Payer\'s %',
     ],
     'cashier' => [
+        'receipt_payer' => 'Payer',
+        'receipt_voucher' => 'Voucher no.',
         'opening_balance' => 'Balance before go-live',
         'count_hint' => 'Count the register per payment method (expected amount on the left). Cash is required.',
         'counted' => 'Counted',

@@ -252,6 +252,7 @@ listenChange("#ipdChargeId, #editIpdChargeId", function (e, onceOnEditRender) {
             isEdit: isChargeEdit,
             onceOnEditRender: onceOnEditRender,
             ipdChargeId: $("#ipdChargesId").val(),
+            ipd: $("#ipdChargesId").closest("form").find("[name=ipd_patient_department_id]").val() || $("[name=ipd_patient_department_id]").first().val(),
         },
         beforeSend: function () {
             makeIpdChargesBtnDisabled(isChargeEdit);
