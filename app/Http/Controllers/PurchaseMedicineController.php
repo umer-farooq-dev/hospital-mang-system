@@ -146,6 +146,10 @@ class PurchaseMedicineController extends AppBaseController
 
     public function getMedicine(Medicine $medicine)
     {
+        // on a pharmacy bill: the price of the patient's payer list (insured patients)
+        if (request()->filled('patient_id')) {
+            $medicine['selling_price'] = \App\Models\MedicineBill::unitPrice($medicine, request()->integer('patient_id'));
+        }
         $medicineExpiryDate = PurchasedMedicine::where('medicine_id', $medicine->id)->latest()->first();
         $medicine['expiry_date'] = \App\Utils\Stock::nextExpiry($medicine, \App\Utils\Stock::defaultStoreId()) ?? $medicineExpiryDate->expiry_date ?? null;
 

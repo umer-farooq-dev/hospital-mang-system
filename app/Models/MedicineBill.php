@@ -152,6 +152,25 @@ class MedicineBill extends Model
         return $this->belongsTo(PatientInsurance::class, 'patient_insurance_id');
     }
 
+    /** Price list of the patient's payer on that date (insured: e.g. "Prise en charge"), null for a cash patient. */
+    public static function priceListFor(?int $patientId, $date = null): ?PriceList
+    {
+        $listId = $patientId ? PatientInsurance::with('insurance')->where('patient_id', $patientId)->validOn($date ?? now())->orderBy('id')->first()?->insurance?->price_list_id : null;
+
+        return $listId ? PriceList::find($listId) : null;
+    }
+
+    /** Unit price of a product for this patient: its price in the payer's list; a product no insurer covers keeps its normal price. */
+    public static function unitPrice(Medicine $medicine, ?int $patientId, $date = null): float
+    {
+        $list = self::priceListFor($patientId, $date);
+        if (! $list || $list->is_default || ItemPrice::notCovered($medicine)) {
+            return round((float) $medicine->selling_price, 2);
+        }
+
+        return $list->priceFor($medicine, $date);
+    }
+
     /** What the patient pays here; bills priced before the split existed owe their net amount. */
     public function patientShare(): float
     {
@@ -170,8 +189,11 @@ class MedicineBill extends Model
         $policy = PatientInsurance::with('insurance')->where('patient_id', $this->patient_id)->validOn($this->bill_date ?? now())->orderBy('id')->first();
         $departmentId = $this->doctor_id ? Doctor::whereKey($this->doctor_id)->value('doctor_department_id') : null;
         $category = (int) \App\Utils\Stock::setting('pharmacy_charge_category', 0);
-        $split = \App\Utils\PriceSplit::compute((float) $this->net_amount, $policy, $departmentId, ['date' => $this->bill_date ?? now(), 'charge_category_id' => $category ?: null, 'item_kind' => 'pharmacy']);
-        $this->forceFill(['patient_insurance_id' => $policy?->id, 'payer_amount' => $split['payer_amount'], 'patient_amount' => $split['patient_amount']])->saveQuietly();
+        // products no insurer covers are paid in full by the patient; the payer's share is worked out on the rest
+        $uncovered = $policy ? min((float) $this->net_amount, (float) $this->saleMedicine()->with('medicine')->get()
+            ->filter(fn ($line) => $line->medicine && ItemPrice::notCovered($line->medicine))->sum(fn ($line) => $line->sale_price * $line->sale_quantity)) : 0.0;
+        $split = \App\Utils\PriceSplit::compute((float) $this->net_amount - $uncovered, $policy, $departmentId, ['date' => $this->bill_date ?? now(), 'charge_category_id' => $category ?: null, 'item_kind' => 'pharmacy']);
+        $this->forceFill(['patient_insurance_id' => $policy?->id, 'payer_amount' => $split['payer_amount'], 'patient_amount' => round($split['patient_amount'] + $uncovered, 2)])->saveQuietly();
     }
 
     /** After every save: price the bill, then make the stock follow it. */

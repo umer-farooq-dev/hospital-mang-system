@@ -153,7 +153,10 @@ class Medicine extends Model
         'code_barre' => 'barcode', 'form' => 'dosage_form', 'forme' => 'dosage_form', 'route' => 'route', 'voie' => 'route', 'unit' => 'unit',
         'unite' => 'unit', 'category' => 'category', 'categorie' => 'category', 'brand' => 'brand', 'laboratoire' => 'brand',
         'selling_price' => 'selling_price', 'prix_vente' => 'selling_price', 'buying_price' => 'buying_price', 'prix_achat' => 'buying_price',
-        'price_rule' => 'price_rule', 'regle_de_prix' => 'price_rule', 'type_de_produit' => 'price_rule'];
+        'price_rule' => 'price_rule', 'regle_de_prix' => 'price_rule', 'type_de_produit' => 'price_rule',
+        // the clinic's price file: FORME PRODUIT, NOM PRODUIT, PRIX PRODUIT, PRIX P.C.
+        'nom_produit' => 'name', 'forme_produit' => 'category', 'prix_produit' => 'selling_price',
+        'prix_p.c.' => 'list_price', 'prix_p.c' => 'list_price', 'prix_pc' => 'list_price', 'prix_prise_en_charge' => 'list_price'];
 
     // Fields whose text is matched to a master list label.
     const IMPORT_LISTS = ['dosage_form' => 'dosage_form', 'route' => 'medicine_route', 'unit' => 'medicine_unit'];
@@ -164,8 +167,9 @@ class Medicine extends Model
      *
      * @return array{created: int, updated: int, skipped: int, unknown: array<string, string[]>, errors: string[]}
      */
-    public static function importRows(array $rows, int $categoryId, int $brandId): array
+    public static function importRows(array $rows, int $categoryId, int $brandId, ?int $listId = null): array
     {
+        $default = $listId ? PriceList::defaultList() : null;
         $summary = ['created' => 0, 'updated' => 0, 'skipped' => 0, 'unknown' => [], 'errors' => []];
         $key = fn ($text) => mb_strtolower(trim((string) $text));
         // A file may be in any installed language: match the stored name and every translation of the item.
@@ -197,6 +201,10 @@ class Medicine extends Model
                     }
                 }
             }
+            // a category of the file not known yet is created (Générique, Consommable, Réactif labo...)
+            if (isset($data['category']) && ! isset($categories[$key($data['category'])])) {
+                $categories[$key($data['category'])] = Category::create(['name' => $data['category'], 'is_active' => true])->id;
+            }
             foreach (['category' => [$categories, 'category_id'], 'brand' => [$brands, 'brand_id']] as $field => [$known, $column]) {
                 if (isset($data[$field])) {
                     if (isset($known[$key($data[$field])])) {
@@ -204,6 +212,12 @@ class Medicine extends Model
                     }
                     unset($data[$field]);
                 }
+            }
+            $listPrice = null;
+            if (isset($data['list_price'])) {
+                $number = str_replace([' ', ','], ['', '.'], $data['list_price']);
+                $listPrice = is_numeric($number) ? (float) $number : null;
+                unset($data['list_price']);
             }
             if (isset($data['price_rule'])) {
                 $rules ??= MedicinePriceRule::pluck('id', 'name')->mapWithKeys(fn ($id, $name) => [$key($name) => $id])->all();
@@ -231,9 +245,17 @@ class Medicine extends Model
                     $medicine->update($data);
                     $summary['updated']++;
                 } else {
-                    self::create($data + ['category_id' => $categoryId, 'brand_id' => $brandId, 'selling_price' => 0, 'buying_price' => 0,
+                    $medicine = self::create($data + ['category_id' => $categoryId, 'brand_id' => $brandId, 'selling_price' => 0, 'buying_price' => 0,
                         'salt_composition' => $data['common_name'] ?? $data['name'], 'quantity' => 0]);
                     $summary['created']++;
+                }
+                // insured price (P.C.) in the chosen list; 0 = no insurer covers the product
+                if ($listPrice !== null && $listId && $default) {
+                    $where = ['priceable_type' => 'medicine', 'priceable_id' => $medicine->id];
+                    ItemPrice::updateOrCreate($where + ['price_list_id' => $default->id], ['not_covered' => $listPrice <= 0]);
+                    if ($listPrice > 0) {
+                        ItemPrice::updateOrCreate($where + ['price_list_id' => $listId], ['price' => $listPrice]);
+                    }
                 }
             } catch (\Throwable $e) {
                 $summary['errors'][] = __('messages.medicine_import.line_error', ['line' => $i + 2, 'name' => $data['name']]);
