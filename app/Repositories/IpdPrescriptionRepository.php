@@ -73,13 +73,13 @@ class IpdPrescriptionRepository extends BaseRepository
                 IpdPrescriptionItem::create($ipdPrescriptionItem);
 
                 $medicine = Medicine::find($input['medicine_id'][$key]);
-                $amount += $input['day'][$key] * $input['dose_interval'][$key] * $medicine->selling_price;
+                $amount += $input['day'][$key] * $input['dose_interval'][$key] * \App\Models\MedicineBill::unitPrice($medicine, $medicineBill->patient_id);
                 $qty = $input['day'][$key] * $input['dose_interval'][$key];
                 $saleMedicineArray = [
                     'medicine_bill_id' => $medicineBill->id,
                     'medicine_id' => $medicine->id,
                     'sale_quantity' => $qty,
-                    'sale_price' => $medicine->selling_price,
+                    'sale_price' => \App\Models\MedicineBill::unitPrice($medicine, $medicineBill->patient_id),
                     'tax' => 0,
                 ];
                 SaleMedicine::create($saleMedicineArray);
@@ -88,6 +88,7 @@ class IpdPrescriptionRepository extends BaseRepository
                 'net_amount' => $amount,
                 'amount' => $amount,
             ]);
+            $medicineBill->refresh()->settle();
 
         } catch (Exception $e) {
             throw new UnprocessableEntityHttpException($e->getMessage());
@@ -133,13 +134,13 @@ class IpdPrescriptionRepository extends BaseRepository
                 IpdPrescriptionItem::create($ipdPrescriptionItem);
 
                 $medicine = Medicine::find($input['medicine_id'][$key]);
-                $amount += $input['day'][$key] * $input['dose_interval'][$key] * $medicine->selling_price;
+                $amount += $input['day'][$key] * $input['dose_interval'][$key] * \App\Models\MedicineBill::unitPrice($medicine, $medicineBill->patient_id);
                 $qty = $input['day'][$key] * $input['dose_interval'][$key];
                 $saleMedicineArray = [
                     'medicine_bill_id' => $medicineBill->id,
                     'medicine_id' => $medicine->id,
                     'sale_quantity' => $qty,
-                    'sale_price' => $medicine->selling_price,
+                    'sale_price' => \App\Models\MedicineBill::unitPrice($medicine, $medicineBill->patient_id),
                     'tax' => 0,
                 ];
                 SaleMedicine::create($saleMedicineArray);

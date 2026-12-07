@@ -89,12 +89,6 @@ class PrescriptionController extends AppBaseController
 
             $qty = $input['day'][$key] * $input['dose_interval'][$key];
 
-            if ($medicine->available_quantity < $qty) {
-                $available = $medicine->available_quantity == null ? 0 : $medicine->available_quantity;
-                Flash::error(__('messages.medicine_bills.available_quantity') . ' ' . $medicine->name . ' ' . __('messages.medicine_bills.is') . ' ' . $available . '.');
-
-                return Redirect::back();
-            }
         }
 
         $prescription = $this->prescriptionRepository->create($input);
@@ -181,12 +175,6 @@ class PrescriptionController extends AppBaseController
                 }
             }
 
-            if (!array_key_exists($input['medicine'][$key], $result) && $medicine->available_quantity < $qty) {
-                $available = $medicine->available_quantity == null ? 0 : $medicine->available_quantity;
-                Flash::error(__('messages.common.available_quantity_of') . $medicine->name . __('messages.common.is') . $available . '.');
-
-                return Redirect::back();
-            }
         }
         $this->prescriptionRepository->updatePrescription($prescription, $request->all());
 

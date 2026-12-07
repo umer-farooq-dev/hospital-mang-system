@@ -47,12 +47,6 @@ class OpdPrescriptionController extends AppBaseController
                 }
             }
 
-            if ($medicine->available_quantity < $qty) {
-                $available = $medicine->available_quantity == null ? 0 : $medicine->available_quantity;
-
-                return $this->sendError(__('messages.common.available_quantity_of') .' '.$medicine->name .' '.__('messages.common.is').' '.$available.'.');
-
-            }
         }
 
         $this->opdPrescriptionRepository->store($input);
@@ -103,11 +97,6 @@ class OpdPrescriptionController extends AppBaseController
                 }
             }
 
-            if ($medicine->available_quantity < $qty && ! array_key_exists($input['medicine_id'][$key], $result)) {
-                $available = $medicine->available_quantity == null ? 0 : $medicine->available_quantity;
-
-                return $this->sendError(__('messages.common.available_quantity_of').' '.$medicine->name.' '.__('messages.common.is').' '.$available.'.');
-            }
         }
 
         $this->opdPrescriptionRepository->updateOpdPrescriptionItems($request->all(), $opdPrescription);

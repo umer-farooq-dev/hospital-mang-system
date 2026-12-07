@@ -50,7 +50,7 @@
                                 {{ Form::number('sale_price[]', '0.00', ['class' => 'form-control prescriptionMedicineMealId', 'readonly', 'id' => 'sale_price1', 'required']) }}
                             </td>
                             <td>
-                                {{ Form::number('purchase_price[]', '0.00', ['class' => 'form-control purchase-price', 'readonly', 'rows' => 1, 'id' => 'purchase_price1', 'required']) }}
+                                {{ Form::number('purchase_price[]', '0.00', ['class' => 'form-control purchase-price', 'min' => 0, 'step' => 'any', 'rows' => 1, 'id' => 'purchase_price1', 'required']) }}
                             </td>
                             <td>
                                 {{ Form::number('quantity[]', 0, ['class' => 'form-control purchase-quantity', 'id' => 'quantity1', 'required']) }}
