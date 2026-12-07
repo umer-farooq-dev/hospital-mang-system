@@ -121,6 +121,7 @@ class DataImport
         'radiology_test' => ['radiology_test', 'imaging', 'imagerie', 'radiologie', 'radio', 'radiodiagnostic', 'echographie', 'scanner'],
         'package' => ['package', 'forfait', 'bilan', 'check_up'],
         'bed' => ['bed', 'lit', 'chambre'],
+        'medicine' => ['medicine', 'medicament', 'produit', 'pharmacie', 'consommable'],
     ];
 
     const YES = ['1', 'yes', 'y', 'oui', 'o', 'x', 'true', 'vrai'];

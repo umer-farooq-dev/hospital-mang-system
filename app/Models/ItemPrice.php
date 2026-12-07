@@ -31,6 +31,7 @@ class ItemPrice extends Model
         'radiology_test' => [RadiologyTest::class, 'test_name', 'standard_charge'],
         'package' => [Package::class, 'name', 'total_amount'],
         'bed' => [Bed::class, 'name', 'charge'],
+        'medicine' => [Medicine::class, 'name', 'selling_price'],
     ];
 
     public function priceList(): BelongsTo

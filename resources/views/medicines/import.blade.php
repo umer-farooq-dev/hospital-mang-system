@@ -23,17 +23,21 @@
                     @endforeach
                 </div>
                 {{ Form::open(['route' => 'medicines.import.store', 'method' => 'post', 'files' => true, 'class' => 'row g-3 align-items-end']) }}
-                <div class="col-md-4">
+                <div class="col-md-3">
                     {{ Form::label('file', __('messages.medicine_import.file') . ':', ['class' => 'form-label required']) }}
                     <input type="file" name="file" class="form-control" accept=".csv,.txt,.xlsx,.xls" required>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     {{ Form::label('category_id', __('messages.medicine_import.default_category') . ':', ['class' => 'form-label required']) }}
                     {{ Form::select('category_id', $categories, null, ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     {{ Form::label('brand_id', __('messages.medicine_import.default_brand') . ':', ['class' => 'form-label required']) }}
                     {{ Form::select('brand_id', $brands, null, ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
+                </div>
+                <div class="col-md-3">
+                    {{ Form::label('price_list_id', __('messages.medicine_import.list') . ':', ['class' => 'form-label']) }}
+                    {{ Form::select('price_list_id', $lists, $defaultList, ['class' => 'form-select', 'placeholder' => __('messages.medicine_import.no_list')]) }}
                 </div>
                 <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">{{ __('messages.medicine_import.import') }}</button></div>
                 {{ Form::close() }}

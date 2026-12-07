@@ -35,9 +35,30 @@ class MedicineImportTest extends TestCase
             Schema::create($table, function (Blueprint $t) {
                 $t->id();
                 $t->string('name');
+                $t->boolean('is_active')->default(true);
                 $t->timestamps();
             });
         }
+        Schema::create('price_lists', function (Blueprint $t) {
+            $t->id();
+            $t->string('name');
+            $t->decimal('adjustment_percent', 8, 2)->default(0);
+            $t->boolean('is_default')->default(false);
+            $t->boolean('is_active')->default(true);
+            $t->unsignedInteger('sort_order')->default(0);
+            $t->timestamps();
+        });
+        Schema::create('item_prices', function (Blueprint $t) {
+            $t->id();
+            $t->string('priceable_type');
+            $t->unsignedBigInteger('priceable_id');
+            $t->unsignedBigInteger('price_list_id');
+            $t->decimal('price', 15, 2)->nullable();
+            $t->decimal('doctor_share_percent', 5, 2)->nullable();
+            $t->decimal('assistant_share_percent', 5, 2)->nullable();
+            $t->boolean('not_covered')->default(false);
+            $t->timestamps();
+        });
         Schema::create('master_list_items', function (Blueprint $t) {
             $t->id();
             $t->string('type');
@@ -74,5 +95,24 @@ class MedicineImportTest extends TestCase
         $this->assertSame([0, 1], [$again['created'], $again['updated']]);
         $this->assertSame('Amoxicilline 500 mg gélule', $amox->fresh()->name, 'matched by CIS code, renamed');
         $this->assertSame(2, (int) $amox->fresh()->category_id, 'category kept when the file has none');
+    }
+
+    public function test_the_clinic_price_file_creates_categories_insured_prices_and_not_covered_products(): void
+    {
+        DB::table('price_lists')->insert([['id' => 1, 'name' => 'Comptant', 'is_default' => true], ['id' => 2, 'name' => 'Prise en charge', 'is_default' => false]]);
+        $summary = Medicine::importRows([
+            ['FORME PRODUIT' => 'CONSOMMABLE', 'NOM PRODUIT' => 'AGRAFFEUSE SUTURE', 'PRIX PRODUIT' => 8500, 'PRIX P.C.' => 9800],
+            ['FORME PRODUIT' => 'Reactif labo', 'NOM PRODUIT' => 'BANDELETTE GLYCEMIE', 'PRIX PRODUIT' => 500, 'PRIX P.C.' => 0],
+            ['FORME PRODUIT' => '', 'NOM PRODUIT' => 'ACTRAPID HM 100UI FL/10 ML', 'PRIX PRODUIT' => 4723, 'PRIX P.C.' => 5431],
+        ], 1, 1, 2);
+
+        $this->assertSame(3, $summary['created']);
+        $suture = Medicine::where('name', 'AGRAFFEUSE SUTURE')->first();
+        $this->assertSame(8500.0, (float) $suture->selling_price);
+        $this->assertSame('CONSOMMABLE', DB::table('categories')->where('id', $suture->category_id)->value('name'), 'new category from the file');
+        $this->assertSame(1, (int) Medicine::where('name', 'ACTRAPID HM 100UI FL/10 ML')->value('category_id'), 'no form: the chosen category');
+        $this->assertSame(9800.0, (float) \App\Models\ItemPrice::where(['priceable_type' => 'medicine', 'priceable_id' => $suture->id, 'price_list_id' => 2])->value('price'));
+        $this->assertFalse(\App\Models\ItemPrice::notCovered($suture));
+        $this->assertTrue(\App\Models\ItemPrice::notCovered(Medicine::where('name', 'BANDELETTE GLYCEMIE')->first()), 'P.C. 0 = not covered');
     }
 }

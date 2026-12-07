@@ -18,6 +18,9 @@ class MedicineImportController extends AppBaseController
             'categories' => Category::orderBy('name')->pluck('name', 'id')->all(),
             'brands' => Brand::orderBy('name')->pluck('name', 'id')->all(),
             'columns' => array_keys(Medicine::IMPORT_COLUMNS),
+            // list that receives the "Prix P.C." column: by default the first other list (Prise en charge)
+            'lists' => \App\Models\PriceList::options(),
+            'defaultList' => \App\Models\PriceList::where('is_default', false)->where('is_active', true)->orderBy('sort_order')->orderBy('id')->value('id'),
             'summary' => session('medicine_import'),
         ]);
     }
@@ -28,9 +31,10 @@ class MedicineImportController extends AppBaseController
             'file' => ['required', 'file', 'mimes:csv,txt,xlsx,xls', 'max:20480'],
             'category_id' => ['required', 'exists:categories,id'],
             'brand_id' => ['required', 'exists:brands,id'],
+            'price_list_id' => ['nullable', 'exists:price_lists,id'],
         ]);
         $rows = LabImportProfile::readRows($request->file('file'));
-        $summary = Medicine::importRows($rows, (int) $data['category_id'], (int) $data['brand_id']);
+        $summary = Medicine::importRows($rows, (int) $data['category_id'], (int) $data['brand_id'], isset($data['price_list_id']) ? (int) $data['price_list_id'] : null);
         Flash::success(__('messages.medicine_import.done', ['created' => $summary['created'], 'updated' => $summary['updated'], 'skipped' => $summary['skipped']]));
 
         return redirect()->route('medicines.import')->with('medicine_import', $summary);

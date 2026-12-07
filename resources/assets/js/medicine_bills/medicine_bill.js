@@ -86,8 +86,10 @@ listenChange(".medicinePurchaseId", function () {
     $.ajax({
         type: "get",
         url: route("get-medicine", medicineId),
+        // the patient's payer list gives the price (insured patients)
+        data: { patient_id: $("#prescriptionPatientId").val() || "" },
         success: function (result) {
-            $(salePriceId).val(result.data.selling_price.toFixed(2));
+            $(salePriceId).val(parseFloat(result.data.selling_price).toFixed(2));
             $(availableQtyId).text(result.data.available_quantity);
             if (result.data.expiry_date !== null && result.data.expiry_date != "") {
                 $(expiryDate).val(format(result.data.expiry_date, 'YYYY-MM-DD'));

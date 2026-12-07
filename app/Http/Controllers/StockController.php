@@ -58,6 +58,22 @@ class StockController extends AppBaseController
         return $this->ledger($request, $item);
     }
 
+    /** Stock card ("Fiche de stock", ministry layout) of one product in one store over a period, to print. */
+    public function card(Request $request, Medicine $medicine)
+    {
+        $stores = Store::options();
+        $storeId = (int) $request->input('store_id') ?: (int) array_key_first($stores);
+        abort_unless(isset($stores[$storeId]), 403);
+        $from = \Carbon\Carbon::parse($request->input('from') ?: now()->startOfMonth())->startOfDay();
+        $to = \Carbon\Carbon::parse($request->input('to') ?: now())->endOfDay();
+        $query = StockMovement::where('stockable_type', $medicine->getMorphClass())->where('stockable_id', $medicine->id)->where('store_id', $storeId);
+        $opening = (int) (clone $query)->where('created_at', '<', $from)->sum('quantity');
+        $moves = (clone $query)->with('batch', 'document')->whereBetween('created_at', [$from, $to])->orderBy('id')->get();
+        $level = \App\Models\StockLevel::where(['store_id' => $storeId, 'stockable_type' => $medicine->getMorphClass(), 'stockable_id' => $medicine->id])->first();
+
+        return view('stock.card', compact('medicine', 'stores', 'storeId', 'from', 'to', 'opening', 'moves', 'level'));
+    }
+
     /** Ledger of one medicine or item (optionally one store) with the running balance. */
     private function ledger(Request $request, \Illuminate\Database\Eloquent\Model $medicine)
     {

@@ -6,7 +6,12 @@
     <div class="container-fluid">
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             <h1 class="mb-0">@yield('title')</h1>
-            <a href="{{ route('stock.index') }}" class="btn btn-outline-primary">{{ __('messages.common.back') }}</a>
+            <div>
+                @if ($medicine instanceof \App\Models\Medicine && canAccessRoute('stock.card'))
+                    <a href="{{ route('stock.card', ['medicine' => $medicine->id, 'store_id' => $storeId ?: null]) }}" class="btn btn-primary">{{ __('messages.stock_card.title') }}</a>
+                @endif
+                <a href="{{ route('stock.index') }}" class="btn btn-outline-primary ms-2">{{ __('messages.common.back') }}</a>
+            </div>
         </div>
     </div>
 @endsection
