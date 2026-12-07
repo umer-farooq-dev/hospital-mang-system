@@ -70,7 +70,7 @@
             <input class="form-control" required="" value='0.00' name="sale_price[]"  readonly id="sale_price{{:uniqueId}}" type="text">
         </td>
         <td>
-            <input type="number" class="form-control purchase-price" required="" value='0.00' readonly id="purchase_price{{:uniqueId}}" name="purchase_price[]">
+            <input type="number" class="form-control purchase-price" required="" value='0.00' min="0" step="any" id="purchase_price{{:uniqueId}}" name="purchase_price[]">
         </td>
                 <td>
             <input type="number" class="form-control purchase-quantity" required="" value='0' name="quantity[]"  id="quantity{{:uniqueId}}">
