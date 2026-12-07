@@ -43,6 +43,15 @@
         @endcanroute
     @endmodule
 
+    {{-- Doctors' register --}}
+    @canroute('doctor-register.index')
+    <li class="nav-item {{ Request::is('doctor-register*') ? 'active' : '' }}">
+        <a class="nav-link  d-flex align-items-center py-3" href="{{ route('doctor-register.index') }}">
+            <span class="aside-menu-icon me-3"><i class="fas fa-clipboard-list"></i></span>
+            <span class="aside-menu-title">{{ __('messages.doctor_register.title') }}</span>
+        </a>
+    </li>
+    @endcanroute
     {{-- Exam requests --}}
     @module('Exam Requests', $modules)
         @canroute('exam-orders.index')
@@ -1076,6 +1085,15 @@
                 @endcanroute
             @endmodule
 
+            {{-- Doctors' register --}}
+            @canroute('doctor-register.index')
+            <li class="nav-item {{ Request::is('doctor-register*') ? 'active' : '' }}">
+                <a class="nav-link  d-flex align-items-center py-3" href="{{ route('doctor-register.index') }}">
+                    <span class="aside-menu-icon me-3"><i class="fas fa-clipboard-list"></i></span>
+                    <span class="aside-menu-title">{{ __('messages.doctor_register.title') }}</span>
+                </a>
+            </li>
+            @endcanroute
             {{-- Exam requests --}}
             @module('Exam Requests', $modules)
                 @canroute('exam-orders.index')
