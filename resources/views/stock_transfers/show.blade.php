@@ -18,7 +18,7 @@
         $status = $transfer->status;
         $canApprove = $status === 'requested' && canAccessRoute('stock-transfers.approve');
         $doSend = $status === 'approved' && $canSend && canAccessRoute('stock-transfers.send');
-        $doReceive = $status === 'sent' && ! $transfer->isSupplierReturn() && $canReceive && canAccessRoute('stock-transfers.receive');
+        $doReceive = $status === 'sent' && $transfer->to_store_id && $canReceive && canAccessRoute('stock-transfers.receive');
         $editable = $canApprove ? 'approve' : ($doSend ? 'send' : null);
         $moves = \App\Models\StockMovement::with('batch', 'store', 'stockable')->forDocument($transfer)->orderBy('id')->get();
     @endphp
@@ -28,8 +28,8 @@
             <div class="card-body">
                 <div class="row mb-5">
                     <div class="col-md-3"><div class="text-muted">{{ __('messages.stock_transfer.from') }}</div><div class="fw-bold">{{ $transfer->fromStore->name ?? '' }}</div></div>
-                    <div class="col-md-3"><div class="text-muted">{{ $transfer->isSupplierReturn() ? __('messages.stock.supplier') : __('messages.stock_transfer.to') }}</div>
-                        <div class="fw-bold">{{ $transfer->toStore->name ?? ($transfer->supplier->name ?? '') }}</div></div>
+                    <div class="col-md-3"><div class="text-muted">{{ $transfer->isSupplierReturn() ? __('messages.stock.supplier') : ($transfer->isConsumption() ? __('messages.stock_transfer.service') : __('messages.stock_transfer.to')) }}</div>
+                        <div class="fw-bold">{{ $transfer->destination }}</div></div>
                     <div class="col-md-6"><div class="text-muted">{{ __('messages.stock_transfer.note') }}</div><div>{{ $transfer->note ?: '—' }}</div></div>
                 </div>
                 <div class="d-flex flex-wrap gap-5 mb-5 fs-7">
@@ -49,6 +49,7 @@
                         <tr class="text-muted fs-7 text-uppercase">
                             <th>{{ __('messages.medicine.medicine') }}</th>
                             @if ($transfer->kind === 'requisition')<th class="text-end">{{ __('messages.stock_transfer.remaining') }}</th>@endif
+                            @if ($transfer->status === 'sent' && $transfer->isConsumption())<th class="text-end">{{ __('messages.stock.value') }}</th>@endif
                             <th class="text-end">{{ __('messages.stock_transfer.requested') }}</th>
                             <th class="text-end">{{ __('messages.stock_transfer.approved') }}</th>
                             <th class="text-end">{{ __('messages.stock_transfer.sent') }}</th>
@@ -59,6 +60,9 @@
                         <tr>
                             <td>{{ $line->stockable->name ?? '' }}</td>
                             @if ($transfer->kind === 'requisition')<td class="text-end">{{ $line->quantity_remaining ?? '—' }}</td>@endif
+                            @if ($transfer->status === 'sent' && $transfer->isConsumption())
+                                <td class="text-end">{{ formatMoney(-$moves->where('stockable_id', $line->stockable_id)->where('stockable_type', $line->stockable_type)->sum(fn ($m) => $m->quantity * $m->unit_cost)) }}</td>
+                            @endif
                             <td class="text-end">{{ $line->quantity_requested }}</td>
                             <td class="text-end">
                                 @if ($editable === 'approve')
@@ -90,7 +94,7 @@
                     @if ($editable === 'approve')
                         <button type="submit" form="transferStep" class="btn btn-primary">{{ __('messages.stock_transfer.approve') }}</button>
                     @elseif ($editable === 'send')
-                        <button type="submit" form="transferStep" class="btn btn-primary">{{ $transfer->isSupplierReturn() ? __('messages.stock_transfer.send_supplier') : __('messages.stock_transfer.send') }}</button>
+                        <button type="submit" form="transferStep" class="btn btn-primary">{{ $transfer->isSupplierReturn() ? __('messages.stock_transfer.send_supplier') : ($transfer->isConsumption() ? __('messages.stock_transfer.give_service') : __('messages.stock_transfer.send')) }}</button>
                     @endif
                     @if ($doReceive)
                         {{ Form::open(['route' => ['stock-transfers.receive', $transfer->id], 'method' => 'post']) }}

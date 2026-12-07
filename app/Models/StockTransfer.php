@@ -12,11 +12,14 @@ use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 /**
  * Goods moving between stores (requisition, transfer, return) or back to a supplier.
  * requested -> approved -> sent (stock leaves the sending store) -> received (stock enters the receiving store, same batches).
- * A return to a supplier ends at sent. Cancelling a sent document puts the stock back.
+ * A return to a supplier and goods used by a hospital service (consumption) end at sent. Cancelling a sent document puts the stock back.
  */
 class StockTransfer extends Model
 {
-    const KINDS = ['requisition', 'transfer', 'return', 'supplier_return'];
+    const KINDS = ['requisition', 'consumption', 'transfer', 'return', 'supplier_return'];
+
+    // hospital services (Master List) that use goods: laboratory, surgery, maintenance...
+    const SERVICE_LIST = 'hospital_service';
 
     const REQUESTED = 'requested';
 
@@ -30,7 +33,7 @@ class StockTransfer extends Model
 
     const STATUSES = [self::REQUESTED, self::APPROVED, self::SENT, self::RECEIVED, self::CANCELLED];
 
-    protected $fillable = ['number', 'kind', 'status', 'from_store_id', 'to_store_id', 'supplier_id', 'note',
+    protected $fillable = ['number', 'kind', 'status', 'from_store_id', 'to_store_id', 'supplier_id', 'service', 'note',
         'requested_by', 'requested_at', 'approved_by', 'approved_at', 'sent_by', 'sent_at', 'received_by', 'received_at', 'cancelled_by', 'cancelled_at'];
 
     protected $casts = ['requested_at' => 'datetime', 'approved_at' => 'datetime', 'sent_at' => 'datetime', 'received_at' => 'datetime', 'cancelled_at' => 'datetime'];
@@ -65,6 +68,18 @@ class StockTransfer extends Model
         return $this->kind === 'supplier_return';
     }
 
+    public function isConsumption(): bool
+    {
+        return $this->kind === 'consumption';
+    }
+
+    /** Where the goods go: the receiving store, the supplier or the service that uses them. */
+    public function getDestinationAttribute(): string
+    {
+        return $this->isConsumption() ? (string) MasterListItem::label(self::SERVICE_LIST, $this->service)
+            : ($this->toStore->name ?? ($this->supplier->name ?? ''));
+    }
+
     public static function approvalRequired(): bool
     {
         return Stock::setting('stock_transfer_approval', '1') === '1';
@@ -82,13 +97,13 @@ class StockTransfer extends Model
     /**
      * New document with its lines ([[item, qty], ...]). Without approval in the settings it starts approved.
      */
-    public static function open(string $kind, ?int $fromStoreId, ?int $toStoreId, ?int $supplierId, array $lines, ?string $note, int $userId): self
+    public static function open(string $kind, ?int $fromStoreId, ?int $toStoreId, ?int $supplierId, array $lines, ?string $note, int $userId, ?int $service = null): self
     {
-        return DB::transaction(function () use ($kind, $fromStoreId, $toStoreId, $supplierId, $lines, $note, $userId) {
+        return DB::transaction(function () use ($kind, $fromStoreId, $toStoreId, $supplierId, $lines, $note, $userId, $service) {
             $approved = ! self::approvalRequired();
             $transfer = self::create(['number' => self::newNumber(), 'kind' => $kind, 'status' => $approved ? self::APPROVED : self::REQUESTED,
-                'from_store_id' => $fromStoreId, 'to_store_id' => $kind === 'supplier_return' ? null : $toStoreId,
-                'supplier_id' => $kind === 'supplier_return' ? $supplierId : null, 'note' => $note,
+                'from_store_id' => $fromStoreId, 'to_store_id' => in_array($kind, ['supplier_return', 'consumption'], true) ? null : $toStoreId,
+                'supplier_id' => $kind === 'supplier_return' ? $supplierId : null, 'service' => $kind === 'consumption' ? $service : null, 'note' => $note,
                 'requested_by' => $userId, 'requested_at' => now()] + ($approved ? ['approved_by' => $userId, 'approved_at' => now()] : []));
             foreach ($lines as [$item, $qty]) {
                 $transfer->items()->create(['stockable_type' => $item->getMorphClass(), 'stockable_id' => $item->getKey(),
@@ -132,7 +147,8 @@ class StockTransfer extends Model
             foreach ($this->items()->with('stockable')->get() as $line) {
                 $qty = min((int) $line->quantity_approved, max(0, (int) ($quantities[$line->id] ?? $line->quantity_approved)));
                 if ($qty > 0) {
-                    Stock::issue($line->stockable, (int) $this->from_store_id, $qty, $this, $this->isSupplierReturn() ? Stock::SUPPLIER_RETURN : Stock::TRANSFER_OUT);
+                    Stock::issue($line->stockable, (int) $this->from_store_id, $qty, $this,
+                        $this->isSupplierReturn() ? Stock::SUPPLIER_RETURN : ($this->isConsumption() ? Stock::ISSUE : Stock::TRANSFER_OUT));
                 }
                 $line->update(['quantity_sent' => $qty]);
                 $total += $qty;
@@ -149,7 +165,7 @@ class StockTransfer extends Model
     {
         DB::transaction(function () use ($userId) {
             $this->claim([self::SENT]);
-            if ($this->isSupplierReturn()) {
+            if (! $this->to_store_id) {
                 throw new UnprocessableEntityHttpException(__('messages.stock_transfer.wrong_status'));
             }
             $rows = StockMovement::forDocument($this)->where('store_id', $this->from_store_id)

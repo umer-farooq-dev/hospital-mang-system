@@ -86,11 +86,18 @@ class StockReportController extends AppBaseController
                     $rows = $data->map(fn ($r) => [$r->code, $r->label, (int) $r->qty, round((float) $r->value, 2)])->all();
                     $head = [$t('patient_number'), $t('patient'), $t('quantity'), $t('value')];
                 } elseif ($group === 'department') {
-                    $data = $base->where('stock_movements.document_type', IssuedItem::class)
+                    $data = (clone $base)->where('stock_movements.document_type', IssuedItem::class)
                         ->join('issued_items', 'issued_items.id', '=', 'stock_movements.document_id')
                         ->join('departments', 'departments.id', '=', 'issued_items.department_id')
-                        ->selectRaw('departments.name as label, '.$select)->groupBy('departments.name')->orderByDesc('value')->get();
-                    $rows = $data->map(fn ($r) => [$r->label, (int) $r->qty, round((float) $r->value, 2)])->all();
+                        ->selectRaw('departments.name as label, '.$select)->groupBy('departments.name')->get();
+                    // goods used by a hospital service (consumption requests)
+                    $services = $base->where('stock_movements.document_type', StockTransfer::class)
+                        ->join('stock_transfers', 'stock_transfers.id', '=', 'stock_movements.document_id')->where('stock_transfers.kind', 'consumption')
+                        ->selectRaw('stock_transfers.service as code, '.$select)->groupBy('stock_transfers.service')->get();
+                    foreach ($services as $r) {
+                        $data->push((object) ['label' => \App\Models\MasterListItem::label(StockTransfer::SERVICE_LIST, $r->code), 'qty' => $r->qty, 'value' => $r->value]);
+                    }
+                    $rows = $data->sortByDesc('value')->map(fn ($r) => [$r->label, (int) $r->qty, round((float) $r->value, 2)])->values()->all();
                     $head = [$t('department'), $t('quantity'), $t('value')];
                 } elseif ($group === 'document') {
                     $data = $base->selectRaw('stock_movements.document_type as label, '.$select)->groupBy('stock_movements.document_type')->get();

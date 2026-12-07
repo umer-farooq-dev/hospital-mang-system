@@ -801,6 +801,10 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('stock-transfers/{stockTransfer}/send', [\App\Http\Controllers\StockTransferController::class, 'send'])->name('stock-transfers.send');
         Route::post('stock-transfers/{stockTransfer}/receive', [\App\Http\Controllers\StockTransferController::class, 'receive'])->name('stock-transfers.receive');
         Route::post('stock-transfers/{stockTransfer}/cancel', [\App\Http\Controllers\StockTransferController::class, 'cancel'])->name('stock-transfers.cancel');
+        Route::get('stock-kits', [\App\Http\Controllers\StockKitController::class, 'index'])->name('stock-kits.index');
+        Route::post('stock-kits', [\App\Http\Controllers\StockKitController::class, 'store'])->name('stock-kits.store');
+        Route::put('stock-kits/{stockKit}', [\App\Http\Controllers\StockKitController::class, 'update'])->name('stock-kits.update');
+        Route::delete('stock-kits/{stockKit}', [\App\Http\Controllers\StockKitController::class, 'destroy'])->name('stock-kits.destroy');
     });
     Route::middleware('access:Admin|Accountant')->group(function () {
         Route::get('accounting/entries', [\App\Http\Controllers\JournalEntryController::class, 'index'])->name('accounting.entries.index')->middleware('xlsx')->middleware('modules');

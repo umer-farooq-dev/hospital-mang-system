@@ -12,8 +12,8 @@
 @endsection
 @section('content')
     @php
-        $isRequisition = $kind === 'requisition';
-        $rows = 15;
+        $isRequisition = in_array($kind, ['requisition', 'consumption'], true);
+        $rows = 40;
     @endphp
     <div class="container-fluid">
         @include('layouts.errors')
@@ -29,7 +29,10 @@
                         {{ Form::select('from_store_id', $isRequisition ? $allStores : $myStores, old('from_store_id', $isRequisition ? null : \App\Utils\Stock::defaultStoreId()), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
                     </div>
                     <div class="col-md-4 mb-5">
-                        @if ($kind === 'supplier_return')
+                        @if ($kind === 'consumption')
+                            {{ Form::label('service', __('messages.stock_transfer.service') . ':', ['class' => 'form-label required']) }}
+                            {{ Form::select('service', $services, old('service'), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
+                        @elseif ($kind === 'supplier_return')
                             {{ Form::label('supplier_id', __('messages.stock.supplier') . ':', ['class' => 'form-label required']) }}
                             {{ Form::select('supplier_id', $suppliers, old('supplier_id'), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
                         @else
@@ -42,6 +45,40 @@
                         {{ Form::text('note', old('note'), ['class' => 'form-control', 'maxlength' => 500]) }}
                     </div>
                 </div>
+                @if ($kits)
+                    <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
+                        <select id="kitPick" class="form-select w-auto">
+                            <option value="">{{ __('messages.stock_kit.choose') }}</option>
+                            @foreach ($kits as $id => $kit)
+                                <option value="{{ $id }}">{{ $kit['name'] }}</option>
+                            @endforeach
+                        </select>
+                        <span>×</span>
+                        <input type="number" id="kitCount" class="form-control w-80px" value="1" min="1">
+                        <button type="button" class="btn btn-light-primary" id="kitAdd">{{ __('messages.stock_kit.add') }}</button>
+                    </div>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const kits = @json($kits);
+                            document.getElementById('kitAdd').addEventListener('click', function () {
+                                const kit = kits[document.getElementById('kitPick').value];
+                                const count = Math.max(1, parseInt(document.getElementById('kitCount').value, 10) || 1);
+                                if (!kit) { return; }
+                                kit.lines.forEach(function ([id, qty]) {
+                                    const rows = [...document.querySelectorAll('.transfer-line')];
+                                    // same product already on a line: add to it, else take the first empty line
+                                    const row = rows.find((r) => r.querySelector('select').value === String(id)) || rows.find((r) => !r.querySelector('select').value);
+                                    if (!row) { return; }
+                                    const select = row.querySelector('select');
+                                    const input = row.querySelector('input');
+                                    row.classList.remove('d-none');
+                                    input.value = (select.value === String(id) ? (parseInt(input.value, 10) || 0) : 0) + qty * count;
+                                    $(select).val(String(id)).trigger('change');
+                                });
+                            });
+                        });
+                    </script>
+                @endif
                 <table class="table table-row-dashed align-middle">
                     <thead>
                         <tr class="text-muted fs-7 text-uppercase">

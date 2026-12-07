@@ -951,6 +951,12 @@
             <a class="nav-link p-0 {{ Request::is('stock-transfers*') ? 'active' : '' }}" href="{{ route('stock-transfers.index') }}">{{ __('messages.stock_transfer.transfers') }}</a>
         </li>
         @endcanroute
+        @canroute('stock-kits.index')
+        <li
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('categories*', 'brands*', 'medicines*', 'medicine-purchase*', 'used-medicine*', 'medicine-bills*', 'stock*', 'stores*', 'suppliers*') ? 'd-none' : '' }}">
+            <a class="nav-link p-0 {{ Request::is('stock-kits*') ? 'active' : '' }}" href="{{ route('stock-kits.index') }}">{{ __('messages.stock_kit.kits') }}</a>
+        </li>
+        @endcanroute
     @endmodule
 @endif
 @if (Auth::user()->hasRole('Admin|Pharmacist') || hasCustomRole())

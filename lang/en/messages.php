@@ -2765,6 +2765,7 @@ return [
             'dosage_form' => 'Dosage forms',
             'medicine_route' => 'Routes of administration',
             'claim_rejection_reason' => 'Claim rejection reasons',
+            'hospital_service' => 'Hospital services (stock use)',
         ],
     ],
 
@@ -3792,6 +3793,7 @@ return [
         'no_store' => 'No active store. Add one under Pharmacy > Stores.',
         'quantity_positive' => 'The quantity must be more than zero.',
         'lists' => [
+            'hospital_service' => ['lab' => 'Laboratory', 'medicine' => 'Internal medicine', 'endoscopy' => 'Endoscopy', 'paediatrics' => 'Paediatrics', 'neonatology' => 'Neonatology', 'gynaecology' => 'Gynaecology', 'surgery' => 'Surgery', 'dental' => 'Dental', 'anaesthesia' => 'Anaesthesia / theatre', 'radiology' => 'Radiology', 'maintenance' => 'Maintenance', 'admissions' => 'Admissions', 'hr' => 'Human resources', 'accounting' => 'Accounting'],
             'store_type' => ['main' => 'Main store', 'pharmacy' => 'Pharmacy', 'ward' => 'Ward', 'theatre' => 'Operating theatre', 'other' => 'Other'],
             'medicine_unit' => ['tablet' => 'Tablet', 'capsule' => 'Capsule', 'bottle' => 'Bottle', 'ampoule' => 'Ampoule', 'vial' => 'Vial',
                 'sachet' => 'Sachet', 'tube' => 'Tube', 'box' => 'Box', 'ml' => 'ml', 'piece' => 'Piece'],
@@ -3814,7 +3816,22 @@ return [
         'typed' => 'Typed price',
         'medicine_hint' => 'With a coefficient, the selling price is computed from the purchase price and follows every new purchase.',
     ],
+    'stock_kit' => [
+        'kits' => 'Kits',
+        'new' => 'New kit',
+        'edit' => 'Edit :name',
+        'name' => 'Kit name',
+        'none' => 'No kit yet. A kit is a list of products prepared together (surgery kit, anaesthesia kit...).',
+        'inactive' => 'Inactive',
+        'active' => 'Active',
+        'choose' => 'Add a kit...',
+        'add' => 'Add the kit',
+        'saved' => 'Kit :name saved.',
+        'deleted' => 'Kit deleted.',
+    ],
     'stock_transfer' => [
+        'service' => 'Service',
+        'give_service' => 'Give to the service',
         'remaining' => 'Stock left',
         'signatures' => [
             'requester' => 'Head of the requesting department',
@@ -3830,18 +3847,21 @@ return [
         'all_statuses' => 'All statuses',
         'none' => 'No transfer yet.',
         'kinds' => [
+            'consumption' => 'Service use',
             'requisition' => 'Requisition',
             'transfer' => 'Transfer',
             'return' => 'Return',
             'supplier_return' => 'Return to supplier',
         ],
         'new' => [
+            'consumption' => 'Goods for a service',
             'requisition' => 'New requisition',
             'transfer' => 'New transfer',
             'return' => 'New return',
             'supplier_return' => 'Return to supplier',
         ],
         'hints' => [
+            'consumption' => 'A service (laboratory, surgery, maintenance...) asks a store for goods it uses itself (gloves, cotton...). After approval the store gives them; they leave the stock as used by that service.',
             'requisition' => 'Your store (To) asks another store (From) for goods. After approval the other store sends them and you confirm the receipt.',
             'transfer' => 'Your store (From) sends goods to another store, which confirms the receipt.',
             'return' => 'Goods go back from your store (From) to another store, for example ward to pharmacy or pharmacy to main store.',

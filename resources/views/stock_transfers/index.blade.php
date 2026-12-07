@@ -51,7 +51,7 @@
                                     <td><a href="{{ route('stock-transfers.show', $transfer->id) }}">{{ $transfer->number }}</a></td>
                                     <td>{{ __('messages.stock_transfer.kinds.' . $transfer->kind) }}</td>
                                     <td>{{ $transfer->fromStore->name ?? '' }}</td>
-                                    <td>{{ $transfer->toStore->name ?? ($transfer->supplier->name ?? '') }}</td>
+                                    <td>{{ $transfer->destination }}</td>
                                     <td>{{ $transfer->requested_at?->translatedFormat('d/m/Y H:i') }}</td>
                                     <td>@include('stock_transfers.status', ['status' => $transfer->status])</td>
                                 </tr>

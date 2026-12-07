@@ -21,7 +21,8 @@ class StockTransferController extends AppBaseController
         $storeId = (int) $request->input('store_id');
         $ids = $storeId && isset($stores[$storeId]) ? [$storeId] : array_keys($stores);
         $transfers = StockTransfer::with('fromStore', 'toStore', 'supplier')
-            ->where(fn ($q) => $q->whereIn('from_store_id', $ids)->orWhereIn('to_store_id', $ids))
+            // a service asking for goods sees its own requests even without a store
+            ->where(fn ($q) => $q->whereIn('from_store_id', $ids)->orWhereIn('to_store_id', $ids)->orWhere('requested_by', getLoggedInUserId()))
             ->when($status, fn ($q) => $q->where('status', $status))
             ->orderByDesc('id')->paginate(30)->withQueryString();
 
@@ -37,6 +38,8 @@ class StockTransferController extends AppBaseController
             'myStores' => Store::options(),
             'allStores' => Store::where('is_active', true)->orderBy('sort_order')->orderBy('name')->pluck('name', 'id')->all(),
             'suppliers' => Supplier::options(),
+            'services' => \App\Models\MasterListItem::options(StockTransfer::SERVICE_LIST),
+            'kits' => \App\Models\StockKit::forForms(),
             'medicines' => Medicine::orderBy('name')->get(['id', 'name', 'available_quantity'])
                 ->mapWithKeys(fn ($m) => [$m->id => $m->name.' ('.$m->available_quantity.')'])->all(),
         ]);
@@ -47,11 +50,13 @@ class StockTransferController extends AppBaseController
         $mine = array_keys(Store::options());
         $active = Store::where('is_active', true)->pluck('id')->all();
         $kind = $request->input('kind');
+        $asking = in_array($kind, ['requisition', 'consumption'], true);
         $data = $request->validate([
             'kind' => ['required', Rule::in(StockTransfer::KINDS)],
-            // A requisition is made by the store that needs the goods; the others by the store that sends them.
-            'from_store_id' => ['required', Rule::in($kind === 'requisition' ? $active : $mine)],
-            'to_store_id' => $kind === 'supplier_return' ? ['nullable'] : ['required', 'different:from_store_id', Rule::in($kind === 'requisition' ? $mine : $active)],
+            // A requisition is made by the store (or the service) that needs the goods; the others by the store that sends them.
+            'from_store_id' => ['required', Rule::in($asking ? $active : $mine)],
+            'to_store_id' => in_array($kind, ['supplier_return', 'consumption'], true) ? ['nullable'] : ['required', 'different:from_store_id', Rule::in($kind === 'requisition' ? $mine : $active)],
+            'service' => $kind === 'consumption' ? ['required', 'integer', Rule::in(array_keys(\App\Models\MasterListItem::options(StockTransfer::SERVICE_LIST)))] : ['nullable'],
             'supplier_id' => $kind === 'supplier_return' ? ['required', 'exists:suppliers,id'] : ['nullable'],
             'note' => ['nullable', 'string', 'max:500'],
             'medicine' => ['required', 'array'],
@@ -70,7 +75,8 @@ class StockTransferController extends AppBaseController
             return back()->withInput()->withErrors(['medicine' => __('messages.stock_transfer.no_lines')]);
         }
         $transfer = StockTransfer::open($data['kind'], (int) $data['from_store_id'], $data['to_store_id'] ?? null ? (int) $data['to_store_id'] : null,
-            $data['supplier_id'] ?? null ? (int) $data['supplier_id'] : null, array_values($lines), $data['note'] ?? null, getLoggedInUserId());
+            $data['supplier_id'] ?? null ? (int) $data['supplier_id'] : null, array_values($lines), $data['note'] ?? null, getLoggedInUserId(),
+            $kind === 'consumption' ? (int) $data['service'] : null);
         Flash::success(__('messages.stock_transfer.saved', ['number' => $transfer->number]));
 
         return redirect()->route('stock-transfers.show', $transfer->id);
