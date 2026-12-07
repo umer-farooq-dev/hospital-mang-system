@@ -12,6 +12,9 @@
     @canroute('patient-flow.index')
     <a href="{{ route('patient-flow.index') }}" class="btn btn-sm {{ Request::is('patient-flow*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-chart-bar me-1"></i>{{ __('messages.patient_flow.title') }}</a>
     @endcanroute
+    @canroute('imaging-count.index')
+    <a href="{{ route('imaging-count.index') }}" class="btn btn-sm {{ Request::is('imaging-count*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-x-ray me-1"></i>{{ __('messages.imaging_count.title') }}</a>
+    @endcanroute
     @canroute('cashier-control.index')
     <a href="{{ route('cashier-control.index') }}" class="btn btn-sm {{ Request::is('cashier-control*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-user-shield me-1"></i>{{ __('messages.cashier_control.title') }}</a>
     @endcanroute

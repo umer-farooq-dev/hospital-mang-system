@@ -503,6 +503,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('cash-journal/print', [CashJournalController::class, 'print'])->name('cash-journal.print');
         Route::get('patient-flow', [PatientFlowController::class, 'index'])->name('patient-flow.index')->middleware('xlsx')->middleware('modules');
         Route::get('patient-flow/print', [PatientFlowController::class, 'print'])->name('patient-flow.print');
+        Route::get('imaging-count', [\App\Http\Controllers\ImagingCountController::class, 'index'])->name('imaging-count.index');
     });
     Route::middleware('access:Admin|Accountant')->group(function () {
         Route::post('receipts/{receipt}/void', [ReceiptController::class, 'void'])->name('receipts.void');
