@@ -11,17 +11,17 @@ return [
     |
     */
     //menu.blade keys
-    'admin' => 'Administratrices',
-    'admins' => 'Administratrice',
+    'admin' => 'Administrateur',
+    'admins' => 'Administrateurs',
     'roles' => 'Rôles',
     'doctor_departments' => 'Services médicaux',
-    'nurses' => 'Infirmières',
+    'nurses' => 'Infirmiers',
     'operations' => 'Opérations',
     'doctors' => 'Médecins',
     'patients' => 'Patients',
     'lab_technicians' => 'Techniciens de laboratoire',
     'receptionists' => 'Réceptionnistes',
-    'pharmacists' => 'Pharmaciennes',
+    'pharmacists' => 'Pharmaciens',
     'accountants' => 'Comptables',
     'appointments' => 'Rendez-vous',
     'insurances' => 'Assurances',
@@ -332,7 +332,7 @@ return [
         'password_reset_successfully' => 'Réinitialisation du mot de passe réussie',
         'please_enter_correct_old_password' => 'Veuillez entrer le bon ancien mot de passe',
         'password_updated' => 'Mot de passe mis à jour',
-        'doctor_scheduled' => 'Docteur programmé',
+        'doctor_scheduled' => 'Médecin programmé',
         'not_updated' => 'Non mis à jour',
         'patient_registered_successfully' => 'Patient enregistré avec succès',
         'appointment_confirmed_successfully' => 'Rendez-vous confirmé avec succès',
@@ -340,14 +340,14 @@ return [
         'username_and_password_required' => 'Nom d\'utilisateur et mot de passe requis',
         'meeting_finished_or_cancelled' => 'Cette réunion est terminée ou annulée',
         'alreay_exists' => 'Existe déjà.',
-        'appointment_transaction' => 'Transaction de rendez-vous',
+        'appointment_transaction' => 'Paiements des rendez-vous',
         'upload' => 'Télécharger',
     ],
 
     'hospital_schedules' => [
         'exists_doctor_schedule' => 'Certains médecins ont programmé leurs journées en jours donnés non cochés, alors êtes-vous sûr de vouloir effectuer cette opération ?',
-        'schedule_not_available' => 'Aktuell kann der Benutzer keinen Krankenhausplan erstellen, wenn der Krankenhausplan nicht verfügbar ist.',
-        'this_day_hospital_is_closed' => 'An diesem Tag ist das Krankenhaus geschlossen.',
+        'schedule_not_available' => 'Impossible de créer un horaire tant que l\'horaire de l\'hôpital n\'est pas défini.',
+        'this_day_hospital_is_closed' => 'L\'hôpital est fermé ce jour-là.',
     ],
 
     'months' => [
@@ -487,7 +487,7 @@ return [
 
     //doctor department
     'doctor_department' => [
-        'doctor_departments' => 'Départements de médecins',
+        'doctor_departments' => 'Services médicaux',
         'doctor_department' => 'Service médical',
         'doctor_department_details' => 'Détails du service de médecin',
         'new_doctor_department' => 'Nouveau service médical',
@@ -506,7 +506,7 @@ return [
         'new_investigation_report' => 'Nouveau rapport d\'enquête',
         'investigation_report_details' => 'Détails du rapport d\'enquête',
         'edit_investigation_report' => 'Modifier le rapport d\'enquête',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'date' => 'Date',
         'title' => 'Titre',
         'doctor' => 'Médecin',
@@ -527,7 +527,7 @@ return [
     'pharmacist' => [
         'new_pharmacist' => 'Nouveau pharmacien',
         'edit_pharmacist' => 'Modifier le pharmacien',
-        'pharmacists' => 'Pharmaciennes',
+        'pharmacists' => 'Pharmaciens',
         'pharmacist_details' => 'Détails du pharmacien',
     ],
 
@@ -543,8 +543,8 @@ return [
         'doctor_name' => 'Nom du médecin',
         'date' => 'Date',
         'description' => 'Description',
-        'cant_create_report_because_the_patient_has_been_dead' => 'Bericht kann nicht erstellt werden, da der Patient verstorben ist.',
-        'data_should_not_be_smaller_than_patient_birth_date' => 'Datum darf nicht kleiner sein als das Geburtsdatum des Patienten.',
+        'cant_create_report_because_the_patient_has_been_dead' => 'Impossible de créer le rapport : le patient est décédé.',
+        'data_should_not_be_smaller_than_patient_birth_date' => 'La date ne peut pas être antérieure à la date de naissance du patient.',
     ],
 
     // birth reports keys
@@ -594,8 +594,8 @@ return [
         'paid' => 'Payé',
         'not_paid' => 'Non payé',
         'employee_name' => 'Nom de l\'employé',
-        'employees_list_not_found' => 'Mitarbeiterliste nicht gefunden',
-        'employee_payroll_deduction' => 'Abzüge dürfen nicht größer sein als Grundgehalt + Zulage',
+        'employees_list_not_found' => 'Liste du personnel introuvable',
+        'employee_payroll_deduction' => 'Les retenues ne peuvent pas dépasser le salaire de base + les indemnités.',
     ],
 
     // operation reports keys
@@ -610,7 +610,7 @@ return [
         'doctor_name' => 'Nom du médecin',
         'date' => 'Date',
         'description' => 'Description',
-        'data_should_not_be_smaller_than_patient_birth_date' => 'Das Datum darf nicht kleiner sein als das Geburtsdatum des Patienten.',
+        'data_should_not_be_smaller_than_patient_birth_date' => 'La date ne peut pas être antérieure à la date de naissance du patient.',
     ],
 
     // accounts keys
@@ -637,7 +637,7 @@ return [
         'invoice_details' => 'Détails de la facture',
         'new_invoice' => 'Nouvelle facture',
         'edit_invoice' => 'Modifier la facture',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'invoice_date' => 'Date de facturation',
         'amount' => 'Montant',
         'patient_id' => 'N° patient',
@@ -664,7 +664,7 @@ return [
 
     //nurses
     'nurse' => [
-        'nurse' => 'Infirmière',
+        'nurse' => 'Infirmier',
         'new_nurse' => 'Nouvelle infirmière',
         'edit_nurse' => 'Modifier l\'infirmière',
         'nurse_details' => 'Détails sur l\'infirmière',
@@ -700,8 +700,8 @@ return [
         'account' => 'Compte',
         'description' => 'Description',
         'payment_reports' => 'Rapports de paiement',
-        'your_payment_is_successfully_completed' => 'Ihre Zahlung wurde erfolgreich abgeschlossen.',
-        'payment_failed' => 'Entschuldigung! Die Zahlung ist fehlgeschlagen. Bitte versuchen Sie es später erneut.',
+        'your_payment_is_successfully_completed' => 'Votre paiement a bien été effectué.',
+        'payment_failed' => 'Désolé, le paiement a échoué. Veuillez réessayer plus tard.',
         'flutterwave_not_support' => 'Flutterwave ne prend pas en charge cette devise.',
         'phonepe_support_inr' => 'PhonePe ne prend en charge que la devise INR.',
         'paystack_support_zar' => 'Paystack ne prend en charge que la devise "USD","GHS","NGN","ZAR","KES".',
@@ -712,11 +712,11 @@ return [
     // advanced payments keys
     'advanced_payment' => [
         'advanced_payment' => 'Acompte',
-        'advanced_payments' => 'Paiements avancés',
+        'advanced_payments' => 'Avances',
         'advanced_payment_details' => 'Détails du paiement anticipé',
         'new_advanced_payment' => 'Nouveau paiement anticipé',
         'edit_advanced_payment' => 'Modifier le paiement anticipé',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'receipt_no' => 'Aucun reçu',
         'amount' => 'Montant',
         'date' => 'Date',
@@ -726,7 +726,7 @@ return [
     // beds keys
     'bed' => [
         'bed' => 'Nouveau lit',
-        'beds' => 'Des lits',
+        'beds' => 'Lits',
         'bed_details' => 'Détails du lit',
         'new_bed' => 'Nouveau lit',
         'edit_bed' => 'Modifier le lit',
@@ -789,7 +789,7 @@ return [
     // packages keys
     'package' => [
         'package' => 'Paquet',
-        'packages' => 'Paquets',
+        'packages' => 'Forfaits',
         'package_details' => 'Détails du paquet',
         'new_package' => 'Nouveau package',
         'edit_package' => 'Modifier le package',
@@ -814,7 +814,7 @@ return [
         'bill_details' => 'Détails de la facture',
         'new_bill' => 'Nouveau projet de loi',
         'edit_bill' => 'Modifier la facture',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'bill_date' => 'Date de facturation',
         'amount' => 'Montant',
         'admission_id' => 'N° d\'admission',
@@ -857,7 +857,7 @@ return [
     // blood donors keys
     'blood_donor' => [
         'blood_donor' => 'Donateur de sang',
-        'blood_donors' => 'Donateurs de sang',
+        'blood_donors' => 'Donneurs de sang',
         'blood_donor_details' => 'Détails sur le donneur de sang',
         'new_blood_donor' => 'Nouveau donneur de sang',
         'edit_blood_donor' => 'Modifier le donneur de sang',
@@ -891,12 +891,12 @@ return [
         'case_details' => 'Détails du cas',
         'phone' => 'Téléphone',
         'fee' => 'Taxe',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'doctor' => 'Médecin',
         'case_id' => 'Identifiant de cas',
         'date' => 'Date',
         'description' => 'Description',
-        'case_date_should_not_be_smaller_than_patient_birth_date' => 'Das Datum des Falls darf nicht kleiner sein als das Geburtsdatum des Patienten.',
+        'case_date_should_not_be_smaller_than_patient_birth_date' => 'La date du dossier ne peut pas être antérieure à la date de naissance du patient.',
     ],
 
     //services
@@ -925,7 +925,7 @@ return [
         'doctor_department_name' => 'Nom du département de médecin',
         'doctor' => 'Médecin',
         'description' => 'Description',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'appointment_calendar' => 'Calendrier des rendez-vous',
         'appointment_list' => 'Liste de rendez-vous',
         'completed' => 'Terminé',
@@ -990,7 +990,7 @@ return [
         'title' => 'Titre',
         'document_type' => 'Type de document',
         'document_type_details' => 'Détails du type de document',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'download' => 'Télécharger',
         'select_patient' => 'Sélectionner un patient',
         'select_document_type' => 'Sélectionner le type de document',
@@ -1007,7 +1007,7 @@ return [
         'new_patient_admission' => 'Nouvelle admission de patient',
         'edit_patient_admission' => 'Modifier l\'admission des patients',
         'details' => 'Détails sur l\'admission des patients',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'patient_name' => 'Nom du patient',
         'doctor' => 'Médecin',
         'doctor_name' => 'Nom du médecin',
@@ -1239,7 +1239,7 @@ return [
         'ambulance_calls' => 'Appels d\'ambulance',
         'ambulance_call_details' => 'Détails de l\'appel d\'ambulance',
         'vehicle_model' => 'Modèle de véhicule',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'driver_name' => 'Nom du conducteur',
         'date' => 'Date',
         'amount' => 'Montant',
@@ -1258,7 +1258,7 @@ return [
         'prescription_details' => 'Détails de la prescription',
         'new_prescription' => 'Nouvelle ordonnance',
         'edit_prescription' => 'Modifier la prescription',
-        'patient' => 'Patiente',
+        'patient' => 'Patient',
         'food_allergies' => 'Allergies alimentaires',
         'tendency_bleed' => 'Saignement de tendance',
         'heart_disease' => 'Maladie cardiaque',
@@ -1297,7 +1297,7 @@ return [
     ],
 
     'charge_category' => [
-        'charge_categories' => 'Catégories de frais',
+        'charge_categories' => 'Catégories de tarifs',
         'new_charge_category' => 'Nouvelle catégorie de frais',
         'edit_charge_category' => 'Modifier la catégorie de frais',
         'charge_type' => 'Type de charge',
@@ -1485,7 +1485,7 @@ return [
         'patient_diagnosis_test' => 'Tests de diagnostic des patients',
         'report_number' => 'Signaler le numéro',
         'patient' => 'Patient',
-        'doctor' => 'Docteur',
+        'doctor' => 'Médecin',
         'created_at' => 'Créé à',
         'action' => 'Action',
         'new_patient_diagnosis_test' => 'Nouveau test de diagnostic pour les patients',
@@ -1636,7 +1636,7 @@ return [
         'admission_date' => 'Date d\'admission',
         'case_id' => 'Cas',
         'is_old_patient' => 'Est un vieux patient',
-        'doctor_id' => 'Docteur',
+        'doctor_id' => 'Médecin',
         'bed_type_id' => 'Type de lit',
         'bed_id' => 'Lit',
         'bill_status' => 'Statut de la facture',
@@ -1669,7 +1669,7 @@ return [
         'new_consultant_register' => 'Ajouter une instruction de consultant',
         'edit_consultant_register' => 'Modifier les instructions du consultant',
         'applied_date' => 'Date d\'application',
-        'doctor_id' => 'Docteur',
+        'doctor_id' => 'Médecin',
         'instruction' => 'Instruction',
         'instruction_date' => 'Date de l\'instruction',
         'applied_date_or_Instruction_date_can_not_be_null' => 'La date de demande ou la date d\'instruction ne peut pas être nulle.',
@@ -1830,7 +1830,7 @@ return [
         'testimonial_detail' => 'Détail du témoignage',
         'name' => 'Nom',
         'description' => 'Description',
-        'profile_error' => 'Das Dokument muss eine Datei vom Typ sein: jpeg, jpg, png.',
+        'profile_error' => 'Le fichier doit être une image jpeg, jpg ou png.',
     ],
 
     'blood_donation' => [
@@ -2515,6 +2515,7 @@ return [
     ],
 
     'access' => [
+        'role_names' => ['Admin' => 'Administrateur', 'Doctor' => 'Médecin', 'Patient' => 'Patient', 'Nurse' => 'Infirmier', 'Receptionist' => 'Réceptionniste', 'Pharmacist' => 'Pharmacien', 'Accountant' => 'Comptable', 'Case Manager' => 'Responsable de dossier', 'Lab Technician' => 'Technicien de laboratoire'],
         'roles' => 'Rôles et permissions',
         'role' => 'Rôle',
         'new_role' => 'Nouveau rôle',
@@ -2637,7 +2638,7 @@ return [
             'employee_payrolls' => 'Paies des employés',
             'incomes' => 'Revenus',
             'expenses' => 'Dépenses',
-            'charge_categories' => 'Catégories de frais',
+            'charge_categories' => 'Catégories de tarifs',
             'charges' => 'Frais',
             'doctor_opd_charges' => 'Frais de consultation des médecins',
             'price_lists' => 'Grilles tarifaires',
