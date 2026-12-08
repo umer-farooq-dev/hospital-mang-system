@@ -33,7 +33,9 @@ class MailSettingsTest extends TestCase
         }
         Setting::applyMailSettings();
 
-        $this->assertSame('smtp', config('mail.driver'));
+        $this->assertNull(config('mail.driver'), 'the legacy key would make Laravel ignore mail.mailers');
+        $this->assertSame('smtp', config('mail.default'));
+        $this->assertSame('contact@clinic.test', app('mail.manager')->mailer()->getSymfonyTransport()->getUsername());
         $this->assertSame('mail.clinic.test', config('mail.mailers.smtp.host'));
         $this->assertSame('s3cret', config('mail.mailers.smtp.password'));
         $this->assertNull(config('mail.mailers.smtp.encryption'));

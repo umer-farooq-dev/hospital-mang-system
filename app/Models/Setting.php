@@ -98,14 +98,15 @@ class Setting extends Model implements HasMedia
         }
         config(array_filter([
             'mail.default' => $mailer,
-            'mail.driver' => $mailer,
             'mail.mailers.smtp.host' => $values['mail_host'] ?? null,
             'mail.mailers.smtp.port' => $values['mail_port'] ?? null,
             'mail.mailers.smtp.username' => $values['mail_username'] ?? null,
             'mail.mailers.smtp.password' => $password,
             'mail.from.address' => $values['mail_from_address'],
             'mail.from.name' => $values['mail_from_name'] ?? null,
-        ], fn ($v) => $v !== null && $v !== '') + ['mail.mailers.smtp.encryption' => ($values['mail_encryption'] ?? '') ?: null]);
+        ], fn ($v) => $v !== null && $v !== '') + ['mail.mailers.smtp.encryption' => ($values['mail_encryption'] ?? '') ?: null,
+            // the old MAIL_DRIVER key makes Laravel read the flat .env values instead of mail.mailers.*: switch it off
+            'mail.driver' => null]);
     }
 
     const THOUSANDS_SEPARATORS = [',' => '1,000', '.' => '1.000', ' ' => '1 000', '' => '1000'];

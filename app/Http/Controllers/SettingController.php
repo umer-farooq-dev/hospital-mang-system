@@ -110,16 +110,19 @@ class SettingController extends AppBaseController
     /** Settings > E-mail: the mail server used for every mail the system sends (password kept encrypted). */
     public function updateMail(Request $request)
     {
+        // a pasted "mailto:" link is reduced to the address
+        $request->merge(collect($request->only('mail_username', 'mail_from_address'))
+            ->map(fn ($v) => is_string($v) ? trim(preg_replace('/^mailto:/i', '', trim($v))) : $v)->all());
         $input = $request->validate([
             'mail_mailer' => ['required', Rule::in(array_keys(Setting::MAIL_MAILERS))],
-            'mail_host' => 'nullable|required_if:mail_mailer,smtp|string|max:191',
+            'mail_host' => ['nullable', 'required_if:mail_mailer,smtp', 'string', 'max:191', 'not_regex:/[@\s\/]/'],
             'mail_port' => 'nullable|required_if:mail_mailer,smtp|integer|min:1|max:65535',
             'mail_username' => 'nullable|string|max:191',
             'mail_password' => 'nullable|string|max:191',
             'mail_encryption' => ['nullable', Rule::in(array_keys(Setting::MAIL_ENCRYPTIONS))],
             'mail_from_address' => 'required|email|max:191',
             'mail_from_name' => 'nullable|string|max:191',
-        ]);
+        ], ['mail_host.not_regex' => __('messages.mail_settings.host_invalid')]);
         foreach (Arr::except($input, 'mail_password') as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => (string) ($value ?? '')]);
         }
