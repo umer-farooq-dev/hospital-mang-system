@@ -17,7 +17,7 @@
 @endsection
 @section('content')
     <div class="container-fluid" id="cashierPage"
-         data-print-url="{{ request('print') ? route('receipts.print', request('print')) : '' }}"
+         data-print-url=""
          data-index-url="{{ route('cashier.index') }}">
         <div class="d-flex flex-column">
             @include('flash::message')
@@ -28,6 +28,10 @@
                     <span>{{ __('messages.cashier.session_closed_hint') }}</span>
                     <a href="{{ route('cash-sessions.print', request('closed')) }}" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-print me-1"></i>{{ __('messages.cashier.print_close') }}</a>
                 </div>
+                @include('layouts.auto_print', ['url' => route('cash-sessions.print', ['cashSession' => request()->integer('closed'), 'autoprint' => 1])])
+            @endif
+            @if (request('print'))
+                @include('layouts.auto_print', ['url' => route('receipts.print', ['receipt' => request()->integer('print'), 'autoprint' => 1])])
             @endif
 
             @if (! $user->cash_counter_id)
