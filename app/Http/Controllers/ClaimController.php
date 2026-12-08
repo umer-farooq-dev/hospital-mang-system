@@ -81,8 +81,10 @@ class ClaimController extends AppBaseController
 
     public function updateSettings(Request $request)
     {
-        $data = $request->validate(['claim_invoice_format' => ['required', 'string', 'max:60', 'regex:/\{seq\}/'], 'claim_invoice_digits' => 'required|integer|min:1|max:8',
-            'proforma_validity_days' => 'required|integer|min:0|max:3650']);
+        $parts = $request->validate(['claim_number_format' => ['required', \Illuminate\Validation\Rule::in(array_keys(\App\Models\ClaimInvoice::NUMBER_FORMATS))],
+            'claim_number_prefix' => ['nullable', 'string', 'max:15', 'regex:/^[A-Za-z0-9._ -]*$/'], 'claim_number_suffix' => ['nullable', 'string', 'max:15', 'regex:/^[A-Za-z0-9._ -]*$/']]);
+        $data = $request->validate(['claim_invoice_digits' => 'required|integer|min:1|max:8', 'proforma_validity_days' => 'required|integer|min:0|max:3650']);
+        $data['claim_invoice_format'] = \App\Models\ClaimInvoice::numberingPattern($parts['claim_number_format'], $parts['claim_number_prefix'] ?? null, $parts['claim_number_suffix'] ?? null);
         foreach ($data as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => (string) $value]);
         }

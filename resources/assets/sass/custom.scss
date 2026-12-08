@@ -1237,3 +1237,81 @@ $border-color: rgba(#ccd5db, 1);
     padding: .5rem .85rem;
     border-radius: .55rem;
 }
+
+// ---------------------------------------------------------------------------
+// Admin polish: dropdowns, tables, modals, master lists
+// ---------------------------------------------------------------------------
+// dropdown options in the theme colour (the stock theme left a purple highlight)
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted {
+    background-color: rgba(var(--bs-primary-rgb), .12) !important;
+    color: var(--bs-primary) !important;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+    background-color: var(--bs-primary) !important;
+    color: #fff !important;
+}
+
+// tables: short values never break over two lines, actions stay on one row
+.table td {
+    vertical-align: middle;
+}
+
+.table td > a,
+.table td .badge,
+.table thead th:last-child,
+.table tbody td:last-child {
+    white-space: nowrap;
+}
+
+.table tbody td:last-child .d-flex {
+    flex-wrap: nowrap !important;
+    gap: .5rem;
+}
+
+.table-per-page .form-select {
+    min-width: 72px;
+}
+
+// modals: a long form scrolls inside, so the title and the Save button stay reachable
+.modal-dialog:not(.modal-dialog-scrollable) .modal-body {
+    max-height: calc(100vh - 11rem);
+    overflow-y: auto;
+}
+
+// master lists: list of lists on the left
+.master-list-nav .list-group {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.master-list-nav .list-group-item {
+    padding: .55rem .8rem;
+    margin-bottom: 2px;
+    font-size: .9rem;
+    color: var(--bs-gray-700);
+}
+
+.master-list-nav .list-group-item.active {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+// light buttons used across the screens (the theme does not define them): soft background, coloured text and border
+@each $name, $var in (primary: primary, success: success, info: info, danger: danger, warning: warning) {
+    .btn.btn-light-#{$name} {
+        background-color: rgba(var(--bs-#{$var}-rgb), .1);
+        border: 1px solid rgba(var(--bs-#{$var}-rgb), .35);
+        color: var(--bs-#{$var});
+        font-weight: 600;
+
+        &:hover,
+        &:focus {
+            background-color: var(--bs-#{$var});
+            border-color: var(--bs-#{$var});
+            color: #fff;
+        }
+    }
+}

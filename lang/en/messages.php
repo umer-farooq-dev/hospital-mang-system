@@ -250,6 +250,7 @@ return [
 
     //common keys
     'common' => [
+        'per_page' => 'per page',
         'export_excel' => 'Excel',
         'field_required' => 'field is Required.',
         'change' => 'Change',
@@ -4147,6 +4148,10 @@ return [
         'line_error' => 'Line :line (:name) could not be saved.',
     ],
     'claims' => [
+        'prefix' => 'Prefix',
+        'suffix' => 'Suffix',
+        'example' => 'Example',
+        'formats' => ['seq_mm_yy' => 'Number / month / year (0002/11/26)', 'seq_yyyy' => 'Number / year (0002/2026)', 'yyyy_seq' => 'Year - number (2026-0002)', 'yy_mm_seq' => 'Year / month / number (26/11/0002)', 'seq' => 'Number only (0002)'],
         'claim_title' => 'Title of its claim invoices',
         'claim_columns' => 'Columns of its claim invoices',
         'columns' => ['patient_number' => 'Patient number', 'voucher' => 'Voucher number', 'icd10' => 'ICD-10', 'patient_share' => 'Patient share (T.M.)'],
@@ -4181,7 +4186,7 @@ return [
         'cannot_cancel' => 'Only an invoice with nothing paid or settled can be cancelled.',
         'numbering' => 'Claim invoice numbers',
         'format' => 'Pattern',
-        'digits' => 'Digits of {seq}',
+        'digits' => 'Number of digits',
         'format_hint' => '{seq} = sequence number (required), {mm} = month, {yy} / {yyyy} = year; any other text is kept, e.g. {seq}/{mm}/{yy}/SUKA gives 0002/11/26/SUKA. The sequence restarts each month when {mm} is used, each year with {yy}.',
         'claim_note' => 'Note on claim invoices',
         'claim_note_hint' => 'Printed at the bottom of every claim invoice to this payer (agreement number, bank details, signature line...).',

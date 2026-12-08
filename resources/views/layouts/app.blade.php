@@ -145,6 +145,17 @@
         {{ Form::hidden('hasBeenDeletedVariable', __('messages.common.has_been_deleted'), ['class' => 'hasBeenDeletedVariable']) }}
         {{ Form::hidden('okVariable', __('messages.common.ok'), ['class' => 'okVariable']) }}
     </div>
+<script>
+    // a form window focuses its first field: if it is a date field, keep its calendar closed until clicked
+    document.addEventListener('shown.bs.modal', function (e) {
+        setTimeout(function () {
+            e.target.querySelectorAll('.flatpickr-input').forEach(function (input) {
+                if (input._flatpickr && input._flatpickr.isOpen) { input._flatpickr.close(); }
+                if (document.activeElement === input) { input.blur(); }
+            });
+        }, 60);
+    });
+</script>
 </body>
 
 </html>
