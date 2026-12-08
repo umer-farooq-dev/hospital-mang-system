@@ -20,8 +20,8 @@ return [
     'full_name' => 'Nom complet',
     'email' => 'E-mail',
     'confirm_password' => 'Confirmez le mot de passe',
-    'remember_me' => 'Souviens-toi de moi',
-    'sign_in' => "s'identifier",
+    'remember_me' => 'Se souvenir de moi',
+    'sign_in' => 'Connexion',
     'sign_out' => 'Déconnexion',
     'register' => "S'inscrire",
     'login' => [
@@ -32,7 +32,7 @@ return [
     ],
     'registration' => [
         'i_agree' => "J'accepte",
-        'terms' => 'les conditions',
+        'terms' => 'Les conditions',
         'have_membership' => "J'ai déjà un compte",
         'patient_registration' => 'Inscription des patients',
         'already_user' => 'Vous avez déjà un compte',
@@ -42,12 +42,12 @@ return [
         'send_pwd_reset' => 'Envoyer le lien de réinitialisation du mot de passe',
     ],
     'reset_password' => [
-        'title' => 'réinitialisez votre mot de passe',
-        'reset_pwd_btn' => 'réinitialiser le mot de passe',
+        'title' => 'Réinitialiser votre mot de passe',
+        'reset_pwd_btn' => 'Réinitialiser le mot de passe',
         'already_reset' => 'Vous avez déjà réinitialisé votre mot de passe ?',
     ],
 
-    'new_here' => 'Nouveau ici?',
+    'new_here' => 'Pas encore de compte ?',
     'create_an_account' => 'Créer un compte',
     'please_wait' => "S'il vous plaît, attendez...",
     'submit' => 'Soumettre',

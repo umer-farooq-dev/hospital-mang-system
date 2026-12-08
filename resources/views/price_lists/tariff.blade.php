@@ -50,15 +50,14 @@
                             <table class="table align-middle table-row-dashed">
                                 <thead>
                                     <tr class="text-muted fw-bolder fs-7 text-uppercase">
-                                        <th>{{ __('messages.price_list.item') }}</th>
+                                        <th style="min-width: 280px">{{ __('messages.price_list.item') }}</th>
                                         <th class="text-end">{{ $default?->label ?? __('messages.price_list.base_price') }}</th>
                                         <th style="width: 110px">{{ __('messages.price_list.doctor_share') }} %</th>
                                         <th style="width: 110px">{{ __('messages.price_list.assistant_share') }} %</th>
                                         <th class="text-center" style="width: 110px" title="{{ __('messages.price_list.not_covered_hint') }}">{{ __('messages.price_list.not_covered') }}</th>
                                         @foreach ($lists as $list)
                                             <th style="width: 150px">
-                                                {{ $list->label }}
-                                                <div class="text-muted fw-normal text-lowercase">{{ $list->adjustment_percent >= 0 ? '+' : '' }}{{ formatPercent($list->adjustment_percent) }}</div>
+                                                {{ $list->label }} <span class="fw-normal text-lowercase">({{ $list->adjustment_percent >= 0 ? '+' : '' }}{{ formatPercent($list->adjustment_percent) }})</span>
                                             </th>
                                         @endforeach
                                     </tr>
@@ -71,7 +70,13 @@
                                             $shares = $default ? $own->get($default->id) : null;
                                         @endphp
                                         <tr>
-                                            <td class="fw-bold">{{ \App\Repositories\PriceListRepository::itemName($item, $type) }}</td>
+                                            <td>
+                                                {{-- the act on its own line, its category under it --}}
+                                                <div class="fw-semibold text-gray-800">{{ $type === 'charge' ? $item->code : \App\Repositories\PriceListRepository::itemName($item, $type) }}</div>
+                                                @if ($type === 'charge' && $item->chargeCategory)
+                                                    <div class="text-muted fs-7">{{ $item->chargeCategory->name }}</div>
+                                                @endif
+                                            </td>
                                             <td class="text-end text-nowrap">{{ formatMoney($base) }}</td>
                                             <td><input type="number" class="form-control form-control-sm" name="rows[{{ $item->id }}][doctor]" value="{{ $shares?->doctor_share_percent !== null ? $shares->doctor_share_percent + 0 : '' }}" min="0" max="100" step="0.01" {{ $canEdit ? '' : 'disabled' }}></td>
                                             <td><input type="number" class="form-control form-control-sm" name="rows[{{ $item->id }}][assistant]" value="{{ $shares?->assistant_share_percent !== null ? $shares->assistant_share_percent + 0 : '' }}" min="0" max="100" step="0.01" {{ $canEdit ? '' : 'disabled' }}></td>
