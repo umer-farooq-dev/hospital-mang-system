@@ -1042,7 +1042,10 @@ function checkLanguageSession()
  */
 function getCurrentLoginUserLanguageName()
 {
-    return Auth::user()->language;
+    // the user's language, unless it was switched off in Front CMS (then the default one)
+    $languages = websiteLanguages();
+
+    return in_array(Auth::user()->language, $languages, true) ? Auth::user()->language : $languages[0];
 }
 
 /**

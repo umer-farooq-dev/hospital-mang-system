@@ -21,7 +21,9 @@ class Authenticate extends Middleware
     {
         $this->authenticate($request, $guards);
 
-        App::setLocale($request->user()->language);
+        // a language switched off in Front CMS falls back to the default one
+        $languages = websiteLanguages();
+        App::setLocale(in_array($request->user()->language, $languages, true) ? $request->user()->language : $languages[0]);
 
         return $next($request);
     }
