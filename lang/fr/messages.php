@@ -4741,6 +4741,8 @@ return [
         'discount_too_high' => 'La remise ne peut pas dépasser :max.',
         'paid' => 'Reçu n° :number enregistré. Monnaie à rendre : :change',
         'saved_to_cashier' => 'Visite enregistrée : le patient paie à la caisse.',
+        'nothing_due' => 'Visite enregistrée, mais le montant à payer est de 0 FCFA : aucun reçu à imprimer. Renseignez le prix (honoraires du médecin (Frais du médecin OPD) ou tarif de l\'acte) puis refaites la visite.',
+        'zero_price' => ':line : prix à 0 FCFA. Renseignez les honoraires du médecin (Frais du médecin OPD) ou le tarif de l\'acte, sinon aucun reçu ne sera imprimé.',
         'receipt_ready' => 'Le reçu est prêt.',
         'max_discount' => 'Remise maximale à l\'accueil',
         'max_discount_hint' => 'Réduction maximale qu\'un agent d\'accueil peut accorder sur une visite (0 = aucune remise).',
