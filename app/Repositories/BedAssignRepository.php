@@ -76,9 +76,9 @@ class BedAssignRepository extends BaseRepository
     public function store($input)
     {
         try {
-            $caseId = $input['case_id'];
-            $patientId = PatientCase::whereCaseId($caseId)->first()->patient_id;
-            $input['patient_id'] = $patientId;
+            // a stay admitted without a case already names its patient
+            $input['patient_id'] = $input['patient_id'] ?? PatientCase::whereCaseId($input['case_id'] ?? null)->first()?->patient_id;
+            $input['case_id'] = $input['case_id'] ?? '';
             BedAssign::create($input);
 
             $bed = Bed::find($input['bed_id']);

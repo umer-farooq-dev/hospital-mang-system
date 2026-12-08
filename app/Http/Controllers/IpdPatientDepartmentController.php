@@ -46,7 +46,8 @@ class IpdPatientDepartmentController extends AppBaseController
     {
         $input = $request->all();
 
-        $existsCaseId = IpdPatientDepartment::where('case_id',$input['case_id'])->latest()->first();
+        // a stay without a case is never a duplicate of another patient's stay
+        $existsCaseId = empty($input['case_id']) ? null : IpdPatientDepartment::where('case_id', $input['case_id'])->latest()->first();
 
         if($existsCaseId && $existsCaseId->discharge == 0){
             Flash::error(__('messages.ipd_patient.ipd_patient').' '.__('messages.common.alreay_exists'));
@@ -54,7 +55,8 @@ class IpdPatientDepartmentController extends AppBaseController
             return redirect(route('ipd.patient.index'));
         }
 
-        $this->ipdPatientDepartmentRepository->store($input);
+        // the stay and its bed are saved together or not at all
+        \DB::transaction(fn () => $this->ipdPatientDepartmentRepository->store($input));
         $this->ipdPatientDepartmentRepository->createNotification($input);
         Flash::success(__('messages.ipd_patient.ipd_patient').' '.__('messages.common.saved_successfully'));
 
