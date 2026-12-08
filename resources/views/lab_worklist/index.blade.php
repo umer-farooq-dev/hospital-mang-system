@@ -28,17 +28,17 @@
                 {{ Form::close() }}
                 <div class="table-responsive">
                     <table class="table table-row-dashed align-middle">
-                        <thead><tr class="text-muted fw-bolder fs-7 text-uppercase"><th>{{ __('messages.cashier.date') }}</th><th>{{ __('messages.lab.sample') }}</th><th>{{ __('messages.cashier.patient') }}</th><th>{{ __('messages.exam_orders.exam') }}</th><th>{{ __('messages.ot.status') }}</th><th class="text-end"></th></tr></thead>
+                        <thead><tr class="text-muted fw-bolder fs-7 text-uppercase"><th>{{ __('messages.cashier.date') }}</th><th>{{ __('messages.lab.sample') }}</th><th>{{ __('messages.cashier.patient') }}</th><th>{{ __('messages.exam_orders.exam') }}</th><th>{{ __('messages.ot.status') }}</th><th class="text-end">{{ __('messages.common.action') }}</th></tr></thead>
                         <tbody>
                             @forelse ($items as $item)
                                 <tr>
-                                    <td class="text-nowrap">{{ $item->order?->ordered_at?->format('d/m/Y H:i') }}@if ($item->order?->ipd_patient_department_id)<div><span class="badge bg-light-info">IPD</span></div>@endif</td>
+                                    <td class="text-nowrap">{{ $item->order?->ordered_at?->format('d/m/Y H:i') }}@if ($item->order?->ipd_patient_department_id)<div><span class="badge bg-light-info">{{ __('messages.ipd_patient.ipd_patient') }}</span></div>@endif</td>
                                     <td class="fw-bold">{{ $item->sample_number }}</td>
-                                    <td>{{ $item->order?->patient?->patientUser?->full_name }} <span class="text-muted fs-7">{{ $item->order?->patient?->patient_unique_id }}</span><div class="text-muted fs-7">{{ $item->order?->doctor?->doctorUser?->full_name }}</div></td>
-                                    <td>{{ $item->description }}<div class="text-muted fs-7">{{ $item->is_lab ? __('messages.lab.lab') : __('messages.lab.imaging') }}</div></td>
+                                    <td style="min-width: 200px"><div class="fw-semibold text-gray-800">{{ $item->order?->patient?->patientUser?->full_name }}</div><div class="text-muted fs-7">{{ $item->order?->patient?->patient_unique_id }}@if ($item->order?->doctor?->doctorUser) · {{ $item->order->doctor->doctorUser->full_name }}@endif</div></td>
+                                    <td style="min-width: 160px"><div class="fw-semibold text-gray-800">{{ $item->description }}</div><div class="text-muted fs-7">{{ $item->is_lab ? __('messages.lab.lab') : __('messages.lab.imaging') }}</div></td>
                                     <td>@include('lab_worklist.status', ['status' => $item->status])
                                         @if ($requirePayment && $item->status === 'ordered' && ! $item->isPaid())<div class="text-danger fs-7">{{ __('messages.lab.unpaid') }}</div>@endif</td>
-                                    <td class="text-end text-nowrap"><div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <td class="text-end text-nowrap"><div class="d-inline-flex flex-nowrap justify-content-end gap-2">
                                         @if ($item->status === 'ordered' && $canEdit)
                                             {{ Form::open(['route' => ['lab-worklist.collect', $item->id], 'method' => 'post', 'class' => 'd-inline']) }}
                                             <button class="btn btn-sm btn-outline-info"><i class="fas fa-vial me-1"></i>{{ $item->is_lab ? __('messages.lab.collect') : __('messages.lab.start') }}</button>

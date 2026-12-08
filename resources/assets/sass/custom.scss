@@ -1322,6 +1322,9 @@ $border-color: rgba(#ccd5db, 1);
 .nav.nav-tabs,
 .nav.nav-line-tabs {
     border-bottom: 0;
+    // all tabs visible: a second row rather than a scrollbar
+    flex-wrap: wrap !important;
+    overflow: visible !important;
     gap: .5rem;
     padding-bottom: .25rem;
 
@@ -1359,4 +1362,46 @@ $border-color: rgba(#ccd5db, 1);
 // a button label stays on one line
 .btn {
     white-space: nowrap;
+}
+
+// ---------------------------------------------------------------------------
+// Data tables: one look everywhere - grey header on one line, light grid between
+// columns, comfortable rows, hover on the row (theme colours, so dark mode follows)
+// ---------------------------------------------------------------------------
+.table {
+    > thead > tr > th {
+        background: var(--bs-gray-100);
+        color: var(--bs-gray-700) !important;
+        font-size: .75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        white-space: nowrap;
+        vertical-align: middle;
+        padding: .8rem 1rem !important;
+        border-bottom: 1px solid var(--bs-gray-200) !important;
+    }
+
+    > thead > tr > th + th {
+        border-left: 1px solid var(--bs-gray-200) !important;
+    }
+
+    > thead ~ tbody > tr > td {
+        padding: .7rem 1rem !important;
+        border-bottom: 1px solid var(--bs-gray-200) !important;
+    }
+
+    > thead ~ tbody > tr > td + td {
+        border-left: 1px solid var(--bs-gray-200) !important;
+    }
+
+    > thead ~ tbody > tr:hover > td {
+        background: rgba(var(--bs-primary-rgb), .03);
+    }
+}
+
+// the table sits in a framed box
+.table-responsive:has(> .table > thead) {
+    border: 1px solid var(--bs-gray-200);
+    border-radius: .6rem;
 }
