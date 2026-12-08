@@ -6,8 +6,11 @@
     <div class="container-fluid">
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             <h1 class="mb-0">@yield('title')</h1>
-            <a href="{{ route('patients.index') }}"
-               class="btn btn-outline-primary">{{ __('messages.common.back') }}</a>
+            <div class="d-flex gap-2">
+                <button type="submit" form="editPatientForm" class="btn btn-primary">{{ __('messages.common.save') }}</button>
+                <a href="{{ route('patients.index') }}"
+                   class="btn btn-outline-primary">{{ __('messages.common.back') }}</a>
+            </div>
         </div>
     </div>
 @endsection

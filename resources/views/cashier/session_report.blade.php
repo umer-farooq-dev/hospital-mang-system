@@ -113,5 +113,8 @@
         <td>{{ __('messages.cashier.signature_accountant') }}<div class="line">{{ __('messages.cashier.signature_name_date') }}</div></td>
     </tr>
 </table>
+@if (request('autoprint'))
+    <script>window.addEventListener('load', function () { window.print(); });</script>
+@endif
 </body>
 </html>

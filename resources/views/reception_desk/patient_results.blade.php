@@ -59,11 +59,6 @@
                         <i class="fas fa-file-invoice-dollar me-1"></i>{{ __('messages.reception_visit.button') }}
                     </a>
                 @endcanroute
-                @canroute('opd.patient.create')
-                <a href="{{ route('opd.patient.create', ['patient_id' => $patient->id, 'from' => 'reception-desk']) }}" class="btn btn-sm btn-primary">
-                    <i class="fas fa-stethoscope me-1"></i>{{ __('messages.reception_desk.consultation') }}
-                </a>
-                @endcanroute
                 @canroute('exam-orders.create')
                 <a href="{{ route('exam-orders.create', ['patient_id' => $patient->id, 'from' => 'reception-desk']) }}" class="btn btn-sm btn-light-primary">
                     <i class="fas fa-vial me-1"></i>{{ __('messages.reception_desk.exams') }}

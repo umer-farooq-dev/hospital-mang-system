@@ -25,7 +25,7 @@
                     <span>{{ __('messages.reception_visit.receipt_ready') }}</span>
                     <a href="{{ $printUrl }}" target="_blank" class="btn btn-success btn-sm" id="receptionPrintReceipt"><i class="fas fa-print me-1"></i>{{ __('messages.cashier.print') }}</a>
                 </div>
-                <script>window.addEventListener('load', function () { window.open(@json($printUrl), '_blank'); });</script>
+                @include('layouts.auto_print', ['url' => $printUrl])
             @endif
             <div class="card mb-7">
                 <div class="card-body">
