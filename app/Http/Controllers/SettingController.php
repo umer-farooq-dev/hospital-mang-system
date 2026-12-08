@@ -10,6 +10,9 @@ use App\Queries\ModuleDataTable;
 use App\Repositories\SettingRepository;
 use Flash;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Yajra\DataTables\DataTables;
 
@@ -102,6 +105,45 @@ class SettingController extends AppBaseController
         Flash::success(__('messages.settings').' '.__('messages.common.updated_successfully'));
 
         return redirect(route('settings.edit', ['section' => 'inpatient']));
+    }
+
+    /** Settings > E-mail: the mail server used for every mail the system sends (password kept encrypted). */
+    public function updateMail(Request $request)
+    {
+        $input = $request->validate([
+            'mail_mailer' => ['required', Rule::in(array_keys(Setting::MAIL_MAILERS))],
+            'mail_host' => 'nullable|required_if:mail_mailer,smtp|string|max:191',
+            'mail_port' => 'nullable|required_if:mail_mailer,smtp|integer|min:1|max:65535',
+            'mail_username' => 'nullable|string|max:191',
+            'mail_password' => 'nullable|string|max:191',
+            'mail_encryption' => ['nullable', Rule::in(array_keys(Setting::MAIL_ENCRYPTIONS))],
+            'mail_from_address' => 'required|email|max:191',
+            'mail_from_name' => 'nullable|string|max:191',
+        ]);
+        foreach (Arr::except($input, 'mail_password') as $key => $value) {
+            Setting::updateOrCreate(['key' => $key], ['value' => (string) ($value ?? '')]);
+        }
+        // an empty password keeps the one already saved
+        if (filled($input['mail_password'] ?? null)) {
+            Setting::updateOrCreate(['key' => 'mail_password'], ['value' => Crypt::encryptString($input['mail_password'])]);
+        }
+        Flash::success(__('messages.settings').' '.__('messages.common.updated_successfully'));
+
+        return redirect(route('settings.edit', ['section' => 'mail']));
+    }
+
+    /** Sends a short mail with the saved settings, so the hospital knows they work. */
+    public function testMail(Request $request)
+    {
+        $to = $request->validate(['test_email' => 'required|email'])['test_email'];
+        try {
+            Mail::raw(__('messages.mail_settings.test_body', ['name' => getAppName()]), fn ($m) => $m->to($to)->subject(__('messages.mail_settings.test_subject')));
+            Flash::success(__('messages.mail_settings.test_sent', ['email' => $to]));
+        } catch (\Throwable $e) {
+            Flash::error(__('messages.mail_settings.test_failed', ['error' => mb_substr($e->getMessage(), 0, 300)]));
+        }
+
+        return redirect(route('settings.edit', ['section' => 'mail']));
     }
 
     /** Vital signs measured by nurses: name, unit and normal range; a type in use is deactivated, never deleted. */

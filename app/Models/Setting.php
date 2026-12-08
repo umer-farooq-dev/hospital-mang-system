@@ -73,6 +73,41 @@ class Setting extends Model implements HasMedia
     ];
 
     // Choices for the amount format (Settings > General); the label is what the admin sees.
+    // Settings > E-mail: how mails leave the system ('log' writes them to the log, nothing is sent)
+    const MAIL_MAILERS = ['smtp' => 'SMTP', 'sendmail' => 'Sendmail', 'log' => 'Log'];
+
+    const MAIL_ENCRYPTIONS = ['tls' => 'TLS', 'ssl' => 'SSL', '' => '-'];
+
+    const MAIL_KEYS = ['mail_mailer', 'mail_host', 'mail_port', 'mail_username', 'mail_password', 'mail_encryption', 'mail_from_address', 'mail_from_name'];
+
+    /** The mail server saved in Settings > E-mail replaces the one of the .env file, once a sender address is saved. */
+    public static function applyMailSettings(): void
+    {
+        $values = static::whereIn('key', self::MAIL_KEYS)->pluck('value', 'key');
+        if (blank($values['mail_from_address'] ?? null)) {
+            return;
+        }
+        $mailer = $values['mail_mailer'] ?: 'smtp';
+        $password = null;
+        if (filled($values['mail_password'] ?? null)) {
+            try {
+                $password = \Illuminate\Support\Facades\Crypt::decryptString($values['mail_password']);
+            } catch (\Throwable $e) {
+                $password = null;
+            }
+        }
+        config(array_filter([
+            'mail.default' => $mailer,
+            'mail.driver' => $mailer,
+            'mail.mailers.smtp.host' => $values['mail_host'] ?? null,
+            'mail.mailers.smtp.port' => $values['mail_port'] ?? null,
+            'mail.mailers.smtp.username' => $values['mail_username'] ?? null,
+            'mail.mailers.smtp.password' => $password,
+            'mail.from.address' => $values['mail_from_address'],
+            'mail.from.name' => $values['mail_from_name'] ?? null,
+        ], fn ($v) => $v !== null && $v !== '') + ['mail.mailers.smtp.encryption' => ($values['mail_encryption'] ?? '') ?: null]);
+    }
+
     const THOUSANDS_SEPARATORS = [',' => '1,000', '.' => '1.000', ' ' => '1 000', '' => '1000'];
 
     const DECIMAL_SEPARATORS = ['.' => '0.50', ',' => '0,50'];

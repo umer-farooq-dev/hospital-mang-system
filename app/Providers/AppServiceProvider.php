@@ -53,6 +53,8 @@ class AppServiceProvider extends ServiceProvider
                 // the hospital's name (Settings > General) everywhere config('app.name') is read: mails, titles
                 $name = getAppName();
                 config(['app.name' => $name, 'mail.from.name' => $name]);
+                // the mail server chosen in Settings > E-mail
+                \App\Models\Setting::applyMailSettings();
             } catch (\Throwable $e) {
                 // no database yet (installation): keep config('app.locale')
             }

@@ -1322,6 +1322,8 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
         Route::post('settings/reception', [SettingController::class, 'updateReception'])->name('settings.reception.update');
         Route::post('settings/inpatient', [SettingController::class, 'updateInpatient'])->name('settings.inpatient.update');
+        Route::post('settings/mail', [SettingController::class, 'updateMail'])->name('settings.mail.update');
+        Route::post('settings/mail/test', [SettingController::class, 'testMail'])->name('settings.mail.test');
         Route::post('settings/vital-types', [SettingController::class, 'updateVitalTypes'])->name('settings.vital-types.update');
         Route::get('certificate-templates', [\App\Http\Controllers\CertificateTemplateController::class, 'index'])->name('certificate-templates.index')->middleware('modules');
         Route::post('certificate-templates', [\App\Http\Controllers\CertificateTemplateController::class, 'update'])->name('certificate-templates.update');
