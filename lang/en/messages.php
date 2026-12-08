@@ -250,6 +250,7 @@ return [
 
     //common keys
     'common' => [
+        'sample_name' => 'First LAST',
         'per_page' => 'per page',
         'export_excel' => 'Excel',
         'field_required' => 'field is Required.',
@@ -2345,6 +2346,7 @@ return [
     ],
 
    'queue' => [
+        'view_queue' => 'View queue',
         'patient_queue_system' => 'Patient Queue Management System',
         'live_updates' => 'Live Updates',
         'currently_serving' => 'Currently Serving',
@@ -4475,7 +4477,7 @@ return [
     ],
     'data_import' => [
         'title' => 'Data import',
-        'hint' => 'Check the file first: nothing is written until you click Import. A line already in the system is never created twice, so after fixing the lines that failed you can import the same file again. Very large files: php artisan data:import.',
+        'hint' => 'Check the file first: nothing is written until you click Import. A line already in the system is never created twice, so after fixing the lines that failed you can import the same file again.',
         'hints' => [
             'patient_balances' => 'What each patient owed on the first day (patient number, amount, label). The cashier then collects it like any other item. Put the total on the patients account in the opening balances.',
             'payer_balances' => "Insurers' unpaid invoices from before go-live (insurer, invoice number, date, amount still due). They are settled with payments, ageing and statements like the others, and are not posted again (put the total on the payers account in the opening balances).",

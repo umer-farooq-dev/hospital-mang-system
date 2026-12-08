@@ -63,7 +63,7 @@
                         {{ Form::select('journal', $journals, $pending['options']['journal'] ?? 'OD', ['class' => 'form-select']) }}
                     </div>
                 @endif
-                <div class="col-md-2"><button type="submit" class="btn btn-outline-primary w-100">{{ __('messages.data_import.check') }}</button></div>
+                <div class="col-md-auto"><button type="submit" class="btn btn-outline-primary w-100">{{ __('messages.data_import.check') }}</button></div>
                 {{ Form::close() }}
             </div>
         </div>

@@ -41,7 +41,7 @@
                                 <label class="fw-bold text-muted py-3">{{ __('messages.incomes.attachment') }}</label>
                                 <span class="fw-bolder fs-6 text-gray-800">
                                     @if (!empty($incomes->document_url))
-                                        <a href="{{ $incomes->document_url }}" target="_blank">View</a>
+                                        <a href="{{ $incomes->document_url }}" target="_blank">{{ __('messages.common.view') }}</a>
                                     @else
                                         {{ __('messages.common.n/a') }}
                                     @endif
