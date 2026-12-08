@@ -133,11 +133,16 @@ document.addEventListener("livewire:load", function () {
     });
 });
 
+// open a single select on keyboard Tab only, never on a focus() made by page scripts
+let lastTabAt = 0;
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") lastTabAt = Date.now();
+});
 $(document).on("focus", ".select2.select2-container", function (e) {
     let isOriginalEvent = e.originalEvent; // don't re-open on closing focus event
     let isSingleSelect = $(this).find(".select2-selection--single").length > 0; // multi-select will pass focus to input
 
-    if (isOriginalEvent && isSingleSelect) {
+    if (isOriginalEvent && isSingleSelect && Date.now() - lastTabAt < 500) {
         $(this).siblings("select:enabled").select2("open");
     }
 });

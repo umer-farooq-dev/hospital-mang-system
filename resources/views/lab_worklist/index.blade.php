@@ -38,20 +38,20 @@
                                     <td>{{ $item->description }}<div class="text-muted fs-7">{{ $item->is_lab ? __('messages.lab.lab') : __('messages.lab.imaging') }}</div></td>
                                     <td>@include('lab_worklist.status', ['status' => $item->status])
                                         @if ($requirePayment && $item->status === 'ordered' && ! $item->isPaid())<div class="text-danger fs-7">{{ __('messages.lab.unpaid') }}</div>@endif</td>
-                                    <td class="text-end text-nowrap">
+                                    <td class="text-end text-nowrap"><div class="d-inline-flex flex-wrap justify-content-end gap-2">
                                         @if ($item->status === 'ordered' && $canEdit)
                                             {{ Form::open(['route' => ['lab-worklist.collect', $item->id], 'method' => 'post', 'class' => 'd-inline']) }}
-                                            <button class="btn btn-sm btn-light-info">{{ $item->is_lab ? __('messages.lab.collect') : __('messages.lab.start') }}</button>
+                                            <button class="btn btn-sm btn-outline-info"><i class="fas fa-vial me-1"></i>{{ $item->is_lab ? __('messages.lab.collect') : __('messages.lab.start') }}</button>
                                             {{ Form::close() }}
                                         @endif
                                         @if ($item->sample_number)
-                                            <a href="{{ route('lab-worklist.label', $item->id) }}" target="_blank" class="btn btn-sm btn-light" title="{{ __('messages.lab.label') }}"><i class="fas fa-tag"></i></a>
+                                            <a href="{{ route('lab-worklist.label', $item->id) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fas fa-tag me-1"></i>{{ __('messages.lab.label') }}</a>
                                         @endif
-                                        <a href="{{ route('lab-worklist.show', $item->id) }}" class="btn btn-sm btn-light-primary">{{ __('messages.lab.results') }}</a>
+                                        <a href="{{ route('lab-worklist.show', $item->id) }}" class="btn btn-sm btn-outline-primary"><i class="fas fa-flask me-1"></i>{{ __('messages.lab.results') }}</a>
                                         @if (in_array($item->status, ['validated', 'released'], true))
-                                            <a href="{{ route('exam-orders.report', $item->exam_order_id) }}" target="_blank" class="btn btn-sm btn-light-success" title="{{ __('messages.lab.report') }}"><i class="fas fa-print"></i></a>
+                                            <a href="{{ route('exam-orders.report', $item->exam_order_id) }}" target="_blank" class="btn btn-sm btn-outline-success"><i class="fas fa-print me-1"></i>{{ __('messages.lab.report') }}</a>
                                         @endif
-                                    </td>
+                                    </div></td>
                                 </tr>
                             @empty
                                 <tr><td colspan="6" class="text-center text-muted">{{ __('messages.lab.empty') }}</td></tr>

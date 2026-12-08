@@ -85,20 +85,49 @@
                 <div class="card-body">
                     <h5 class="mb-4">{{ __('messages.claims.numbering') }}</h5>
                     {{ Form::open(['route' => 'claims.settings', 'method' => 'post', 'class' => 'row g-3 align-items-end']) }}
-                    <div class="col-md-4">
-                        {{ Form::label('claim_invoice_format', __('messages.claims.format') . ':', ['class' => 'form-label']) }}
-                        {{ Form::text('claim_invoice_format', $settings['claim_invoice_format'] ?? '{seq}/{mm}/{yy}', ['class' => 'form-control', 'maxlength' => 60, 'required']) }}
+                    @php($numbering = \App\Models\ClaimInvoice::numberingParts($settings['claim_invoice_format'] ?? null))
+                    <div class="col-md-3">
+                        {{ Form::label('claim_number_prefix', __('messages.claims.prefix') . ':', ['class' => 'form-label']) }}
+                        {{ Form::text('claim_number_prefix', $numbering['prefix'], ['class' => 'form-control claim-number-part', 'maxlength' => 15, 'placeholder' => 'FAC']) }}
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-5">
+                        {{ Form::label('claim_number_format', __('messages.claims.format') . ':', ['class' => 'form-label']) }}
+                        <select name="claim_number_format" class="form-select claim-number-part">
+                            @foreach (\App\Models\ClaimInvoice::NUMBER_FORMATS as $key => $pattern)
+                                <option value="{{ $key }}" {{ $numbering['format'] === $key ? 'selected' : '' }}>{{ __('messages.claims.formats.' . $key) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        {{ Form::label('claim_number_suffix', __('messages.claims.suffix') . ':', ['class' => 'form-label']) }}
+                        {{ Form::text('claim_number_suffix', $numbering['suffix'], ['class' => 'form-control claim-number-part', 'maxlength' => 15, 'placeholder' => 'SUKA']) }}
+                    </div>
+                    <div class="col-md-3">
                         {{ Form::label('claim_invoice_digits', __('messages.claims.digits') . ':', ['class' => 'form-label']) }}
                         {{ Form::number('claim_invoice_digits', $settings['claim_invoice_digits'] ?? 4, ['class' => 'form-control', 'min' => 1, 'max' => 8, 'required']) }}
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         {{ Form::label('proforma_validity_days', __('messages.proforma.validity_days') . ':', ['class' => 'form-label']) }}
                         {{ Form::number('proforma_validity_days', $settings['proforma_validity_days'] ?? 30, ['class' => 'form-control', 'min' => 0, 'max' => 3650, 'required']) }}
                     </div>
-                    <div class="col-md-2"><button class="btn btn-primary w-100">{{ __('messages.common.save') }}</button></div>
-                    <div class="col-12 form-text">{{ __('messages.claims.format_hint') }}</div>
+                    <div class="col-md-3 ms-auto"><button class="btn btn-primary w-100">{{ __('messages.common.save') }}</button></div>
+                    <div class="col-12 fs-7 text-gray-700">{{ __('messages.claims.example') }} : <span class="fw-bold" id="claimNumberExample"></span></div>
+                    <script>
+                        (function () {
+                            const formats = @json(\App\Models\ClaimInvoice::NUMBER_FORMATS);
+                            const form = document.querySelector('[name=claim_number_format]').form;
+                            const show = function () {
+                                const now = new Date(), digits = parseInt(form.claim_invoice_digits.value, 10) || 4;
+                                let number = formats[form.claim_number_format.value].replace('{seq}', '2'.padStart(digits, '0'))
+                                    .replace('{mm}', String(now.getMonth() + 1).padStart(2, '0')).replace('{yyyy}', now.getFullYear()).replace('{yy}', String(now.getFullYear()).slice(2));
+                                const prefix = form.claim_number_prefix.value.trim(), suffix = form.claim_number_suffix.value.trim();
+                                document.getElementById('claimNumberExample').textContent = (prefix ? prefix + '-' : '') + number + (suffix ? '/' + suffix : '');
+                            };
+                            form.addEventListener('input', show);
+                            form.addEventListener('change', show);
+                            show();
+                        })();
+                    </script>
                     {{ Form::close() }}
                 </div>
             </div>

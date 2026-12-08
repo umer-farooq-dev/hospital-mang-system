@@ -41,9 +41,22 @@
     </div>
 @elseif ($component->isBootstrap())
     <div class="d-lg-flex justify-content-between align-items-center mb-sm-7 mb-4">
-        @if ($component->searchIsEnabled() && $component->searchVisibilityIsEnabled())
-            <x-livewire-tables::tools.toolbar.items.search-field />
-        @endif
+        <div>
+            @if ($component->searchIsEnabled() && $component->searchVisibilityIsEnabled())
+                <x-livewire-tables::tools.toolbar.items.search-field />
+            @endif
+            {{-- rows per page, small, under the search --}}
+            @if ($component->paginationIsEnabled() && $component->perPageVisibilityIsEnabled())
+                <div class="d-flex align-items-center mt-2 table-per-page">
+                    <select wire:model.live="perPage" class="form-select form-select-sm w-auto" aria-label="{{ __('messages.common.per_page') }}">
+                        @foreach ($component->getPerPageAccepted() as $item)
+                            <option value="{{ $item }}" wire:key="top-per-page-{{ $item }}-{{ $component->getTableName() }}">{{ $item === -1 ? __('All') : $item }}</option>
+                        @endforeach
+                    </select>
+                    <span class="ms-2 text-gray-600 fs-7 text-nowrap">{{ __('messages.common.per_page') }}</span>
+                </div>
+            @endif
+        </div>
         <div class="d-sm-flex d-block justify-content-end align-items-center pt-0 mt-0">
             @if ($component->showFilterOnHeader == true)
                 @include($component->FilterComponent[0], [

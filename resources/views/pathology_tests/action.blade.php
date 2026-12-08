@@ -1,4 +1,4 @@
-<div class=" align-items-center">
+<div class="d-flex align-items-center">
     <a href="{{ route('pathology.test.pdf', $row->id) }}" title="<?php echo __('messages.new_change.print_pathology_test'); ?>" class="btn px-2 text-warning fs-3" target="_blank">
         <i class="fa fa-print"></i>
     </a>

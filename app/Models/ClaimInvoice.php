@@ -63,6 +63,31 @@ class ClaimInvoice extends Model
      * Number from the admin's pattern, e.g. "{seq}/{mm}/{yy}/SUKA" gives 0002/11/26/SUKA.
      * The sequence restarts each month when the pattern has {mm}, each year with {yy}/{yyyy}, else never.
      */
+    // Number layouts offered on the settings card; the stored pattern adds an optional prefix (FAC-) and suffix (/SUKA).
+    const NUMBER_FORMATS = ['seq_mm_yy' => '{seq}/{mm}/{yy}', 'seq_yyyy' => '{seq}/{yyyy}', 'yyyy_seq' => '{yyyy}-{seq}', 'yy_mm_seq' => '{yy}/{mm}/{seq}', 'seq' => '{seq}'];
+
+    /** Prefix, layout and suffix of a stored pattern, for the settings card. */
+    public static function numberingParts(?string $pattern): array
+    {
+        $pattern = $pattern ?: self::NUMBER_FORMATS['seq_mm_yy'];
+        foreach (self::NUMBER_FORMATS as $key => $layout) {
+            if (preg_match('/^(?:(.+?)-)?'.preg_quote($layout, '/').'(?:\/(.+))?$/', $pattern, $m)) {
+                return ['prefix' => $m[1] ?? '', 'format' => $key, 'suffix' => $m[2] ?? ''];
+            }
+        }
+
+        return ['prefix' => '', 'format' => 'seq_mm_yy', 'suffix' => ''];
+    }
+
+    /** The stored pattern from the settings card. */
+    public static function numberingPattern(string $format, ?string $prefix, ?string $suffix): string
+    {
+        $prefix = trim((string) $prefix);
+        $suffix = trim((string) $suffix);
+
+        return ($prefix !== '' ? $prefix.'-' : '').(self::NUMBER_FORMATS[$format] ?? self::NUMBER_FORMATS['seq_mm_yy']).($suffix !== '' ? '/'.$suffix : '');
+    }
+
     public static function formatNumber(string $pattern, int $sequence, Carbon $date, int $digits): string
     {
         return strtr($pattern ?: '{seq}', ['{seq}' => str_pad((string) $sequence, max(1, $digits), '0', STR_PAD_LEFT),
@@ -76,7 +101,7 @@ class ClaimInvoice extends Model
         $scope = self::query();
         if (str_contains($pattern, '{mm}')) {
             $scope->whereYear('issued_on', $date->year)->whereMonth('issued_on', $date->month);
-        } elseif (str_contains($pattern, '{yy}')) {
+        } elseif (str_contains($pattern, '{yy}') || str_contains($pattern, '{yyyy}')) {
             $scope->whereYear('issued_on', $date->year);
         }
         $sequence = $scope->count() + 1;
