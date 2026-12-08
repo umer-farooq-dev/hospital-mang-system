@@ -4769,5 +4769,6 @@ return [
         'test_body' => 'This is a test e-mail from :name. The sending settings work.',
         'test_sent' => 'Test e-mail sent to :email.',
         'test_failed' => 'The e-mail could not be sent: :error',
+        'host_invalid' => 'The server is a name like mail.example.com, not an e-mail address.',
     ],
 ];

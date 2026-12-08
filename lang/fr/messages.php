@@ -4781,5 +4781,6 @@ return [
         'test_body' => 'Ceci est un e-mail de test de :name. Les paramètres d\'envoi fonctionnent.',
         'test_sent' => 'E-mail de test envoyé à :email.',
         'test_failed' => 'L\'e-mail n\'a pas pu être envoyé : :error',
+        'host_invalid' => 'Le serveur est un nom comme mail.exemple.com, pas une adresse e-mail.',
     ],
 ];
