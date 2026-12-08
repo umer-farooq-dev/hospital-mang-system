@@ -46,7 +46,7 @@
                                     class="pb-2 fs-5 text-gray-600 py-3">{{ __('messages.document.attachment') . ':' }}</label>
                                 <span class="fs-5 text-gray-800">
                                     @if (!empty($investigationReport->attachment_url))
-                                        <a href="{{ $investigationReport->attachment_url }}" target="_blank">View</a>
+                                        <a href="{{ $investigationReport->attachment_url }}" target="_blank">{{ __('messages.common.view') }}</a>
                                     @else
                                         {{ __('messages.common.n/a') }}
                                     @endif

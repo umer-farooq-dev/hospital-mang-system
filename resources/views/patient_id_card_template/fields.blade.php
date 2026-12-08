@@ -138,7 +138,7 @@
                                 <tr>
                                     <td class="text-dark" {{ $styles }}="width:80px;">
                                         {{ __('messages.bill.patient_name') }}:</td>
-                                    <td class="text-dark">James Bond</td>
+                                    <td class="text-dark">{{ __('messages.common.sample_name') }}</td>
                                 </tr>
                                 <tr id="ShowCreateEmail"
                                     class="lh-1 {{ isset($patientIdCardTemplateData) && $patientIdCardTemplateData->email == 0 ? 'd-none' : '' }}">

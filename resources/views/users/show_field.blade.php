@@ -41,7 +41,7 @@
             <div class="d-flex overflow-auto h-55px">
                 <ul class="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bolder flex-nowrap">
                     <li class="nav-item">
-                        <a class="nav-link text-active-primary me-6 active" data-bs-toggle="tab" href="#poverview">Overview</a>
+                        <a class="nav-link text-active-primary me-6 active" data-bs-toggle="tab" href="#poverview">{{ __('messages.overview') }}</a>
                     </li>
                 </ul>
             </div>

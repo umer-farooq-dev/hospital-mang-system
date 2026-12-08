@@ -12,6 +12,6 @@
             </svg>
         </span>
         <input type="search" data-datatable-filter="search" name="search"
-               class="form-control w-250px ps-14" placeholder="Search"/>
+               class="form-control w-250px ps-14" placeholder="{{ __('messages.common.search') }}"/>
     </div>
 </div>
