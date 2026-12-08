@@ -41,5 +41,10 @@ class MailSettingsTest extends TestCase
         $this->assertNull(config('mail.mailers.smtp.encryption'));
         $this->assertSame('contact@clinic.test', config('mail.from.address'));
         $this->assertSame('Clinic', config('mail.from.name'));
+        $this->assertTrue(config('mail.mailers.smtp.verify_peer'));
+
+        Setting::where('key', 'mail_host')->update(['value' => 'localhost']);
+        Setting::applyMailSettings();
+        $this->assertFalse(config('mail.mailers.smtp.verify_peer'), 'same machine: the certificate is not checked against localhost');
     }
 }
