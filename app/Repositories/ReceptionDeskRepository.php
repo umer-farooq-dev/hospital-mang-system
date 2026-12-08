@@ -223,6 +223,7 @@ class ReceptionDeskRepository
             }
 
             $receipt = null;
+            $due = [];
             $keys = array_merge($visit ? ['opd_visit:'.$visit->id] : [],
                 $order && ! $order->ipd_patient_department_id ? $order->items()->pluck('id')->map(fn ($id) => 'exam_item:'.$id)->all() : []);
             if ($session && $keys) {
@@ -242,7 +243,8 @@ class ReceptionDeskRepository
                     'auditable_id' => $visit?->id ?? $order->id, 'new_values' => ['percent' => $percent, 'receipt' => $receipt?->receipt_number]]);
             }
 
-            return ['visit' => $visit, 'order' => $order, 'receipt' => $receipt];
+            // nothing left for the patient to pay (price 0 or all on the insurer): no receipt to print
+            return ['visit' => $visit, 'order' => $order, 'receipt' => $receipt, 'nothing_due' => $session && ! $due];
         });
     }
 }

@@ -75,7 +75,10 @@ class ReceptionDeskController extends AppBaseController
             'patient_due' => $total('patient_amount'),
             // a paid consultation with this doctor is still valid: the desk asks whether it is the same condition
             'followup_available' => $this->receptionDeskRepository->followupAvailable($patient, $this->visitInput($request, false)),
-            'warnings' => array_map(fn ($w) => __('messages.split.warnings.'.$w), $warnings),
+            'warnings' => array_merge(array_map(fn ($w) => __('messages.split.warnings.'.$w), $warnings),
+                // a line at 0 is a price not set yet (doctor fee or act tariff): no receipt would be printed
+                array_map(fn ($l) => __('messages.reception_visit.zero_price', ['line' => $l['description']]),
+                    array_filter($lines, fn ($l) => (float) $l['split']['gross'] <= 0))),
         ], '');
     }
 
@@ -89,6 +92,11 @@ class ReceptionDeskController extends AppBaseController
                 'change' => formatMoney($result['receipt']->change_given)]));
 
             return redirect(route('reception-desk.index', ['printed' => $result['receipt']->id]));
+        }
+        if ($result['nothing_due']) {
+            Flash::warning(__('messages.reception_visit.nothing_due'));
+
+            return redirect(route('reception-desk.index', ['patient' => $patient->id]));
         }
         Flash::success(__('messages.reception_visit.saved_to_cashier'));
 

@@ -4729,6 +4729,8 @@ return [
         'discount_too_high' => 'The discount cannot be more than :max.',
         'paid' => 'Receipt no. :number saved. Change: :change',
         'saved_to_cashier' => 'Visit saved: the patient pays at the cashier.',
+        'nothing_due' => 'Visit saved, but the amount to pay is 0 FCFA: there is no receipt to print. Set the price (doctor fee (Doctor OPD Charges) or act tariff) and register the visit again.',
+        'zero_price' => ':line: price is 0 FCFA. Set the doctor fee (Doctor OPD Charges) or the act tariff, otherwise no receipt will be printed.',
         'receipt_ready' => 'The receipt is ready.',
         'max_discount' => 'Highest discount at the desk',
         'max_discount_hint' => 'Highest reduction a desk user may give on one visit (0 = no discount at the desk).',
