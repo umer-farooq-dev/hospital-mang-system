@@ -2505,6 +2505,7 @@ return [
     ],
 
     'access' => [
+        'role_names' => ['Admin' => 'Admin', 'Doctor' => 'Doctor', 'Patient' => 'Patient', 'Nurse' => 'Nurse', 'Receptionist' => 'Receptionist', 'Pharmacist' => 'Pharmacist', 'Accountant' => 'Accountant', 'Case Manager' => 'Case manager', 'Lab Technician' => 'Lab technician'],
         'roles' => 'Roles and Permissions',
         'role' => 'Role',
         'new_role' => 'New Role',

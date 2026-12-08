@@ -785,7 +785,7 @@
         class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('appointments*', 'appointment-calendars', 'appointments-transaction*', 'patient-queue*') ? 'd-none' : '' }}">
         <a class="nav-link p-0 {{ Request::is('patient-queue*') ? 'active' : '' }}"
             href="{{ route('patient.queue.index') }}">
-            Patient Queue
+            {{ __('messages.queue.queue') }}
         </a>
     </li>
     @endcanroute

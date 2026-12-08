@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title')
-    Patient Queue
+    {{ __('messages.queue.queue') }}
 @endsection
 @section('content')
     <div class="container-fluid">
