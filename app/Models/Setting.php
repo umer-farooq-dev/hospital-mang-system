@@ -106,7 +106,9 @@ class Setting extends Model implements HasMedia
             'mail.from.name' => $values['mail_from_name'] ?? null,
         ], fn ($v) => $v !== null && $v !== '') + ['mail.mailers.smtp.encryption' => ($values['mail_encryption'] ?? '') ?: null,
             // the old MAIL_DRIVER key makes Laravel read the flat .env values instead of mail.mailers.*: switch it off
-            'mail.driver' => null]);
+            'mail.driver' => null,
+            // a server that does not answer gives an error after 15 s instead of hanging the page
+            'mail.mailers.smtp.timeout' => 15]);
     }
 
     const THOUSANDS_SEPARATORS = [',' => '1,000', '.' => '1.000', ' ' => '1 000', '' => '1000'];
