@@ -1332,6 +1332,13 @@
                 {{ __('messages.discharge.inpatient') }}
             </a>
         </li>
+        <li
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0  {{ Request::is('settings*', 'currency-settings*', 'hospital-schedules', 'operation-categories*', 'operations*', 'payment-gateways*', 'add-custom-fields*', 'queue-theme*') ? '' : 'd-none' }}">
+            <a class="nav-link p-0  {{ isset($sectionName) && $sectionName == 'mail' ? 'active' : '' }}"
+                href="{{ route('settings.edit', ['section' => 'mail']) }}">
+                {{ __('messages.mail_settings.tab') }}
+            </a>
+        </li>
         @endcanroute
         @canroute('hospital-schedules.index')
         <li
