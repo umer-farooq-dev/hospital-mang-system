@@ -66,8 +66,9 @@ class GeneratePatientIdCardController extends AppBaseController
         $arrUrl = explode('/', trim($imgUrl))[2];
 
         if($arrUrl == "ui-avatars.com"){
-            $avatarUrl = "https://ui-avatars.com/api/?name=".$patientIdCardData->patientUser->full_name."&size=100&rounded=true&color=fff&background=fc6369";
-            $avatarData = file_get_contents($avatarUrl);
+            $avatarUrl = "https://ui-avatars.com/api/?name=".urlencode($patientIdCardData->patientUser->full_name)."&size=100&rounded=true&color=fff&background=fc6369";
+            // no photo when the avatar service cannot be reached: the card still downloads
+            $avatarData = @file_get_contents($avatarUrl) ?: '';
             $data['profile'] = base64_encode($avatarData);
         }else{
             $avatarUrl = $imgUrl;
