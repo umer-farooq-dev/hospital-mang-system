@@ -108,7 +108,9 @@ class Setting extends Model implements HasMedia
             // the old MAIL_DRIVER key makes Laravel read the flat .env values instead of mail.mailers.*: switch it off
             'mail.driver' => null,
             // a server that does not answer gives an error after 15 s instead of hanging the page
-            'mail.mailers.smtp.timeout' => 15]);
+            'mail.mailers.smtp.timeout' => 15,
+            // the mail server on this same machine: its certificate carries the domain name, never "localhost"
+            'mail.mailers.smtp.verify_peer' => ! in_array(strtolower((string) ($values['mail_host'] ?? '')), ['localhost', '127.0.0.1'], true)]);
     }
 
     const THOUSANDS_SEPARATORS = [',' => '1,000', '.' => '1.000', ' ' => '1 000', '' => '1000'];
