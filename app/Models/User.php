@@ -384,7 +384,12 @@ class User extends Authenticatable implements HasMedia, MustVerifyEmail
 
     public function sendEmailVerificationNotification()
     {
-        $this->notify(new CustomVerifyEmail);
+        // an account is never lost because the mail server is not set up or is down
+        try {
+            $this->notify(new CustomVerifyEmail);
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 
     public function gCredentials(): HasOne
