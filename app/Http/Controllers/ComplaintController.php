@@ -104,7 +104,7 @@ class ComplaintController extends AppBaseController
             'title'        => $complaint->title,
             'description'  => $complaint->description,
             'response'     => $complaint->response ?? __('messages.complaints.no_response_available'),
-            'created_at'   => $complaint->created_at->format('d M Y h:i A'),
+            'created_at'   => $complaint->created_at->format('d/m/Y H:i'),
             'patient_name' => optional($complaint->patient)->full_name,
         ];
 

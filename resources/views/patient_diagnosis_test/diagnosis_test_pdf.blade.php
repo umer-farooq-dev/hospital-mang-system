@@ -91,7 +91,7 @@
                                         class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.ipd_patient_diagnosis.report_date') }}:</label>
                                 </td>
                                 <td class="text-end fs-5 text-gray-800">
-                                    {{ \Carbon\Carbon::parse($patientDiagnosisTest->created_at)->translatedFormat('jS M,Y g:i A') }}
+                                    {{ \Carbon\Carbon::parse($patientDiagnosisTest->created_at)->translatedFormat('d/m/Y H:i') }}
                                 </td>
                             </tr>
                             <tr class="lh-2">

@@ -12,12 +12,12 @@
                             <div class="col-md-4 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('created at', __('messages.common.created_on') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($doctorDepartment->created_at)) }}">{{ $doctorDepartment->created_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($doctorDepartment->created_at)) }}">{{ $doctorDepartment->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-md-4 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('updated at', __('messages.common.last_updated') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($doctorDepartment->updated_at)) }}">{{ $doctorDepartment->updated_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($doctorDepartment->updated_at)) }}">{{ $doctorDepartment->updated_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-column">
                                 {{ Form::label('description', __('messages.doctor_department.description') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}

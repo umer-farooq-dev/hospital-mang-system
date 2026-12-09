@@ -222,8 +222,8 @@ class Prescription extends Model
             'id' => $this->id ?? __('messages.common.n/a'),
             'doctor_name' => $this->doctor->doctorUser->full_name ?? __('messages.common.n/a'),
             'doctor_image' => $this->doctor->doctorUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
-            'created_date' => Carbon::parse($this->created_at)->format('jS M, Y') ?? __('messages.common.n/a'),
-            'created_time' => Carbon::parse($this->created_at)->format('h:i A') ?? __('messages.common.n/a'),
+            'created_date' => Carbon::parse($this->created_at)->format('d/m/Y') ?? __('messages.common.n/a'),
+            'created_time' => Carbon::parse($this->created_at)->format('H:i') ?? __('messages.common.n/a'),
         ];
     }
 
@@ -233,7 +233,7 @@ class Prescription extends Model
             'id' => $this->id,
             'patient_name' => $this->patient->patientUser->full_name ?? __('messages.common.n/a'),
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
-            'created_date' => Carbon::parse($this->created_at)->format('jS M, Y') ?? __('messages.common.n/a'),
+            'created_date' => Carbon::parse($this->created_at)->format('d/m/Y') ?? __('messages.common.n/a'),
         ];
     }
 
@@ -246,8 +246,8 @@ class Prescription extends Model
             'specialist' => $this->doctor->specialist ?? __('messages.common.n/a'),
             'patient_name' => $this->patient->patientUser->full_name ?? __('messages.common.n/a'),
             'patient_age' => Carbon::parse($this->patient->patientUser->dob)->age ?? __('messages.common.n/a'),
-            'created_date' => Carbon::parse($this->created_at)->format('jS M, Y') ?? __('messages.common.n/a'),
-            'created_time' => Carbon::parse($this->created_at)->format('h:i A') ?? __('messages.common.n/a'),
+            'created_date' => Carbon::parse($this->created_at)->format('d/m/Y') ?? __('messages.common.n/a'),
+            'created_time' => Carbon::parse($this->created_at)->format('H:i') ?? __('messages.common.n/a'),
             'problem' => $this->problem_description ?? __('messages.common.n/a'),
             'test' => $this->test ?? __('messages.common.n/a'),
             'advice' => $this->advice ?? __('messages.common.n/a'),

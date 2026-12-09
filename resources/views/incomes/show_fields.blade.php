@@ -30,7 +30,7 @@
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.incomes.date') }}</label>
                                 <span
-                                    class="fw-bolder fs-6 text-gray-800">{{ date('jS M, Y', strtotime($incomes->date)) }}</span>
+                                    class="fw-bolder fs-6 text-gray-800">{{ date('d/m/Y', strtotime($incomes->date)) }}</span>
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.incomes.amount') }}</label>
@@ -55,12 +55,12 @@
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.created_on') }}</label>
                                 <span class="fw-bolder fs-6 text-gray-800" data-toggle="tooltip" data-placement="right"
-                                    title="{{ \Carbon\Carbon::parse($incomes->created_at)->format('jS M, Y') }}">{{ \Carbon\Carbon::parse($incomes->created_at)->diffForHumans() }}</span>
+                                    title="{{ \Carbon\Carbon::parse($incomes->created_at)->format('d/m/Y') }}">{{ \Carbon\Carbon::parse($incomes->created_at)->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.last_updated') }}</label>
                                 <span class="fw-bolder fs-6 text-gray-800" data-toggle="tooltip" data-placement="right"
-                                    title="{{ \Carbon\Carbon::parse($incomes->updated_at)->format('jS M, Y') }}">{{ \Carbon\Carbon::parse($incomes->updated_at)->diffForHumans() }}</span>
+                                    title="{{ \Carbon\Carbon::parse($incomes->updated_at)->format('d/m/Y') }}">{{ \Carbon\Carbon::parse($incomes->updated_at)->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>

@@ -20,7 +20,7 @@
             <td>{{ $patientCase->patient->user->full_name }}</td>
             <td>{{ !empty($patientCase->phone) ? $patientCase->phone : __('messages.common.n/a') }}</td>
             <td>{{ $patientCase->doctor->user->full_name }}</td>
-            <td>{{ date('jS M, Y g:i A', strtotime($patientCase->date)) }}</td>
+            <td>{{ date('d/m/Y H:i', strtotime($patientCase->date)) }}</td>
             <td>{{ ($patientCase->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>
             <td>{{ checkNumberFormat($patientCase->fee, strtoupper(getCurrentCurrency())) }}</td>
             <td>{!! !empty($patientCase->description) ? nl2br(e($patientCase->description)) : __('messages.common.n/a') !!}</td>

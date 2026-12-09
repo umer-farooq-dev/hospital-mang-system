@@ -2,6 +2,6 @@
     @if ($row->user->dob === null)
         {{ __('messages.common.n/a') }}
     @else
-        {{ \Carbon\Carbon::parse($row->user->dob)->translatedFormat('jS M,Y') }}
+        {{ \Carbon\Carbon::parse($row->user->dob)->translatedFormat('d/m/Y') }}
     @endif
 </div>

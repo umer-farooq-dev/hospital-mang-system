@@ -24,7 +24,7 @@
             <td>{{ !empty($receptionist->user->qualification) ? $receptionist->user->qualification : __('messages.common.n/a') }}</td>
             <td>{{ !empty($receptionist->user->blood_group) ? $receptionist->user->blood_group : __('messages.common.n/a') }}</td>
             <td>{{ ($receptionist->user->gender != 1) ? __('messages.user.male') : __('messages.user.female') }}</td>
-            <td>{{ !empty($receptionist->user->dob) ? date('jS M, Y', strtotime($receptionist->user->dob)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($receptionist->user->dob) ? date('d/m/Y', strtotime($receptionist->user->dob)) : __('messages.common.n/a') }}</td>
             <td>{{ ($receptionist->user->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>
         </tr>
     @endforeach

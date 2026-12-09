@@ -157,11 +157,11 @@ class PatientAdmission extends Model
             'admission_id' => $this->patient_admission_id,
             'patient' => $this->patient->patientUser->full_name,
             'admission_date' => isset($this->admission_date) ? date(
-                'jS M,Y g:i A',
+                'd/m/Y H:i',
                 strtotime($this->admission_date)
             ) : __('messages.common.n/a'),
             'discharge_date' => isset($this->discharge_date) ? date(
-                'jS M,Y g:i A',
+                'd/m/Y H:i',
                 strtotime($this->discharge_date)
             ) : __('messages.common.n/a'),
             'bed' => isset($this->bed) ? $this->bed->name : __('messages.common.n/a'),
@@ -213,7 +213,7 @@ class PatientAdmission extends Model
             'bed_name' => $this->bed->name ?? __('messages.common.n/a'),
             'patient' => $this->patient->patientUser->full_name ?? __('messages.common.n/a'),
             'phone' => $this->patient->patientUser->phone ?? __('messages.common.n/a'),
-            'admission_date' => date('jS M, Y h:i A', strtotime($this->assign_date)) ?? __('messages.common.n/a'),
+            'admission_date' => date('d/m/Y H:i', strtotime($this->assign_date)) ?? __('messages.common.n/a'),
             'gender' => $this->patient->patientUser->gender ? 'Female' : 'Male' ?? __('messages.common.n/a'),
         ];
     }
@@ -225,8 +225,8 @@ class PatientAdmission extends Model
             'patient_name' => $this->patient->patientUser->full_name ?? __('messages.common.n/a'),
             'admission_id' => $this->patient_admission_id ?? __('messages.common.n/a'),
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
-            'admission_date' => date('jS M, Y', strtotime($this->admission_date)) ?? __('messages.common.n/a'),
-            'admission_time' => date('h:i A', strtotime($this->admission_date)) ?? __('messages.common.n/a'),
+            'admission_date' => date('d/m/Y', strtotime($this->admission_date)) ?? __('messages.common.n/a'),
+            'admission_time' => date('H:i', strtotime($this->admission_date)) ?? __('messages.common.n/a'),
         ];
     }
 
@@ -238,10 +238,10 @@ class PatientAdmission extends Model
             'doctor_id' => $this->doctor->id ?? __('messages.common.n/a'),
             'doctor_name' => $this->doctor->doctorUser->full_name ?? __('messages.common.n/a'),
             'doctor_image' => $this->doctor->doctorUser->getApiImageUrlAttribute(),
-            'admission_date' => isset($this->admission_date) ? Carbon::parse($this->admission_date)->format('jS M, y') : __('messages.common.n/a'),
-            'admission_time' => isset($this->admission_date) ? Carbon::parse($this->admission_date)->format('h:i A') : __('messages.common.n/a'),
-            'discharge_date' => isset($this->discharge_date) ? Carbon::parse($this->discharge_date)->format('jS M, y') : __('messages.common.n/a'),
-            'discharge_time' => isset($this->discharge_date) ? Carbon::parse($this->discharge_date)->format('h:i A') : __('messages.common.n/a'),
+            'admission_date' => isset($this->admission_date) ? Carbon::parse($this->admission_date)->format('d/m/y') : __('messages.common.n/a'),
+            'admission_time' => isset($this->admission_date) ? Carbon::parse($this->admission_date)->format('H:i') : __('messages.common.n/a'),
+            'discharge_date' => isset($this->discharge_date) ? Carbon::parse($this->discharge_date)->format('d/m/y') : __('messages.common.n/a'),
+            'discharge_time' => isset($this->discharge_date) ? Carbon::parse($this->discharge_date)->format('H:i') : __('messages.common.n/a'),
             'bed_id' => $this->bed->bed_id ?? __('messages.common.n/a'),
             'guardian_name' => $this->guardian_name ?? __('messages.common.n/a'),
             'guardian_relation' => $this->guardian_relation ?? __('messages.common.n/a'),

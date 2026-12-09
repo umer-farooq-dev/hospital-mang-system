@@ -121,7 +121,7 @@
                                             <tr>
                                                 <td class="white-space-nowrap" width="40%">
                                                     {{ __('messages.ipd_patient.admission_date') }}</td>
-                                                <td>{{ \Carbon\Carbon::parse($ipdPatientDepartment->admission_date)->translatedFormat('jS M, Y') }}
+                                                <td>{{ \Carbon\Carbon::parse($ipdPatientDepartment->admission_date)->translatedFormat('d/m/Y') }}
                                                 </td>
                                             </tr>
                                             <tr>

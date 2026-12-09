@@ -49,7 +49,7 @@
                                                                             class="fs-6 text-gray-800">{{ __('messages.bed_status.admission_date') }}
                                                                             :</label>
                                                                         <span
-                                                                            class="fs-6 text-gray-600">{{ date('jS M, Y h:i:s A', strtotime($bedAssign->assign_date)) }}</span>
+                                                                            class="fs-6 text-gray-600">{{ date('d/m/Y H:i:s', strtotime($bedAssign->assign_date)) }}</span>
                                                                     </div>
                                                                     <div class="py-1">
                                                                         <label
@@ -113,7 +113,7 @@
                                                                                 class="fs-6 text-gray-800">{{ __('messages.bed_status.admission_date') }}
                                                                                 :</label>
                                                                             <span
-                                                                                class="fs-6 text-gray-600">{{ date('jS M, Y h:i:s A', strtotime($patientAdmission->admission_date)) }}</span>
+                                                                                class="fs-6 text-gray-600">{{ date('d/m/Y H:i:s', strtotime($patientAdmission->admission_date)) }}</span>
                                                                         </div>
                                                                         <div class="py-1">
                                                                             <label

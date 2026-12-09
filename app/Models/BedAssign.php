@@ -118,7 +118,7 @@ class BedAssign extends Model
             'bed_id' => $this->bed_id,
             'bed' => $this->bed->name,
             'case_id' => $this->caseFromBedAssign->case_id ?? __('messages.common.n/a'),
-            'assign_date' => isset($this->assign_date) ? Carbon::parse($this->assign_date)->format('jS M, Y') : __('messages.common.n/a'),
+            'assign_date' => isset($this->assign_date) ? Carbon::parse($this->assign_date)->format('d/m/Y') : __('messages.common.n/a'),
             'assign_time' => isset($this->assign_date) ? \Carbon\Carbon::parse($this->assign_date)->isoFormat('LT') : __('messages.common.n/a'),
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
         ];

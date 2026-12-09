@@ -99,6 +99,16 @@
                         {{ Form::label('password_confirmation', __('messages.user.password_confirmation') . ':', ['class' => 'form-label required mb-3']) }}
                         {{ Form::password('password_confirmation', ['class' => 'form-control', 'required', 'min' => '6', 'max' => '10', 'tabindex' => '9', 'placeholder' => __('messages.user.password_confirmation')]) }}
                     </div>
+                @else
+                    {{-- the admin can give a new password; left empty, the current one is kept --}}
+                    <div class="col-lg-6 mb-5">
+                        {{ Form::label('password', __('messages.change_password.new_password') . ':', ['class' => 'form-label']) }}
+                        {{ Form::password('password', ['class' => 'form-control', 'minlength' => 8, 'autocomplete' => 'new-password', 'placeholder' => __('messages.user.password_keep_hint')]) }}
+                    </div>
+                    <div class="col-lg-6 mb-5">
+                        {{ Form::label('password_confirmation', __('messages.user.password_confirmation') . ':', ['class' => 'form-label']) }}
+                        {{ Form::password('password_confirmation', ['class' => 'form-control', 'minlength' => 8, 'autocomplete' => 'new-password']) }}
+                    </div>
                 @endif
                 <!-- Facebook URL Field -->
                 <div class="col-lg-6 mb-5">

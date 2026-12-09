@@ -165,7 +165,7 @@
                                         class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.ipd_patient.admission_date') . ':' }}</label>
                                 </td>
                                 <td class="text-end fs-5 text-gray-800">
-                                    {{ date('jS M, Y H:i', strtotime($ipdPrescription->patient->admission_date)) }}
+                                    {{ date('d/m/Y H:i', strtotime($ipdPrescription->patient->admission_date)) }}
                                 </td>
                             </tr>
                             <tr class="lh-2">
@@ -266,7 +266,7 @@
                 <p class="fw-bolder text-gray-800 fs-6 mb-2">{{ __('messages.user.email') . ':' }} <b
                         class="fw-bold fs-7 text-gray-600">{{ $settingValue['hospital_email']['value'] }}</b></p>
                 <p class="fw-bolder text-gray-800 fs-6 mb-2">{{ __('messages.common.created_on') . ':' }} <b
-                        class="fw-bold fs-7 text-gray-600">{{ date('jS M, Y H:i', strtotime($ipdPrescription->created_at)) }}</b>
+                        class="fw-bold fs-7 text-gray-600">{{ date('d/m/Y H:i', strtotime($ipdPrescription->created_at)) }}</b>
                 </p>
             </div>
         </div>
@@ -316,7 +316,7 @@
     <div class="col-sm-2 ">
         <div class="fw-bold pe-10 text-gray-600 fs-7">{{ __('messages.ipd_patient.admission_date') . ':' }}</div>
         <div class="fw-bolder fs-6 text-gray-800">
-            {{ date('jS M, Y H:i', strtotime($ipdPrescription->patient->admission_date)) }}</div>
+            {{ date('d/m/Y H:i', strtotime($ipdPrescription->patient->admission_date)) }}</div>
     </div>
     <div class="col-sm-2 ">
         <div class="fw-bold pe-10 text-gray-600 fs-7">{{ __('messages.case.case_id') . ':' }}</div>

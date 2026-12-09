@@ -191,7 +191,7 @@ class UserRepository extends BaseRepository
                 $user->update(['updated_at' => Carbon::now()->timestamp]);
             }
 
-            if ($input['avatar_remove'] == 1 && isset($input['avatar_remove']) && ! empty($input['avatar_remove'])) {
+            if (($input['avatar_remove'] ?? null) == 1) {
                 removeFile($user, User::COLLECTION_PROFILE_PICTURES);
             }
 

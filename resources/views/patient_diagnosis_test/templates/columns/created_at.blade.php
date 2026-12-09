@@ -3,6 +3,6 @@
         @if ($row->created_at === null)
             {{ __('messages.common.n/a') }}
         @endif
-        {{ \Carbon\Carbon::parse($row->created_at)->translatedFormat('jS M,Y') }}
+        {{ \Carbon\Carbon::parse($row->created_at)->translatedFormat('d/m/Y') }}
     </span>
 </div>

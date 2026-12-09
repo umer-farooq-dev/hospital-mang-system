@@ -24,15 +24,15 @@
                             </div>
                             <div class="col-md-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('date', __('messages.advanced_payment.date').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
-                                <span class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($advancedPayment->date)->translatedFormat('jS M, Y') }}</span>
+                                <span class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($advancedPayment->date)->translatedFormat('d/m/Y') }}</span>
                             </div>
                             <div class="col-md-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('created at', __('messages.common.created_on').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
-                                <span class="fs-5 text-gray-800"  title="{{ date('jS M, Y', strtotime($advancedPayment->created_at)) }}">{{ $advancedPayment->created_at->diffForHumans() }}</span>
+                                <span class="fs-5 text-gray-800"  title="{{ date('d/m/Y', strtotime($advancedPayment->created_at)) }}">{{ $advancedPayment->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-md-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('updated_at', __('messages.common.updated_at').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
-                                <span class="fs-5 text-gray-800"  title="{{ date('jS M, Y', strtotime($advancedPayment->updated_at)) }}">{{ $advancedPayment->updated_at->diffForHumans() }}</span>
+                                <span class="fs-5 text-gray-800"  title="{{ date('d/m/Y', strtotime($advancedPayment->updated_at)) }}">{{ $advancedPayment->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>

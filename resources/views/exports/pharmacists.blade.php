@@ -24,7 +24,7 @@
             <td>{{ !empty($pharmacist->user->blood_group) ? $pharmacist->user->blood_group : __('messages.common.n/a') }}</td>
             <td>{{ !empty($pharmacist->user->designation) ? $pharmacist->user->designation : __('messages.common.n/a') }}</td>
             <td>{{ !empty($pharmacist->user->qualification) ? $pharmacist->user->qualification : __('messages.common.n/a') }}</td>
-            <td>{{ !empty($pharmacist->user->dob) ? date('jS M, Y', strtotime($pharmacist->user->dob)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($pharmacist->user->dob) ? date('d/m/Y', strtotime($pharmacist->user->dob)) : __('messages.common.n/a') }}</td>
             <td>{{ ($pharmacist->user->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>
         </tr>
     @endforeach

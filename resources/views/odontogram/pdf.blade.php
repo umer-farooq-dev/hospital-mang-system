@@ -61,7 +61,7 @@
                 <td class="header-right">
                     <div class="main-heading">{{ __('Odontogram Report') }}</div>
                     <div class="invoice-number font-color-gray">
-                        {{ \Carbon\Carbon::parse($odontogram->created_at)->format('jS M, Y g:i A') }}</div>
+                        {{ \Carbon\Carbon::parse($odontogram->created_at)->format('d/m/Y H:i') }}</div>
                 </td>
             </tr>
         </table>
@@ -87,7 +87,7 @@
                                         <td>{{ $odontogram->patient->user->email }}</td>
                                         <td> {{ !empty($odontogram->patient->user->phone) ? $odontogram->patient->user->phone : __('messages.common.n/a') }}</td>
                                         <td>{{ $odontogram->patient->user->gender == 0 ? 'Male' : 'Female' }}</td>
-                                        <td>{{ !empty($odontogram->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $odontogram->patient->user->dob)->format('jS M, Y') : 'N/A' }}</td>
+                                        <td>{{ !empty($odontogram->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $odontogram->patient->user->dob)->format('d/m/Y') : 'N/A' }}</td>
                                     </tr>
                                 @endif
                             </tbody>

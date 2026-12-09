@@ -3,7 +3,7 @@
         {{ __('messages.common.n/a') }}
     @else
         <div class="badge bg-light-info">
-            <div class="mb-2">{{ \Carbon\Carbon::parse($row->discharge_date)->format('h:i A') }}
+            <div class="mb-2">{{ \Carbon\Carbon::parse($row->discharge_date)->format('H:i') }}
             </div>
             <div>
                 {{ \Carbon\Carbon::parse($row->discharge_date)->isoFormat('Do MMM, YYYY') }}

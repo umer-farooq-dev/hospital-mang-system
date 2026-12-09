@@ -223,7 +223,7 @@
                                                 <div class="col-md-6 ps-sm-3">
                                                     <h5 class="details-text">{{ __('messages.user.dob') . ':' }}</h5>
                                                     <p class="fw-normal pb-sm-4 pb-3">
-                                                        {{ \Carbon\Carbon::parse($data->patientUser->dob)->translatedFormat('jS M, Y') }}
+                                                        {{ \Carbon\Carbon::parse($data->patientUser->dob)->translatedFormat('d/m/Y') }}
                                                     </p>
                                                 </div>
                                             @endif
@@ -274,7 +274,7 @@
                                                     </td>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($patientCase->date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($patientCase->date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                     <td class="p-3">{{ checkNumberFormat($patientCase->fee, strtoupper(getCurrentCurrency())) }}</td>
@@ -329,12 +329,12 @@
                                                     </td>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($patientAdmission->admission_date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($patientAdmission->admission_date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($patientAdmission->discharge_date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($patientAdmission->discharge_date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                     <td class="p-3">
@@ -382,7 +382,7 @@
                                                     </td>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($appointment->opd_date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($appointment->opd_date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -417,7 +417,7 @@
                                                     <th class="p-3">#{{ $bill->bill_id }}</th>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($bill->bill_date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($bill->bill_date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                     <td class="p-3">{{ getCurrencyFormat($bill->amount) }}</td>
@@ -458,7 +458,7 @@
                                                     </td>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($invoice->invoice_date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($invoice->invoice_date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                     <td class="p-3">
@@ -505,7 +505,7 @@
                                                     </td>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($advancePayment->date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($advancePayment->date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                     <td class="p-3">
@@ -581,7 +581,7 @@
                                                     <th class="p-3">{{ $vaccination->dose_number }}</th>
                                                     <td class="p-3">
                                                         <div>
-                                                            {{ \Carbon\Carbon::parse($vaccination->dose_given_date)->translatedFormat('jS M, Y') }}
+                                                            {{ \Carbon\Carbon::parse($vaccination->dose_given_date)->translatedFormat('d/m/Y') }}
                                                         </div>
                                                     </td>
                                                 </tr>

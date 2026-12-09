@@ -137,7 +137,7 @@
                     <div>
                         <span
                             class="font-weight-bold patient-detail-heading">{{ __('messages.bill.bill_date') }}:</span>
-                        {{ \Carbon\Carbon::parse($bill['ipd_patient_department']->bill->updated_at)->format('jS M,Y g:i A') }}
+                        {{ \Carbon\Carbon::parse($bill['ipd_patient_department']->bill->updated_at)->format('d/m/Y H:i') }}
                     </div>
                 </td>
             </tr>
@@ -240,7 +240,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.ipd_patient.admission_date') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ date('jS M, Y m:s', strtotime($bill['ipd_patient_department']->admission_date)) }}
+                                        {{ date('d/m/Y H:i', strtotime($bill['ipd_patient_department']->admission_date)) }}
                                     </td>
                                 </tr>
                                 <tr class="lh-2">

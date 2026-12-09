@@ -193,7 +193,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.user.dob') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ !empty($medicineBill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $medicineBill->patient->user->dob)->format('jS M, Y g:i A') : __('messages.common.n/a') }}
+                                        {{ !empty($medicineBill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $medicineBill->patient->user->dob)->format('d/m/Y H:i') : __('messages.common.n/a') }}
                                     </td>
                                 </tr>
                                 @if (!empty($medicineBill->doctor))
@@ -228,7 +228,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.bill.bill_date') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ \Carbon\Carbon::parse($medicineBill->bill_date)->format('jS M,Y g:i A') }}
+                                        {{ \Carbon\Carbon::parse($medicineBill->bill_date)->format('d/m/Y H:i') }}
                                     </td>
                                 </tr>
                             </table>

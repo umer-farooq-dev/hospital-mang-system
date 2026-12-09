@@ -17,7 +17,7 @@
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('payment_date', __('messages.payment.payment_date') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span
-                                    class="fw-bolder fs-6 text-gray-800">{{ \Carbon\Carbon::parse($payment->payment_date)->translatedFormat('jS M, Y') }}</span>
+                                    class="fw-bolder fs-6 text-gray-800">{{ \Carbon\Carbon::parse($payment->payment_date)->translatedFormat('d/m/Y') }}</span>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('pay_to', __('messages.payment.pay_to') . ':', ['class' => 'fw-bold text-muted py-3']) }}
@@ -31,12 +31,12 @@
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('created_at', __('messages.common.created_on') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span class="fw-bolder fs-6 text-gray-800"
-                                    title="{{ date('jS M, Y', strtotime($payment->created_at)) }}">{{ $payment->created_at->diffForHumans() }}</span>
+                                    title="{{ date('d/m/Y', strtotime($payment->created_at)) }}">{{ $payment->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('updated_at', __('messages.common.updated_at') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span class="fw-bolder fs-6 text-gray-800"
-                                    title="{{ date('jS M, Y', strtotime($payment->updated_at)) }}">{{ $payment->updated_at->diffForHumans() }}</span>
+                                    title="{{ date('d/m/Y', strtotime($payment->updated_at)) }}">{{ $payment->updated_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-12 d-flex flex-column">
                                 {{ Form::label('description', __('messages.common.description') . ':', ['class' => 'fw-bold text-muted py-3']) }}

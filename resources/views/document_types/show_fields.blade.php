@@ -14,13 +14,13 @@
                                 <label
                                     class="pb-2 fs-5 text-gray-600">{{ __('messages.common.created_at') . ':' }}</label>
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($documentType->created_at)) }}">{{ $documentType->created_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($documentType->created_at)) }}">{{ $documentType->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-md-4 d-flex flex-column mb-md-10 mb-5">
                                 <label
                                     class="pb-2 fs-5 text-gray-600">{{ __('messages.common.last_updated') . ':' }}</label>
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($documentType->updated_at)) }}">{{ $documentType->updated_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($documentType->updated_at)) }}">{{ $documentType->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>

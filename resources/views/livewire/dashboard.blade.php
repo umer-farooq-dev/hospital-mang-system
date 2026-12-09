@@ -289,7 +289,7 @@
                                         </td>
                                         {{-- <td class="text-center">
                                             <span class="badge bg-light-info">
-                                                {{ \Carbon\Carbon::parse($noticeBoard->created_at)->translatedFormat('jS M, Y') }}
+                                                {{ \Carbon\Carbon::parse($noticeBoard->created_at)->translatedFormat('d/m/Y') }}
                                             </span>
                                         </td> --}}
                                     </tr>
@@ -335,7 +335,7 @@
                                         </td>
                                         <td class="text-center text-muted fw-bold">
                                             <span class="badge bg-light-info">
-                                                {{ \Carbon\Carbon::parse($enquiry->created_at)->translatedFormat('jS M, Y') }}
+                                                {{ \Carbon\Carbon::parse($enquiry->created_at)->translatedFormat('d/m/Y') }}
                                             </span>
                                         </td>
                                     </tr>

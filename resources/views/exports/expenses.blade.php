@@ -17,7 +17,7 @@
             <td>{{ $expense->name }}</td>
             <td>{{ $expenseHead[$expense->expense_head] }}</td>
             <td>{{ !empty($expense->invoice_number) ? $expense->invoice_number : __('messages.common.n/a') }}</td>
-            <td>{{ date('jS M, Y', strtotime($expense->date)) }}</td>
+            <td>{{ date('d/m/Y', strtotime($expense->date)) }}</td>
             <td>{{ inputAmount($expense->amount) }}</td>
             <td>{{ $expense->description }}</td>
         </tr>

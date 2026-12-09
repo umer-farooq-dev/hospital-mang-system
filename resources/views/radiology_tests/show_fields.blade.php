@@ -44,11 +44,11 @@
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.created_on')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800"data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($radiologyTest->created_at)->format('jS M, Y') }}">{{ \Carbon\Carbon::parse($radiologyTest->created_at)->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800"data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($radiologyTest->created_at)->format('d/m/Y') }}">{{ \Carbon\Carbon::parse($radiologyTest->created_at)->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.last_updated')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800"data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($radiologyTest->updated_at)->format('jS M, Y') }}">{{ \Carbon\Carbon::parse($radiologyTest->updated_at)->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800"data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($radiologyTest->updated_at)->format('d/m/Y') }}">{{ \Carbon\Carbon::parse($radiologyTest->updated_at)->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>

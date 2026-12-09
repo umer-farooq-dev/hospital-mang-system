@@ -62,13 +62,13 @@
                                 <label
                                     class="fw-bold text-muted py-3">{{ __('messages.common.created_at') . ':' }}</label>
                                 <span class="fw-bolder fs-6 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($ambulance->created_at)) }}">{{ $ambulance->created_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($ambulance->created_at)) }}">{{ $ambulance->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-3 d-flex flex-column">
                                 <label
                                     class="fw-bold text-muted py-3">{{ __('messages.common.last_updated') . ':' }}</label>
                                 <span class="fw-bolder fs-6 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($ambulance->updated_at)) }}">{{ $ambulance->updated_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($ambulance->updated_at)) }}">{{ $ambulance->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>

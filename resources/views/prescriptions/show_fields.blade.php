@@ -53,7 +53,7 @@
                 <div class="col-lg-3 col-md-6 col-sm-2 d-flex flex-column mb-md-10 mb-5">
                     {{ Form::label('medical_history', __('messages.prescription.medical_history').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
         <span
-                class="fs-5 text-gray-800">{{ ($prescription->medical_history != "") ? \Carbon\Carbon::parse($prescription->medical_history)->translatedFormat('jS M, Y') : __('messages.common.n/a')}}</span>
+                class="fs-5 text-gray-800">{{ ($prescription->medical_history != "") ? \Carbon\Carbon::parse($prescription->medical_history)->translatedFormat('d/m/Y') : __('messages.common.n/a')}}</span>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-2 d-flex flex-column mb-md-10 mb-5">
                     {{ Form::label('current_medication', __('messages.prescription.current_medication').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
@@ -95,12 +95,12 @@
                 <div class="col-lg-3 col-md-6 col-sm-2 d-flex flex-column">
                     {{ Form::label('created_on', __('messages.common.created_on').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
                     <span class="fs-5 text-gray-800" data-toggle="tooltip" data-placement="right"
-                          title="{{ date('jS M, Y', strtotime($prescription->created_at)) }}">{{ $prescription->created_at->diffForHumans() }}</span>
+                          title="{{ date('d/m/Y', strtotime($prescription->created_at)) }}">{{ $prescription->created_at->diffForHumans() }}</span>
                 </div>
                 <div class="col-lg-3 col-md-6 col-sm-2 d-flex flex-column">
                     {{ Form::label('last_updated', __('messages.common.last_updated').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
                     <span class="fs-5 text-gray-800" data-toggle="tooltip" data-placement="right"
-                          title="{{ date('jS M, Y', strtotime($prescription->updated_at)) }}">{{ $prescription->updated_at->diffForHumans() }}</span>
+                          title="{{ date('d/m/Y', strtotime($prescription->updated_at)) }}">{{ $prescription->updated_at->diffForHumans() }}</span>
                 </div>
             </div>
         </div>

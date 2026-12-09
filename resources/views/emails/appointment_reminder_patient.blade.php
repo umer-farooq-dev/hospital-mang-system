@@ -6,7 +6,7 @@
     This is a friendly reminder that your appointment with <b>Dr.{{$doctor_name}}</b> is within next one hour.
 
     Your Problem: {{$problem}}<br>
-    Appointment Time: {{ \Carbon\Carbon::parse($appointment_date)->format('jS M, Y g:i A') }}
+    Appointment Time: {{ \Carbon\Carbon::parse($appointment_date)->format('d/m/Y H:i') }}
 
     You may contact us with your suitable time for your Doctor Appointment & we are here to assist you 24/7.
 

@@ -1,3 +1,3 @@
 <div class="badge bg-light-info">
-    {{ \Carbon\Carbon::parse($row->issued_date)->translatedFormat('jS M,Y')}}
+    {{ \Carbon\Carbon::parse($row->issued_date)->translatedFormat('d/m/Y')}}
 </div>

@@ -1,7 +1,7 @@
 @component('mail::message')
     # Hello {{  $patient_name }},
 
-    This is a friendly reminder for your doctor appointment on {!! \Carbon\Carbon::parse($appointment_date)->format('jS M, Y g:i A') !!}.
+    This is a friendly reminder for your doctor appointment on {!! \Carbon\Carbon::parse($appointment_date)->format('d/m/Y H:i') !!}.
 
     Your Problem: {{$problem}}
     Doctor Name: {{$doctor_name}}

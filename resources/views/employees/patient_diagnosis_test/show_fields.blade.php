@@ -40,14 +40,14 @@
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('created_at', __('messages.common.created_on') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span data-toggle="tooltip" data-placement="right"
-                                    title="{{ date('jS M, Y', strtotime($patientDiagnosisTest->created_at)) }}"
+                                    title="{{ date('d/m/Y', strtotime($patientDiagnosisTest->created_at)) }}"
                                     class="fs-6 text-gray-800">{{ $patientDiagnosisTest->created_at->diffForHumans() }}</span>
                             </div>
 
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('updated_at', __('messages.common.last_updated') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span data-toggle="tooltip" data-placement="right"
-                                    title="{{ date('jS M, Y', strtotime($patientDiagnosisTest->updated_at)) }}"
+                                    title="{{ date('d/m/Y', strtotime($patientDiagnosisTest->updated_at)) }}"
                                     class="fs-6 text-gray-800">{{ $patientDiagnosisTest->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>

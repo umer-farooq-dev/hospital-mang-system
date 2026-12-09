@@ -39,7 +39,7 @@
                     <div class="hospital-name font-color-gray">{{ $setting['hospital_address'] }}</div>
                     <div class="hospital-name text-gray-800">
                         <span class="font-weight-bold">{{ __('messages.invoice.invoice_date') }}:</span>
-                        <span>{{ $invoice->invoice_date->format('jS M, Y') }}</span>
+                        <span>{{ $invoice->invoice_date->format('d/m/Y') }}</span>
                     </div>
                 </td>
             </tr>

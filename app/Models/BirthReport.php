@@ -94,7 +94,7 @@ class BirthReport extends Model
             'patient_image' => $this->patient->patientUser->api_image_url ?? __('messages.common.n/a'),
             'case_id' => $this->case_id ?? __('messages.common.n/a'),
             'date' => isset($this->date) ? Carbon::parse($this->date)->format('d F y') : __('messages.common.n/a'),
-            'time' => isset($this->date) ? Carbon::parse($this->date)->format('h:i A') : __('messages.common.n/a'),
+            'time' => isset($this->date) ? Carbon::parse($this->date)->format('H:i') : __('messages.common.n/a'),
         ];
     }
 }

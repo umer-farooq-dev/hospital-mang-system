@@ -13,7 +13,7 @@
     @foreach($payments as $payment)
         <tr>
             <td>{{ $loop->iteration }}</td>
-            <td>{{ date('jS M, Y', strtotime($payment->payment_date)) }}</td>
+            <td>{{ date('d/m/Y', strtotime($payment->payment_date)) }}</td>
             <td>{{ $payment->account->name }}</td>
             <td>{{ $payment->pay_to }}</td>
             <td>{{ inputAmount($payment->amount) }}</td>

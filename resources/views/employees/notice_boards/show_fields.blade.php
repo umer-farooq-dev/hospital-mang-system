@@ -21,13 +21,13 @@
                             <div class="col-lg-2 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('created_at', __('messages.common.created_on') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span data-toggle="tooltip" data-placement="right"
-                                    title="{{ date('jS M, Y', strtotime($noticeBoard->created_at)) }}"
+                                    title="{{ date('d/m/Y', strtotime($noticeBoard->created_at)) }}"
                                     class="fw-bolder fs-6 text-gray-800">{{ $noticeBoard->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-2 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('updated_at', __('messages.common.last_updated') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span data-toggle="tooltip" data-placement="right"
-                                    title="{{ date('jS M, Y', strtotime($noticeBoard->updated_at)) }}"
+                                    title="{{ date('d/m/Y', strtotime($noticeBoard->updated_at)) }}"
                                     class="fw-bolder fs-6 text-gray-800">{{ $noticeBoard->updated_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-column">

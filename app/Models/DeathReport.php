@@ -75,7 +75,7 @@ class DeathReport extends Model
             'patient_name' => $this->patient->patientUser->full_name,
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute(),
             'case_id' => $this->caseFromDeathReport->case_id,
-            'date' => isset($this->date) ? \Carbon\Carbon::parse($this->date)->translatedFormat('jS M, Y') : __('messages.common.n/a'),
+            'date' => isset($this->date) ? \Carbon\Carbon::parse($this->date)->translatedFormat('d/m/Y') : __('messages.common.n/a'),
             'time' => isset($this->date) ? \Carbon\Carbon::parse($this->date)->isoFormat('LT') : __('messages.common.n/a'),
         ];
     }

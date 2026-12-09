@@ -18,8 +18,8 @@
             <td>{{ $bedAssign->patient->user->full_name }}</td>
             <td>{{ $bedAssign->bed->name }}</td>
             <td>{{ $bedAssign->case_id }}</td>
-            <td>{{ date('jS M,Y g:i A', strtotime($bedAssign->assign_date)) }}</td>
-            <td>{{ !empty($bedAssign->discharge_date) ? date('jS M, Y h:i:s A', strtotime($bedAssign->discharge_date)) : __('messages.common.n/a') }}</td>
+            <td>{{ date('d/m/Y H:i', strtotime($bedAssign->assign_date)) }}</td>
+            <td>{{ !empty($bedAssign->discharge_date) ? date('d/m/Y H:i:s', strtotime($bedAssign->discharge_date)) : __('messages.common.n/a') }}</td>
             <td>{!! !empty($bedAssign->description) ? nl2br(e($bedAssign->description)) : __('messages.common.n/a') !!}</td>
             <td>{{ ($bedAssign->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>
         </tr>

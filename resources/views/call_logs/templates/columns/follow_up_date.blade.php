@@ -4,7 +4,7 @@
     @else
         <div class="badge bg-light-info">
             <div>
-                {{ \Carbon\Carbon::parse($row->follow_up_date)->translatedFormat('jS M,Y') }}
+                {{ \Carbon\Carbon::parse($row->follow_up_date)->translatedFormat('d/m/Y') }}
             </div>
         </div>
     @endif

@@ -12,7 +12,7 @@
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.bill_date') . ':' }}</div>
-            <div class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($bill->bill_date)->translatedFormat('jS M, Y') }}
+            <div class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($bill->bill_date)->translatedFormat('d/m/Y') }}
             </div>
         </div>
         <div class="col-sm-3">
@@ -41,7 +41,7 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.patient_dob') . ':' }}</div>
             <div class="fs-5 text-gray-800">
-                {{ !empty($bill->patient->patientUser->dob) ? \Carbon\Carbon::parse($bill->patient->patientUser->dob)->translatedFormat('jS M, Y') : __('messages.common.n/a') }}
+                {{ !empty($bill->patient->patientUser->dob) ? \Carbon\Carbon::parse($bill->patient->patientUser->dob)->translatedFormat('d/m/Y') : __('messages.common.n/a') }}
             </div>
         </div>
         <div class="col-sm-3">
@@ -55,13 +55,13 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.admission_date') . ':' }}</div>
             <div class="fs-5 text-gray-800">
-                {{ $bill->patientAdmission ? \Carbon\Carbon::parse($bill->patientAdmission->admission_date)->translatedFormat('jS M, Y') : __('messages.common.n/a') }}
+                {{ $bill->patientAdmission ? \Carbon\Carbon::parse($bill->patientAdmission->admission_date)->translatedFormat('d/m/Y') : __('messages.common.n/a') }}
             </div>
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.discharge_date') . ':' }}</div>
             <div class="fs-5 text-gray-800">
-                {{ !empty($bill->patientAdmission->discharge_date) ? \Carbon\Carbon::parse($bill->patientAdmission->discharge_date)->translatedFormat('jS M, Y') : __('messages.common.n/a') }}
+                {{ !empty($bill->patientAdmission->discharge_date) ? \Carbon\Carbon::parse($bill->patientAdmission->discharge_date)->translatedFormat('d/m/Y') : __('messages.common.n/a') }}
             </div>
         </div>
         <div class="col-sm-3">

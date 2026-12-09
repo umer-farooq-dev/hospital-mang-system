@@ -17,7 +17,7 @@
             <td>{{ $bloodDonor->age }}</td>
             <td>{{ ($bloodDonor->gender === 0) ? __('messages.user.male') : __('messages.user.female') }}</td>
             <td>{{ $bloodDonor->blood_group }}</td>
-            <td>{{ date('jS M, Y', strtotime($bloodDonor->last_donate_date)) }}</td>
+            <td>{{ date('d/m/Y', strtotime($bloodDonor->last_donate_date)) }}</td>
         </tr>
     @endforeach
     </tbody>

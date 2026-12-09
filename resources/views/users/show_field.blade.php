@@ -90,7 +90,7 @@
                         <div class="row mb-7">
                             <label class="col-lg-4 fw-bold text-muted">{{ __('messages.user.dob') }}</label>
                             <div class="col-lg-8">
-                                <span class="fw-bolder fs-6 text-gray-800 me-2">{{ ($userData->dob == '')? __('messages.common.n/a') : \Carbon\Carbon::parse($userData->dob)->format('jS M, Y') }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800 me-2">{{ ($userData->dob == '')? __('messages.common.n/a') : \Carbon\Carbon::parse($userData->dob)->format('d/m/Y') }}</span>
                             </div>
                         </div>
                         <div class="row mb-7">

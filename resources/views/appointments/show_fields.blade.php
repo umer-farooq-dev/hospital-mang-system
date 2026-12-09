@@ -26,11 +26,11 @@
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.created_on').(':')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('jS M, Y', strtotime($appointment->created_at)) }}">{{ $appointment->created_at->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('d/m/Y', strtotime($appointment->created_at)) }}">{{ $appointment->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.last_updated').(':')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('jS M, Y', strtotime($appointment->updated_at)) }}">{{ $appointment->updated_at->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('d/m/Y', strtotime($appointment->updated_at)) }}">{{ $appointment->updated_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.status').(':')  }}</label>
@@ -40,7 +40,7 @@
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.appointment.date').(':')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800">   {{ isset($appointment->opd_date) ? \Carbon\Carbon::parse($appointment->opd_date)->format('jS M, Y g:i A') : __('messages.common.n/a') }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800">   {{ isset($appointment->opd_date) ? \Carbon\Carbon::parse($appointment->opd_date)->format('d/m/Y H:i') : __('messages.common.n/a') }}</span>
                             </div>
                             <div class="col-lg-8 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.description').(':')  }}</label>

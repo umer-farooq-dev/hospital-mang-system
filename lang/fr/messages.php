@@ -204,6 +204,7 @@ return [
 
     //user keys
     'user' => [
+        'password_keep_hint' => 'Laisser vide pour garder le mot de passe actuel',
         'user' => 'Utilisatrice',
         'first_name' => 'Prénom',
         'last_name' => 'Nom de famille',

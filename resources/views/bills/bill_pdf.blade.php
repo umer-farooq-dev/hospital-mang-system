@@ -92,7 +92,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.user.dob') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ !empty($bill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $bill->patient->user->dob)->format('jS M, Y g:i A') : 'N/A' }}
+                                        {{ !empty($bill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $bill->patient->user->dob)->format('d/m/Y H:i') : 'N/A' }}
                                     </td>
                                 </tr>
                                 <tr class="lh-2">
@@ -110,7 +110,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.bill.bill_date') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ \Carbon\Carbon::parse($bill->bill_date)->format('jS M,Y g:i A') }}
+                                        {{ \Carbon\Carbon::parse($bill->bill_date)->format('d/m/Y H:i') }}
                                     </td>
                                 </tr>
                             </table>
@@ -133,7 +133,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.bill.admission_date') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{!empty($bill->patientAdmission->admission_date) ? Datetime::createFromFormat('Y-m-d H:i:s', $bill->patientAdmission->admission_date)->format('jS M, Y g:i A') : ''}}
+                                        {{!empty($bill->patientAdmission->admission_date) ? Datetime::createFromFormat('Y-m-d H:i:s', $bill->patientAdmission->admission_date)->format('d/m/Y H:i') : ''}}
                                     </td>
                                 </tr>
                                 <tr class="lh-2">
@@ -142,7 +142,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.bill.discharge_date') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ !empty($bill->patientAdmission->discharge_date) ? date('jS M, Y g:i A', strtotime($bill->patientAdmission->discharge_date)) : 'N/A' }}
+                                        {{ !empty($bill->patientAdmission->discharge_date) ? date('d/m/Y H:i', strtotime($bill->patientAdmission->discharge_date)) : 'N/A' }}
                                     </td>
                                 </tr>
                                 <tr class="lh-2">

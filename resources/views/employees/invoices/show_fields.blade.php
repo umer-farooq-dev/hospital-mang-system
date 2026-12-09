@@ -14,7 +14,7 @@
                     <label for="name"
                         class="pb-2 fs-5 text-gray-600">{{ __('messages.invoice.invoice_date') . ':' }}</label>
                     <span
-                        class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($invoice->invoice_date)->format('jS M, Y') }}</span>
+                        class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($invoice->invoice_date)->format('d/m/Y') }}</span>
                 </div>
             </div>
             <div class="col-md-3 col-6">

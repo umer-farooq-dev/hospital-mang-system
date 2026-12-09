@@ -3,6 +3,6 @@
 @endif
 
 <div class="badge bg-light-info">
-    <div class="mb-2">{{ \Carbon\Carbon::parse($row->last_donate_date)->format('h:i A') }}</div>
-    <div> {{ \Carbon\Carbon::parse($row->last_donate_date)->translatedFormat('jS M,Y') }}</div>
+    <div class="mb-2">{{ \Carbon\Carbon::parse($row->last_donate_date)->format('H:i') }}</div>
+    <div> {{ \Carbon\Carbon::parse($row->last_donate_date)->translatedFormat('d/m/Y') }}</div>
 </div>

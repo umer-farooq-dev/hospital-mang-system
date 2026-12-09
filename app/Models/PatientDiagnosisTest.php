@@ -106,7 +106,7 @@ class PatientDiagnosisTest extends Model
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
             'category' => $this->category->name ?? __('messages.common.n/a'),
             'report_number' => $this->report_number ?? __('messages.common.n/a'),
-            'created_at' => Carbon::parse($this->created_at)->format('jS M, Y') ?? __('messages.common.n/a'),
+            'created_at' => Carbon::parse($this->created_at)->format('d/m/Y') ?? __('messages.common.n/a'),
             'pdf_url' => $this->convertToPdf($this->id),
             'doctor_name' => $this->doctor->doctorUser->full_name ?? __('messages.common.n/a'),
             'doctor_image' => $this->doctor->doctorUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
