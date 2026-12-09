@@ -96,6 +96,7 @@
         </div>
 
     </div>
+    @include('layouts.new_password_fields')
     <div class="row mt-3">
         <div class="d-flex justify-content-end">
             {{ Form::submit(__('messages.common.save'), ['class' => 'btn btn-primary me-2']) }}

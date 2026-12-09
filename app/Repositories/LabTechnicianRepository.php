@@ -76,7 +76,7 @@ class LabTechnicianRepository extends BaseRepository
     {
         try {
             $input['status'] = isset($input['status']) ? 1 : 0;
-            unset($input['password']);
+            applyNewPassword($labTechnician->user, $input);
 
             $user = User::find($labTechnician->user->id);
 

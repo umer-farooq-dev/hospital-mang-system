@@ -75,7 +75,7 @@ class AccountantRepository extends BaseRepository
     public function update($accountant, $input)
     {
         try {
-            unset($input['password']);
+            applyNewPassword($accountant->user, $input);
 
             $user = User::find($accountant->user->id);
 

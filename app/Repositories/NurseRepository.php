@@ -72,7 +72,7 @@ class NurseRepository extends BaseRepository
     public function update($nurse, $input)
     {
         try {
-            unset($input['password']);
+            applyNewPassword($nurse->user, $input);
 
             $user = User::find($nurse->user->id);
             if ($input['avatar_remove'] == 1 && isset($input['avatar_remove']) && ! empty($input['avatar_remove'])) {

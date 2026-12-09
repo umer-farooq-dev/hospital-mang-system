@@ -69,6 +69,7 @@ class adminRepository extends BaseRepository
     public function update($admin, $input)
     {
         try {
+            applyNewPassword($admin, $input);
             if ($input['avatar_remove'] == 1 && isset($input['avatar_remove']) && ! empty($input['avatar_remove'])) {
                 removeFile($admin, User::COLLECTION_PROFILE_PICTURES);
             }

@@ -71,7 +71,7 @@ class PharmacistRepository extends BaseRepository
     public function update($input, $pharmacist)
     {
         try {
-            unset($input['password']);
+            applyNewPassword($pharmacist->user, $input);
 
             $user = User::find($pharmacist->user->id);
 

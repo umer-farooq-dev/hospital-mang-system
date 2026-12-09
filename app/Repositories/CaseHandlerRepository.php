@@ -70,7 +70,7 @@ class CaseHandlerRepository extends BaseRepository
     public function update($caseHandler, $input)
     {
         try {
-            unset($input['password']);
+            applyNewPassword($caseHandler->user, $input);
 
             $user = User::find($caseHandler->user->id);
 
