@@ -913,6 +913,8 @@ return [
     //appointments
     'appointment' => [
         'new_appointment' => 'New Appointment',
+        'manual_time' => 'Appointment time',
+        'manual_time_hint' => 'No schedule is set for this doctor on that day: enter the time.',
         'edit_appointment' => 'Edit Appointment',
         'appointment_details' => 'Appointment Details',
         'calendar_view' => 'Calendar View',

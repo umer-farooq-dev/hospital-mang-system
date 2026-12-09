@@ -84,6 +84,10 @@ function loadAppointmentCreateEdit() {
                 if (!isEmpty(dateStr)) {
                     $(".doctor-schedule").css("display", "none");
                     $(".error-message").css("display", "none");
+                    $(".manual-time").css("display", "none");
+                    $(".manualTime").val("");
+                    appointmentSelectedTime = null;
+                    appointmentEditTimeSlot = null;
                     $(".available-slot-heading").css("display", "none");
                     $(".color-information").css("display", "none");
                     $(".available-slot").css("display", "none");
@@ -335,6 +339,7 @@ function loadAppointmentCreateEdit() {
                                                     "js.doctor_schedule_not_available_on_this_date"
                                                 )
                                             );
+                                            $(".manual-time").css("display", "block");
                                         }
                                     } else {
                                         $(".doctor-schedule").css(
@@ -358,6 +363,7 @@ function loadAppointmentCreateEdit() {
                                                 "js.doctor_schedule_not_available_on_this_date"
                                             )
                                         );
+                                        $(".manual-time").css("display", "block");
                                     }
                                 }
                             }
@@ -674,6 +680,15 @@ function loadAppointmentCreateEdit() {
             $(this).parent().addClass("time-slot-book");
             if ($(".isEdit").val()) {
                 $("#editTimeSlot").val(appointmentSelectedTime);
+            }
+        });
+
+        // No doctor schedule that day: the typed time stands in for a slot
+        $(document).on("change input", ".manualTime", function () {
+            appointmentSelectedTime = $(this).val();
+            appointmentEditTimeSlot = $(this).val();
+            if ($(".isEdit").val()) {
+                $("#editTimeSlot").val($(this).val());
             }
         });
 

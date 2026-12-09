@@ -122,7 +122,8 @@ class ScheduleController extends AppBaseController
             }
         }
 
-        $check = HospitalSchedule::where('day_of_week', $dayName)->exists();
+        // No opening hours set up yet means no closed days
+        $check = ! HospitalSchedule::exists() || HospitalSchedule::where('day_of_week', $dayName)->exists();
 
         if (! $check) {
             return $this->sendError(__('messages.hospital_schedules.this_day_hospital_is_closed'));

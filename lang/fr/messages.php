@@ -915,6 +915,8 @@ return [
     //appointments
     'appointment' => [
         'new_appointment' => 'Nouveau rendez-vous',
+        'manual_time' => 'Heure du rendez-vous',
+        'manual_time_hint' => 'Aucun horaire n’est défini pour ce médecin ce jour-là : indiquez l’heure.',
         'edit_appointment' => 'Modifier le rendez-vous',
         'appointment_details' => 'Détails du rendez-vous',
         'calendar_view' => 'Affichage du calendrier',
