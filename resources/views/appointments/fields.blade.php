@@ -111,6 +111,12 @@
                 <span class="schedule-time"></span>
             </div>
             <strong class="error-message" style="display: none"></strong>
+            {{-- No doctor schedule that day: reception types the time itself --}}
+            <div class="manual-time mt-3" style="display: none">
+                <label class="form-label" for="manualTime">{{ __('messages.appointment.manual_time') }}:<span class="required"></span></label>
+                <input type="time" class="form-control manualTime" id="manualTime">
+                <div class="form-text">{{ __('messages.appointment.manual_time_hint') }}</div>
+            </div>
             <div class="slot-heading">
                 <h3 class="available-slot-heading" style="display: none">
                     {{ __('messages.appointment.available_slot') . ':' }}<span class="required"></span></h3>
@@ -196,6 +202,12 @@
                 <span class="schedule-time"></span>
             </div>
             <strong class="error-message" style="display: none"></strong>
+            {{-- No doctor schedule that day: reception types the time itself --}}
+            <div class="manual-time mt-3" style="display: none">
+                <label class="form-label" for="manualTime">{{ __('messages.appointment.manual_time') }}:<span class="required"></span></label>
+                <input type="time" class="form-control manualTime" id="manualTime">
+                <div class="form-text">{{ __('messages.appointment.manual_time_hint') }}</div>
+            </div>
             <div class="slot-heading">
                 <strong class="available-slot-heading"
                     style="display: none">{{ __('messages.appointment.available_slot') . ':' }}<span class="required"></span></strong>
