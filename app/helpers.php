@@ -1791,3 +1791,13 @@ if (! function_exists('hasCustomRole')) {
         return $user !== null && ! $user->hasAnyRole(\App\Utils\RouteAccess::builtInRoles());
     }
 }
+
+/** A new password typed on a staff edit form replaces the old one; left empty, the current one is kept. */
+function applyNewPassword(?User $user, array &$input): void
+{
+    $password = $input['password'] ?? null;
+    unset($input['password'], $input['password_confirmation']);
+    if ($user && filled($password)) {
+        $user->forceFill(['password' => \Illuminate\Support\Facades\Hash::make($password)])->save();
+    }
+}

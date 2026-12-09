@@ -89,7 +89,7 @@ class DoctorRepository extends BaseRepository
     public function update($doctor, $input)
     {
         try {
-            unset($input['password']);
+            applyNewPassword($doctor->doctorUser, $input);
 
             $user = User::find($doctor->doctorUser->id);
 

@@ -75,7 +75,7 @@ class ReceptionistRepository extends BaseRepository
     public function update($receptionist, $input)
     {
         try {
-            unset($input['password']);
+            applyNewPassword($receptionist->user, $input);
 
             $user = User::find($receptionist->user->id);
             if ($input['avatar_remove'] == 1 && isset($input['avatar_remove']) && ! empty($input['avatar_remove'])) {
