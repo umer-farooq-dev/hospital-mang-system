@@ -14,7 +14,7 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.bill_date').':' }}</div>
             <div
-                class="fs-5 text-gray-800">{{ Carbon\Carbon::parse($bill->bill_date)->format('jS M, Y g:i A') }}</div>
+                class="fs-5 text-gray-800">{{ Carbon\Carbon::parse($bill->bill_date)->format('d/m/Y H:i') }}</div>
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.admission_id').':' }}</div>
@@ -40,7 +40,7 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.patient_dob').':' }}</div>
             <div
-                class="fs-5 text-gray-800">{{ (!empty($bill->patient->patientUser->dob)) ? \Carbon\Carbon::parse($bill->patient->patientUser->dob)->format('jS M, Y') : __('messages.common.n/a') }}</div>
+                class="fs-5 text-gray-800">{{ (!empty($bill->patient->patientUser->dob)) ? \Carbon\Carbon::parse($bill->patient->patientUser->dob)->format('d/m/Y') : __('messages.common.n/a') }}</div>
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.case.doctor').':' }}</div>
@@ -52,12 +52,12 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.admission_date').':' }}</div>
             <div
-                class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($bill->patientAdmission->admission_date)->format('jS M, Y g:i A') }}</div>
+                class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($bill->patientAdmission->admission_date)->format('d/m/Y H:i') }}</div>
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.discharge_date').':' }}</div>
             <div
-                class="fs-5 text-gray-800">{{ !empty($bill->patientAdmission->discharge_date) ? date('jS M, Y g:i A', strtotime($bill->patientAdmission->discharge_date)) : __('messages.common.n/a') }}</div>
+                class="fs-5 text-gray-800">{{ !empty($bill->patientAdmission->discharge_date) ? date('d/m/Y H:i', strtotime($bill->patientAdmission->discharge_date)) : __('messages.common.n/a') }}</div>
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.package_name').':' }}</div>
@@ -84,14 +84,14 @@
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.common.created_on').':' }}</div>
             <div class="fs-5 text-gray-800">
                 <span data-toggle="tooltip" data-placement="right"
-                      title="{{ date('jS M, Y', strtotime($bill->created_at)) }}">{{ $bill->created_at->diffForHumans() }}</span>
+                      title="{{ date('d/m/Y', strtotime($bill->created_at)) }}">{{ $bill->created_at->diffForHumans() }}</span>
             </div>
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.common.last_updated').':' }}</div>
             <div class="fs-5 text-gray-800">
                 <span data-toggle="tooltip" data-placement="right"
-                      title="{{ date('jS M, Y', strtotime($bill->updated_at)) }}">{{ $bill->updated_at->diffForHumans() }}</span>
+                      title="{{ date('d/m/Y', strtotime($bill->updated_at)) }}">{{ $bill->updated_at->diffForHumans() }}</span>
             </div>
         </div>
     </div>

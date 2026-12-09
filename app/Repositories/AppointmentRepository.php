@@ -111,7 +111,7 @@ class AppointmentRepository extends BaseRepository
                 $input['doctor_name'] = $appointment->doctor->doctorUser->full_name;
 
                 $smsMessage = 'You have an appointment tomorrow with '.$appointment->doctor->doctorUser->full_name.
-                    "\n\n Appointment Time : ".Carbon::parse($appointment->opd_date)->format('jS M, Y g:i A').
+                    "\n\n Appointment Time : ".Carbon::parse($appointment->opd_date)->format('d/m/Y H:i').
                     "\n\n Thanks";
 
                 Mail::to($input['email'])
@@ -188,7 +188,7 @@ class AppointmentRepository extends BaseRepository
         $end_time = \Illuminate\Support\Carbon::parse($end_time);
         while ($start_time < $end_time) {
             $array = $start_time->setMinute($start_time->minute + $per_patient_time);
-            $arr[] = \Illuminate\Support\Carbon::parse($array)->format('h:i A');
+            $arr[] = \Illuminate\Support\Carbon::parse($array)->format('H:i');
         }
 
         return $arr;

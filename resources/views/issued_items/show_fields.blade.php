@@ -24,12 +24,12 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('issued_date', __('messages.issued_item.issued_date').(':'), ['class' => 'fw-bold text-muted py-3']) }}
-                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ $issuedItem->issued_date->diffForHumans() }}">{{ date('jS M, Y', strtotime($issuedItem->issued_date)) }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ $issuedItem->issued_date->diffForHumans() }}">{{ date('d/m/Y', strtotime($issuedItem->issued_date)) }}</span>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('return_date', __('messages.issued_item.return_date').(':'), ['class' => 'fw-bold text-muted py-3']) }}
                                 @if(!empty($issuedItem->return_date))
-                                    <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ $issuedItem->return_date->diffForHumans() }}">{{ date('jS M, Y', strtotime($issuedItem->return_date)) }}</span>
+                                    <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ $issuedItem->return_date->diffForHumans() }}">{{ date('d/m/Y', strtotime($issuedItem->return_date)) }}</span>
                                 @else
                                     <span class="fw-bolder fs-6 text-gray-800">{{ __('messages.common.n/a') }}</span>
                                 @endif
@@ -55,7 +55,7 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('created_at', __('messages.common.created_on').(':'), ['class' => 'fw-bold text-muted py-3']) }}
-                                <span class="fw-bolder fs-6 text-gray-800" title="{{ date('jS M, Y', strtotime($issuedItem->created_at)) }}">{{ $issuedItem->created_at->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" title="{{ date('d/m/Y', strtotime($issuedItem->created_at)) }}">{{ $issuedItem->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-8 d-flex flex-column">
                                 {{ Form::label('description', __('messages.issued_item.description').(':'), ['class' => 'fw-bold text-muted py-3']) }}

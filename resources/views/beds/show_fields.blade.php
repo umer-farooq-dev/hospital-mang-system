@@ -33,13 +33,13 @@
                                 <label
                                     class="pb-2 fs-5 text-gray-600">{{ __('messages.common.created_at') . ':' }}</label>
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($bed->created_at)) }}">{{ $bed->created_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($bed->created_at)) }}">{{ $bed->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-6 col-md-6 col-sm-2 d-flex flex-column mb-md-10 mb-5 mb-2">
                                 <label
                                     class="pb-2 fs-5 text-gray-600">{{ __('messages.common.updated_at') . ':' }}</label>
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($bed->updated_at)) }}">{{ $bed->updated_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($bed->updated_at)) }}">{{ $bed->updated_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-12 d-flex flex-column mb-2">
                                 <label

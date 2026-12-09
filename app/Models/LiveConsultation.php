@@ -172,8 +172,8 @@ class LiveConsultation extends Model
             'id' => $this->id,
             'consultation_title' => $this->consultation_title,
             'status' => isset($this->status) ? self::status[$this->status] : __('messages.common.n/a'),
-            'consultation_time' => \Carbon\Carbon::parse($this->consultation_date)->format('h:i A'),
-            'consultation_date' => \Carbon\Carbon::parse($this->consultation_date)->translatedFormat('jS M,Y'),
+            'consultation_time' => \Carbon\Carbon::parse($this->consultation_date)->format('H:i'),
+            'consultation_date' => \Carbon\Carbon::parse($this->consultation_date)->translatedFormat('d/m/Y'),
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
         ];
     }
@@ -183,7 +183,7 @@ class LiveConsultation extends Model
         return [
             'id' => $this->id,
             'consultation_title' => $this->consultation_title,
-            'consultation_date' => \Carbon\Carbon::parse($this->consultation_date)->translatedFormat('jS M,Y - h:i A'),
+            'consultation_date' => \Carbon\Carbon::parse($this->consultation_date)->translatedFormat('d/m/Y H:i'),
             'duration_minutes' => $this->consultation_duration_minutes,
             'patient_name' => $this->patient->patientUser->full_name,
             'type' => $this->type ? 'IPD' : 'OPD',
@@ -238,8 +238,8 @@ class LiveConsultation extends Model
         return [
             'id' => $this->id,
             'consultation_title' => $this->consultation_title ?? __('messages.common.n/a'),
-            'consultation_date' => isset($this->consultation_date) ? \Carbon\Carbon::parse($this->consultation_date)->format('jS M, Y') : __('messages.common.n/a'),
-            'consultation_time' => isset($this->consultation_date) ? \Carbon\Carbon::parse($this->consultation_date)->format('h:i A') : __('messages.common.n/a'),
+            'consultation_date' => isset($this->consultation_date) ? \Carbon\Carbon::parse($this->consultation_date)->format('d/m/Y') : __('messages.common.n/a'),
+            'consultation_time' => isset($this->consultation_date) ? \Carbon\Carbon::parse($this->consultation_date)->format('H:i') : __('messages.common.n/a'),
             'status' => isset($this->status) ? self::status[$this->status] : __('messages.common.n/a'),
             'doctor_image' => $this->doctor->doctorUser->getApiImageUrlAttribute() ?? __('messages.common.n/a'),
         ];
@@ -270,7 +270,7 @@ class LiveConsultation extends Model
         return [
             'id' => $this->id,
             'consultation_title' => $this->consultation_title ?? __('messages.common.n/a'),
-            'consultation_date' => isset($this->consultation_date) ? \Carbon\Carbon::parse($this->consultation_date)->translatedFormat('jS M,Y - h:i A') : __('messages.common.n/a'),
+            'consultation_date' => isset($this->consultation_date) ? \Carbon\Carbon::parse($this->consultation_date)->translatedFormat('d/m/Y H:i') : __('messages.common.n/a'),
             'duration' => $this->consultation_duration_minutes ?? __('messages.common.n/a'),
             'dostor_name' => $this->doctor->doctorUser->full_name,
             'type' => isset($this->type) ? self::STATUS_TYPE[$this->type] : __('messages.common.n/a'),

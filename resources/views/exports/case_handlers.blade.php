@@ -24,7 +24,7 @@
             <td>{{ !empty($caseHandler->user->qualification) ? $caseHandler->user->qualification : __('messages.common.n/a') }}</td>
             <td>{{ ($caseHandler->user->gender != 1) ? __('messages.user.male') : __('messages.user.female') }}</td>
             <td>{{ !empty($caseHandler->user->blood_group) ? $caseHandler->user->blood_group : __('messages.common.n/a') }}</td>
-            <td>{{ !empty($caseHandler->user->dob) ? date('jS M, Y', strtotime($caseHandler->user->dob)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($caseHandler->user->dob) ? date('d/m/Y', strtotime($caseHandler->user->dob)) : __('messages.common.n/a') }}</td>
             <td>{{ ($caseHandler->user->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>
         </tr>
     @endforeach

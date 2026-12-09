@@ -143,7 +143,7 @@ class Appointment extends Model
         return [
             'id' => $this->id ?? __('messages.common.n/a'),
             'patient_name' => $this->patient->patientUser->full_name ?? __('messages.common.n/a'),
-            'appointment_date' => isset($this->opd_date) ? Carbon::parse($this->opd_date)->format('jS M, y') : __('messages.common.n/a'),
+            'appointment_date' => isset($this->opd_date) ? Carbon::parse($this->opd_date)->format('d/m/y') : __('messages.common.n/a'),
             'appointment_time' => isset($this->opd_date) ? \Carbon\Carbon::parse($this->opd_date)->isoFormat('LT') : __('messages.common.n/a'),
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute(),
         ];

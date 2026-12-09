@@ -132,7 +132,7 @@
                                 <label for="name"
                                        class="pb-2 fs-5 text-gray-600">{{ __('messages.opd_patient.appointment_date') }}</label>
                                 <span class="fs-5 text-gray-800"
-                                      title="{{ \Carbon\Carbon::parse($opdPatientDepartment->appointment_date)->diffForHumans() }}">{{ date('jS M, Y h:i A', strtotime($opdPatientDepartment->appointment_date)) }}</span>
+                                      title="{{ \Carbon\Carbon::parse($opdPatientDepartment->appointment_date)->diffForHumans() }}">{{ date('d/m/Y H:i', strtotime($opdPatientDepartment->appointment_date)) }}</span>
                             </div>
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 <label for="name"

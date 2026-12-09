@@ -202,6 +202,7 @@ return [
 
     //user keys
     'user' => [
+        'password_keep_hint' => 'Leave empty to keep the current password',
         'user' => 'User',
         'user_list' => 'User List',
         'first_name' => 'First Name',

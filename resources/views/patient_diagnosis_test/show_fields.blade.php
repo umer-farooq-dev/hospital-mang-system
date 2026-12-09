@@ -44,13 +44,13 @@
                         {{-- @dump($patientDiagnosisTest) --}}
                         <div class="col-md-4 d-flex flex-column mb-md-10 mb-5">
                             <label class="pb-2 fs-5 text-gray-600">{{ __('messages.common.created_on') }}</label>
-                            {{--                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($patientDiagnosisTest->created_at)->format('jS M, Y') }}">{{ \Carbon\Carbon::parse($patientDiagnosisTest->created_at)->diffForHumans() }}</span> --}}
+                            {{--                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($patientDiagnosisTest->created_at)->format('d/m/Y') }}">{{ \Carbon\Carbon::parse($patientDiagnosisTest->created_at)->diffForHumans() }}</span> --}}
                             <span
                                 class="fs-5 text-gray-800">{{ $patientDiagnosisTest->created_at ? $patientDiagnosisTest->created_at->diffForHumans() : __('messages.common.n/a') }}</span>
                         </div>
                         <div class="col-md-4 d-flex flex-column mb-md-10 mb-5">
                             <label class="pb-2 fs-5 text-gray-600">{{ __('messages.common.last_updated') }}</label>
-                            {{--                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($patientDiagnosisTest->updated_at)->format('jS M, Y') }}">{{ \Carbon\Carbon::parse($patientDiagnosisTest->updated_at)->diffForHumans() }}</span> --}}
+                            {{--                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ \Carbon\Carbon::parse($patientDiagnosisTest->updated_at)->format('d/m/Y') }}">{{ \Carbon\Carbon::parse($patientDiagnosisTest->updated_at)->diffForHumans() }}</span> --}}
                             <span
                                 class="fs-5 text-gray-800">{{ $patientDiagnosisTest->updated_at ? $patientDiagnosisTest->updated_at->diffForHumans() : __('messages.common.n/a') }}</span>
                         </div>

@@ -14,8 +14,8 @@
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $schedule->available_on }}</td>
-                <td>{{ date('H:i A', strtotime($schedule->available_from)) }}</td>
-                <td>{{ date('H:i A', strtotime($schedule->available_to)) }}</td>
+                <td>{{ date('H:i', strtotime($schedule->available_from)) }}</td>
+                <td>{{ date('H:i', strtotime($schedule->available_to)) }}</td>
                 <td>{{ date('H:i', strtotime($schedule->schedule->per_patient_time)) }}</td>
             </tr>
         @endforeach

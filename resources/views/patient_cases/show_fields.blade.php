@@ -22,7 +22,7 @@
                             </div>
                             <div class="col-lg-3 d-flex flex-column mb-md-10 mb-5">
                                 <label class="pb-2 fs-5 text-gray-600">{{ __('messages.case.case_date').(':')  }}</label>
-                                <span class="fs-5 text-gray-800">{{\Carbon\Carbon::parse($patientCase->date)->translatedFormat('jS M, Y,g:i A') }}</span>
+                                <span class="fs-5 text-gray-800">{{\Carbon\Carbon::parse($patientCase->date)->translatedFormat('d/m/Y H:i') }}</span>
                             </div>
                             <div class="col-lg-3 d-flex flex-column mb-md-10 mb-5">
                                 <label class="pb-2 fs-5 text-gray-600">{{ __('messages.case.fee').(':')  }}</label>
@@ -32,11 +32,11 @@
                             </div>
                             <div class="col-lg-3 d-flex flex-column mb-md-10 mb-5">
                                 <label class="pb-2 fs-5 text-gray-600">{{ __('messages.common.created_at').(':')  }}</label>
-                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('jS M, Y', strtotime($patientCase->created_at)) }}">{{ $patientCase->created_at->diffForHumans() }}</span>
+                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('d/m/Y', strtotime($patientCase->created_at)) }}">{{ $patientCase->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-3 d-flex flex-column mb-md-10 mb-5">
                                 <label class="pb-2 fs-5 text-gray-600">{{ __('messages.common.last_updated').(':')  }}</label>
-                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('jS M, Y', strtotime($patientCase->updated_at)) }}">{{ $patientCase->updated_at->diffForHumans() }}</span>
+                                <span class="fs-5 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('d/m/Y', strtotime($patientCase->updated_at)) }}">{{ $patientCase->updated_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-3 d-flex flex-column mb-md-10 mb-5">
                                 <label class="pb-2 fs-5 text-gray-600">{{ __('messages.common.status').(':')  }}</label>

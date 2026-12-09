@@ -35,7 +35,7 @@
             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column mb-md-10 mb-5">
                 {{ Form::label('dob', __('messages.user.dob').':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                 <span
-                        class="fs-5 text-gray-800">{{ !empty($doctor->doctorUser->dob) ? \Carbon\Carbon::parse($doctor->doctorUser->dob)->format('jS M, Y') : __('messages.common.n/a') }}</span>
+                        class="fs-5 text-gray-800">{{ !empty($doctor->doctorUser->dob) ? \Carbon\Carbon::parse($doctor->doctorUser->dob)->format('d/m/Y') : __('messages.common.n/a') }}</span>
             </div>
             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column mb-md-10 mb-5">
                 {{ Form::label('gender', __('messages.user.gender').':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
@@ -55,12 +55,12 @@
             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column mb-md-10 mb-5">
                 {{ Form::label('created on', __('messages.common.created_on').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
                 <span class="fs-5 text-gray-800"
-                      title="{{ date('jS M, Y', strtotime($doctor->created_at)) }}">{{ $doctor->created_at->diffForHumans() }}</span>
+                      title="{{ date('d/m/Y', strtotime($doctor->created_at)) }}">{{ $doctor->created_at->diffForHumans() }}</span>
             </div>
             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                 {{ Form::label('updated on', __('messages.common.updated_at').(':'), ['class' => 'pb-2 fs-5 text-gray-600']) }}
                 <span class="fs-5 text-gray-800"
-                      title="{{ date('jS M, Y', strtotime($doctor->updated_at)) }}">{{ $doctor->updated_at->diffForHumans() }}</span>
+                      title="{{ date('d/m/Y', strtotime($doctor->updated_at)) }}">{{ $doctor->updated_at->diffForHumans() }}</span>
             </div>
         </div>
     </div>

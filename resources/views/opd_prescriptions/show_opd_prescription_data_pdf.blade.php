@@ -164,7 +164,7 @@
                                         class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.opd_patient.appointment_date') . ':' }}</label>
                                 </td>
                                 <td class="text-end fs-5 text-gray-800">
-                                    {{ date('jS M, Y H:i', strtotime($opdPrescription->patient->appointment_date)) }}
+                                    {{ date('d/m/Y H:i', strtotime($opdPrescription->patient->appointment_date)) }}
                                 </td>
                             </tr>
                             <tr class="lh-2">

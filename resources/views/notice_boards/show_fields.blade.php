@@ -22,11 +22,11 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('created_at', __('messages.common.created_on').(':'), ['class' => 'fw-bold text-muted py-3']) }}
-                                <span class="fw-bolder fs-6 text-gray-800" title="{{ date('jS M, Y', strtotime($noticeBoard->created_at)) }}">{{ $noticeBoard->created_at->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" title="{{ date('d/m/Y', strtotime($noticeBoard->created_at)) }}">{{ $noticeBoard->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('updated_at', __('messages.common.updated_at').(':'), ['class' => 'fw-bold text-muted py-3']) }}
-                                <span class="fw-bolder fs-6 text-gray-800" title="{{ date('jS M, Y', strtotime($noticeBoard->updated_at)) }}">{{ $noticeBoard->updated_at->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" title="{{ date('d/m/Y', strtotime($noticeBoard->updated_at)) }}">{{ $noticeBoard->updated_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-12 d-flex flex-column">
                                 {{ Form::label('message', __('messages.notice_board.description').(':'), ['class' => 'fw-bold text-muted py-3']) }}

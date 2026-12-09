@@ -92,7 +92,7 @@
                                 <label class="pb-2 fs-5 text-gray-600">{{ __('messages.user.dob') }}</label>
                                 <div class="col-lg-8">
                                     <span
-                                        class="fs-5 text-gray-800">{{ !empty($nurse->user->dob) ? \Carbon\Carbon::parse($nurse->user->dob)->translatedFormat('jS M, Y') : __('messages.common.n/a') }}</span>
+                                        class="fs-5 text-gray-800">{{ !empty($nurse->user->dob) ? \Carbon\Carbon::parse($nurse->user->dob)->translatedFormat('d/m/Y') : __('messages.common.n/a') }}</span>
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">

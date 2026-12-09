@@ -17,7 +17,7 @@
                     @foreach ($ipdTimelines as $ipdTimeline)
                         @if ($loop->odd)
                             <div class="timeline-item row"
-                                date-is="{{ \Carbon\Carbon::parse($ipdTimeline->date)->translatedFormat('jS M, Y') }}">
+                                date-is="{{ \Carbon\Carbon::parse($ipdTimeline->date)->translatedFormat('d/m/Y') }}">
                                 <div class="col-md-4 align-items-center d-flex">
                                     <h3>{{ $ipdTimeline->title }}</h3>
                                 </div>
@@ -54,7 +54,7 @@
                     @foreach ($ipdTimelines as $ipdTimeline)
                         @if ($loop->even)
                             <div class="timeline-item row"
-                                date-is="{{ \Carbon\Carbon::parse($ipdTimeline->date)->translatedFormat('jS M, Y') }}">
+                                date-is="{{ \Carbon\Carbon::parse($ipdTimeline->date)->translatedFormat('d/m/Y') }}">
                                 <div class="col-md-4 align-items-center d-flex">
                                     <h3>{{ $ipdTimeline->title }}</h3>
                                 </div>

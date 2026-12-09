@@ -15,7 +15,7 @@
         <tr>
             <td>{{ $loop->iteration }}</td>
             <td>{{ ($paymentsReport->accounts->type == 1) ? 'Debit' : 'Credit' }}</td>
-            <td>{{ date('jS M, Y', strtotime($paymentsReport->payment_date)) }}</td>
+            <td>{{ date('d/m/Y', strtotime($paymentsReport->payment_date)) }}</td>
             <td>{{ $paymentsReport->account->name }}</td>
             <td>{{ $paymentsReport->pay_to }}</td>
             <td>{{ inputAmount($paymentsReport->amount) }}</td>

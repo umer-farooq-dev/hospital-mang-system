@@ -20,7 +20,7 @@
                             </div>
                             <div class="col-lg-3 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.ambulance_call.date').(':')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800">{{ \Carbon\Carbon::parse($ambulanceCall->date)->format('jS M, Y') }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800">{{ \Carbon\Carbon::parse($ambulanceCall->date)->format('d/m/Y') }}</span>
                             </div>
                             <div class="col-lg-3 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.ambulance_call.driver_name').(':')  }}</label>
@@ -33,11 +33,11 @@
                             </div>
                             <div class="col-lg-3 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.created_at').(':')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('jS M, Y', strtotime($ambulanceCall->created_at)) }}">{{ $ambulanceCall->created_at->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('d/m/Y', strtotime($ambulanceCall->created_at)) }}">{{ $ambulanceCall->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-3 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.last_updated').(':')  }}</label>
-                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('jS M, Y', strtotime($ambulanceCall->updated_at)) }}">{{ $ambulanceCall->updated_at->diffForHumans() }}</span>
+                                <span class="fw-bolder fs-6 text-gray-800" data-placement="top"  data-bs-original-title="{{ date('d/m/Y', strtotime($ambulanceCall->updated_at)) }}">{{ $ambulanceCall->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>

@@ -20,7 +20,7 @@
             <td>{{ !empty($patient->user->phone) ? $patient->user->phone : __('messages.common.n/a') }}</td>
             <td>{{ ($patient->user->gender != 1) ? __('messages.user.male') : __('messages.user.female') }}</td>
             <td>{{ !empty($patient->user->blood_group) ? $patient->user->blood_group : __('messages.common.n/a') }}</td>
-            <td>{{ !empty($patient->user->dob) ? date('jS M, Y', strtotime($patient->user->dob)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($patient->user->dob) ? date('d/m/Y', strtotime($patient->user->dob)) : __('messages.common.n/a') }}</td>
             <td>{{ ($patient->user->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>
         </tr>
     @endforeach

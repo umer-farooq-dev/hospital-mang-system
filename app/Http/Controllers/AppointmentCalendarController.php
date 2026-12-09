@@ -44,7 +44,7 @@ class AppointmentCalendarController extends AppBaseController
         $appointmentDetails['patient'] = $appointment->patient->patientUser->full_name;
         $appointmentDetails['department'] = $appointment->doctor->department->title;
         $appointmentDetails['doctor'] = $appointment->doctor->doctorUser->full_name;
-        $appointmentDetails['opdDate'] = Carbon::parse($appointment->opd_date)->format('jS M, Y g:i A');
+        $appointmentDetails['opdDate'] = Carbon::parse($appointment->opd_date)->format('d/m/Y H:i');
         $appointmentDetails['status'] = ($appointment->is_completed === Appointment::STATUS_COMPLETED) ? __('messages.appointment.completed') : __('messages.appointment.pending');
         $appointmentDetails['problem'] = $appointment->problem;
         $appointmentDetails['is_completed'] = ($appointment->is_completed) ? 'completed' : 'pending';

@@ -15,7 +15,7 @@
     @foreach($bloodIssues as $bloodIssue)
         <tr>
             <td>{{ $loop->iteration }}</td>
-            <td>{{ date('jS M, Y', strtotime($bloodIssue->issue_date)) }}</td>
+            <td>{{ date('d/m/Y', strtotime($bloodIssue->issue_date)) }}</td>
             <td>{{ $bloodIssue->doctor->user->full_name }}</td>
             <td>{{ $bloodIssue->patient->user->full_name }}</td>
             <td>{{ $bloodIssue->blooddonor->name }}</td>

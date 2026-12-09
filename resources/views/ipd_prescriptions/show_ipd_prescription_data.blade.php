@@ -27,7 +27,7 @@
                     <p class="fw-bolder text-gray-800 fs-6 mb-2">{{ __('messages.user.email') . ':' }} <b
                             class="fw-bold fs-7 text-gray-600">{{ $settingValue['hospital_email']['value'] }}</b></p>
                     <p class="fw-bolder text-gray-800 fs-6 mb-2">{{ __('messages.common.created_on') . ':' }} <b
-                            class="fw-bold fs-7 text-gray-600">{{ date('jS M, Y H:i', strtotime($ipdPrescription->created_at)) }}</b>
+                            class="fw-bold fs-7 text-gray-600">{{ date('d/m/Y H:i', strtotime($ipdPrescription->created_at)) }}</b>
                     </p>
                 </div>
             </div>
@@ -77,7 +77,7 @@
         <div class="col-sm-2 ">
             <div class="fw-bold {{getCurrentLoginUserLanguageName() == 'ar' ? 'ps-10' : 'pe-10'}} text-gray-600 fs-7">{{ __('messages.ipd_patient.admission_date') . ':' }}</div>
             <div class="fw-bolder fs-6 text-gray-800">
-                {{ date('jS M, Y H:i', strtotime($ipdPrescription->patient->admission_date)) }}</div>
+                {{ date('d/m/Y H:i', strtotime($ipdPrescription->patient->admission_date)) }}</div>
         </div>
         <div class="col-sm-2 ">
             <div class="fw-bold {{getCurrentLoginUserLanguageName() == 'ar' ? 'ps-10' : 'pe-10'}} text-gray-600 fs-7">{{ __('messages.case.case_id') . ':' }}</div>

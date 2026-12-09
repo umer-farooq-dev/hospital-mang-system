@@ -154,8 +154,8 @@ class Bill extends Model
         return [
             'id' => $this->id ?? __('messages.common.n/a'),
             'bill_id' => $this->bill_id ?? __('messages.common.n/a'),
-            'bill_time' => Carbon::parse($this->bill_date)->format('g:i A') ?? __('messages.common.n/a'),
-            'bill_date' => Carbon::parse($this->bill_date)->format('jS M, Y') ?? __('messages.common.n/a'),
+            'bill_time' => Carbon::parse($this->bill_date)->format('H:i') ?? __('messages.common.n/a'),
+            'bill_date' => Carbon::parse($this->bill_date)->format('d/m/Y') ?? __('messages.common.n/a'),
             'amount' => $this->amount ?? __('messages.common.n/a'),
             'currency' => getCurrencySymbol() ?? __('messages.common.n/a'),
         ];
@@ -169,18 +169,18 @@ class Bill extends Model
         return [
             'id' => $this->id,
             'bill_id' => $this->bill_id,
-            'bill_time' => isset($this->bill_date) ? Carbon::parse($this->bill_date)->format('g:i A') : __('messages.common.n/a'),
-            'bill_date' => isset($this->bill_date) ? Carbon::parse($this->bill_date)->format('jS M, Y') : __('messages.common.n/a'),
+            'bill_time' => isset($this->bill_date) ? Carbon::parse($this->bill_date)->format('H:i') : __('messages.common.n/a'),
+            'bill_date' => isset($this->bill_date) ? Carbon::parse($this->bill_date)->format('d/m/Y') : __('messages.common.n/a'),
             'amount' => $this->amount ?? __('messages.common.n/a'),
             'currency' => getCurrencySymbol() ?? __('messages.common.n/a'),
             'patient_admission_id' => $this->patient_admission_id ?? __('messages.common.n/a'),
             'admission_detail' => [
                 'phone' => getLoggedInUser()->phone ?? __('messages.common.n/a'),
                 'doctor' => $this->patientAdmission->doctor->doctorUser->full_name,
-                'admission_date' => isset($this->patientAdmission->admission_date) ? Carbon::parse($this->patientAdmission->admission_date)->format('jS M, Y') : __('messages.common.n/a'),
-                'admission_time' => isset($this->patientAdmission->admission_date) ? Carbon::parse($this->patientAdmission->admission_date)->format('g:i A') : __('messages.common.n/a'),
-                'discharge_date' => isset($this->patientAdmission->discharge_date) ? Carbon::parse($this->patientAdmission->discharge_date)->format('jS M, Y') : __('messages.common.n/a'),
-                'discharge_time' => isset($this->patientAdmission->discharge_date) ? Carbon::parse($this->patientAdmission->discharge_date)->format('g:i A') : __('messages.common.n/a'),
+                'admission_date' => isset($this->patientAdmission->admission_date) ? Carbon::parse($this->patientAdmission->admission_date)->format('d/m/Y') : __('messages.common.n/a'),
+                'admission_time' => isset($this->patientAdmission->admission_date) ? Carbon::parse($this->patientAdmission->admission_date)->format('H:i') : __('messages.common.n/a'),
+                'discharge_date' => isset($this->patientAdmission->discharge_date) ? Carbon::parse($this->patientAdmission->discharge_date)->format('d/m/Y') : __('messages.common.n/a'),
+                'discharge_time' => isset($this->patientAdmission->discharge_date) ? Carbon::parse($this->patientAdmission->discharge_date)->format('H:i') : __('messages.common.n/a'),
                 'created_at' => $this->patientAdmission->created_at ? $this->patientAdmission->created_at->diffForHumans() : __('messages.common.n/a'),
             ],
             'insurance_detail' => [

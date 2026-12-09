@@ -13,7 +13,7 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.bill_date') . ':' }}</div>
             <div class="fs-5 text-gray-800">
-                {{ Carbon\Carbon::parse($medicineBill->bill_date)->format('jS M, Y g:i A') }}</div>
+                {{ Carbon\Carbon::parse($medicineBill->bill_date)->format('d/m/Y H:i') }}</div>
         </div>
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.patient_email') . ':' }}</div>
@@ -36,7 +36,7 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.patient_dob') . ':' }}</div>
             <div class="fs-5 text-gray-800">
-                {{ !empty($medicineBill->patient->patientUser->dob) ? \Carbon\Carbon::parse($medicineBill->patient->patientUser->dob)->translatedFormat('jS M, Y') : __('messages.common.n/a') }}
+                {{ !empty($medicineBill->patient->patientUser->dob) ? \Carbon\Carbon::parse($medicineBill->patient->patientUser->dob)->translatedFormat('d/m/Y') : __('messages.common.n/a') }}
             </div>
         </div>
     </div>
@@ -44,7 +44,7 @@
         <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.discharge_date') . ':' }}</div>
             <div class="fs-5 text-gray-800">
-                {{ !empty($medicineBill->patientAdmission->discharge_date) ? date('jS M, Y g:i A', strtotime($medicineBill->patientAdmission->discharge_date)) : __('messages.common.n/a') }}
+                {{ !empty($medicineBill->patientAdmission->discharge_date) ? date('d/m/Y H:i', strtotime($medicineBill->patientAdmission->discharge_date)) : __('messages.common.n/a') }}
             </div>
         </div>
         <div class="col-sm-3">

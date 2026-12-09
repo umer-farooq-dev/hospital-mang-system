@@ -25,12 +25,12 @@
                         <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                             {{ Form::label('created_at', __('messages.common.created_on') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                             <span class="fs-5 text-gray-800"
-                                title="{{ date('jS M, Y', strtotime($charge->created_at)) }}">{{ $charge->created_at->diffForHumans() }}</span>
+                                title="{{ date('d/m/Y', strtotime($charge->created_at)) }}">{{ $charge->created_at->diffForHumans() }}</span>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                             {{ Form::label('updated_at', __('messages.common.updated_at') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                             <span class="fs-5 text-gray-800"
-                                title="{{ date('jS M, Y', strtotime($charge->updated_at)) }}">{{ $charge->updated_at->diffForHumans() }}</span>
+                                title="{{ date('d/m/Y', strtotime($charge->updated_at)) }}">{{ $charge->updated_at->diffForHumans() }}</span>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                             {{ Form::label('description', __('messages.death_report.description') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}

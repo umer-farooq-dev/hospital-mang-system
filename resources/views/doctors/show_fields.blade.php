@@ -161,7 +161,7 @@
                             <label for="name" class="pb-2 fs-5 text-gray-600">{{ __('messages.user.dob') }}</label>
                             <p>
                                 <span
-                                    class="fs-5 text-gray-800">{{ !empty($doctorData->doctorUser->dob) ? \Carbon\Carbon::parse($doctorData->doctorUser->dob)->translatedFormat('jS M,Y') : __('messages.common.n/a') }}</span>
+                                    class="fs-5 text-gray-800">{{ !empty($doctorData->doctorUser->dob) ? \Carbon\Carbon::parse($doctorData->doctorUser->dob)->translatedFormat('d/m/Y') : __('messages.common.n/a') }}</span>
                             </p>
                         </div>
                         <div class="col-sm-4 d-flex flex-column mb-md-10 mb-5">

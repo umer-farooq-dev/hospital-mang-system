@@ -141,7 +141,7 @@ class DoctorBedAssignController extends AppBaseController
         $patientId = PatientCase::with('patient.patientUser')->whereCaseId($input['case_id'])->first();
         $birthDate = $patientId->patient->patientUser->dob;
         //        $assign_date = Carbon::parse($input['assign_date'])->toDateString();
-        $assign_date = \Carbon\Carbon::parse($input['assign_date'])->translatedFormat('jS M,Y');
+        $assign_date = \Carbon\Carbon::parse($input['assign_date'])->translatedFormat('d/m/Y');
         if (! empty($birthDate) && $assign_date < $birthDate) {
             return $this->sendResponse($input, __('messages.bed_assign.assign_date_should_not_be_smaller_than_patient_birth_date'));
         }

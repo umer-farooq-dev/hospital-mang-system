@@ -45,7 +45,7 @@
                             <br>
                             <span
                                 class="font-weight-bold patient-detail-heading">{{ __('messages.bill.bill_date') }}:</span>
-                            {{ \Carbon\Carbon::parse($bill->bill_date)->format('jS M,Y g:i A') }}
+                            {{ \Carbon\Carbon::parse($bill->bill_date)->format('d/m/Y H:i') }}
                         </td>
                     </tr>
                     <tr>
@@ -76,7 +76,7 @@
                                 </tr>
                                 <tr>
                                     <td class="font-weight-bold">{{ __('messages.user.dob') }}:</td>
-                                    <td>{{ !empty($bill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $bill->patient->user->dob)->format('jS M, Y g:i A') : __('messages.common.n/a') }}
+                                    <td>{{ !empty($bill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d', $bill->patient->user->dob)->format('d/m/Y H:i') : __('messages.common.n/a') }}
                                     </td>
                                 </tr>
                             </table>
@@ -89,12 +89,12 @@
                                 </tr>
                                 <tr>
                                     <td class="font-weight-bold">{{ __('messages.bill.admission_date') }}:</td>
-                                    <td>{{ Datetime::createFromFormat('Y-m-d H:i:s', $bill->patientAdmission->admission_date)->format('jS M, Y g:i A') }}
+                                    <td>{{ Datetime::createFromFormat('Y-m-d H:i:s', $bill->patientAdmission->admission_date)->format('d/m/Y H:i') }}
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="font-weight-bold">{{ __('messages.bill.discharge_date') }}:</td>
-                                    <td>{{ !empty($bill->patientAdmission->discharge_date) ? date('jS M, Y g:i A', strtotime($bill->patientAdmission->discharge_date)) : __('messages.common.n/a') }}
+                                    <td>{{ !empty($bill->patientAdmission->discharge_date) ? date('d/m/Y H:i', strtotime($bill->patientAdmission->discharge_date)) : __('messages.common.n/a') }}
                                     </td>
                                 </tr>
                                 <tr>
@@ -109,7 +109,7 @@
                                 </tr>
                                 {{--                            <tr> --}}
                                 {{--                                <td class="font-weight-bold">{{ __('messages.bill.total_days') }}</td> --}}
-                                {{--                                <td>{{ !empty($bill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d',  $bill->patient->user->dob)->format('jS M, Y') : '' }}</td> --}}
+                                {{--                                <td>{{ !empty($bill->patient->user->dob) ? Datetime::createFromFormat('Y-m-d',  $bill->patient->user->dob)->format('d/m/Y') : '' }}</td> --}}
                                 {{--                            </tr> --}}
                                 <tr>
                                     <td class="font-weight-bold">{{ __('messages.bill.policy_no') }}:</td>

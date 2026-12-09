@@ -3,7 +3,7 @@
         {{ __('messages.common.n/a') }}
     @else
         <div class="badge bg-light-info">
-            <div>{{ \Carbon\Carbon::parse($row->assign_date )->translatedFormat('jS M,Y') }}</div>
+            <div>{{ \Carbon\Carbon::parse($row->assign_date )->translatedFormat('d/m/Y') }}</div>
         </div>
     @endif
 </div>

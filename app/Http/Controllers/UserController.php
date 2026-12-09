@@ -131,6 +131,13 @@ class UserController extends AppBaseController
         $input['status'] = isset($input['status']) ? 1 : 0;
         $input['dob'] = (! empty($input['dob'])) ? $input['dob'] : null;
         $input['phone'] = preparePhoneNumber($input, 'phone');
+        // a new password given by the admin; empty keeps the current one
+        if (filled($input['password'] ?? null)) {
+            $input['password'] = \Illuminate\Support\Facades\Hash::make($input['password']);
+        } else {
+            unset($input['password']);
+        }
+        unset($input['password_confirmation']);
         $this->userRepository->updateUser($input, $user->id);
         Flash::success(__('messages.users').' '.__('messages.common.updated_successfully'));
 

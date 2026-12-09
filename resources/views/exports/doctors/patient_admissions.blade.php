@@ -26,8 +26,8 @@
             <td>{{ $patientAdmission->patient->patientUser->full_name }}</td>
             <td>{{ $patientAdmission->doctor->doctorUser->full_name }}</td>
             <td>{{ $patientAdmission->patient_admission_id }}</td>
-            <td>{{ !empty($patientAdmission->admission_date) ? date('jS M,Y g:i A', strtotime($patientAdmission->admission_date)) : __('messages.common.n/a') }}</td>
-            <td>{{ !empty($patientAdmission->discharge_date) ? date('jS M,Y g:i A', strtotime($patientAdmission->discharge_date)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($patientAdmission->admission_date) ? date('d/m/Y H:i', strtotime($patientAdmission->admission_date)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($patientAdmission->discharge_date) ? date('d/m/Y H:i', strtotime($patientAdmission->discharge_date)) : __('messages.common.n/a') }}</td>
             <td>{{ (!empty($patientAdmission->package_id)) ? $patientAdmission->package->name : __('messages.common.n/a') }}</td>
             <td>{{ (!empty($patientAdmission->insurance_id)) ? $patientAdmission->insurance->name : __('messages.common.n/a') }}</td>
             <td>{{ (!empty($patientAdmission->bed_id)) ? $patientAdmission->bed->name : __('messages.common.n/a') }}</td>

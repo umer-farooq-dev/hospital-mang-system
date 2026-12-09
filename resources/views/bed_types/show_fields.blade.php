@@ -15,12 +15,12 @@
                         <div class="col-lg-6 col-md-6 col-sm-2 d-flex flex-column">
                             {{ Form::label('created on', __('messages.common.created_on') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                             <span class="fs-5 text-gray-800"
-                                title="{{ date('jS M, Y', strtotime($bedType->created_at)) }}">{{ $bedType->created_at->diffForHumans() }}</span>
+                                title="{{ date('d/m/Y', strtotime($bedType->created_at)) }}">{{ $bedType->created_at->diffForHumans() }}</span>
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-2 d-flex flex-column">
                             {{ Form::label('updated on', __('messages.common.updated_at') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                             <span class="fs-5 text-gray-800"
-                                title="{{ date('jS M, Y', strtotime($bedType->updated_at)) }}">{{ $bedType->updated_at->diffForHumans() }}</span>
+                                title="{{ date('d/m/Y', strtotime($bedType->updated_at)) }}">{{ $bedType->updated_at->diffForHumans() }}</span>
                         </div>
                     </div>
                 </div>

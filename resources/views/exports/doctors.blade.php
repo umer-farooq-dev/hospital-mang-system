@@ -26,7 +26,7 @@
             <td>{{ getDoctorDepartment($doctor->doctor_department_id) }}</td>
             <td>{{ $doctor->user->qualification ?? __('messages.common.n/a') }}</td>
             <td>{{ !empty($doctor->user->blood_group) ? $doctor->user->blood_group : __('messages.common.n/a') }}</td>
-            <td>{{ !empty($doctor->user->dob) ? date('jS M, Y', strtotime($doctor->user->dob)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($doctor->user->dob) ? date('d/m/Y', strtotime($doctor->user->dob)) : __('messages.common.n/a') }}</td>
             <td>{{ $doctor->specialist ?? __('messages.common.n/a') }}</td>
             <td>{{ ($doctor->user->gender != 1) ? __('messages.user.male') : __('messages.user.female') }}</td>
             <td>{{ ($doctor->user->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>

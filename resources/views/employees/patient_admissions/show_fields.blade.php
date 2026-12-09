@@ -25,13 +25,13 @@
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('admission_date', __('messages.patient_admission.admission_date') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span
-                                    class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($patientAdmission->admission_date)->format('jS M, Y g:i A') }}</span>
+                                    class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($patientAdmission->admission_date)->format('d/m/Y H:i') }}</span>
                             </div>
 
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('discharge_date', __('messages.patient_admission.discharge_date') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span
-                                    class="fs-5 text-gray-800">{{ !empty($patientAdmission->discharge_date) ? date('jS M, Y g:i A', strtotime($patientAdmission->discharge_date)) : __('messages.common.n/a') }}</span>
+                                    class="fs-5 text-gray-800">{{ !empty($patientAdmission->discharge_date) ? date('d/m/Y H:i', strtotime($patientAdmission->discharge_date)) : __('messages.common.n/a') }}</span>
                             </div>
 
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
@@ -102,14 +102,14 @@
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('created_at', __('messages.common.created_on') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span data-toggle="tooltip" data-placement="right"
-                                    title="{{ date('jS M, Y', strtotime($patientAdmission->created_at)) }}"
+                                    title="{{ date('d/m/Y', strtotime($patientAdmission->created_at)) }}"
                                     class="fs-5 text-gray-800">{{ $patientAdmission->created_at->diffForHumans() }}</span>
                             </div>
 
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('updated_at', __('messages.common.last_updated') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span data-toggle="tooltip" data-placement="right"
-                                    title="{{ date('jS M, Y', strtotime($patientAdmission->updated_at)) }}"
+                                    title="{{ date('d/m/Y', strtotime($patientAdmission->updated_at)) }}"
                                     class="fs-5 text-gray-800">{{ $patientAdmission->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>

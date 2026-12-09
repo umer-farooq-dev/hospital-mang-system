@@ -17,7 +17,7 @@
             <td>{{ $income->name }}</td>
             <td>{{ $incomeHead[$income->income_head] }}</td>
             <td>{{ !empty($income->invoice_number) ? $income->invoice_number : __('messages.common.n/a') }}</td>
-            <td>{{ date('jS M, Y', strtotime($income->date)) }}</td>
+            <td>{{ date('d/m/Y', strtotime($income->date)) }}</td>
             <td>{{ inputAmount($income->amount) }}</td>
             <td>{{ $income->description }}</td>
         </tr>

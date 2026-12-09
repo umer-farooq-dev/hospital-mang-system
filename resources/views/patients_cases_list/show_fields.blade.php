@@ -23,7 +23,7 @@
                     <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                         {{ Form::label('date', __('messages.case.case_date') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                         <span
-                            class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($patientCase->date)->format('jS M,Y g:i A') }}</span>
+                            class="fs-5 text-gray-800">{{ \Carbon\Carbon::parse($patientCase->date)->format('d/m/Y H:i') }}</span>
                     </div>
                     <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                         {{ Form::label('status', __('messages.common.status') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
@@ -41,13 +41,13 @@
                     <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                         {{ Form::label('created_at', __('messages.common.created_on') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                         <span data-toggle="tooltip" data-placement="right"
-                            title="{{ date('jS M, Y', strtotime($patientCase->created_at)) }}"
+                            title="{{ date('d/m/Y', strtotime($patientCase->created_at)) }}"
                             class="fs-5 text-gray-800">{{ $patientCase->created_at->diffForHumans() }}</span>
                     </div>
                     <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                         {{ Form::label('updated_at', __('messages.common.last_updated') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                         <span data-toggle="tooltip" data-placement="right"
-                            title="{{ date('jS M, Y', strtotime($patientCase->updated_at)) }}"
+                            title="{{ date('d/m/Y', strtotime($patientCase->updated_at)) }}"
                             class="fs-5 text-gray-800">{{ $patientCase->updated_at->diffForHumans() }}</span>
                     </div>
                     <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-column">

@@ -17,12 +17,12 @@
                             <div class="col-md-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('created_on', __('messages.common.created_on') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($schedule->created_at)) }}">{{ $schedule->created_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($schedule->created_at)) }}">{{ $schedule->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-md-6 d-flex flex-column mb-md-10 mb-5">
                                 {{ Form::label('last_updated', __('messages.common.last_updated') . ':', ['class' => 'pb-2 fs-5 text-gray-600']) }}
                                 <span class="fs-5 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($schedule->updated_at)) }}">{{ $schedule->updated_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($schedule->updated_at)) }}">{{ $schedule->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>
@@ -48,9 +48,9 @@
                         @forelse($scheduleDays as $scheduleDay)
                             <tr>
                                 <td>{{ __('messages.schedule_weekday.' . $scheduleDay->available_on) }}</td>
-                                <td>{{ $scheduleDay->available_from == '00:00:00' ? __('messages.common.n/a') : date('H:i A', strtotime($scheduleDay->available_from)) }}
+                                <td>{{ $scheduleDay->available_from == '00:00:00' ? __('messages.common.n/a') : date('H:i', strtotime($scheduleDay->available_from)) }}
                                 </td>
-                                <td>{{ $scheduleDay->available_to == '00:00:00' ? __('messages.common.n/a') : date('H:i A', strtotime($scheduleDay->available_to)) }}
+                                <td>{{ $scheduleDay->available_to == '00:00:00' ? __('messages.common.n/a') : date('H:i', strtotime($scheduleDay->available_to)) }}
                                 </td>
                             </tr>
                         @empty

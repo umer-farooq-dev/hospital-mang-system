@@ -109,7 +109,7 @@ class InvestigationReport extends Model implements HasMedia
             'patient_image' => $this->patient->patientUser->getApiImageUrlAttribute(),
             'title' => $this->title,
             'attachment' => $this->attachment_url,
-            'date' => isset($this->date) ? \Carbon\Carbon::parse($this->date)->translatedFormat('jS M, Y') : __('messages.common.n/a'),
+            'date' => isset($this->date) ? \Carbon\Carbon::parse($this->date)->translatedFormat('d/m/Y') : __('messages.common.n/a'),
             'time' => isset($this->date) ? \Carbon\Carbon::parse($this->date)->isoFormat('LT') : __('messages.common.n/a'),
         ];
     }

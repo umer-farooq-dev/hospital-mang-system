@@ -24,7 +24,7 @@
             <td>{{ !empty($labTechnician->user->qualification) ? $labTechnician->user->qualification : __('messages.common.n/a') }}</td>
             <td>{{ !empty($labTechnician->user->blood_group) ? $labTechnician->user->blood_group : __('messages.common.n/a') }}</td>
             <td>{{ ($labTechnician->user->gender != 1) ? __('messages.user.male') : __('messages.user.female') }}</td>
-            <td>{{ !empty($labTechnician->user->dob) ? date('jS M, Y', strtotime($labTechnician->user->dob)) : __('messages.common.n/a') }}</td>
+            <td>{{ !empty($labTechnician->user->dob) ? date('d/m/Y', strtotime($labTechnician->user->dob)) : __('messages.common.n/a') }}</td>
             <td>{{ ($labTechnician->user->status === 1) ? __('messages.common.active') : __('messages.common.de_active') }}</td>
         </tr>
     @endforeach

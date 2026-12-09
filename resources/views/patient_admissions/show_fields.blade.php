@@ -26,13 +26,13 @@
                                 <label
                                     class="pb-2 fs-4 text-gray-600">{{ __('messages.patient_admission.admission_date') . ':' }}</label>
                                 <span
-                                    class="fs-4 text-gray-800">{{ !empty($patientAdmission->admission_date) ? date('jS M,Y g:i A', strtotime($patientAdmission->admission_date)) : __('messages.common.n/a') }}</span>
+                                    class="fs-4 text-gray-800">{{ !empty($patientAdmission->admission_date) ? date('d/m/Y H:i', strtotime($patientAdmission->admission_date)) : __('messages.common.n/a') }}</span>
                             </div>
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 <label
                                     class="pb-2 fs-4 text-gray-600">{{ __('messages.patient_admission.discharge_date') . ':' }}</label>
                                 <span
-                                    class="fs-4 text-gray-800">{{ !empty($patientAdmission->discharge_date) ? date('jS M, Y g:i A', strtotime($patientAdmission->discharge_date)) : __('messages.common.n/a') }}</span>
+                                    class="fs-4 text-gray-800">{{ !empty($patientAdmission->discharge_date) ? date('d/m/Y H:i', strtotime($patientAdmission->discharge_date)) : __('messages.common.n/a') }}</span>
                             </div>
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 <label
@@ -99,13 +99,13 @@
                                 <label
                                     class="pb-2 fs-4 text-gray-600">{{ __('messages.common.created_on') . ':' }}</label>
                                 <span data-toggle="tooltip" class="fs-4 text-gray-800" data-placement="right"
-                                    title="{{ date('jS M, Y', strtotime($patientAdmission->created_at)) }}">{{ $patientAdmission->created_at->diffForHumans() }}</span>
+                                    title="{{ date('d/m/Y', strtotime($patientAdmission->created_at)) }}">{{ $patientAdmission->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-sm-6 d-flex flex-column mb-md-10 mb-5">
                                 <label
                                     class="pb-2 fs-4 text-gray-600">{{ __('messages.common.last_updated') . ':' }}</label>
                                 <span class="fs-4 text-gray-800" data-placement="top"
-                                    data-bs-original-title="{{ date('jS M, Y', strtotime($patientAdmission->updated_at)) }}">{{ $patientAdmission->updated_at->diffForHumans() }}</span>
+                                    data-bs-original-title="{{ date('d/m/Y', strtotime($patientAdmission->updated_at)) }}">{{ $patientAdmission->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>

@@ -31,7 +31,7 @@
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.common.created_on')  }}</label>
-                                <span class="fw-bold fs-6 text-gray-800"data-toggle="tooltip" data-placement="right" title="{{ \Carbon\Carbon::parse($medicinePurchase->created_at)->translatedFormat('jS M, Y') }}">{{ \Carbon\Carbon::parse($medicinePurchase->created_at)->diffForHumans() }}</span>
+                                <span class="fw-bold fs-6 text-gray-800"data-toggle="tooltip" data-placement="right" title="{{ \Carbon\Carbon::parse($medicinePurchase->created_at)->translatedFormat('d/m/Y') }}">{{ \Carbon\Carbon::parse($medicinePurchase->created_at)->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 d-flex flex-column">
                                 <label class="fw-bold text-muted py-3">{{ __('messages.purchase_medicine.created_note')  }}</label>

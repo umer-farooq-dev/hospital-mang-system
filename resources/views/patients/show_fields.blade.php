@@ -155,7 +155,7 @@
                             <label for="name" class="pb-2 fs-5 text-gray-600">{{ __('messages.user.dob') }}</label>
                             <p>
                                 <span
-                                    class="fs-5 text-gray-800">{{ !empty($data->patientUser->dob) ? \Carbon\Carbon::parse($data->patientUser->dob)->translatedFormat('jS M, Y') : __('messages.common.n/a') }}</span>
+                                    class="fs-5 text-gray-800">{{ !empty($data->patientUser->dob) ? \Carbon\Carbon::parse($data->patientUser->dob)->translatedFormat('d/m/Y') : __('messages.common.n/a') }}</span>
                                 @if (!empty($data->patientUser->dob))
                                     <span class="fs-6 text-gray-600 ms-2">({{ __('messages.reception.age_years', ['count' => \Carbon\Carbon::parse($data->patientUser->dob)->age]) }})</span>
                                 @endif

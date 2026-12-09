@@ -250,7 +250,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.ipd_patient.admission_date') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ date('jS M, Y m:s', strtotime($bill['ipd_patient_department']->admission_date)) }}
+                                        {{ date('d/m/Y H:i', strtotime($bill['ipd_patient_department']->admission_date)) }}
                                     </td>
                                 </tr>
                                 <tr class="lh-2">
@@ -501,7 +501,7 @@
                                             class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.ipd_patient.admission_date') }}:</label>
                                     </td>
                                     <td class="text-end fs-5 text-gray-800">
-                                        {{ date('jS M, Y m:s', strtotime($bill['ipd_patient_department']->admission_date)) }}
+                                        {{ date('d/m/Y H:i', strtotime($bill['ipd_patient_department']->admission_date)) }}
                                     </td>
                                 </tr>
                                 <tr class="lh-2">

@@ -29,7 +29,7 @@
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('date', __('messages.expense.date') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span
-                                    class="fw-bolder fs-6 text-gray-800">{{ date('jS M, Y', strtotime($expenses->date)) }}</span>
+                                    class="fw-bolder fs-6 text-gray-800">{{ date('d/m/Y', strtotime($expenses->date)) }}</span>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('amount', __('messages.expense.amount') . ':', ['class' => 'fw-bold text-muted py-3']) }}
@@ -55,12 +55,12 @@
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('created_at', __('messages.common.created_on') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span class="fw-bolder fs-6 text-gray-800"
-                                    title="{{ date('jS M, Y', strtotime($expenses->created_at)) }}">{{ $expenses->created_at->diffForHumans() }}</span>
+                                    title="{{ date('d/m/Y', strtotime($expenses->created_at)) }}">{{ $expenses->created_at->diffForHumans() }}</span>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-2 d-flex flex-column">
                                 {{ Form::label('updated_at', __('messages.common.updated_at') . ':', ['class' => 'fw-bold text-muted py-3']) }}
                                 <span class="fw-bolder fs-6 text-gray-800"
-                                    title="{{ date('jS M, Y', strtotime($expenses->updated_at)) }}">{{ $expenses->updated_at->diffForHumans() }}</span>
+                                    title="{{ date('d/m/Y', strtotime($expenses->updated_at)) }}">{{ $expenses->updated_at->diffForHumans() }}</span>
                             </div>
                         </div>
                     </div>
