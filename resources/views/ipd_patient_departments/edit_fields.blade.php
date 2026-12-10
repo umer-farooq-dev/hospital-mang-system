@@ -90,6 +90,9 @@
                 @else
                     {{ Form::select('bed_id', [null], null, ['class' => 'form-select bedId', 'required', 'id' => 'editIpdBedId', 'disabled', 'data-control' => 'select2', 'placeholder' => __('messages.common.choose').' '.__('messages.ipd_patient.bed_id')]) }}
                 @endif
+                @if (\App\Models\BedAssign::where('ipd_patient_department_id', $ipdPatientDepartment->id)->count() > 1)
+                    <div class="form-text text-warning">{{ __('messages.room_change.edit_locked') }}</div>
+                @endif
             </div>
         </div>
     </div>

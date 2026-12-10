@@ -26,6 +26,9 @@ use App\Models\Setting;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class IpdPatientDepartmentRepository
@@ -204,6 +207,13 @@ class IpdPatientDepartmentRepository extends BaseRepository
             }
             $input['custom_field'] = !empty($jsonFields) ? $jsonFields : null;
 
+            $ownBeds = BedAssign::where('ipd_patient_department_id', $ipdPatientDepartment->id)->orderBy('assign_date')->get();
+            if ($ownBeds->count() > 1) {
+                // rooms already changed during the stay: the bed changes only through "Changer de chambre"
+                $input['bed_id'] = $ipdPatientDepartment->bed_id;
+                $input['bed_type_id'] = $ipdPatientDepartment->bed_type_id;
+            }
+
             if (isset($input['discharge']) && $input['discharge']  == 1) {
                 $ipdPatientDepartment->update([
                     'patient_id' => $ipdPatientDepartment->patient_id,
@@ -228,23 +238,17 @@ class IpdPatientDepartmentRepository extends BaseRepository
                 $ipdPatientDepartment = $this->update($input, $ipdPatientDepartment->id);
             }
 
-            $bedAssignData = [
-                'bed_id' => $input['bed_id'],
-                'patient_id' => $input['patient_id'],
-                'case_id' => $ipdPatientDepartment->patientCase ? $ipdPatientDepartment->patientCase->case_id : '',
-                'assign_date' => $input['admission_date'],
-                'status' => true,
-            ];
-
-            $bedAssignUpdate = BedAssign::whereBedId($bedId)->latest()->first();
-
-            $bedAssign = App::make(BedAssignRepository::class);
-
-            if (empty($bedAssignUpdate)) {
-                $bedAssigns = BedAssign::create($bedAssignData);
-                BedAssign::where('id', $bedAssigns->id)->update(['ipd_patient_department_id' => $ipdPatientDepartment->id]);
-            } else {
-                $bedAssign->update($bedAssignData, $bedAssignUpdate);
+            if ($ownBeds->count() <= 1) {
+                // one bed for the whole stay: it follows the admission (bed and date)
+                if ((int) $bedId !== (int) $input['bed_id']) {
+                    Bed::whereKey($bedId)->update(['is_available' => 1]);
+                    Bed::whereKey($input['bed_id'])->update(['is_available' => 0]);
+                }
+                $data = ['bed_id' => $input['bed_id'], 'patient_id' => $ipdPatientDepartment->patient_id, 'assign_date' => $input['admission_date'],
+                    'case_id' => $ipdPatientDepartment->patientCase ? $ipdPatientDepartment->patientCase->case_id : '', 'status' => true];
+                $ownBeds->isNotEmpty()
+                    ? $ownBeds->first()->update($data)
+                    : BedAssign::create($data + ['ipd_patient_department_id' => $ipdPatientDepartment->id]);
             }
         } catch (Exception $e) {
             throw new UnprocessableEntityHttpException($e->getMessage());
@@ -253,13 +257,45 @@ class IpdPatientDepartmentRepository extends BaseRepository
         return true;
     }
 
+    /**
+     * Move the patient to another bed from a given time: the current bed record is closed and frees its bed,
+     * a new one starts. The bill then prices each bed for its own days.
+     */
+    public function changeBed(IpdPatientDepartment $ipd, int $bedId, Carbon $at): void
+    {
+        DB::transaction(function () use ($ipd, $bedId, $at) {
+            $ipd = IpdPatientDepartment::lockForUpdate()->findOrFail($ipd->id);
+            $current = BedAssign::where('ipd_patient_department_id', $ipd->id)->whereNull('discharge_date')->orderByDesc('assign_date')->first()
+                ?? BedAssign::create(['bed_id' => $ipd->bed_id, 'ipd_patient_department_id' => $ipd->id, 'patient_id' => $ipd->patient_id,
+                    'case_id' => $ipd->patientCase?->case_id ?? '', 'assign_date' => $ipd->admission_date, 'status' => true]);
+            $bed = Bed::lockForUpdate()->findOrFail($bedId);
+            $errors = [];
+            if ($ipd->discharge || $ipd->bill_status) {
+                $errors['bed_id'] = __('messages.room_change.discharged');
+            } elseif ($bed->id === (int) $current->bed_id) {
+                $errors['bed_id'] = __('messages.room_change.same_bed');
+            } elseif (! $bed->is_available) {
+                $errors['bed_id'] = __('messages.room_change.bed_taken', ['bed' => $bed->name]);
+            } elseif ($at->lt(Carbon::parse($current->assign_date)) || $at->gt(now()->addMinutes(5))) {
+                $errors['changed_at'] = __('messages.room_change.bad_time', ['from' => Carbon::parse($current->assign_date)->format('d/m/Y H:i')]);
+            }
+            if ($errors) {
+                throw ValidationException::withMessages($errors);
+            }
+            $current->update(['discharge_date' => $at, 'status' => false]);
+            Bed::whereKey($current->bed_id)->update(['is_available' => 1]);
+            BedAssign::create(['bed_id' => $bed->id, 'ipd_patient_department_id' => $ipd->id, 'patient_id' => $ipd->patient_id,
+                'case_id' => $current->case_id ?? '', 'assign_date' => $at, 'status' => true]);
+            $bed->update(['is_available' => 0]);
+            $ipd->update(['bed_id' => $bed->id, 'bed_type_id' => $bed->bed_type]);
+        });
+    }
+
     public function deleteIpdPatientDepartment($ipdPatientDepartment)
     {
         $ipdPatientDepartment->bed->update(['is_available' => 1]);
 
-        if ($ipdPatientDepartment->bedAssign) {
-            BedAssign::where('id', $ipdPatientDepartment->bedAssign->id)->delete();
-        }
+        BedAssign::where('ipd_patient_department_id', $ipdPatientDepartment->id)->delete();
 
         $ipdPatientDepartment->delete();
 
