@@ -114,6 +114,7 @@ class PriceListRepository
         return [
             'name' => $data['name'],
             'doctor_department_id' => $data['doctor_department_id'] ?? null,
+            'specialty' => filled($data['specialty'] ?? null) ? trim($data['specialty']) : null,
             'age_min' => $data['age_min'] ?? null,
             'age_max' => $data['age_max'] ?? null,
             'days' => $days ? implode(',', $days) : null,
