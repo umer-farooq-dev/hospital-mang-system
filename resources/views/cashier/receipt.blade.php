@@ -120,8 +120,8 @@
     </table>
 
     @if ($isConsultation && $followupDays > 0)
-        @php($footerVars = ['days' => $followupDays, 'date' => $receipt->created_at->copy()->addDays($followupDays)->format('d/m/Y')])
-        <div class="footer">{{ $footerText ? strtr($footerText, [':days' => $footerVars['days'], ':date' => $footerVars['date']]) : __('messages.cashier.followup_footer', $footerVars) }}</div>
+        @php($footerVars = ['days' => $followupDays, 'date' => $receipt->created_at->copy()->addDays($followupDays)->format('d/m/Y'), 'doctor' => $doctor ?: ''])
+        <div class="footer">{{ $footerText ? strtr($footerText, [':days' => $footerVars['days'], ':date' => $footerVars['date'], ':doctor' => $footerVars['doctor']]) : __($doctor ? 'messages.cashier.followup_footer_doctor' : 'messages.cashier.followup_footer', $footerVars) }}</div>
     @endif
 
     <div class="sign">
