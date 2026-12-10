@@ -144,7 +144,7 @@ class IpdBillRepository extends BaseRepository
         self::claimAdvances($bill->ipd_patient_department_id);
         self::claimMedicineBills($bill->ipd_patient_department_id);
         $this->storeCover($bill);
-        $ipdPatientDepartment = IpdPatientDepartment::with('bedAssign')->find($bill->ipd_patient_department_id);
+        $ipdPatientDepartment = IpdPatientDepartment::find($bill->ipd_patient_department_id);
         $patient = Patient::with('user')->where('id', $ipdPatientDepartment->patient_id)->first();
         $ipdPatientDepartment->bill_status = 1;
         $doctor = Doctor::with('user')->where('id', $ipdPatientDepartment->doctor_id)->first();
@@ -171,19 +171,15 @@ class IpdBillRepository extends BaseRepository
         }
         $ipdPatientDepartment->save();
 
-        $bedAssign = BedAssign::where('ipd_patient_department_id',$bill->ipd_patient_department_id)->first();
-
-        if($bedAssign){
-            $bedAssign->update(['status' => 0]);
-        }
+        // the stay's bed records stay (the bill prices them); the open one ends now
+        BedAssign::where('ipd_patient_department_id', $bill->ipd_patient_department_id)->whereNull('discharge_date')
+            ->update(['discharge_date' => $bill->created_at ?? now(), 'status' => 0]);
+        BedAssign::where('ipd_patient_department_id', $bill->ipd_patient_department_id)->update(['status' => 0]);
         // dd($bedAssign);
 
         $ipdPatientDepartment->bed->update(['is_available' => 1]);
         $ipdPatientDepartment->update(['discharge' => 1, 'discharge_date' => $ipdPatientDepartment->discharge_date ?? now(), 'discharged_by' => auth()->id()]);
 
-        if ($ipdPatientDepartment->bedAssign) {
-            BedAssign::where('id', $ipdPatientDepartment->bedAssign->id)->delete();
-        }
 
         return $bill;
     }
@@ -197,11 +193,20 @@ class IpdBillRepository extends BaseRepository
             $to = $from->copy();
         }
 
-        return max(1, match ($basis) {
+        return max(1, self::rawUnits($from, $to, $basis));
+    }
+
+    private static function rawUnits(\Illuminate\Support\Carbon $from, \Illuminate\Support\Carbon $to, string $basis): int
+    {
+        if ($to->lte($from)) {
+            return 0;
+        }
+
+        return match ($basis) {
             'hour' => (int) ceil($from->diffInMinutes($to) / 60),
             'night' => (int) $from->copy()->startOfDay()->diffInDays($to->copy()->startOfDay()),
             default => (int) ceil($from->diffInMinutes($to) / 1440),
-        });
+        };
     }
 
     /** Patient's net payable: everything charged, minus discounts, the payer's cover, payments and advances. */
@@ -226,9 +231,17 @@ class IpdBillRepository extends BaseRepository
                 $a->discharge_date ? \Illuminate\Support\Carbon::parse($a->discharge_date) : (isset($assigns[$i + 1]) ? \Illuminate\Support\Carbon::parse($assigns[$i + 1]->assign_date) : $end)])
             : collect([[$ipd->bed, \Illuminate\Support\Carbon::parse($ipd->admission_date), $end]]);
 
-        return $segments->filter(fn ($s) => $s[0])->map(function ($s) use ($basis, $list) {
+        // Units are counted over the whole stay, then each one goes to the bed where it started
+        // (a room change does not charge the same day twice); a stay is at least one unit.
+        $start = $segments->first()[1] ?? now();
+        $total = self::bedUnits($start, $segments->last()[2] ?? $start, $basis);
+        $first = true;
+
+        return $segments->filter(fn ($s) => $s[0])->map(function ($s) use ($basis, $list, $start, $total, &$first) {
             [$bed, $from, $to] = $s;
-            $units = self::bedUnits($from, $to, $basis);
+            $units = min($total, self::rawUnits($start, $to, $basis)) - self::rawUnits($start, $from, $basis);
+            $units = max($first ? 1 : 0, $units);
+            $first = false;
             $unitPrice = $list ? $list->priceFor($bed, $from) : (float) $bed->charge;
 
             return ['bed' => $bed, 'from' => $from, 'to' => $to, 'units' => $units, 'basis' => $basis, 'unit_price' => $unitPrice, 'total' => round($units * $unitPrice, 2)];

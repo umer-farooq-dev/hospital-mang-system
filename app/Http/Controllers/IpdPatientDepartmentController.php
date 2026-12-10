@@ -125,6 +125,19 @@ class IpdPatientDepartmentController extends AppBaseController
         return redirect(route('ipd.patient.index'));
     }
 
+    /** Changer de chambre: the patient moves to another bed from the given time. */
+    public function changeBed(Request $request, IpdPatientDepartment $ipdPatientDepartment)
+    {
+        $data = $request->validate([
+            'bed_id' => 'required|integer|exists:beds,id',
+            'changed_at' => 'required|date',
+        ], [], ['bed_id' => __('messages.room_change.new_bed'), 'changed_at' => __('messages.room_change.changed_at')]);
+        $this->ipdPatientDepartmentRepository->changeBed($ipdPatientDepartment, (int) $data['bed_id'], \Illuminate\Support\Carbon::parse($data['changed_at']));
+        Flash::success(__('messages.room_change.done'));
+
+        return redirect(route('ipd.patient.show', $ipdPatientDepartment->id));
+    }
+
     public function destroy(IpdPatientDepartment $ipdPatientDepartment)
     {
         $this->ipdPatientDepartmentRepository->deleteIpdPatientDepartment($ipdPatientDepartment);

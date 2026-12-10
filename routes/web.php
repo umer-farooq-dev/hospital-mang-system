@@ -1517,6 +1517,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('ipds/{ipdPatientDepartment}/discharge', [\App\Http\Controllers\IpdDischargeController::class, 'update'])->name('ipd.discharge.update');
         Route::get('ipds/{ipdPatientDepartment}/discharge/print', [\App\Http\Controllers\IpdDischargeController::class, 'print'])->name('ipd.discharge.print');
         Route::patch('ipds/{ipdPatientDepartment}', [IpdPatientDepartmentController::class, 'update'])->name('ipd.patient.update');
+        Route::post('ipds/{ipdPatientDepartment}/change-bed', [IpdPatientDepartmentController::class, 'changeBed'])->name('ipd.patient.bed.change');
 
         // IPD Prescription routes
         Route::post('ipd-prescription', [IpdPrescriptionController::class, 'store'])->name('ipd.prescription.store');

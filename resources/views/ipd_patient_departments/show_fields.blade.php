@@ -137,7 +137,17 @@
                                                 </tr>
                                                 <tr>
                                                     <td>{{ __('messages.ipd_patient.bed_id') }}</td>
-                                                    <td>{{ $ipdPatientDepartment->bed->name }}</td>
+                                                    <td>
+                                                        {{ $ipdPatientDepartment->bed->name }}
+                                                        @php $bedHistory = \App\Models\BedAssign::with('bed')->where('ipd_patient_department_id', $ipdPatientDepartment->id)->orderBy('assign_date')->get(); @endphp
+                                                        @if ($bedHistory->count() > 1)
+                                                            <div class="text-muted fs-7 mt-1">
+                                                                @foreach ($bedHistory as $stay)
+                                                                    <div>{{ $stay->bed?->name }} · {{ \Carbon\Carbon::parse($stay->assign_date)->format('d/m/Y H:i') }} → {{ $stay->discharge_date ? \Carbon\Carbon::parse($stay->discharge_date)->format('d/m/Y H:i') : __('messages.room_change.now') }}</div>
+                                                                @endforeach
+                                                            </div>
+                                                        @endif
+                                                    </td>
                                                 </tr>
                                                 <tr>
                                                     <td>{{ __('messages.split.payer') }}</td>
