@@ -97,6 +97,134 @@
                 </div>
             </div>
 
+            {{-- Consultation rates: fixed price by service, age and hours; first match wins --}}
+            <div class="card mb-7" id="consultation-rates">
+                <div class="card-header border-0 pt-6">
+                    <div>
+                        <h3 class="card-title fw-bold mb-1">{{ __('messages.consultation_rate.title') }}</h3>
+                        <div class="text-muted fs-7">{{ __('messages.consultation_rate.hint') }}</div>
+                    </div>
+                </div>
+                <div class="card-body pt-0">
+                    {{ Form::open(['route' => 'price-lists.rates.update', 'method' => 'post']) }}
+                    @foreach ($rates->push(null) as $rate)
+                        @continue(! $rate && ! $canEdit)
+                        @php($field = $rate ? 'rates[' . $rate->id . ']' : 'new_rate')
+                        @php($key = $rate ? 'r' . $rate->id : 'rnew')
+                        @php($off = $canEdit ? '' : 'disabled')
+                        <div class="border rounded p-5 mb-4 {{ $rate ? ($rate->is_active ? '' : 'opacity-50') : 'border-dashed bg-light' }}">
+                            @unless ($rate)
+                                <div class="fw-bold text-primary mb-3"><i class="fas fa-plus me-1"></i>{{ __('messages.consultation_rate.new_rate') }}</div>
+                            @endunless
+                            <div class="row g-4 align-items-end">
+                                <div class="col-6 col-md-1">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.order') }}</label>
+                                    <input type="number" class="form-control" name="{{ $field }}[sort_order]" value="{{ $rate?->sort_order ?? ($rates->filter()->max('sort_order') + 1) }}" min="0" max="999" {{ $off }}>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.price_list.name') }}</label>
+                                    <input type="text" class="form-control" name="{{ $field }}[name]" value="{{ $rate?->name }}" maxlength="100" {{ $rate ? 'required' : '' }} placeholder="{{ __('messages.consultation_rate.name_example') }}" {{ $off }}>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.service') }}</label>
+                                    <select class="form-select" name="{{ $field }}[doctor_department_id]" {{ $off }}>
+                                        <option value="">{{ __('messages.consultation_rate.all_services') }}</option>
+                                        @foreach ($departments as $id => $title)
+                                            <option value="{{ $id }}" {{ $rate && $rate->doctor_department_id == $id ? 'selected' : '' }}>{{ $title }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.age') }}</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control px-3" name="{{ $field }}[age_min]" value="{{ $rate?->age_min }}" min="0" max="150" title="{{ __('messages.consultation_rate.age_min') }}" {{ $off }}>
+                                        <span class="input-group-text px-2">–</span>
+                                        <input type="number" class="form-control px-3" name="{{ $field }}[age_max]" value="{{ $rate?->age_max }}" min="0" max="150" title="{{ __('messages.consultation_rate.age_max') }}" {{ $off }}>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.price_list.price') }}</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" name="{{ $field }}[price]" value="{{ $rate ? $rate->price + 0 : '' }}" step="1" min="0" {{ $rate ? 'required' : '' }} {{ $off }}>
+                                        <span class="input-group-text px-2 fs-8">{{ getCurrencySymbol() }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row g-4 align-items-end mt-1">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.price_list.days') }}</label>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        @foreach ($dayNames as $d => $dayName)
+                                            <input type="checkbox" class="btn-check" id="{{ $key }}d{{ $d }}" name="{{ $field }}[days][]" value="{{ $d }}" {{ $rate && in_array($d, $rate->dayList()) ? 'checked' : '' }} {{ $off }}>
+                                            <label class="btn btn-sm btn-outline btn-outline-primary btn-active-primary px-2 py-2" for="{{ $key }}d{{ $d }}">{{ $dayName }}</label>
+                                        @endforeach
+                                        <input type="checkbox" class="btn-check" id="{{ $key }}h" name="{{ $field }}[holidays]" value="1" {{ $rate?->holidays ? 'checked' : '' }} {{ $off }}>
+                                        <label class="btn btn-sm btn-outline btn-outline-warning btn-active-warning px-2 py-2" for="{{ $key }}h">{{ __('messages.consultation_rate.holidays') }}</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.hours') }}</label>
+                                    <div class="input-group">
+                                        <input type="time" class="form-control px-3" name="{{ $field }}[start_time]" value="{{ $rate?->start_time ? substr($rate->start_time, 0, 5) : '' }}" title="{{ __('messages.price_list.start_time') }}" {{ $off }}>
+                                        <span class="input-group-text px-2">–</span>
+                                        <input type="time" class="form-control px-3" name="{{ $field }}[end_time]" value="{{ $rate?->end_time ? substr($rate->end_time, 0, 5) : '' }}" title="{{ __('messages.price_list.end_time') }}" {{ $off }}>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 d-flex gap-5 justify-content-md-end pb-3">
+                                    @if ($rate)
+                                        <label class="form-check form-check-custom form-check-sm m-0">
+                                            <input type="checkbox" class="form-check-input" name="{{ $field }}[is_active]" value="1" {{ $rate->is_active ? 'checked' : '' }} {{ $off }}>
+                                            <span class="form-check-label fs-7 ms-2">{{ __('messages.common.active') }}</span>
+                                        </label>
+                                        <label class="form-check form-check-custom form-check-sm m-0">
+                                            <input type="checkbox" class="form-check-input border-danger" name="{{ $field }}[delete]" value="1" {{ $off }}>
+                                            <span class="form-check-label fs-7 ms-2 text-danger">{{ __('messages.common.delete') }}</span>
+                                        </label>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                    <div class="text-muted fs-7 mb-7">{{ __('messages.consultation_rate.rules_hint') }}</div>
+
+                    <h4 class="fw-bold mb-1">{{ __('messages.consultation_rate.holiday_list') }}</h4>
+                    <div class="text-muted fs-7 mb-3">{{ __('messages.consultation_rate.holiday_hint') }}</div>
+                    <div class="table-responsive" style="max-width: 560px">
+                        <table class="table align-middle table-row-dashed">
+                            <thead>
+                                <tr class="text-muted fw-bolder fs-7 text-uppercase">
+                                    <th style="width: 170px">{{ __('messages.consultation_rate.holiday_date') }}</th>
+                                    <th>{{ __('messages.price_list.name') }}</th>
+                                    <th class="text-center" style="width: 90px">{{ __('messages.common.delete') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($holidays as $holiday)
+                                    <tr>
+                                        <td>{{ $holiday->date->format('d/m/Y') }}</td>
+                                        <td>{{ $holiday->name ?: '—' }}</td>
+                                        <td class="text-center"><input type="checkbox" class="form-check-input border-danger" name="holidays[{{ $holiday->id }}][delete]" value="1" {{ $canEdit ? '' : 'disabled' }}></td>
+                                    </tr>
+                                @endforeach
+                                @if ($canEdit)
+                                    <tr class="bg-light">
+                                        <td><input type="date" class="form-control" name="new_holiday[date]"></td>
+                                        <td><input type="text" class="form-control" name="new_holiday[name]" maxlength="100" placeholder="{{ __('messages.consultation_rate.new_holiday') }}"></td>
+                                        <td></td>
+                                    </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                    @if ($canEdit)
+                        <div class="d-flex justify-content-end">
+                            {{ Form::submit(__('messages.common.save'), ['class' => 'btn btn-primary']) }}
+                        </div>
+                    @endif
+                    {{ Form::close() }}
+                </div>
+            </div>
+
             <div class="card">
                 <div class="card-header border-0 pt-6">
                     <div>

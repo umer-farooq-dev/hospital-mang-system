@@ -75,6 +75,12 @@ class PriceList extends Model
      * Price of an act in this list at a given moment: the list's own price, or the base
      * price with the list's %, then the surcharge of the period it falls in (weekend, night).
      */
+    /** A matching consultation rate fixes the fee; otherwise the doctor's fee in this list. */
+    public function consultationFee(DoctorOPDCharge $charge, ?int $patientId, $at = null): float
+    {
+        return ConsultationRate::priceFor((int) $charge->doctor_id, $patientId, $at) ?? $this->priceFor($charge, $at);
+    }
+
     public function priceFor(Model $item, $at = null): float
     {
         $own = ItemPrice::for($item, $this->id)?->price;

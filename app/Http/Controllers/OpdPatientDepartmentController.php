@@ -149,7 +149,7 @@ class OpdPatientDepartmentController extends AppBaseController
         if ($request->boolean('reprice')) {
             $charge = DoctorOPDCharge::where('doctor_id', $request->integer('doctor_id'))->first();
             $list = PriceList::find($request->integer('price_list_id')) ?? PriceList::defaultList();
-            $input['standard_charge'] = $charge && $list ? $list->priceFor($charge, $input['appointment_date'] ?? now()) : 0;
+            $input['standard_charge'] = $charge && $list ? $list->consultationFee($charge, $request->integer('patient_id') ?: null, $input['appointment_date'] ?? now()) : 0;
         }
         [, $split] = OpdPatientDepartment::splitFor($input, $request->integer('visit_id') ?: null);
 
