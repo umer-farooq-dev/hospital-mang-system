@@ -140,7 +140,7 @@ class OpdPatientDepartment extends Model
         if (in_array('not_covered', $split['warnings'], true) && filled($input['price_list_id'] ?? null)
             && ($default = PriceList::defaultList()) && (int) $input['price_list_id'] !== $default->id
             && ($charge = DoctorOPDCharge::where('doctor_id', (int) ($input['doctor_id'] ?? 0))->first())) {
-            $split = PriceSplit::compute($default->priceFor($charge, $input['appointment_date'] ?? now()) * ($followup ?? 1), $policy, $departmentId, [
+            $split = PriceSplit::compute($default->consultationFee($charge, (int) ($input['patient_id'] ?? 0) ?: null, $input['appointment_date'] ?? now()) * ($followup ?? 1), $policy, $departmentId, [
                 'date' => $input['appointment_date'] ?? now(), 'voucher_number' => $input['voucher_number'] ?? null, 'ignore_visit_id' => $visitId,
                 'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => 'consultation', 'not_covered' => true,
             ]);

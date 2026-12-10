@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ConsultationRate;
+use App\Models\DoctorDepartment;
 use App\Models\ItemPrice;
 use App\Models\Module;
 use App\Models\PriceList;
 use App\Models\PricePeriod;
+use App\Models\PublicHoliday;
 use App\Repositories\PriceListRepository;
 use Flash;
 use Illuminate\Http\Request;
@@ -27,8 +30,20 @@ class PriceListController extends AppBaseController
     {
         $lists = PriceList::orderBy('sort_order')->get();
         $periods = PricePeriod::orderBy('id')->get();
+        $rates = ConsultationRate::orderBy('sort_order')->orderBy('id')->get();
+        $holidays = PublicHoliday::orderBy('date')->get();
+        $departments = DoctorDepartment::orderBy('title')->pluck('title', 'id');
 
-        return view('price_lists.index', compact('lists', 'periods'));
+        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments'));
+    }
+
+    public function updateRates(Request $request)
+    {
+        $this->priceListRepository->saveRates((array) $request->input('rates', []), $request->input('new_rate'),
+            (array) $request->input('holidays', []), $request->input('new_holiday'));
+        Flash::success(__('messages.consultation_rate.title').' '.__('messages.common.updated_successfully'));
+
+        return redirect(route('price-lists.index').'#consultation-rates');
     }
 
     public function update(Request $request)

@@ -141,12 +141,12 @@ class ReceptionDeskRepository
     }
 
     /** Fee of the doctor's consultation in the chosen price list. */
-    private function consultationFee(int $doctorId, ?int $priceListId): float
+    private function consultationFee(int $doctorId, ?int $priceListId, int $patientId): float
     {
         $charge = DoctorOPDCharge::where('doctor_id', $doctorId)->first();
         $list = PriceList::find($priceListId) ?? PriceList::defaultList();
 
-        return $charge ? (float) ($list ? $list->priceFor($charge, now()) : $charge->standard_charge) : 0.0;
+        return $charge ? (float) ($list ? $list->consultationFee($charge, $patientId, now()) : $charge->standard_charge) : 0.0;
     }
 
     /**
@@ -160,7 +160,7 @@ class ReceptionDeskRepository
         $input['patient_id'] = $patient->id;
         $lines = [];
         if (! empty($input['consultation']) && ! empty($input['doctor_id'])) {
-            $visitInput = $input + ['same_condition' => false, 'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null), 'appointment_date' => now()];
+            $visitInput = $input + ['same_condition' => false, 'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null, $patient->id), 'appointment_date' => now()];
             [, $split] = OpdPatientDepartment::splitFor($visitInput);
             $doctor = Doctor::with('doctorUser')->find($input['doctor_id']);
             $lines[] = ['type' => 'consultation', 'description' => __('messages.cashier.consultation').' · '.($doctor?->doctorUser->full_name ?? ''), 'split' => $split];
@@ -202,7 +202,7 @@ class ReceptionDeskRepository
                     'doctor_id' => (int) $input['doctor_id'],
                     'appointment_date' => now(),
                     'opd_number' => OpdPatientDepartment::generateUniqueOpdNumber(),
-                    'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null),
+                    'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null, $patient->id),
                     'payment_mode' => (int) ($input['payment_method'] ?? CashierRepository::cashMethod()),
                     'patient_insurance_id' => $input['patient_insurance_id'] ?? null,
                     'price_list_id' => $input['price_list_id'] ?? null,

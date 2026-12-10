@@ -1,0 +1,91 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+
+/**
+ * A fixed consultation price for a service, a patient age band, days and hours.
+ * Rates are tried in their order; the first that matches gives the price, before any price list.
+ */
+class ConsultationRate extends Model
+{
+    protected $table = 'consultation_rates';
+
+    protected $fillable = ['name', 'doctor_department_id', 'age_min', 'age_max', 'days', 'holidays', 'start_time', 'end_time', 'price', 'sort_order', 'is_active'];
+
+    protected $casts = [
+        'doctor_department_id' => 'integer',
+        'age_min' => 'integer',
+        'age_max' => 'integer',
+        'holidays' => 'boolean',
+        'price' => 'float',
+        'sort_order' => 'integer',
+        'is_active' => 'boolean',
+    ];
+
+    public static function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:100',
+            'doctor_department_id' => 'nullable|integer|exists:doctor_departments,id',
+            'age_min' => 'nullable|integer|min:0|max:150',
+            'age_max' => 'nullable|integer|min:0|max:150|gte:age_min',
+            'days' => 'nullable|array',
+            'days.*' => 'integer|between:1,7',
+            'start_time' => 'nullable|date_format:H:i',
+            'end_time' => 'nullable|date_format:H:i',
+            'price' => 'required|numeric|min:0',
+            'sort_order' => 'nullable|integer|min:0|max:999',
+        ];
+    }
+
+    public function department(): BelongsTo
+    {
+        return $this->belongsTo(DoctorDepartment::class, 'doctor_department_id');
+    }
+
+    public function dayList(): array
+    {
+        return array_values(array_filter(array_map('intval', explode(',', (string) $this->days))));
+    }
+
+    /** No day ticked = every day, unless only "public holidays" is ticked. */
+    public function matches(?int $departmentId, ?int $age, Carbon $at, bool $holiday): bool
+    {
+        if ($this->doctor_department_id && $this->doctor_department_id !== $departmentId) {
+            return false;
+        }
+        if (($this->age_min !== null || $this->age_max !== null) && $age === null) {
+            return false;
+        }
+        if (($this->age_min !== null && $age < $this->age_min) || ($this->age_max !== null && $age > $this->age_max)) {
+            return false;
+        }
+        $days = $this->dayList();
+        $onDay = $days ? in_array($at->dayOfWeekIso, $days) : ! $this->holidays;
+        if (! $onDay && ! ($this->holidays && $holiday)) {
+            return false;
+        }
+
+        return PricePeriod::inHours($at, $this->start_time, $this->end_time);
+    }
+
+    /** Price of a consultation with this doctor for this patient at that time, or null when no rate applies. */
+    public static function priceFor(int $doctorId, ?int $patientId, $at = null): ?float
+    {
+        $rates = self::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+        if ($rates->isEmpty()) {
+            return null;
+        }
+        $at = Carbon::parse($at ?? now());
+        $departmentId = Doctor::whereKey($doctorId)->value('doctor_department_id');
+        $dob = $patientId ? Patient::with('patientUser')->find($patientId)?->patientUser?->dob : null;
+        $age = $dob ? (int) Carbon::parse($dob)->diffInYears($at) : null;
+        $holiday = PublicHoliday::isHoliday($at);
+
+        return $rates->first(fn (self $rate) => $rate->matches($departmentId ? (int) $departmentId : null, $age, $at, $holiday))?->price;
+    }
+}

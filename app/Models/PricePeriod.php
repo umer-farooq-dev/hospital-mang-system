@@ -54,12 +54,18 @@ class PricePeriod extends Model
         if ($days && ! in_array($at->dayOfWeekIso, $days)) {
             return false;
         }
-        if (! $this->start_time || ! $this->end_time) {
+        return self::inHours($at, $this->start_time, $this->end_time);
+    }
+
+    /** No hours = the whole day; a night window may end the next morning (20:00 to 07:00). */
+    public static function inHours(Carbon $at, ?string $startTime, ?string $endTime): bool
+    {
+        if (! $startTime || ! $endTime) {
             return true;
         }
         $time = $at->format('H:i:s');
-        $start = Carbon::parse($this->start_time)->format('H:i:s');
-        $end = Carbon::parse($this->end_time)->format('H:i:s');
+        $start = Carbon::parse($startTime)->format('H:i:s');
+        $end = Carbon::parse($endTime)->format('H:i:s');
 
         return $start <= $end ? ($time >= $start && $time < $end) : ($time >= $start || $time < $end);
     }

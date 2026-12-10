@@ -2,9 +2,11 @@
 
 namespace App\Repositories;
 
+use App\Models\ConsultationRate;
 use App\Models\ItemPrice;
 use App\Models\PriceList;
 use App\Models\PricePeriod;
+use App\Models\PublicHoliday;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -67,6 +69,60 @@ class PriceListRepository
                 PricePeriod::create($this->periodData($new) + ['is_active' => true]);
             }
         });
+    }
+
+    /** Consultation rates and public holidays (one form). Empty new rows are ignored. */
+    public function saveRates(array $rows, ?array $new, array $holidays, ?array $newHoliday): void
+    {
+        DB::transaction(function () use ($rows, $new, $holidays, $newHoliday) {
+            foreach ($rows as $id => $row) {
+                $rate = ConsultationRate::findOrFail($id);
+                if (! empty($row['delete'])) {
+                    $rate->delete();
+
+                    continue;
+                }
+                $rate->update($this->rateData($row) + ['is_active' => ! empty($row['is_active'])]);
+            }
+            if (! empty($new['name'])) {
+                ConsultationRate::create($this->rateData($new) + ['is_active' => true]);
+            }
+            foreach ($holidays as $id => $row) {
+                if (! empty($row['delete'])) {
+                    PublicHoliday::whereKey($id)->delete();
+                }
+            }
+            if (! empty($newHoliday['date'])) {
+                $data = Validator::make($newHoliday, ['date' => 'required|date|unique:public_holidays,date', 'name' => 'nullable|string|max:100'], [],
+                    ['date' => __('messages.consultation_rate.holiday_date')])->validate();
+                PublicHoliday::create(['date' => $data['date'], 'name' => $data['name'] ?? null]);
+            }
+        });
+    }
+
+    private function rateData(array $row): array
+    {
+        $data = Validator::make($row, ConsultationRate::rules(), [], [
+            'name' => __('messages.price_list.name'),
+            'age_min' => __('messages.consultation_rate.age_min'),
+            'age_max' => __('messages.consultation_rate.age_max'),
+            'price' => __('messages.price_list.price'),
+        ])->validate();
+        $days = array_unique(array_map('intval', $data['days'] ?? []));
+        sort($days);
+
+        return [
+            'name' => $data['name'],
+            'doctor_department_id' => $data['doctor_department_id'] ?? null,
+            'age_min' => $data['age_min'] ?? null,
+            'age_max' => $data['age_max'] ?? null,
+            'days' => $days ? implode(',', $days) : null,
+            'holidays' => ! empty($row['holidays']),
+            'start_time' => $data['start_time'] ?? null,
+            'end_time' => $data['end_time'] ?? null,
+            'price' => $data['price'],
+            'sort_order' => (int) ($data['sort_order'] ?? 0),
+        ];
     }
 
     /**
