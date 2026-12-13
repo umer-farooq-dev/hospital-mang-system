@@ -18,7 +18,7 @@ class ConsultationRateTest extends TestCase
         Schema::create('users', fn (Blueprint $t) => [$t->id(), $t->date('dob')->nullable()]);
         Schema::create('patients', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('user_id')]);
         Schema::create('doctors', fn (Blueprint $t) => [$t->id(), $t->unsignedInteger('doctor_department_id')->nullable(), $t->string('specialist')->nullable()]);
-        Schema::create('consultation_rates', fn (Blueprint $t) => [$t->id(), $t->string('name'), $t->unsignedInteger('doctor_department_id')->nullable(), $t->string('specialty')->nullable(),
+        Schema::create('consultation_rates', fn (Blueprint $t) => [$t->id(), $t->string('name'), $t->unsignedInteger('doctor_department_id')->nullable(), $t->string('specialty')->nullable(), $t->unsignedBigInteger('price_list_id')->nullable(), $t->boolean('pregnancy')->nullable(),
             $t->unsignedSmallInteger('age_min')->nullable(), $t->unsignedSmallInteger('age_max')->nullable(), $t->string('days')->nullable(), $t->boolean('holidays')->default(false),
             $t->time('start_time')->nullable(), $t->time('end_time')->nullable(), $t->decimal('price', 12, 2), $t->unsignedSmallInteger('sort_order')->default(0),
             $t->boolean('is_active')->default(true), $t->timestamps()]);
@@ -33,6 +33,7 @@ class ConsultationRateTest extends TestCase
             ['id' => 3, 'doctor_department_id' => 3, 'specialist' => 'Radiologue'],
             ['id' => 4, 'doctor_department_id' => 2, 'specialist' => 'Médecin généraliste'],
             ['id' => 5, 'doctor_department_id' => 1, 'specialist' => 'Rhumatologue'],
+            ['id' => 6, 'doctor_department_id' => 4, 'specialist' => 'Médecin Gynécologue'],
         ]);
 
         $gp = 1;
@@ -48,6 +49,9 @@ class ConsultationRateTest extends TestCase
             ConsultationRate::create(['name' => $name, 'doctor_department_id' => $department, 'specialty' => $specialty, 'age_min' => $min, 'age_max' => $max, 'days' => $days,
                 'holidays' => $holidays, 'start_time' => $from, 'end_time' => $to, 'price' => $price, 'sort_order' => $i + 1]);
         }
+        // gynaecology: cash patients pay 5 000 when pregnant, 7 000 otherwise; with prise en charge always 7 000
+        ConsultationRate::create(['name' => 'Gynéco enceinte comptant', 'doctor_department_id' => 4, 'price_list_id' => 1, 'pregnancy' => true, 'price' => 5000, 'sort_order' => 20]);
+        ConsultationRate::create(['name' => 'Gynéco', 'doctor_department_id' => 4, 'price' => 7000, 'sort_order' => 21]);
         PublicHoliday::create(['date' => '2026-12-25', 'name' => 'Noël']);
     }
 
@@ -74,5 +78,11 @@ class ConsultationRateTest extends TestCase
         // a specialist in general medicine keeps the own fee
         $this->assertNull(ConsultationRate::priceFor(5, 2, $wednesdayMorning));
         $this->assertNull(ConsultationRate::priceFor(5, 2, '2026-12-12 10:00'));
+
+        $cash = 1;
+        $insured = 2;
+        $this->assertSame(5000.0, ConsultationRate::priceFor(6, 2, $wednesdayMorning, $cash, true));
+        $this->assertSame(7000.0, ConsultationRate::priceFor(6, 2, $wednesdayMorning, $cash, false));
+        $this->assertSame(7000.0, ConsultationRate::priceFor(6, 2, $wednesdayMorning, $insured, true));
     }
 }

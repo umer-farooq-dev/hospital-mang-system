@@ -76,9 +76,9 @@ class PriceList extends Model
      * price with the list's %, then the surcharge of the period it falls in (weekend, night).
      */
     /** A matching consultation rate fixes the fee; otherwise the doctor's fee in this list. */
-    public function consultationFee(DoctorOPDCharge $charge, ?int $patientId, $at = null): float
+    public function consultationFee(DoctorOPDCharge $charge, ?int $patientId, $at = null, bool $pregnant = false): float
     {
-        return ConsultationRate::priceFor((int) $charge->doctor_id, $patientId, $at) ?? $this->priceFor($charge, $at);
+        return ConsultationRate::priceFor((int) $charge->doctor_id, $patientId, $at, $this->id, $pregnant) ?? $this->priceFor($charge, $at);
     }
 
     public function priceFor(Model $item, $at = null): float

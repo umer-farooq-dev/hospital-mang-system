@@ -109,6 +109,7 @@ class ReceptionDeskController extends AppBaseController
             'doctor_id' => 'nullable|integer|exists:doctors,id',
             'consultation' => 'nullable|boolean',
             'same_condition' => 'nullable|boolean',
+            'pregnant' => 'nullable|boolean',
             'tests' => 'nullable|array',
             'tests.*' => ['string', 'regex:'.\App\Models\ExamOrder::TEST_KEY],
             'exam_request_id' => 'nullable|integer',

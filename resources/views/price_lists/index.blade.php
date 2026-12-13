@@ -174,7 +174,24 @@
                                         <input type="time" class="form-control px-3" name="{{ $field }}[end_time]" value="{{ $rate?->end_time ? substr($rate->end_time, 0, 5) : '' }}" title="{{ __('messages.price_list.end_time') }}" {{ $off }}>
                                     </div>
                                 </div>
-                                <div class="col-12 col-md-2 d-flex gap-4 justify-content-md-end pb-3">
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.price_list') }}</label>
+                                    <select class="form-select" name="{{ $field }}[price_list_id]" {{ $off }}>
+                                        <option value="">{{ __('messages.consultation_rate.all_lists') }}</option>
+                                        @foreach ($lists as $list)
+                                            <option value="{{ $list->id }}" {{ $rate && $rate->price_list_id == $list->id ? 'selected' : '' }}>{{ $list->label }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.pregnancy') }}</label>
+                                    <select class="form-select" name="{{ $field }}[pregnancy]" {{ $off }}>
+                                        <option value="">{{ __('messages.consultation_rate.pregnancy_any') }}</option>
+                                        <option value="1" {{ $rate && $rate->pregnancy === true ? 'selected' : '' }}>{{ __('messages.consultation_rate.pregnancy_yes') }}</option>
+                                        <option value="0" {{ $rate && $rate->pregnancy === false ? 'selected' : '' }}>{{ __('messages.consultation_rate.pregnancy_no') }}</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-2 d-flex gap-4 justify-content-md-end pb-3 order-md-last ms-md-auto">
                                     @if ($rate)
                                         <label class="form-check form-check-custom form-check-sm m-0">
                                             <input type="checkbox" class="form-check-input" name="{{ $field }}[is_active]" value="1" {{ $rate->is_active ? 'checked' : '' }} {{ $off }}>

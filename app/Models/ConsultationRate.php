@@ -15,10 +15,12 @@ class ConsultationRate extends Model
 {
     protected $table = 'consultation_rates';
 
-    protected $fillable = ['name', 'doctor_department_id', 'specialty', 'age_min', 'age_max', 'days', 'holidays', 'start_time', 'end_time', 'price', 'sort_order', 'is_active'];
+    protected $fillable = ['name', 'doctor_department_id', 'specialty', 'price_list_id', 'pregnancy', 'age_min', 'age_max', 'days', 'holidays', 'start_time', 'end_time', 'price', 'sort_order', 'is_active'];
 
     protected $casts = [
         'doctor_department_id' => 'integer',
+        'price_list_id' => 'integer',
+        'pregnancy' => 'boolean',
         'age_min' => 'integer',
         'age_max' => 'integer',
         'holidays' => 'boolean',
@@ -33,6 +35,8 @@ class ConsultationRate extends Model
             'name' => 'required|string|max:100',
             'doctor_department_id' => 'nullable|integer|exists:doctor_departments,id',
             'specialty' => 'nullable|string|max:100',
+            'price_list_id' => 'nullable|integer|exists:price_lists,id',
+            'pregnancy' => 'nullable|in:0,1',
             'age_min' => 'nullable|integer|min:0|max:150',
             'age_max' => 'nullable|integer|min:0|max:150|gte:age_min',
             'days' => 'nullable|array',
@@ -69,8 +73,14 @@ class ConsultationRate extends Model
     }
 
     /** No day ticked = every day, unless only "public holidays" is ticked. */
-    public function matches(?int $departmentId, ?int $age, Carbon $at, bool $holiday, ?string $specialist = null): bool
+    public function matches(?int $departmentId, ?int $age, Carbon $at, bool $holiday, ?string $specialist = null, ?int $priceListId = null, bool $pregnant = false): bool
     {
+        if ($this->price_list_id && $this->price_list_id !== $priceListId) {
+            return false;
+        }
+        if ($this->pregnancy !== null && $this->pregnancy !== $pregnant) {
+            return false;
+        }
         if ($this->doctor_department_id && $this->doctor_department_id !== $departmentId) {
             return false;
         }
@@ -93,7 +103,13 @@ class ConsultationRate extends Model
     }
 
     /** Price of a consultation with this doctor for this patient at that time, or null when no rate applies. */
-    public static function priceFor(int $doctorId, ?int $patientId, $at = null): ?float
+    /** The desk asks "pregnant?" only when a rate depends on it. */
+    public static function usesPregnancy(): bool
+    {
+        return self::where('is_active', true)->whereNotNull('pregnancy')->exists();
+    }
+
+    public static function priceFor(int $doctorId, ?int $patientId, $at = null, ?int $priceListId = null, bool $pregnant = false): ?float
     {
         $rates = self::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         if ($rates->isEmpty()) {
@@ -106,6 +122,6 @@ class ConsultationRate extends Model
         $age = $dob ? (int) Carbon::parse($dob)->diffInYears($at) : null;
         $holiday = PublicHoliday::isHoliday($at);
 
-        return $rates->first(fn (self $rate) => $rate->matches($departmentId ? (int) $departmentId : null, $age, $at, $holiday, $doctor?->specialist))?->price;
+        return $rates->first(fn (self $rate) => $rate->matches($departmentId ? (int) $departmentId : null, $age, $at, $holiday, $doctor?->specialist, $priceListId, $pregnant))?->price;
     }
 }
