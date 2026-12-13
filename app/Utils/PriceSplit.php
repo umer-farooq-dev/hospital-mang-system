@@ -88,7 +88,13 @@ class PriceSplit
                 $warnings[] = 'approval_needed';
             } else {
                 $coverage = (float) ($rule?->coverage_percent ?? $policy->effective_coverage ?? 0);
-                $payer = $base * $coverage / 100;
+                // the insurer's ceiling for the act (back of the card): its % applies up to that price only
+                $ceiling = (float) ($options['price_ceiling'] ?? 0);
+                $covered = $ceiling > 0 ? min($base, $ceiling) : $base;
+                if ($covered < $base) {
+                    $warnings[] = 'ceiling_applied';
+                }
+                $payer = $covered * $coverage / 100;
                 $caps = array_filter([$rule?->max_amount, $policy->visit_limit, self::annualLeft($policy, $date, $options['ignore_visit_id'] ?? null)],
                     fn ($cap) => $cap !== null);
                 if ($caps && $payer > min($caps)) {

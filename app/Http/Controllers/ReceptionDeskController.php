@@ -115,6 +115,7 @@ class ReceptionDeskController extends AppBaseController
             'patient_insurance_id' => 'nullable|integer|exists:patient_insurances,id',
             'price_list_id' => 'nullable|integer|exists:price_lists,id',
             'voucher_number' => 'nullable|string|max:50',
+            'price_ceiling' => 'nullable|numeric|min:0',
             'extra_discount' => 'nullable|numeric|min:0|max:100',
             'payment_method' => [$saving ? 'required' : 'nullable', 'integer', \Illuminate\Validation\Rule::in(array_keys(\App\Models\PaymentMethod::options()))],
             'amount_received' => 'nullable|numeric|min:0',

@@ -146,6 +146,16 @@ class PriceSplitTest extends TestCase
         $this->assertSame(1000.0, PriceSplit::compute(10000, $annual, 2, ['date' => '2026-11-24'])['payer_amount']);
     }
 
+    public function test_insurer_ceiling_per_act_typed_at_the_desk(): void
+    {
+        // the clinic's example: dengue test 11 500, insurer 80 % with a ceiling of 10 000 → 8 000 insurer, 1 500 + 2 000 patient
+        $split = PriceSplit::compute(11500, $this->policy(), 2, ['price_ceiling' => 10000]);
+        $this->assertSame([8000.0, 3500.0, ['ceiling_applied']], [$split['payer_amount'], $split['patient_amount'], $split['warnings']]);
+
+        $under = PriceSplit::compute(8000, $this->policy(), 2, ['price_ceiling' => 10000]);
+        $this->assertSame([6400.0, 1600.0, []], [$under['payer_amount'], $under['patient_amount'], $under['warnings']], 'below the ceiling: nothing changes');
+    }
+
     public function test_expired_policy_means_the_patient_pays_everything(): void
     {
         $this->insurer->update(['discount' => 20]);

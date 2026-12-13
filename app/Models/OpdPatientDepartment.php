@@ -79,6 +79,7 @@ class OpdPatientDepartment extends Model
         'price_list_id',
         'patient_insurance_id',
         'voucher_number',
+        'price_ceiling',
         'discount_percent',
         'discount_amount',
         'payer_amount',
@@ -111,6 +112,7 @@ class OpdPatientDepartment extends Model
             'patient_insurance_id' => 'nullable|integer|exists:patient_insurances,id',
             'price_list_id' => 'nullable|integer|exists:price_lists,id',
             'voucher_number' => 'nullable|string|max:50',
+            'price_ceiling' => 'nullable|numeric|min:0',
         ];
     }
 
@@ -131,6 +133,7 @@ class OpdPatientDepartment extends Model
         $split = PriceSplit::compute($gross * ($followup ?? 1), $policy, $departmentId, [
             'date' => $input['appointment_date'] ?? now(),
             'voucher_number' => $input['voucher_number'] ?? null,
+            'price_ceiling' => $input['price_ceiling'] ?? null,
             'ignore_visit_id' => $visitId,
             'extra_discount' => $input['extra_discount'] ?? null,
             'item_kind' => 'consultation',
@@ -141,7 +144,7 @@ class OpdPatientDepartment extends Model
             && ($default = PriceList::defaultList()) && (int) $input['price_list_id'] !== $default->id
             && ($charge = DoctorOPDCharge::where('doctor_id', (int) ($input['doctor_id'] ?? 0))->first())) {
             $split = PriceSplit::compute($default->consultationFee($charge, (int) ($input['patient_id'] ?? 0) ?: null, $input['appointment_date'] ?? now()) * ($followup ?? 1), $policy, $departmentId, [
-                'date' => $input['appointment_date'] ?? now(), 'voucher_number' => $input['voucher_number'] ?? null, 'ignore_visit_id' => $visitId,
+                'date' => $input['appointment_date'] ?? now(), 'voucher_number' => $input['voucher_number'] ?? null, 'price_ceiling' => $input['price_ceiling'] ?? null, 'ignore_visit_id' => $visitId,
                 'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => 'consultation', 'not_covered' => true,
             ]);
         }
