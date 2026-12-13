@@ -234,6 +234,8 @@ class ReceptionDeskRepository
                     $receipt = $cashier->collect($session, $user, $patient->id, $due, [
                         'payment_method' => (int) ($input['payment_method'] ?? CashierRepository::cashMethod()),
                         'amount_received' => $input['amount_received'] ?? null,
+                        'second_method' => $input['second_method'] ?? null,
+                        'second_amount' => $input['second_amount'] ?? null,
                         'cheque_number' => $input['cheque_number'] ?? null,
                     ]);
                 }

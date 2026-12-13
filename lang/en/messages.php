@@ -3097,6 +3097,12 @@ return [
         'regards' => 'Kind regards,',
     ],
     'cashier' => [
+        'second_add' => 'Pay with two payment methods',
+        'second_method' => 'Second method',
+        'second_amount' => 'Amount (2nd method)',
+        'second_hint' => 'E.g. 10 000 to pay: 5 000 by Orange Money here, the rest (5 000) with the first method above.',
+        'second_invalid' => 'Second method: choose a method other than the first and an amount below the total.',
+        'split_no_change' => 'This receipt is paid with two methods: cancel it and redo it to change the method.',
         'receipt_payer' => 'Payer',
         'receipt_voucher' => 'Voucher no.',
         'opening_balance' => 'Balance before go-live',

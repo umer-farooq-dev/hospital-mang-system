@@ -108,7 +108,8 @@ class CashSession extends Model
     /** Amount collected per payment method (valid receipts only). */
     public function totalsByMethod(): array
     {
-        return $this->receipts()->whereNull('voided_at')->selectRaw('payment_method, SUM(amount) as total')
-            ->groupBy('payment_method')->pluck('total', 'payment_method')->map(fn ($t) => (float) $t)->all();
+        return ReceiptPayment::whereHas('receipt', fn ($q) => $q->where('cash_session_id', $this->id)->whereNull('voided_at'))
+            ->selectRaw('payment_method, SUM(amount) as total')->groupBy('payment_method')
+            ->pluck('total', 'payment_method')->map(fn ($t) => (float) $t)->all();
     }
 }

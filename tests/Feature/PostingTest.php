@@ -43,6 +43,8 @@ class PostingTest extends TestCase
         $this->table('receipts', fn ($t) => [$t->unsignedBigInteger('user_id')->default(1), $t->unsignedBigInteger('receipt_number'), $t->unsignedBigInteger('cash_counter_id'), $t->unsignedInteger('payment_method'),
             $t->decimal('amount', 15, 2), $t->dateTime('voided_at')->nullable()]);
         $this->table('receipt_lines', fn ($t) => [$t->unsignedBigInteger('receipt_id'), $t->string('payable_type'), $t->unsignedBigInteger('payable_id'), $t->decimal('amount', 15, 2)]);
+        // no payment lines here: a receipt then posts its own method and amount, as before the split payments
+        $this->table('receipt_payments', fn ($t) => [$t->unsignedBigInteger('receipt_id'), $t->unsignedInteger('payment_method'), $t->decimal('amount', 15, 2)]);
         $this->table('refunds', fn ($t) => [$t->unsignedBigInteger('receipt_id'), $t->decimal('amount', 15, 2)]);
         $this->table('insurances', fn ($t) => [$t->string('name')]);
         $this->table('claim_invoices', fn ($t) => [$t->string('number'), $t->unsignedInteger('insurance_id'), $t->date('issued_on'), $t->decimal('total_claimed', 15, 2), $t->string('status'), $t->boolean('is_opening')->default(false), $t->dateTime('cancelled_at')->nullable()]);

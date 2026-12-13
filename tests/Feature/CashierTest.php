@@ -103,6 +103,13 @@ class CashierTest extends TestCase
             $t->text('notes')->nullable();
             $t->timestamps();
         });
+        Schema::create('receipt_payments', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('receipt_id');
+            $t->unsignedInteger('payment_method');
+            $t->decimal('amount', 15, 2);
+            $t->timestamps();
+        });
         Schema::create('receipt_lines', function (Blueprint $t) {
             $t->id();
             $t->unsignedBigInteger('receipt_id');
@@ -358,6 +365,21 @@ class CashierTest extends TestCase
 
         $this->expectException(ValidationException::class);
         $this->cashier->collect($session, $this->user, 7, ['opd_visit:1'], ['payment_method' => 1, 'amount_received' => 5000]);
+    }
+
+    public function test_one_receipt_paid_with_two_methods(): void
+    {
+        // the clinic: 6 000 + 1 242 to pay, 2 000 by cheque (method 2) and the rest in cash, 6 000 handed over
+        $session = $this->cashier->open($this->user, 0);
+        $receipt = $this->cashier->collect($session, $this->user, 7, ['opd_visit:1', 'opd_visit:2'],
+            ['payment_method' => 1, 'amount_received' => 6000, 'second_method' => 2, 'second_amount' => 2000]);
+
+        $this->assertSame([7242.0, 758.0], [$receipt->amount, round($receipt->change_given, 2)]);
+        $this->assertSame([[1, 5242.0], [2, 2000.0]], $receipt->payments->map(fn ($p) => [$p->payment_method, $p->amount])->all());
+        $this->assertEquals([1 => 5242, 2 => 2000], $session->fresh()->totalsByMethod());
+
+        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        $this->cashier->collect($session, $this->user, 7, ['opd_visit:3'], ['payment_method' => 1, 'second_method' => 1, 'second_amount' => 100]);
     }
 
     public function test_close_gives_the_next_closing_number_and_expected_cash(): void

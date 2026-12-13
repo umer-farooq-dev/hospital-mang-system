@@ -140,14 +140,16 @@ class Posting
         $undo = fn (string $type, int $id, string $event, $date, string $undoEvent) => ['type' => $type, 'id' => $id, 'event' => $undoEvent, 'date' => Carbon::parse($date)->toDateString(), 'reverse' => $event];
 
         $clearing = self::accounts()['receipt_clearing'] ?? null;
-        foreach (Receipt::with('lines')->whereBetween('created_at', [$from, $to])->get() as $r) {
-            $money = [self::money($r->payment_method, $r->cash_counter_id), (float) $r->amount, 0];
+        foreach (Receipt::with('lines', 'payments')->whereBetween('created_at', [$from, $to])->get() as $r) {
+            // one money line per payment method (a receipt can be paid half cash, half mobile money)
+            $parts = $r->payments->isNotEmpty() ? $r->payments : collect([(object) ['payment_method' => $r->payment_method, 'amount' => $r->amount]]);
+            $moneyLines = $parts->map(fn ($p) => [self::money($p->payment_method, $r->cash_counter_id), (float) $p->amount, 0])->values()->all();
             $revenue = $r->lines->groupBy(fn ($l) => self::revenueKey($l->payable_type, $l->payable_id))
                 ->map(fn ($group, $key) => [$key, 0, (float) $group->sum('amount')])->values()->all();
             $label = __('messages.posting.labels.receipt', ['number' => $r->receipt_number]);
             $push = fn (string $event, string $journal, array $lines, array $extra = []) => $plans->push($plan('receipt', $r->id, $event, $r->created_at, $journal, $label, (string) $r->receipt_number, $lines) + $extra);
             if (! $clearing) {
-                $push('receipt', 'receipts', array_merge([$money], $revenue), ['method' => $r->payment_method]);
+                $push('receipt', 'receipts', array_merge($moneyLines, $revenue), ['method' => $r->payment_method]);
             } elseif ($posted = self::entryLines($r->id)) {
                 // already posted: the sale follows only if the money went through the clearing account
                 if ($posted->contains('account_id', $clearing)) {
@@ -155,7 +157,7 @@ class Posting
                 }
             } else {
                 $push('receipt_sale', 'receipt_sales', array_merge([['receipt_clearing', (float) $r->amount, 0]], $revenue));
-                $push('receipt', 'receipts', [$money, ['receipt_clearing', 0, (float) $r->amount]], ['method' => $r->payment_method]);
+                $push('receipt', 'receipts', array_merge($moneyLines, [['receipt_clearing', 0, (float) $r->amount]]), ['method' => $r->payment_method]);
             }
         }
         foreach (Receipt::whereNotNull('voided_at')->whereBetween('voided_at', [$from, $to])->get() as $r) {

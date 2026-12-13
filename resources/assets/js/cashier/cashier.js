@@ -15,9 +15,11 @@ function refreshCashierTotal () {
     $('.cashier-line:checked').each(function () {
         total += parseFloat($(this).data('amount')) || 0;
     });
+    // a second payment method pays part of it: the cash handed over covers only the rest
+    let firstDue = Math.max(0, total - (parseFloat($('[name=second_amount]').val()) || 0));
     let received = parseFloat($('#cashierReceived').val());
     $('#cashierTotal').text(cashierAmount(total));
-    $('#cashierChange').text(cashierAmount(received > total ? received - total : 0));
+    $('#cashierChange').text(cashierAmount(received > firstDue ? received - firstDue : 0));
 }
 
 listenChange('#cashierPatient', function () {
@@ -26,6 +28,7 @@ listenChange('#cashierPatient', function () {
 
 listenChange('.cashier-line', refreshCashierTotal);
 listenKeyup('#cashierReceived', refreshCashierTotal);
+listenKeyup('[name=second_amount]', refreshCashierTotal);
 
 document.addEventListener('DOMContentLoaded', function () {
     let printUrl = $('#cashierPage').data('print-url');

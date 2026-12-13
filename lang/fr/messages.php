@@ -3107,6 +3107,12 @@ return [
         'regards' => 'Cordialement,',
     ],
     'cashier' => [
+        'second_add' => 'Payer avec deux moyens de paiement',
+        'second_method' => 'Deuxième moyen',
+        'second_amount' => 'Montant (2e moyen)',
+        'second_hint' => 'Ex. 10 000 à payer : 5 000 en Orange Money ici, le reste (5 000) avec le premier moyen ci-dessus.',
+        'second_invalid' => 'Deuxième moyen : choisissez un autre moyen que le premier et un montant inférieur au total.',
+        'split_no_change' => 'Ce reçu est payé avec deux moyens : annulez-le et refaites-le pour changer le moyen.',
         'receipt_payer' => 'Assureur / payeur',
         'receipt_voucher' => 'N° bon',
         'opening_balance' => 'Solde antérieur',

@@ -218,6 +218,7 @@
                                         <label class="form-label">{{ __('messages.reception_visit.received') }}</label>
                                         <input type="number" name="amount_received" id="visitReceived" min="0" step="1" class="form-control">
                                     </div>
+                                    @include('cashier.second_payment', ['methods' => $paymentMethods])
                                     <div class="col-12 text-end fs-5">{{ __('messages.cashier.change') }} : <b id="visitChange">—</b></div>
                                 </div>
                                 <button type="submit" class="btn btn-success btn-lg w-100" id="visitSubmit">
@@ -285,9 +286,14 @@
                 }, 250);
             };
             const updateChange = () => {
+                // with a second method, the first one (and the cash handed over) covers only the rest
+                const second = parseFloat($('[name=second_amount]').val()) || 0;
+                const firstDue = Math.max(0, due - second);
                 const received = parseFloat($('#visitReceived').val());
-                $('#visitChange').text(isNaN(received) ? '—' : Math.max(0, received - due).toLocaleString('fr-FR'));
+                $('#visitReceived').attr('placeholder', firstDue);
+                $('#visitChange').text(isNaN(received) ? '—' : Math.max(0, received - firstDue).toLocaleString('fr-FR'));
             };
+            form.on('input', 'input[name=second_amount]', updateChange);
 
             form.on('change', 'select, input[type=checkbox]', refresh);
             form.on('input', 'input[name=extra_discount], input[name=voucher_number], input[name=price_ceiling]', refresh);

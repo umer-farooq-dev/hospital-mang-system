@@ -89,9 +89,11 @@ class CashierController extends AppBaseController
             'items.*' => ['string', 'regex:/^[a-z_]+:\d+$/'],
             'payment_method' => ['required', 'integer', Rule::in(array_keys(PaymentMethod::options()))],
             'amount_received' => 'nullable|numeric|min:0',
+            'second_method' => ['nullable', 'integer', Rule::in(array_keys(PaymentMethod::options()))],
+            'second_amount' => 'nullable|numeric|min:0',
             'cheque_number' => 'nullable|string|max:50',
             'cheque_drawer' => 'nullable|string|max:100',
-        ], [], ['items' => __('messages.cashier.items')]);
+        ], [], ['items' => __('messages.cashier.items'), 'second_amount' => __('messages.cashier.second_amount')]);
 
         $receipt = $this->cashierRepository->collect($session, Auth::user(), $input['patient_id'], $input['items'], $input);
         Flash::success(__('messages.cashier.collected', ['number' => $receipt->receipt_number, 'change' => formatMoney($receipt->change_given)]));

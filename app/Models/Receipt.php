@@ -73,8 +73,19 @@ class Receipt extends Model
         return $this->belongsTo(CashCounter::class, 'cash_counter_id');
     }
 
+    public function payments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ReceiptPayment::class)->orderBy('id');
+    }
+
+    /** "Espèces", or "Espèces 5 000 + Orange Money 5 000" when paid with two methods. */
     public function getPaymentMethodNameAttribute(): ?string
     {
+        $payments = $this->payments;
+        if ($payments->count() > 1) {
+            return $payments->map(fn ($p) => PaymentMethod::label($p->payment_method).' '.formatMoney($p->amount))->implode(' + ');
+        }
+
         return PaymentMethod::label($this->payment_method);
     }
 

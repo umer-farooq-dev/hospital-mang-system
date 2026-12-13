@@ -123,6 +123,11 @@
                                             {{ Form::label('cheque_drawer', __('messages.cashier.cheque_drawer') . ':', ['class' => 'form-label']) }}
                                             {{ Form::text('cheque_drawer', old('cheque_drawer'), ['class' => 'form-control', 'maxlength' => 100]) }}
                                         </div>
+                                        <div class="col-md-6">
+                                            <div class="row g-3">
+                                                @include('cashier.second_payment', ['methods' => $paymentMethods])
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="d-flex flex-wrap justify-content-between align-items-center mt-6 gap-3">
                                         <div class="fs-4">
