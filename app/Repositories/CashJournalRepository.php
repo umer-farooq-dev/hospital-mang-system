@@ -50,7 +50,7 @@ class CashJournalRepository
                 ? $query->where('cash_session_id', $filters['session']->id)
                 : $query->whereBetween('created_at', [$filters['from'], $filters['to']]);
         };
-        $receipts = Receipt::with('patient.patientUser', 'user')->whereNull('voided_at')->tap($scope)->get();
+        $receipts = Receipt::with('patient.patientUser', 'user', 'payments')->whereNull('voided_at')->tap($scope)->get();
         $refunds = Refund::with('receipt.patient.patientUser', 'user')->tap($scope)->get();
         $transferScope = function ($query, string $side) use ($filters) {
             $query->when($filters['counter'] !== 'all', fn ($q) => $q->where($side.'_counter_id', $filters['counter']));
@@ -65,11 +65,12 @@ class CashJournalRepository
             $in = collect();
         }
 
-        $rows = $receipts->map(fn ($r) => [
-            'at' => $r->created_at, 'patient' => $r->patient, 'label' => __('messages.cash_journal.customer_payment'),
-            'credit' => true, 'amount' => $r->amount, 'receipt_number' => $r->receipt_number, 'operator' => $r->user?->full_name,
-            'method' => $r->payment_method,
-        ])->concat($refunds->map(fn ($f) => [
+        $rows = $receipts->flatMap(fn ($r) => ($r->payments->isNotEmpty() ? $r->payments : collect([(object) ['payment_method' => $r->payment_method, 'amount' => $r->amount]]))
+            ->map(fn ($p) => [
+                'at' => $r->created_at, 'patient' => $r->patient, 'label' => __('messages.cash_journal.customer_payment'),
+                'credit' => true, 'amount' => (float) $p->amount, 'receipt_number' => $r->receipt_number, 'operator' => $r->user?->full_name,
+                'method' => $p->payment_method,
+            ]))->concat($refunds->map(fn ($f) => [
             'at' => $f->created_at, 'patient' => $f->receipt->patient, 'label' => __('messages.cash_journal.refund').' · '.$f->reason_name,
             'credit' => false, 'amount' => $f->amount, 'receipt_number' => $f->receipt->receipt_number, 'operator' => $f->user?->full_name,
             'method' => $f->payment_method,

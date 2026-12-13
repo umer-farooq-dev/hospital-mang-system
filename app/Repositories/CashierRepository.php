@@ -151,8 +151,16 @@ class CashierRepository
                 throw ValidationException::withMessages(['items' => __('messages.cashier.nothing_selected')]);
             }
             $total = round($items->sum('outstanding'), 2);
-            $received = isset($payment['amount_received']) && $payment['amount_received'] !== '' ? (float) $payment['amount_received'] : $total;
-            if ($received < $total) {
+            $method = (int) $payment['payment_method'];
+            // a second method pays part of the total (e.g. 5 000 Orange Money); the first method pays the rest
+            $second = round((float) ($payment['second_amount'] ?? 0), 2);
+            $secondMethod = (int) ($payment['second_method'] ?? 0);
+            if ($second > 0 && (! $secondMethod || $secondMethod === $method || $second >= $total)) {
+                throw ValidationException::withMessages(['second_amount' => __('messages.cashier.second_invalid')]);
+            }
+            $first = round($total - max(0, $second), 2);
+            $received = isset($payment['amount_received']) && $payment['amount_received'] !== '' ? (float) $payment['amount_received'] : $first;
+            if ($received < $first) {
                 throw ValidationException::withMessages(['amount_received' => __('messages.cashier.received_too_low')]);
             }
 
@@ -162,13 +170,17 @@ class CashierRepository
                 'cash_counter_id' => $session->cash_counter_id,
                 'user_id' => $user->id,
                 'patient_id' => $patientId,
-                'payment_method' => (int) $payment['payment_method'],
+                'payment_method' => $method,
                 'amount' => $total,
                 'amount_received' => $received,
-                'change_given' => round($received - $total, 2),
+                'change_given' => round($received - $first, 2),
                 'cheque_number' => $payment['cheque_number'] ?? null,
                 'cheque_drawer' => $payment['cheque_drawer'] ?? null,
             ]);
+            $receipt->payments()->create(['payment_method' => $method, 'amount' => $first]);
+            if ($second > 0) {
+                $receipt->payments()->create(['payment_method' => $secondMethod, 'amount' => $second]);
+            }
             foreach ($items as $item) {
                 if ($item['type'] === 'ipd_bill') {
                     $item = ['type' => 'ipd_payment', 'id' => $this->payStay((int) $item['id'], (float) $item['outstanding'], (int) $payment['payment_method'], $receipt)] + $item;
@@ -293,7 +305,11 @@ class CashierRepository
         return DB::transaction(function () use ($receipt, $method) {
             $receipt = Receipt::with('session', 'refund')->lockForUpdate()->findOrFail($receipt->id);
             $this->assertCorrectable($receipt);
+            if ($receipt->payments()->count() > 1) {
+                throw ValidationException::withMessages(['payment_method' => __('messages.cashier.split_no_change')]);
+            }
             $receipt->update(['payment_method' => $method]);
+            $receipt->payments()->update(['payment_method' => $method]);
 
             return $receipt;
         });
@@ -375,6 +391,7 @@ class CashierRepository
                 'amount' => round($amount, 2),
                 'amount_received' => round($amount, 2),
             ]);
+            $receipt->payments()->create(['payment_method' => $method, 'amount' => round($amount, 2)]);
             $receipt->lines()->create(['payable_type' => $type, 'payable_id' => $payableId, 'description' => $description,
                 'total' => round($amount, 2), 'amount' => round($amount, 2)]);
 

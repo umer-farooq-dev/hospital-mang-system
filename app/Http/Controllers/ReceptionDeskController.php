@@ -120,6 +120,8 @@ class ReceptionDeskController extends AppBaseController
             'extra_discount' => 'nullable|numeric|min:0|max:100',
             'payment_method' => [$saving ? 'required' : 'nullable', 'integer', \Illuminate\Validation\Rule::in(array_keys(\App\Models\PaymentMethod::options()))],
             'amount_received' => 'nullable|numeric|min:0',
+            'second_method' => ['nullable', 'integer', \Illuminate\Validation\Rule::in(array_keys(\App\Models\PaymentMethod::options()))],
+            'second_amount' => 'nullable|numeric|min:0',
             'cheque_number' => 'nullable|string|max:50',
         ]);
     }
