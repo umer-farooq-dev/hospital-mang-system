@@ -89,6 +89,15 @@
                                     <span class="form-check-label fw-bold">{{ __('messages.reception_visit.consultation') }}</span>
                                 </label>
                             </div>
+                            @if ($askPregnancy)
+                                {{-- a consultation rate depends on it (e.g. gynaecology: pregnant woman) --}}
+                                <div class="col-12">
+                                    <label class="form-check form-check-custom">
+                                        <input class="form-check-input" type="checkbox" name="pregnant" value="1" id="visitPregnant">
+                                        <span class="form-check-label">{{ __('messages.reception_visit.pregnant') }}</span>
+                                    </label>
+                                </div>
+                            @endif
                             {{-- shown when a paid consultation with this doctor is still valid (Settings > Cash registers: follow-up) --}}
                             <div class="col-12 d-none" id="visitFollowup">
                                 <div class="alert alert-info d-flex align-items-center gap-3 py-3 mb-0">
