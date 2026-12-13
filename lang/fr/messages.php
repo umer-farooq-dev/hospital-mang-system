@@ -2993,6 +2993,13 @@ return [
         'bad_time' => 'L\'heure doit être après l\'arrivée dans le lit actuel (:from) et pas dans le futur.',
         'edit_locked' => 'Le patient a changé de chambre pendant le séjour : utilisez « Changer de chambre » pour changer de lit.',
     ],
+    'ipd_daily' => [
+        'title' => 'Frais journaliers d\'hospitalisation',
+        'placeholder' => 'Choisir les actes facturés chaque jour (ex. visite, soins)',
+        'hint' => 'Facturés pour chaque jour du séjour, jour d\'admission compris (lundi à mercredi = 3 jours), au prix de la grille du séjour. Un acte « non couvert » dans la tarification est payé par le patient.',
+        'daily_fee' => 'Frais journalier',
+        'days' => 'jour(s)',
+    ],
     'price_list' => [
         'price_lists' => 'Grilles tarifaires',
         'tariff' => 'Tarification',

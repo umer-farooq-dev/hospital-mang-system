@@ -48,6 +48,14 @@ class IpdBillTest extends TestCase
         $this->assertSame([2, 1], app(IpdBillRepository::class)->bedLines(IpdPatientDepartment::find(1), null)->pluck('units')->all());
     }
 
+    public function test_daily_fees_count_every_calendar_day_of_the_stay(): void
+    {
+        // the clinic: admitted Monday, out Wednesday = Monday, Tuesday, Wednesday
+        $this->assertSame(3, IpdBillRepository::stayDays(Carbon::parse('2026-12-07 23:00'), Carbon::parse('2026-12-09 06:00')));
+        $this->assertSame(1, IpdBillRepository::stayDays(Carbon::parse('2026-12-07 08:00'), Carbon::parse('2026-12-07 18:00')));
+        $this->assertSame(1, IpdBillRepository::stayDays(Carbon::parse('2026-12-07 08:00'), Carbon::parse('2026-12-06 18:00')), 'at least one day');
+    }
+
     public function test_net_payable_taxes_the_charges_and_deducts_cover_payments_and_advances(): void
     {
         // 3 bed days at 10 000 + 20 000 of charges; 10% tax; insurer covers 40 000; 5 000 paid; 2 000 advance.

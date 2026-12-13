@@ -2983,6 +2983,13 @@ return [
         'bad_time' => 'The time must be after the arrival in the current bed (:from) and not in the future.',
         'edit_locked' => 'The patient changed rooms during the stay: use "Change room" to change the bed.',
     ],
+    'ipd_daily' => [
+        'title' => 'Daily hospital fees',
+        'placeholder' => 'Choose the acts billed every day (e.g. visit, nursing care)',
+        'hint' => 'Billed for every day of the stay, the admission day included (Monday to Wednesday = 3 days), at the stay\'s price list. An act marked "not covered" in the tariff is paid by the patient.',
+        'daily_fee' => 'Daily fee',
+        'days' => 'day(s)',
+    ],
     'price_list' => [
         'price_lists' => 'Price lists',
         'tariff' => 'Tariff',

@@ -242,11 +242,10 @@
                         <table class="table align-middle table-row-dashed">
                             <thead>
                                 <tr class="text-muted fw-bolder fs-7 text-uppercase">
-                                    <th>{{ __('messages.price_list.name') }}</th>
-                                    <th>{{ __('messages.price_list.days') }}</th>
-                                    <th style="width: 130px">{{ __('messages.price_list.start_time') }}</th>
-                                    <th style="width: 130px">{{ __('messages.price_list.end_time') }}</th>
-                                    <th style="width: 160px">{{ __('messages.price_list.surcharge_percent') }}</th>
+                                    <th style="min-width: 200px">{{ __('messages.price_list.name') }}</th>
+                                    <th style="width: 320px">{{ __('messages.price_list.days') }}</th>
+                                    <th style="width: 250px">{{ __('messages.consultation_rate.hours') }}</th>
+                                    <th style="width: 130px">{{ __('messages.price_list.surcharge_percent') }}</th>
                                     <th class="text-center">{{ __('messages.common.active') }}</th>
                                     <th class="text-center">{{ __('messages.common.delete') }}</th>
                                 </tr>
@@ -257,19 +256,24 @@
                                     @php($field = $period ? 'periods[' . $period->id . ']' : 'new_period')
                                     <tr class="{{ $period ? '' : 'bg-light' }}">
                                         <td><input type="text" class="form-control" name="{{ $field }}[name]" value="{{ $period?->label }}" maxlength="100" {{ $period ? 'required' : '' }} placeholder="{{ $period ? '' : __('messages.price_list.new_period') }}" {{ $canEdit ? '' : 'disabled' }}></td>
-                                        <td class="text-nowrap">
-                                            @foreach ($dayNames as $d => $dayName)
-                                                <label class="form-check form-check-inline form-check-sm me-2">
-                                                    <input type="checkbox" class="form-check-input" name="{{ $field }}[days][]" value="{{ $d }}" {{ $period && in_array($d, $period->dayList()) ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}>
-                                                    <span class="form-check-label fs-7">{{ $dayName }}</span>
-                                                </label>
-                                            @endforeach
+                                        <td>
+                                            <div class="d-flex flex-nowrap gap-1">
+                                                @foreach ($dayNames as $d => $dayName)
+                                                    <input type="checkbox" class="btn-check" id="p{{ $period?->id ?? 'new' }}d{{ $d }}" name="{{ $field }}[days][]" value="{{ $d }}" {{ $period && in_array($d, $period->dayList()) ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}>
+                                                    <label class="btn btn-sm btn-outline btn-outline-primary btn-active-primary px-0 py-2 text-center" style="width: 38px" for="p{{ $period?->id ?? 'new' }}d{{ $d }}" title="{{ $dayName }}">{{ $shortDays[$d] }}</label>
+                                                @endforeach
+                                            </div>
                                         </td>
-                                        <td><input type="time" class="form-control" name="{{ $field }}[start_time]" value="{{ $period?->start_time ? substr($period->start_time, 0, 5) : '' }}" {{ $canEdit ? '' : 'disabled' }}></td>
-                                        <td><input type="time" class="form-control" name="{{ $field }}[end_time]" value="{{ $period?->end_time ? substr($period->end_time, 0, 5) : '' }}" {{ $canEdit ? '' : 'disabled' }}></td>
                                         <td>
                                             <div class="input-group">
-                                                <input type="number" class="form-control" name="{{ $field }}[surcharge_percent]" value="{{ $period ? $period->surcharge_percent + 0 : 0 }}" step="0.01" min="0" max="1000" {{ $canEdit ? '' : 'disabled' }}>
+                                                <input type="time" class="form-control px-3" name="{{ $field }}[start_time]" value="{{ $period?->start_time ? substr($period->start_time, 0, 5) : '' }}" title="{{ __('messages.price_list.start_time') }}" {{ $canEdit ? '' : 'disabled' }}>
+                                                <span class="input-group-text px-2">–</span>
+                                                <input type="time" class="form-control px-3" name="{{ $field }}[end_time]" value="{{ $period?->end_time ? substr($period->end_time, 0, 5) : '' }}" title="{{ __('messages.price_list.end_time') }}" {{ $canEdit ? '' : 'disabled' }}>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="input-group flex-nowrap">
+                                                <input type="number" class="form-control px-3" style="min-width: 64px" name="{{ $field }}[surcharge_percent]" value="{{ $period ? $period->surcharge_percent + 0 : 0 }}" step="0.01" min="0" max="1000" {{ $canEdit ? '' : 'disabled' }}>
                                                 <span class="input-group-text">%</span>
                                             </div>
                                         </td>
@@ -294,6 +298,14 @@
                             {{ Form::select('bed_charge_basis', collect(\App\Repositories\IpdBillRepository::BED_BASES)->mapWithKeys(fn ($b) => [$b => __('messages.ipd_bill_extra.basis_names.' . $b)]), \App\Models\Setting::where('key', 'bed_charge_basis')->value('value') ?? 'day', ['class' => 'form-select'] + ($canEdit ? [] : ['disabled' => 'disabled'])) }}
                         </div>
                         <div class="col-md-8 text-muted fs-7 d-flex align-items-end">{{ __('messages.ipd_bill_extra.bed_basis_hint') }}</div>
+                    </div>
+                    <div class="row mb-5">
+                        <div class="col-md-8">
+                            {{ Form::label('ipd_daily_charges', __('messages.ipd_daily.title') . ':', ['class' => 'form-label']) }}
+                            <input type="hidden" name="ipd_daily_charges[]" value="">
+                            {{ Form::select('ipd_daily_charges[]', $chargeOptions, $dailyIds, ['class' => 'form-select', 'multiple' => true, 'data-control' => 'select2', 'id' => 'ipd_daily_charges', 'data-placeholder' => __('messages.ipd_daily.placeholder')] + ($canEdit ? [] : ['disabled' => 'disabled'])) }}
+                        </div>
+                        <div class="col-md-4 text-muted fs-7 d-flex align-items-end">{{ __('messages.ipd_daily.hint') }}</div>
                     </div>
                     @if ($canEdit)
                         <div class="d-flex justify-content-between align-items-center">

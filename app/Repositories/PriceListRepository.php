@@ -50,10 +50,14 @@ class PriceListRepository
         });
     }
 
-    public function savePeriods(array $rows, ?array $new, ?string $bedBasis = null): void
+    public function savePeriods(array $rows, ?array $new, ?string $bedBasis = null, ?array $dailyCharges = null): void
     {
         if ($bedBasis !== null && in_array($bedBasis, IpdBillRepository::BED_BASES, true)) {
             \App\Models\Setting::updateOrCreate(['key' => 'bed_charge_basis'], ['value' => $bedBasis]);
+        }
+        if ($dailyCharges !== null) {
+            $ids = \App\Models\Charge::whereIn('id', array_filter(array_map('intval', $dailyCharges)))->pluck('id')->all();
+            \App\Models\Setting::updateOrCreate(['key' => 'ipd_daily_charges'], ['value' => implode(',', $ids)]);
         }
         DB::transaction(function () use ($rows, $new) {
             foreach ($rows as $id => $row) {
