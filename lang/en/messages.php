@@ -3056,6 +3056,7 @@ return [
             'policy_not_valid' => 'The policy is not valid on the visit date: the patient pays everything.',
             'not_covered' => 'This payer does not cover this department.',
             'approval_needed' => 'This payer needs an approval: enter the voucher number to apply the cover.',
+            'ceiling_applied' => 'Insurer\'s ceiling applied: the patient pays the excess.',
             'limit_reached' => 'The policy limit is reached: the rest is the patient\'s share.',
             'followup_free' => 'Follow-up visit within the validity: free.',
             'followup_reduced' => 'Follow-up visit within the validity: reduced price.',
@@ -4745,6 +4746,9 @@ return [
         'back' => 'Back to the previous page',
     ],
     'reception_visit' => [
+        'ceiling' => 'Insurer\'s ceiling per act',
+        'ceiling_none' => 'No ceiling',
+        'ceiling_hint' => 'On the back of the card. The insurer pays its % up to this price; the patient pays the rest.',
         'title' => 'Visit and receipt',
         'button' => 'Visit and receipt',
         'patient_id' => 'ID',

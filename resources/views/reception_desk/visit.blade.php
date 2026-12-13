@@ -137,6 +137,14 @@
                                 <label class="form-label">{{ __('messages.reception_visit.voucher') }}</label>
                                 <input type="text" name="voucher_number" maxlength="50" class="form-control">
                             </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ __('messages.reception_visit.ceiling') }}</label>
+                                <div class="input-group">
+                                    <input type="number" name="price_ceiling" min="0" step="1" class="form-control" placeholder="{{ __('messages.reception_visit.ceiling_none') }}">
+                                    <span class="input-group-text">{{ getCurrencySymbol() }}</span>
+                                </div>
+                                <div class="form-text">{{ __('messages.reception_visit.ceiling_hint') }}</div>
+                            </div>
                             @if (count($priceLists) > 1)
                                 <div class="col-md-6">
                                     <label class="form-label">{{ __('messages.reception_visit.price_list') }}</label>
@@ -273,7 +281,7 @@
             };
 
             form.on('change', 'select, input[type=checkbox]', refresh);
-            form.on('input', 'input[name=extra_discount], input[name=voucher_number]', refresh);
+            form.on('input', 'input[name=extra_discount], input[name=voucher_number], input[name=price_ceiling]', refresh);
             $('#visitReceived').on('input', updateChange);
             form.on('submit', () => $('#visitSubmit').prop('disabled', true));
             refresh();

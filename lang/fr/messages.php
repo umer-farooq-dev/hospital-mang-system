@@ -3066,6 +3066,7 @@ return [
             'policy_not_valid' => 'La police n\'est pas valable à la date de la visite : le patient paie tout.',
             'not_covered' => 'Ce payeur ne prend pas en charge ce service.',
             'approval_needed' => 'Ce payeur exige un accord : saisissez le n° de bon pour appliquer la prise en charge.',
+            'ceiling_applied' => 'Plafond de l\'assureur appliqué : le patient paie le dépassement.',
             'limit_reached' => 'Le plafond de la police est atteint : le reste est à la charge du patient.',
             'followup_free' => 'Consultation de contrôle pendant la validité : gratuite.',
             'followup_reduced' => 'Consultation de contrôle pendant la validité : prix réduit.',
@@ -4757,6 +4758,9 @@ return [
         'back' => 'Retour à la page précédente',
     ],
     'reception_visit' => [
+        'ceiling' => 'Plafond de l\'assureur par acte',
+        'ceiling_none' => 'Aucun plafond',
+        'ceiling_hint' => 'Au dos de la carte. L\'assureur paie son % jusqu\'à ce prix ; le patient paie le reste.',
         'title' => 'Visite et reçu',
         'button' => 'Visite et reçu',
         'patient_id' => 'N° patient',

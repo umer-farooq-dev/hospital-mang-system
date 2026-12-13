@@ -207,6 +207,7 @@ class ReceptionDeskRepository
                     'patient_insurance_id' => $input['patient_insurance_id'] ?? null,
                     'price_list_id' => $input['price_list_id'] ?? null,
                     'voucher_number' => $input['voucher_number'] ?? null,
+                    'price_ceiling' => filled($input['price_ceiling'] ?? null) ? $input['price_ceiling'] : null,
                     'extra_discount' => $input['extra_discount'] ?? null,
                     'same_condition' => ! empty($input['same_condition']),
                     'is_old_patient' => OpdPatientDepartment::where('patient_id', $patient->id)->exists(),

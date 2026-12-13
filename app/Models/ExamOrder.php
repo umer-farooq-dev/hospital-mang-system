@@ -14,7 +14,7 @@ class ExamOrder extends Model
 {
     protected $table = 'exam_orders';
 
-    protected $fillable = ['patient_id', 'ipd_patient_department_id', 'doctor_id', 'patient_insurance_id', 'price_list_id', 'voucher_number', 'ordered_at', 'user_id', 'notes'];
+    protected $fillable = ['patient_id', 'ipd_patient_department_id', 'doctor_id', 'patient_insurance_id', 'price_list_id', 'voucher_number', 'price_ceiling', 'ordered_at', 'user_id', 'notes'];
 
     protected $casts = [
         'patient_id' => 'integer',
@@ -115,7 +115,7 @@ class ExamOrder extends Model
             if (! $test) {
                 continue;
             }
-            $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'charge_category_id' => $test->charge_category_id,
+            $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'price_ceiling' => $input['price_ceiling'] ?? null, 'charge_category_id' => $test->charge_category_id,
                 'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null,
                 'not_covered' => ItemPrice::notCovered($test)];
             $gross = $list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test);
@@ -147,6 +147,7 @@ class ExamOrder extends Model
             'patient_insurance_id' => PatientInsurance::where('patient_id', $input['patient_id'])->find($input['patient_insurance_id'] ?? null)?->id,
             'price_list_id' => $input['price_list_id'] ?? null,
             'voucher_number' => $input['voucher_number'] ?? null,
+            'price_ceiling' => filled($input['price_ceiling'] ?? null) ? $input['price_ceiling'] : null,
             'ordered_at' => now(),
             'user_id' => $userId,
             'notes' => $input['notes'] ?? null,
