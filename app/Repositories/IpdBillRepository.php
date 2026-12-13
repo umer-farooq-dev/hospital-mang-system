@@ -75,6 +75,23 @@ class IpdBillRepository extends BaseRepository
             $lines->push(['type' => __('messages.ipd_patient.package'), 'description' => $ipd->package->name, 'date' => $admitted, 'kind' => 'hospitalisation',
                 'amount' => $list ? $list->priceFor($ipd->package, $admitted) : (float) $ipd->package->total_amount]);
         }
+        // Daily fees of the stay (e.g. visit, nursing care): every calendar day from admission to the end, both counted.
+        $end = $ipd->bill?->created_at ?? ($ipd->discharge_date ? \Illuminate\Support\Carbon::parse($ipd->discharge_date) : now());
+        $days = self::stayDays($admitted, $end);
+        $default = \App\Models\PriceList::defaultList();
+        foreach (self::dailyCharges() as $charge) {
+            $notCovered = \App\Models\ItemPrice::notCovered($charge);
+            // what no insurer covers is paid at the cash price, as an uncovered consultation
+            $priceList = $notCovered ? ($default ?? $list) : $list;
+            $unit = $priceList ? $priceList->priceFor($charge, $admitted) : (float) $charge->standard_charge;
+            if ($unit <= 0) {
+                continue;
+            }
+            $lines->push(['type' => __('messages.ipd_daily.daily_fee'), 'date' => $admitted, 'kind' => 'hospitalisation',
+                'description' => $charge->code.' · '.$days.' '.__('messages.ipd_daily.days').' × '.formatMoney($unit),
+                'amount' => round($days * $unit, 2), 'charge_category_id' => $charge->charge_category_id,
+                'not_covered' => $notCovered]);
+        }
         // Operations priced by K (not cancelled).
         foreach (\App\Models\IpdOperation::with('operations')->where('ipd_patient_department_id', $ipd->id)->orderBy('operation_date')->get() as $operation) {
             if ($operation->isBillable() && $operation->total_fee > 0) {
@@ -88,6 +105,20 @@ class IpdBillRepository extends BaseRepository
         }
 
         return $lines;
+    }
+
+    /** Calendar days of a stay, the admission day and the last day both counted (Monday to Wednesday = 3). */
+    public static function stayDays(\Illuminate\Support\Carbon $from, \Illuminate\Support\Carbon $to): int
+    {
+        return max(1, (int) $from->copy()->startOfDay()->diffInDays($to->copy()->startOfDay(), false) + 1);
+    }
+
+    /** Acts billed for every day of a stay (Price lists screen > Daily hospital fees). */
+    public static function dailyCharges(): \Illuminate\Support\Collection
+    {
+        $ids = array_filter(explode(',', (string) Setting::where('key', 'ipd_daily_charges')->value('value')));
+
+        return $ids ? \App\Models\Charge::whereIn('id', $ids)->orderBy('code')->get() : collect();
     }
 
     /** Pharmacy bills on this admission: those it already took, plus the patient's unpaid ones since admission. */
@@ -286,7 +317,9 @@ class IpdBillRepository extends BaseRepository
             $payer += $s['payer_amount'];
         }
         foreach ($bill['extra_lines'] as $line) {
-            $s = $split($line['amount'], null, $line['date'], $line['kind'] ?? null);
+            // a daily fee no insurer covers (e.g. the doctor's visit) is paid by the patient
+            $s = \App\Utils\PriceSplit::compute((float) $line['amount'], $policy, $departmentId, $options + ['charge_category_id' => $line['charge_category_id'] ?? null,
+                'date' => $line['date'], 'item_kind' => $line['kind'] ?? null, 'not_covered' => $line['not_covered'] ?? false]);
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
         }

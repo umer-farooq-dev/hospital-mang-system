@@ -33,8 +33,11 @@ class PriceListController extends AppBaseController
         $rates = ConsultationRate::orderBy('sort_order')->orderBy('id')->get();
         $holidays = PublicHoliday::orderBy('date')->get();
         $departments = DoctorDepartment::orderBy('title')->pluck('title', 'id');
+        $dailyIds = \App\Repositories\IpdBillRepository::dailyCharges()->pluck('id')->all();
+        $chargeOptions = \App\Models\Charge::with('chargeCategory')->orderBy('code')->get()
+            ->mapWithKeys(fn ($c) => [$c->id => trim($c->code.($c->chargeCategory ? ' — '.$c->chargeCategory->name : '').' · '.formatMoney($c->standard_charge))]);
 
-        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments'));
+        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments', 'dailyIds', 'chargeOptions'));
     }
 
     public function updateRates(Request $request)
@@ -56,7 +59,8 @@ class PriceListController extends AppBaseController
 
     public function updatePeriods(Request $request)
     {
-        $this->priceListRepository->savePeriods((array) $request->input('periods', []), $request->input('new_period'), $request->input('bed_charge_basis'));
+        $this->priceListRepository->savePeriods((array) $request->input('periods', []), $request->input('new_period'), $request->input('bed_charge_basis'),
+            $request->has('ipd_daily_charges') ? (array) $request->input('ipd_daily_charges') : null);
         Flash::success(__('messages.price_list.periods').' '.__('messages.common.updated_successfully'));
 
         return redirect(route('price-lists.index'));
