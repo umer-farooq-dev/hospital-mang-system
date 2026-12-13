@@ -2115,6 +2115,7 @@ return [
     ],
 
     'medicine_bills' => [
+        'new_medicine_bill' => 'New medicine bill',
         'medicine_bills' => 'Medicine Bills',
         'medicine_bill' => 'Medicine Bill',
         'add_medicine_bill' => 'Add Medicine Bill',

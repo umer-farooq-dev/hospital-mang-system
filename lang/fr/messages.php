@@ -813,7 +813,7 @@ return [
         'bill' => 'Facture',
         'bills' => 'Factures',
         'bill_details' => 'Détails de la facture',
-        'new_bill' => 'Nouveau projet de loi',
+        'new_bill' => 'Nouvelle facture',
         'edit_bill' => 'Modifier la facture',
         'patient' => 'Patient',
         'bill_date' => 'Date de facturation',
@@ -2125,6 +2125,7 @@ return [
     ],
 
     'medicine_bills' => [
+        'new_medicine_bill' => 'Nouvelle facture de médicaments',
         'medicine_bills' => 'Factures de médicaments',
         'medicine_bill' => 'Factures de médicaments',
         'edit_medicine_bill' => 'Modifier la facture de médicaments',
