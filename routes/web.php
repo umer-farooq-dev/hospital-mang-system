@@ -1519,6 +1519,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::patch('ipds/{ipdPatientDepartment}', [IpdPatientDepartmentController::class, 'update'])->name('ipd.patient.update');
         Route::post('ipds/{ipdPatientDepartment}/change-bed', [IpdPatientDepartmentController::class, 'changeBed'])->name('ipd.patient.bed.change');
         Route::post('ipds/{ipdPatientDepartment}/caution', [IpdPatientDepartmentController::class, 'addCaution'])->name('ipd.patient.caution');
+        Route::post('ipds/{ipdPatientDepartment}/ceiling', [IpdPatientDepartmentController::class, 'setCeiling'])->name('ipd.patient.ceiling');
 
         // IPD Prescription routes
         Route::post('ipd-prescription', [IpdPrescriptionController::class, 'store'])->name('ipd.prescription.store');
