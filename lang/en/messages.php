@@ -2116,6 +2116,7 @@ return [
     ],
 
     'medicine_bills' => [
+        'tax_locked' => 'Product tax: only those who manage the products can change it.',
         'new_medicine_bill' => 'New medicine bill',
         'medicine_bills' => 'Medicine Bills',
         'medicine_bill' => 'Medicine Bill',

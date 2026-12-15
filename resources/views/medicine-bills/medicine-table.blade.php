@@ -53,8 +53,8 @@
                 <table class="table table-striped" id="prescriptionMedicalTbl">
                     <thead class="thead-dark">
                         <tr class="{{getCurrentLoginUserLanguageName()== 'ar' ? 'text-end' : 'text-start'}} text-muted fw-bolder fs-7 text-uppercase gs-0">
-                            <th class="">{{ __('messages.medicine_categories') }}<span class="required"></span>
-                            </th>
+                            {{-- the category follows the chosen product (pharmacist's request): kept for the bill, not asked --}}
+                            <th class="d-none">{{ __('messages.medicine_categories') }}</th>
                             <th class="">{{ __('messages.medicines') }}<span class="required"></span></th>
                             {{--  <th class="">{{ __('lot no.') }}<span class="required"></span></th>     --}}
                             <th class="">{{ __('messages.purchase_medicine.expiry_date') }}<span class="required"></span></th>
@@ -78,8 +78,8 @@
                         @if (isset($medicineBill))
                             @foreach ($medicineBill->saleMedicine as $key => $saleMedicine)
                                 <tr>
-                                    <td>
-                                        {{ Form::select('category_id[]', $medicineCategories, isset($saleMedicine->medicine->category->id) ? $saleMedicine->medicine->category->id : null, ['class' => 'form-select  select2Selector medicineBillCategoriesId','id' => 'medicineBillCategoriesId1' , 'required', 'placeholder' => __('messages.medicine.select_category'), 'data-id' => '1', 'data-control' => 'select2']) }}
+                                    <td class="d-none">
+                                        {{ Form::select('category_id[]', $medicineCategories, isset($saleMedicine->medicine->category->id) ? $saleMedicine->medicine->category->id : null, ['class' => 'form-select  select2Selector medicineBillCategoriesId','id' => 'medicineBillCategoriesId1' , 'placeholder' => __('messages.medicine.select_category'), 'data-id' => '1', 'data-control' => 'select2']) }}
                                     </td>
                                     <td>
                                         {{ Form::select('medicine[]', $medicines['medicines'], isset($saleMedicine->medicine->id) ? $saleMedicine->medicine->id : null, ['class' => 'form-select medicinePurchaseId purchaseMedicineId', 'placeholder' => __('messages.medicine_bills.select_medicine'), 'id' => 'medicineChooseId1', 'data-control' => 'select2', 'data-id' => 1, 'required']) }}
@@ -107,7 +107,7 @@
                                     </td>
                                     <td style="white-space: pre">
                                         <div class="input-group">
-                                            {{ Form::number('tax_medicine[]', $saleMedicine->tax, ['class' => 'form-control medicineBill-tax', 'id' => 'tax' . $key + 1]) }}
+                                            {{ Form::number('tax_medicine[]', $saleMedicine->tax, ['class' => 'form-control medicineBill-tax', 'id' => 'tax' . $key + 1] + (canAccessRoute('medicines.edit') ? [] : ['readonly' => 'readonly', 'tabindex' => '-1', 'title' => __('messages.medicine_bills.tax_locked')])) }}
                                             <span class="input-group-text ms-0" id="amountTypeSymbol">
                                                 {{ __('%') }}</span>
                                         </div>
@@ -126,11 +126,11 @@
                             @endforeach
                         @else
                             <tr>
-                                <td>
-                                    {{ Form::select('category_id[]', $medicineCategories, null, ['class' => 'form-select medicineBillCategoriesId select2Selector', 'required','id' => 'medicineBillCategoriesId1' , 'placeholder' => __('messages.medicine.select_category'), 'data-id' => 1]) }}
+                                <td class="d-none">
+                                    {{ Form::select('category_id[]', $medicineCategories, null, ['class' => 'form-select medicineBillCategoriesId select2Selector','id' => 'medicineBillCategoriesId1' , 'placeholder' => __('messages.medicine.select_category'), 'data-id' => 1]) }}
                                 </td>
                                 <td>
-                                    {{ Form::select('medicine[]', [], null, ['class' => 'form-select medicinePurchaseId purchaseMedicineId', 'placeholder' => __('messages.medicine_bills.select_medicine'), 'id' => 'medicine1', 'data-control' => 'select2', 'data-id' => 1, 'required']) }}
+                                    {{ Form::select('medicine[]', $medicines['medicines'], null, ['class' => 'form-select medicinePurchaseId purchaseMedicineId', 'placeholder' => __('messages.medicine_bills.select_medicine'), 'id' => 'medicine1', 'data-control' => 'select2', 'data-id' => 1, 'required']) }}
                                 </td>
                                 {{--  <td>
                         {{ Form::number('lot_no[]', null, ['class' => 'form-control', 'id' => 'lot_no1','required','placeholder'=>'Lot no.']) }}
@@ -152,7 +152,7 @@
                                 </td>
                                 <td style="white-space: pre">
                                     <div class="input-group">
-                                        {{ Form::number('tax_medicine[]', 0, ['class' => 'form-control medicineBill-tax', 'id' => 'tax1']) }}
+                                        {{ Form::number('tax_medicine[]', 0, ['class' => 'form-control medicineBill-tax', 'id' => 'tax1'] + (canAccessRoute('medicines.edit') ? [] : ['readonly' => 'readonly', 'tabindex' => '-1', 'title' => __('messages.medicine_bills.tax_locked')])) }}
                                         <span class="input-group-text ms-0" id="amountTypeSymbol">
                                             {{ __('%') }}</span>
                                     </div>
