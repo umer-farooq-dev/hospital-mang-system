@@ -15,6 +15,7 @@ use App\Repositories\IpdBillRepository;
 use App\Repositories\IpdPatientDepartmentRepository;
 use Flash;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\App;
 
 class IpdPatientDepartmentController extends AppBaseController
@@ -123,6 +124,37 @@ class IpdPatientDepartmentController extends AppBaseController
         Flash::success(__('messages.ipd_patient.ipd_patient').' '.__('messages.common.updated_successfully'));
 
         return redirect(route('ipd.patient.index'));
+    }
+
+    /** Caution: money left by a hospitalised patient, taken off the stay's bill (several per stay; receipt at the register). */
+    public function addCaution(Request $request, IpdPatientDepartment $ipdPatientDepartment)
+    {
+        $data = $request->validate([
+            'amount' => 'required|numeric|min:1',
+            'payment_method' => ['required', 'integer', \Illuminate\Validation\Rule::in(array_keys(\App\Models\PaymentMethod::options()))],
+        ], [], ['amount' => __('messages.caution.amount'), 'payment_method' => __('messages.cashier.payment_method')]);
+        if ($ipdPatientDepartment->bill_status) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['amount' => __('messages.caution.billed')]);
+        }
+        $cashier = app(\App\Repositories\CashierRepository::class);
+        $cashier->assertCanCollect(Auth::user());
+        $caution = \Illuminate\Support\Facades\DB::transaction(function () use ($data, $ipdPatientDepartment, $cashier) {
+            $caution = \App\Models\AdvancedPayment::create([
+                'patient_id' => $ipdPatientDepartment->patient_id,
+                'ipd_patient_department_id' => $ipdPatientDepartment->id,
+                'receipt_no' => 'CAU-'.$ipdPatientDepartment->ipd_number.'-'.(\App\Models\AdvancedPayment::where('ipd_patient_department_id', $ipdPatientDepartment->id)->count() + 1),
+                'amount' => $data['amount'],
+                'date' => now()->toDateString(),
+                'currency_symbol' => getCurrentCurrency(),
+            ]);
+            $cashier->recordPayment(Auth::user(), (int) $caution->patient_id, 'advance_payment', $caution->id,
+                __('messages.caution.caution').' · '.$caution->receipt_no, (float) $caution->amount, (int) $data['payment_method']);
+
+            return $caution;
+        });
+        Flash::success(__('messages.caution.saved', ['amount' => formatMoney($caution->amount)]));
+
+        return redirect(route('ipd.patient.show', $ipdPatientDepartment->id));
     }
 
     /** Changer de chambre: the patient moves to another bed from the given time. */

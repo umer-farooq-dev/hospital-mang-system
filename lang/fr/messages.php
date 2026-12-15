@@ -712,8 +712,8 @@ return [
 
     // advanced payments keys
     'advanced_payment' => [
-        'advanced_payment' => 'Acompte',
-        'advanced_payments' => 'Avances',
+        'advanced_payment' => 'Caution',
+        'advanced_payments' => 'Cautions et avances',
         'advanced_payment_details' => 'Détails du paiement anticipé',
         'new_advanced_payment' => 'Nouveau paiement anticipé',
         'edit_advanced_payment' => 'Modifier le paiement anticipé',
@@ -3006,6 +3006,16 @@ return [
         'hint' => 'Facturés pour chaque jour du séjour, jour d\'admission compris (lundi à mercredi = 3 jours), au prix de la grille du séjour. Un acte « non couvert » dans la tarification est payé par le patient.',
         'daily_fee' => 'Frais journalier',
         'days' => 'jour(s)',
+    ],
+    'caution' => [
+        'caution' => 'Caution',
+        'hint' => 'Montant laissé par le patient pendant l\'hospitalisation. Il est déduit de la facture du séjour ; le reçu est émis à la caisse. Plusieurs cautions sont possibles. S\'il reste de l\'argent à la sortie, remboursez-le depuis Caisse > Reçus.',
+        'number' => 'N°',
+        'amount' => 'Montant',
+        'total' => 'Total des cautions',
+        'save' => 'Enregistrer la caution',
+        'saved' => 'Caution de :amount enregistrée ; le reçu est émis à la caisse.',
+        'billed' => 'La facture du séjour est déjà générée : la caution ne peut plus être ajoutée.',
     ],
     'price_list' => [
         'price_lists' => 'Grilles tarifaires',

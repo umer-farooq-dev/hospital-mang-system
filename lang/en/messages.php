@@ -2997,6 +2997,16 @@ return [
         'daily_fee' => 'Daily fee',
         'days' => 'day(s)',
     ],
+    'caution' => [
+        'caution' => 'Deposit',
+        'hint' => 'Money left by the patient during the stay. It is taken off the stay\'s bill; the receipt is issued at the cash desk. Several deposits are possible. Money left over at discharge is refunded from Cash desk > Receipts.',
+        'number' => 'No.',
+        'amount' => 'Amount',
+        'total' => 'Total deposits',
+        'save' => 'Save the deposit',
+        'saved' => 'Deposit of :amount saved; the receipt is issued at the cash desk.',
+        'billed' => 'The stay\'s bill is already generated: no more deposits.',
+    ],
     'price_list' => [
         'price_lists' => 'Price lists',
         'tariff' => 'Tariff',
