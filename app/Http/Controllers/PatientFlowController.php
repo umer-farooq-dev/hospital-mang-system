@@ -22,7 +22,8 @@ class PatientFlowController extends AppBaseController
     {
         $filters = $this->flowRepository->filters($request->all());
 
-        return ['filters' => $filters, 'report' => $this->flowRepository->report($filters), 'departments' => PatientFlowRepository::departments()];
+        return ['filters' => $filters, 'report' => $this->flowRepository->report($filters), 'departments' => PatientFlowRepository::departments(),
+            'doctors' => PatientFlowRepository::doctors()];
     }
 
     public function index(Request $request)

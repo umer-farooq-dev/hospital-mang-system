@@ -13,7 +13,7 @@ use Illuminate\Support\Collection;
  */
 class PatientFlowRepository
 {
-    const TABS = ['detailed', 'general', 'patient_shares', 'without_insurance', 'by_service'];
+    const TABS = ['detailed', 'general', 'patient_shares', 'without_insurance', 'by_service', 'by_doctor'];
 
     public function filters(array $input): array
     {
@@ -35,6 +35,7 @@ class PatientFlowRepository
             'to' => $to,
             'tab' => in_array($input['tab'] ?? '', self::TABS, true) ? $input['tab'] : 'detailed',
             'department' => (int) ($input['department'] ?? 0) ?: null,
+            'doctor' => (int) ($input['doctor'] ?? 0) ?: null,
         ];
     }
 
@@ -68,6 +69,8 @@ class PatientFlowRepository
                 'patient' => $receipt->patient->patientUser->full_name ?? '',
                 'nature' => $line->description,
                 'doctor' => $doctor?->doctorUser?->full_name,
+                'doctor_id' => $doctor?->id,
+                'kind' => $isVisit ? 'consultation' : ($isExam ? 'exam' : 'other'),
                 'department_id' => $isVisit ? $doctor?->doctor_department_id : null,
                 'service' => ! $isVisit && ! $isExam ? __('messages.cashier.'.$line->payable_type) : ($isVisit ? ($doctor?->department?->title ?? __('messages.common.n/a'))
                     : __('messages.exam_orders.'.(($item?->testable_type ?? '') === 'radiology_test' ? 'imaging' : (($item?->testable_type ?? '') === 'package' ? 'packages' : (($item?->testable_type ?? '') === 'charge' ? 'acts' : 'laboratory'))))),
@@ -87,21 +90,30 @@ class PatientFlowRepository
     /** Rows of the chosen tab, and the totals. */
     public function report(array $filters): array
     {
-        $all = $this->rows($filters)->when($filters['department'], fn ($rows, $dep) => $rows->where('department_id', $dep)->values());
+        $all = $this->rows($filters)->when($filters['department'], fn ($rows, $dep) => $rows->where('department_id', $dep)->values())
+            ->when($filters['doctor'], fn ($rows, $doctor) => $rows->where('doctor_id', $doctor)->values());
         $valid = $all->where('status', 'valid')->values();
         $totals = fn (Collection $rows) => [
             'count' => $rows->count(), 'total' => $rows->sum('total'), 'discount' => $rows->sum('discount'),
             'payer_amount' => $rows->sum('payer_amount'), 'paid' => $rows->sum('paid'),
+            'consultations' => $rows->where('kind', 'consultation')->count(), 'exams' => $rows->where('kind', 'exam')->count(),
         ];
         $group = fn (string $key) => $valid->groupBy($key)->map($totals)->sortKeys();
 
         return match ($filters['tab']) {
             'general' => ['groups' => $group('nature'), 'totals' => $totals($valid)],
             'by_service' => ['groups' => $group('service'), 'totals' => $totals($valid)],
+            // the doctors' month: consultations and exams per doctor, cashed and billed to payers
+            'by_doctor' => ['groups' => $valid->whereNotNull('doctor')->groupBy('doctor')->map($totals)->sortKeys(), 'totals' => $totals($valid->whereNotNull('doctor'))],
             'patient_shares' => ['rows' => $s = $valid->where('payer_amount', '>', 0)->values(), 'totals' => $totals($s)],
             'without_insurance' => ['rows' => $s = $valid->where('payer_amount', 0)->values(), 'totals' => $totals($s)],
             default => ['rows' => $all, 'totals' => $totals($valid)],
         };
+    }
+
+    public static function doctors(): array
+    {
+        return \App\Models\Doctor::with('doctorUser')->get()->mapWithKeys(fn ($d) => [$d->id => $d->doctorUser?->full_name ?? '#'.$d->id])->sort()->all();
     }
 
     public static function departments(): array

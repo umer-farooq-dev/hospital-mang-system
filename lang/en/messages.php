@@ -3414,6 +3414,8 @@ return [
         ],
     ],
     'patient_flow' => [
+        'consultations' => 'Consultations',
+        'exams' => 'Exams and acts',
         'title' => 'Patient flow',
         'service' => 'Service',
         'count' => 'Items',
@@ -3424,6 +3426,7 @@ return [
             'patient_shares' => 'Patient shares (tickets modérateurs)',
             'without_insurance' => 'Payments without insurance',
             'by_service' => 'By service',
+            'by_doctor' => 'Activity per doctor',
         ],
     ],
     'ot' => [

@@ -3424,6 +3424,8 @@ return [
         ],
     ],
     'patient_flow' => [
+        'consultations' => 'Consultations',
+        'exams' => 'Examens et actes',
         'title' => 'État de passage des patients',
         'service' => 'Service',
         'count' => 'Nombre',
@@ -3434,6 +3436,7 @@ return [
             'patient_shares' => 'État des tickets modérateurs',
             'without_insurance' => 'Encaissements sans assurance',
             'by_service' => 'État de passage par service',
+            'by_doctor' => 'Activité par médecin',
         ],
     ],
     'ot' => [
