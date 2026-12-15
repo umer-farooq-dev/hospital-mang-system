@@ -39,6 +39,19 @@ class StockCountController extends AppBaseController
         return redirect()->route('stock-counts.show', $count->id);
     }
 
+    /** The count on the paper "fiche d'inventaire" (national form): to count by hand, then to sign. */
+    public function sheet(StockCount $stockCount)
+    {
+        $stockCount->load('store', 'lines.stockable');
+        $lines = $stockCount->lines->sortBy(fn ($l) => mb_strtolower(($l->stockable->name ?? '').' '.$l->expiry_date))->values();
+        $units = \App\Models\MasterListItem::labels('medicine_unit');
+        $forms = \App\Models\MasterListItem::labels('dosage_form');
+
+        return view('stock_counts.sheet', ['count' => $stockCount, 'lines' => $lines, 'units' => $units, 'forms' => $forms, 'settings' => getSettingValue(),
+            // a blind count prints no expected stock, so nobody copies it
+            'showExpected' => ! $stockCount->blind || $stockCount->status !== StockCount::DRAFT]);
+    }
+
     public function show(StockCount $stockCount)
     {
         $stockCount->load('store', 'lines.stockable');
