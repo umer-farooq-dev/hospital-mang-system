@@ -221,12 +221,12 @@
                                     @include('cashier.second_payment', ['methods' => $paymentMethods])
                                     <div class="col-12 text-end fs-5">{{ __('messages.cashier.change') }} : <b id="visitChange">—</b></div>
                                 </div>
-                                <button type="submit" class="btn btn-success btn-lg w-100" id="visitSubmit">
+                                <button type="submit" class="btn btn-success btn-lg w-100 text-wrap" id="visitSubmit">
                                     <i class="fas fa-print me-2"></i>{{ __('messages.reception_visit.save_print') }}
                                 </button>
                             @else
                                 <input type="hidden" name="payment_method" value="{{ $cashMethod }}">
-                                <button type="submit" class="btn btn-primary btn-lg w-100" id="visitSubmit">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 text-wrap" id="visitSubmit">
                                     {{ __('messages.reception_visit.save_to_cashier') }}
                                 </button>
                             @endif

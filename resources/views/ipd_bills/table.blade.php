@@ -211,9 +211,9 @@
                             <tr>
                                 {{Form::hidden('currecnyName',getCurrentCurrency(),['class' => 'currentCurrencyName'])}}
                                 <td class="font-weight-bold">{{ __('messages.ipd_bill.net_payable_amount') . ':' }}
-                                    (<span id="billStatus"></span>)
+                                    (<span id="billStatus" data-paid="{{ __('messages.invoice.paid') }}" data-unpaid="{{ __('messages.invoice.not_paid') }}"></span>)
                                 </td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold netPayabelAmount">
+                                <td class="d-flex justify-content-end me-5 font-weight-bold netPayabelAmount" data-format='@json(currencyFormatSettings() + ['symbol' => getCurrencySymbol()])'>
                                     {{ formatMoney(round($bill['net_payable_amount'], 2)) }}
                                 </td>
                             </tr>

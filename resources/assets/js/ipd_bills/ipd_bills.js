@@ -119,16 +119,29 @@ function calculateIpdBill() {
     let advances = parseFloat($('#advancesTotal').data('amount')) || 0
     netPayabelAmount = isNaN((totalCharges + otherCharges + totalTax) - (totalPayments + totalDiscount + cover + advances)) ? 0 : (totalCharges + otherCharges + totalTax) - (totalPayments + totalDiscount + cover + advances)
     finalNetPayabelAmount = netPayabelAmount + bedCharge
+    let status = $('#billStatus')
     if (finalNetPayabelAmount > 0)
-        $('#billStatus').html('Unpaid');
+        status.text(status.data('unpaid') || 'Unpaid');
     else {
         finalNetPayabelAmount = 0
-        $('#billStatus').html('Paid');
+        status.text(status.data('paid') || 'Paid');
     }
-    finalNetPayabelAmount = finalNetPayabelAmount.toFixed(2);
-    $('.netPayabelAmount').text(currentCurrency + addCommas(finalNetPayabelAmount));
+    $('.netPayabelAmount').text(billMoney(finalNetPayabelAmount, $('.netPayabelAmount').data('format')));
 
 
+}
+
+// Same output as formatMoney() in PHP: decimals, separators and symbol position from the currency settings.
+function billMoney (amount, f) {
+    if (!f) {
+        return currentCurrency + addCommas(amount.toFixed(2))
+    }
+    let parts = Math.abs(amount).toFixed(f.decimals).split('.')
+    let number = (amount < 0 ? '-' : '') + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, f.thousands_separator) + (parts[1] ? f.decimal_separator + parts[1] : '')
+    if (!f.symbol) {
+        return number
+    }
+    return f.symbol_position === 'after' ? number + ' ' + f.symbol : f.symbol + ' ' + number
 }
 
 function percentage (percent, total) {
