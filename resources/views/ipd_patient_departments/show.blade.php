@@ -28,6 +28,11 @@
                     <a href="{{ route('certificates.create', ['patient_id' => $ipdPatientDepartment->patient_id, 'ipd_id' => $ipdPatientDepartment->id]) }}"
                        class="btn btn-light-primary {{getCurrentLoginUserLanguageName() == 'ar' ? 'ms-2' : 'me-2'}}"><i class="fas fa-file-signature me-1"></i>{{ __('messages.certificate.certificate') }}</a>
                 @endcanroute
+                @if (! $ipdPatientDepartment->bill_status)
+                    @canroute('ipd.patient.caution')
+                        <button type="button" class="btn btn-light-success {{getCurrentLoginUserLanguageName() == 'ar' ? 'ms-2' : 'me-2'}}" data-bs-toggle="modal" data-bs-target="#cautionModal"><i class="fas fa-hand-holding-usd me-1"></i>{{ __('messages.caution.caution') }}</button>
+                    @endcanroute
+                @endif
                 @if (! $ipdPatientDepartment->discharge && ! $ipdPatientDepartment->bill_status)
                     @canroute('ipd.patient.bed.change')
                         <button type="button" class="btn btn-warning {{getCurrentLoginUserLanguageName() == 'ar' ? 'ms-2' : 'me-2'}}" data-bs-toggle="modal" data-bs-target="#changeBedModal"><i class="fas fa-exchange-alt me-1"></i>{{ __('messages.room_change.button') }}</button>
@@ -118,6 +123,7 @@
             </div>
             @include('ipd_patient_departments.show_fields')
             @include('ipd_patient_departments.change_bed_modal')
+            @include('ipd_patient_departments.caution_modal')
             @include('ipd_diagnoses.add_modal')
             @include('ipd_diagnoses.edit_modal')
             @include('ipd_consultant_registers.add_modal')
