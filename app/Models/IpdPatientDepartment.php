@@ -91,6 +91,7 @@ class IpdPatientDepartment extends Model
     public $table = 'ipd_patient_departments';
 
     public $fillable = [
+        'price_ceiling',
         'patient_id',
         'ipd_number',
         'height',

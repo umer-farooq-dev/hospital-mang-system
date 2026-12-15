@@ -157,6 +157,17 @@ class IpdPatientDepartmentController extends AppBaseController
         return redirect(route('ipd.patient.show', $ipdPatientDepartment->id));
     }
 
+    /** The insurer's ceiling per act on this stay (back of the card); empty = none. */
+    public function setCeiling(Request $request, IpdPatientDepartment $ipdPatientDepartment)
+    {
+        $data = $request->validate(['price_ceiling' => 'nullable|numeric|min:0'], [], ['price_ceiling' => __('messages.reception_visit.ceiling')]);
+        abort_if((bool) $ipdPatientDepartment->bill_status, 422, __('messages.caution.billed'));
+        $ipdPatientDepartment->update(['price_ceiling' => filled($data['price_ceiling'] ?? null) ? $data['price_ceiling'] : null]);
+        Flash::success(__('messages.reception_visit.ceiling').' '.__('messages.common.updated_successfully'));
+
+        return redirect(route('ipd.patient.show', $ipdPatientDepartment->id).'#ipdBill');
+    }
+
     /** Changer de chambre: the patient moves to another bed from the given time. */
     public function changeBed(Request $request, IpdPatientDepartment $ipdPatientDepartment)
     {

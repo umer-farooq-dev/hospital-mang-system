@@ -98,6 +98,20 @@
                 </tfoot>
             </table>
         </div>
+        @if ($bill['policy'] && ! $ipdPatientDepartment->bill_status && canAccessRoute('ipd.patient.ceiling'))
+            {{-- the insurer's ceiling per act (back of the card): its % applies up to that price on every line of the stay --}}
+            {{ Form::open(['route' => ['ipd.patient.ceiling', $ipdPatientDepartment->id], 'class' => 'd-flex flex-wrap align-items-end gap-3 mb-6']) }}
+                <div style="max-width: 280px">
+                    <label class="form-label fs-7">{{ __('messages.reception_visit.ceiling') }}</label>
+                    <div class="input-group">
+                        <input type="number" name="price_ceiling" min="0" step="1" class="form-control" value="{{ $ipdPatientDepartment->price_ceiling ? $ipdPatientDepartment->price_ceiling + 0 : '' }}" placeholder="{{ __('messages.reception_visit.ceiling_none') }}">
+                        <span class="input-group-text">{{ getCurrencySymbol() }}</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-light-primary">{{ __('messages.common.save') }}</button>
+                <div class="form-text w-100 mt-0">{{ __('messages.reception_visit.ceiling_hint') }}</div>
+            {{ Form::close() }}
+        @endif
         <form id="ipdBillForm">
             <input type="hidden" value="{{ $ipdPatientDepartment->id }}" name="ipd_patient_department_id">
             @if ($ipdPatientDepartment->bill)

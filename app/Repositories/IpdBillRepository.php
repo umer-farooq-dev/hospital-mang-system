@@ -89,7 +89,7 @@ class IpdBillRepository extends BaseRepository
             }
             $lines->push(['type' => __('messages.ipd_daily.daily_fee'), 'date' => $admitted, 'kind' => 'hospitalisation',
                 'description' => $charge->code.' · '.$days.' '.__('messages.ipd_daily.days').' × '.formatMoney($unit),
-                'amount' => round($days * $unit, 2), 'charge_category_id' => $charge->charge_category_id,
+                'amount' => round($days * $unit, 2), 'units' => $days, 'charge_category_id' => $charge->charge_category_id,
                 'not_covered' => $notCovered]);
         }
         // Operations priced by K (not cancelled).
@@ -305,11 +305,14 @@ class IpdBillRepository extends BaseRepository
 
         // Payer's cover (reductions + insurer share) line by line, as on the OPD visits.
         $departmentId = $ipd->doctor?->doctor_department_id;
-        $options = ['voucher_number' => $ipd->voucher_number];
+        $options = ['voucher_number' => $ipd->voucher_number, 'price_ceiling' => $ipd->price_ceiling];
         $cover = 0;
         $payer = 0;
         // each line with its kind of service, so a payer's rules per kind (e.g. staff: never on medicines) apply
-        $split = fn ($amount, $category, $date, $kind) => \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId, $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind]);
+        // the ceiling is per act: a line of several days (bed, daily fee) gets it once per day
+        $ceiling = fn (int $units) => $ipd->price_ceiling ? (float) $ipd->price_ceiling * max(1, $units) : null;
+        $split = fn ($amount, $category, $date, $kind, $units = 1) => \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId,
+            ['price_ceiling' => $ceiling($units)] + $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind]);
         foreach ($bill['charges'] as $charge) {
             $s = $split($charge->applied_charge, $charge->charge_category_id, $charge->date, 'act');
             $cover += $s['discount_amount'] + $s['payer_amount'];
@@ -320,13 +323,13 @@ class IpdBillRepository extends BaseRepository
             $payer += $item->payer_amount;
         }
         foreach ($bill['bed_lines'] as $line) {
-            $s = $split($line['total'], null, $line['from'], 'hospitalisation');
+            $s = $split($line['total'], null, $line['from'], 'hospitalisation', (int) $line['units']);
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
         }
         foreach ($bill['extra_lines'] as $line) {
             // a daily fee no insurer covers (e.g. the doctor's visit) is paid by the patient
-            $s = \App\Utils\PriceSplit::compute((float) $line['amount'], $policy, $departmentId, $options + ['charge_category_id' => $line['charge_category_id'] ?? null,
+            $s = \App\Utils\PriceSplit::compute((float) $line['amount'], $policy, $departmentId, ['price_ceiling' => $ceiling((int) ($line['units'] ?? 1))] + $options + ['charge_category_id' => $line['charge_category_id'] ?? null,
                 'date' => $line['date'], 'item_kind' => $line['kind'] ?? null, 'not_covered' => $line['not_covered'] ?? false]);
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
