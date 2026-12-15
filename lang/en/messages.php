@@ -1102,6 +1102,12 @@ return [
         'net_salary' => 'Net Salary',
     ],
     'medicine' => [
+        'usage' => 'Section',
+        'usages' => ['sale' => 'Products for sale', 'operating' => 'Operating'],
+        'usage_hints' => [
+            'sale' => 'Products sold to patients: prescriptions and pharmacy bills.',
+            'operating' => 'Products used by the clinic and not sold: laboratory and imaging products, medical-technical material, consumables.',
+        ],
         'medicine' => 'Medicine',
         'medicine_category' => 'Medicine Category',
         'medicine_category_details' => 'Medicine Category Details',

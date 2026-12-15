@@ -53,7 +53,11 @@ class Medicine extends Model
 {
     public $table = 'medicines';
 
+    /** Pharmacy sections: sold to patients, or used by the clinic itself (labo, imaging, material, consumables). */
+    const USAGES = ['sale', 'operating'];
+
     public $fillable = [
+        'usage',
         'category_id',
         'brand_id',
         'name',
@@ -93,7 +97,7 @@ class Medicine extends Model
         'category_id' => 'required',
         'brand_id' => 'required',
         'name' => 'required|min:2|unique:medicines,name',
-        'selling_price' => 'required',
+        'selling_price' => 'required_unless:usage,operating', // an operating product is not sold
         'buying_price' => 'required',
         'side_effects' => 'nullable',
         'salt_composition' => 'required|nullable|string',
@@ -104,6 +108,7 @@ class Medicine extends Model
         'price_rule_id' => 'nullable|integer|exists:medicine_price_rules,id',
         'unit' => 'nullable|integer',
         'dosage_form' => 'nullable|integer',
+        'usage' => 'nullable|in:sale,operating',
         'route' => 'nullable|integer',
     ];
 

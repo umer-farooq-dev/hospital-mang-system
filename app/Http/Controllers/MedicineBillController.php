@@ -159,7 +159,7 @@ class MedicineBillController extends AppBaseController
 
         $patients = $this->prescriptionRepository->getPatients();
         $doctors = $this->doctorRepository->getDoctors();
-        $medicines = $this->prescriptionRepository->getMedicines();
+        $medicines = $this->prescriptionRepository->getMedicines(false);
         $data = $this->medicineRepository->getSyncList();
         $medicineList = $this->medicineRepository->getMedicineList();
         $mealList = $this->medicineRepository->getMealList();
