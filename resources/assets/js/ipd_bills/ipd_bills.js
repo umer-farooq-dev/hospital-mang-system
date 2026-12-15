@@ -65,7 +65,9 @@ listenSubmit('#ipdBillForm', function (e) {
         processData: false,
         contentType: false,
         success: function (result) {
-            displaySuccessMessage(result.message)
+            // after the reload, come back on the bill tab and say it is done (the toast alone was lost)
+            sessionStorage.setItem('ipdBillSaved', result.message)
+            window.location.hash = 'ipdBill'
             window.location.reload()
         },
         error: function (result) {
@@ -132,3 +134,16 @@ function calculateIpdBill() {
 function percentage (percent, total) {
     return ((percent / 100) * total)
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.location.hash !== '#ipdBill') {
+        return
+    }
+    $('[data-bs-target="#ipdBill"]').trigger('click')
+    let saved = sessionStorage.getItem('ipdBillSaved')
+    if (saved) {
+        sessionStorage.removeItem('ipdBillSaved')
+        displaySuccessMessage(saved)
+        $('#ipdBillForm').prepend('<div class="alert alert-success fw-bold mb-5">' + $('<div>').text(saved).html() + '</div>')
+    }
+})

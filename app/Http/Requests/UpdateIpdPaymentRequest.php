@@ -33,16 +33,9 @@ class UpdateIpdPaymentRequest extends FormRequest
     {
         $rules = IpdPayment::$rules;
 
-        $ipdPatienId = $this->request->get('ipd_patient_department_id');
-        // get tottal charges
-        $totalCharges = IpdCharge::whereIpdPatientDepartmentId($ipdPatienId)->get()->sum('applied_charge');
-        $bedDetails = IpdPatientDepartment::with('bed')->find($ipdPatienId);
-        // get old payment total excepet current amount
-        $totalAmount = IpdPayment::whereIpdPatientDepartmentId($ipdPatienId)
-            ->where('id', '!=', $this->id)->get()->sum('amount');
-        $totalCharges += $bedDetails->bed->charge;
-        $totalCharges = $totalCharges - $totalAmount;
-        $totalCharges = round((float)$totalCharges, 2);
+        // at most what the patient still owes on the stay, this payment's old amount given back
+        $ipd = IpdPatientDepartment::findOrFail($this->request->get('ipd_patient_department_id'));
+        $totalCharges = \App\Repositories\IpdBillRepository::outstanding($ipd, (float) ($this->route('ipdPayment')?->amount ?? 0));
         $rules['amount'] = "required|numeric|between:1,$totalCharges";
 
         return $rules;

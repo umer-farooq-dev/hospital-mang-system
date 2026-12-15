@@ -117,7 +117,7 @@ class IpdPaymentRepository extends BaseRepository
             'amount' => $input['amount'],
             'date' => $input['date'],
             'payment_mode' => $input['payment_mode'],
-            'avatar_remove' => $input['avatar_remove'],
+            'avatar_remove' => $input['avatar_remove'] ?? null,
             'notes' => $input['notes'],
             'currency_symbol' => $input['currency_symbol'],
         ];
@@ -214,7 +214,7 @@ class IpdPaymentRepository extends BaseRepository
                 'amount' => $amount,
                 'date' => $input['date'],
                 'payment_mode' => $input['payment_mode'],
-                'avatar_remove' => $input['avatar_remove'],
+                'avatar_remove' => $input['avatar_remove'] ?? null,
                 'notes' => $input['notes'],
                 'currency_symbol' => $input['currency_symbol'],
             ],
