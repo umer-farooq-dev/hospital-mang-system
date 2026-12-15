@@ -186,6 +186,14 @@
     <td class="text-center"><a href="javascript:void(0)" class="delete-coverage-rule btn px-1 text-danger fs-3" title="{{ __('messages.common.delete') }}"><i class="fa-solid fa-trash"></i></a></td>
 </tr>
         </template>
+        @if ($notCoveredActs = \App\Models\ItemPrice::notCoveredOptions())
+            <div class="mt-6">
+                {{ Form::label('covered_acts', __('messages.coverage.covered_acts') . ':', ['class' => 'form-label']) }}
+                <input type="hidden" name="covered_acts[]" value="">
+                {{ Form::select('covered_acts[]', $notCoveredActs, isset($insurance) ? (array) $insurance->covered_acts : [], ['class' => 'form-select', 'multiple' => true, 'data-control' => 'select2', 'id' => 'covered_acts', 'data-placeholder' => __('messages.coverage.covered_acts_placeholder')]) }}
+                <div class="form-text">{{ __('messages.coverage.covered_acts_hint') }}</div>
+            </div>
+        @endif
     </div>
     <div class="col-sm-12 mt-3">
         <div class="row">

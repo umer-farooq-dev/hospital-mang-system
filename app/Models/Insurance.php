@@ -127,6 +127,7 @@ class Insurance extends Model implements \Spatie\MediaLibrary\HasMedia
     ];
 
     public $fillable = [
+        'covered_acts',
         'name',
         'payer_type',
         'coverage_percent',
@@ -159,6 +160,7 @@ class Insurance extends Model implements \Spatie\MediaLibrary\HasMedia
     ];
 
     protected $casts = [
+        'covered_acts' => 'array',
         'claim_columns' => 'array',
         'contract_from' => 'date',
         'contract_to' => 'date',
@@ -195,6 +197,13 @@ class Insurance extends Model implements \Spatie\MediaLibrary\HasMedia
     public function priceList(): BelongsTo
     {
         return $this->belongsTo(PriceList::class);
+    }
+
+    /** Acts chosen in the form; the empty first value of the list is left out. */
+    public function setCoveredActsAttribute($value): void
+    {
+        $acts = array_values(array_unique(array_filter((array) $value, fn ($v) => is_string($v) && preg_match('/^[a-z_]+:\d+$/', $v))));
+        $this->attributes['covered_acts'] = $acts ? json_encode($acts) : null;
     }
 
     public function coverageRules(): HasMany

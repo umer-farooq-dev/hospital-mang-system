@@ -61,11 +61,36 @@ class ItemPrice extends Model
 
     /** Doctor share % of an act in a list: the list's own value, else the default list's, else 0. */
     /** No insurer covers this act or exam (tariff screen): the patient pays it at the default list's price. */
-    public static function notCovered(?Model $item): bool
+    /** Not covered by payers (tariff), unless this payer covers the act anyway (payer form). */
+    public static function notCovered(?Model $item, ?Insurance $insurer = null): bool
     {
         $default = $item ? PriceList::defaultList() : null;
+        if (! $default || ! self::where(['priceable_type' => self::typeOf($item), 'priceable_id' => $item->getKey(), 'price_list_id' => $default->id])->value('not_covered')) {
+            return false;
+        }
 
-        return $default && (bool) self::where(['priceable_type' => self::typeOf($item), 'priceable_id' => $item->getKey(), 'price_list_id' => $default->id])->value('not_covered');
+        return ! in_array(self::typeOf($item).':'.$item->getKey(), (array) ($insurer?->covered_acts ?? []), true);
+    }
+
+    /** Acts marked not covered in the tariff, for the payer form: "type:id" => name. */
+    public static function notCoveredOptions(): array
+    {
+        $default = PriceList::defaultList();
+        if (! $default) {
+            return [];
+        }
+        $options = [];
+        foreach (self::where(['price_list_id' => $default->id, 'not_covered' => true])->get() as $row) {
+            [$class, $name] = self::ITEM_TYPES[$row->priceable_type] + [null, null];
+            $item = $class ? $class::find($row->priceable_id) : null;
+            if ($item) {
+                $options[$row->priceable_type.':'.$item->getKey()] = $row->priceable_type === 'doctor_opd_charge'
+                    ? ($item->doctor?->doctorUser?->full_name ?? '#'.$item->getKey()) : (string) ($name ? $item->{$name} : $item->getKey());
+            }
+        }
+        asort($options);
+
+        return $options;
     }
 
     public static function doctorShare(Model $item, PriceList $list): float
