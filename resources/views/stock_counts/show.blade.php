@@ -7,7 +7,7 @@
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             <h1 class="mb-0">@yield('title') @include('stock_counts.status', ['status' => $count->status])</h1>
             <div>
-                <button type="button" class="btn btn-outline-primary" onclick="window.print()">{{ __('messages.stock_count.print_sheet') }}</button>
+                <a href="{{ route('stock-counts.sheet', $count->id) }}" target="_blank" class="btn btn-outline-primary"><i class="fas fa-print me-1"></i>{{ __('messages.stock_count.print_sheet') }}</a>
                 <a href="{{ route('stock-counts.index') }}" class="btn btn-outline-primary ms-2">{{ __('messages.common.back') }}</a>
             </div>
         </div>
