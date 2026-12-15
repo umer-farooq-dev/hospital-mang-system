@@ -48,6 +48,11 @@ class ClaimLine extends Model
         return $this->belongsTo(ClaimInvoice::class, 'claim_invoice_id');
     }
 
+    public function policy(): BelongsTo
+    {
+        return $this->belongsTo(PatientInsurance::class, 'patient_insurance_id');
+    }
+
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
