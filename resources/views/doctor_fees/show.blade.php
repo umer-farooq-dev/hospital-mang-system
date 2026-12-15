@@ -35,8 +35,9 @@
                     <thead>
                         <tr class="text-muted fs-7 text-uppercase">
                             <th>{{ __('messages.stock.date') }}</th>
-                            <th>{{ __('messages.doctor_fees.kind') }}</th>
-                            <th>{{ __('messages.doctor_fees.detail') }}</th>
+                            <th>{{ __('messages.cashier.patient') }}</th>
+                            <th>{{ __('messages.doctor_fees.act') }}</th>
+                            <th>{{ __('messages.doctor_fees.receipt') }}</th>
                             <th class="text-end">{{ __('messages.doctor_fees.base') }}</th>
                             <th class="text-end">%</th>
                             <th class="text-end">{{ __('messages.doctor_fees.amount') }}</th>
@@ -44,24 +45,26 @@
                     </thead>
                     <tbody>
                         @forelse ($statement->lines->where('kind', '!=', 'withholding') as $line)
+                            @php($d = $line->details())
                             <tr>
-                                <td>{{ $line->line_date?->format('d/m/Y') }}</td>
-                                <td>{{ __('messages.doctor_fees.kinds.' . $line->kind) }}</td>
-                                <td>{{ $line->description }}</td>
+                                <td class="text-nowrap">{{ $line->line_date?->format('d/m/Y') }}</td>
+                                <td>{{ $d['patient'] ?? '—' }}</td>
+                                <td>{{ $d['act'] }}@if ($d['act'] !== __('messages.doctor_fees.kinds.' . $line->kind))<div class="text-muted fs-8">{{ __('messages.doctor_fees.kinds.' . $line->kind) }}</div>@endif</td>
+                                <td>{{ $d['receipt'] ?? '—' }}</td>
                                 <td class="text-end">{{ formatMoney($line->base_amount) }}</td>
                                 <td class="text-end">{{ $line->percent !== null ? rtrim(rtrim(number_format($line->percent, 2, ',', ''), '0'), ',') : '' }}</td>
                                 <td class="text-end">{{ formatMoney($line->amount) }}</td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="text-center text-muted">{{ __('messages.doctor_fees.no_acts') }}</td></tr>
+                            <tr><td colspan="7" class="text-center text-muted">{{ __('messages.doctor_fees.no_acts') }}</td></tr>
                         @endforelse
                     </tbody>
                     <tfoot>
-                        <tr class="fw-bold"><td colspan="5" class="text-end">{{ __('messages.doctor_fees.gross') }}</td><td class="text-end">{{ formatMoney($statement->gross) }}</td></tr>
+                        <tr class="fw-bold"><td colspan="6" class="text-end">{{ __('messages.doctor_fees.gross') }}</td><td class="text-end">{{ formatMoney($statement->gross) }}</td></tr>
                         @foreach ($statement->lines->where('kind', 'withholding') as $line)
-                            <tr><td colspan="4" class="text-end">{{ $line->description }}</td><td class="text-end">{{ rtrim(rtrim(number_format($line->percent, 2, ',', ''), '0'), ',') }}</td><td class="text-end text-danger">{{ formatMoney($line->amount) }}</td></tr>
+                            <tr><td colspan="5" class="text-end">{{ $line->description }}</td><td class="text-end">{{ rtrim(rtrim(number_format($line->percent, 2, ',', ''), '0'), ',') }}</td><td class="text-end text-danger">{{ formatMoney($line->amount) }}</td></tr>
                         @endforeach
-                        <tr class="fw-bold fs-5"><td colspan="5" class="text-end">{{ __('messages.doctor_fees.net') }}</td><td class="text-end">{{ formatMoney($statement->net) }}</td></tr>
+                        <tr class="fw-bold fs-5"><td colspan="6" class="text-end">{{ __('messages.doctor_fees.net') }}</td><td class="text-end">{{ formatMoney($statement->net) }}</td></tr>
                     </tfoot>
                 </table>
                 @if ($statement->status === 'paid')

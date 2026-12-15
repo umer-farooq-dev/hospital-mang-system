@@ -90,12 +90,13 @@ class DoctorFeeController extends AppBaseController
         return response()->streamDownload(function () use ($doctorStatement) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, [__('messages.stock.date'), __('messages.doctor_fees.kind'), __('messages.doctor_fees.detail'), __('messages.doctor_fees.base'), '%', __('messages.doctor_fees.amount')], ';');
+            fputcsv($out, [__('messages.stock.date'), __('messages.cashier.patient'), __('messages.doctor_fees.act'), __('messages.doctor_fees.receipt'), __('messages.doctor_fees.kind'), __('messages.doctor_fees.base'), '%', __('messages.doctor_fees.amount')], ';');
             foreach ($doctorStatement->lines as $line) {
-                fputcsv($out, [$line->line_date?->format('d/m/Y'), __('messages.doctor_fees.kinds.'.$line->kind), $line->description,
+                $d = $line->details();
+                fputcsv($out, [$line->line_date?->format('d/m/Y'), $d['patient'], $d['act'], $d['receipt'], __('messages.doctor_fees.kinds.'.$line->kind),
                     number_format($line->base_amount, currencyFormatSettings()['decimals'], ',', ''), $line->percent !== null ? number_format($line->percent, 2, ',', '') : '', number_format($line->amount, currencyFormatSettings()['decimals'], ',', '')], ';');
             }
-            fputcsv($out, ['', '', __('messages.doctor_fees.net'), '', '', number_format($doctorStatement->net, currencyFormatSettings()['decimals'], ',', '')], ';');
+            fputcsv($out, ['', '', '', '', __('messages.doctor_fees.net'), '', '', number_format($doctorStatement->net, currencyFormatSettings()['decimals'], ',', '')], ';');
             fclose($out);
         }, $doctorStatement->number.'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
