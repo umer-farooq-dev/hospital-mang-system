@@ -57,7 +57,7 @@ class IpdChargeRepository extends BaseRepository
             $ipd = request()->integer('ipd') ? IpdPatientDepartment::with('priceList', 'patientInsurance.insurance.priceList')->find(request()->integer('ipd')) : null;
             $list = $ipd ? ($ipd->priceList ?? $ipd->patientInsurance?->insurance?->priceList) : null;
             $act = $list && ! $list->is_default ? Charge::find($chargeId) : null;
-            if ($act && ! \App\Models\ItemPrice::notCovered($act)) {
+            if ($act && ! \App\Models\ItemPrice::notCovered($act, $ipd->patientInsurance?->insurance)) {
                 $charge = $list->priceFor($act);
             }
         } else {

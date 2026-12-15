@@ -3081,6 +3081,9 @@ return [
         ],
     ],
     'coverage' => [
+        'covered_acts' => '"Not covered" acts this payer covers anyway',
+        'covered_acts_placeholder' => 'None',
+        'covered_acts_hint' => 'These acts are marked "not covered" in the tariff (no insurer covers them). Choose those this payer covers anyway (e.g. CNAMU: cholesterol, hepatitis tests).',
         'title' => 'Coverage by department',
         'hint' => 'A row without department and category is the default for everything else: mark it "not covered" to cover only the departments listed. An empty % uses the payer\'s or the policy\'s %.',
         'department' => 'Department',

@@ -3091,6 +3091,9 @@ return [
         ],
     ],
     'coverage' => [
+        'covered_acts' => 'Actes « non pris en charge » que ce payeur couvre quand même',
+        'covered_acts_placeholder' => 'Aucun',
+        'covered_acts_hint' => 'Ces actes sont marqués « non pris en charge » dans la tarification (aucun assureur ne les couvre). Choisissez ceux que ce payeur couvre malgré tout (ex. CNAMU : cholestérol, hépatites).',
         'title' => 'Prise en charge par service',
         'hint' => 'Une ligne sans service, catégorie ni type s\'applique à tout le reste : cochez « non pris en charge » pour ne couvrir que ce qui est listé. Un % vide reprend celui du payeur ou de la police. La remise d\'une ligne remplace la remise générale du payeur (ex. retraités : 25 % sur consultations et laboratoire).',
         'department' => 'Service',

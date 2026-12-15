@@ -80,7 +80,7 @@ class IpdBillRepository extends BaseRepository
         $days = self::stayDays($admitted, $end);
         $default = \App\Models\PriceList::defaultList();
         foreach (self::dailyCharges() as $charge) {
-            $notCovered = \App\Models\ItemPrice::notCovered($charge);
+            $notCovered = \App\Models\ItemPrice::notCovered($charge, $ipd->patientInsurance?->insurance);
             // what no insurer covers is paid at the cash price, as an uncovered consultation
             $priceList = $notCovered ? ($default ?? $list) : $list;
             $unit = $priceList ? $priceList->priceFor($charge, $admitted) : (float) $charge->standard_charge;

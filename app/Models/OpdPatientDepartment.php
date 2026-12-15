@@ -137,7 +137,7 @@ class OpdPatientDepartment extends Model
             'ignore_visit_id' => $visitId,
             'extra_discount' => $input['extra_discount'] ?? null,
             'item_kind' => 'consultation',
-            'not_covered' => ItemPrice::notCovered(DoctorOPDCharge::where('doctor_id', (int) ($input['doctor_id'] ?? 0))->first()),
+            'not_covered' => ItemPrice::notCovered(DoctorOPDCharge::where('doctor_id', (int) ($input['doctor_id'] ?? 0))->first(), $policy?->insurance),
         ]);
         // a consultation no insurer covers is paid at the default list's price, like an uncovered exam
         if (in_array('not_covered', $split['warnings'], true) && filled($input['price_list_id'] ?? null)
