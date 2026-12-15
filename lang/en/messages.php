@@ -1726,6 +1726,7 @@ return [
     ],
 
     'ipd_bill' => [
+        'generated' => 'Bill generated and patient discharged. Left for the patient to pay: :amount, to collect at the cash desk.',
         'paid_amount' => 'Paid Amount',
         'total_charges' => 'Total Charges',
         'gross_total' => 'Gross Total',

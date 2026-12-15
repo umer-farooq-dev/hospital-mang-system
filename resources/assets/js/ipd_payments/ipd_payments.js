@@ -325,9 +325,10 @@ listen("click", ".removeIpdPaymentImageEdit", function () {
 });
 
 listenChange("#ipdPaymentModeId", function () {
-    let payment_mode = $(this).val();
+    // only an online gateway takes no document; the clinic's methods (Orange Money, Moov Money...) keep it
+    let gateway = /^(Stripe|Razorpay|PhonePe|Paystack|FlutterWave)$/.test($(this).find('option:selected').text().trim());
 
-    if (payment_mode == '3' || payment_mode == '4' || payment_mode == '8' || payment_mode == '6' || payment_mode == '5') {
+    if (gateway) {
         $('.ipd_payment_document').addClass('d-none');
     }
     else {

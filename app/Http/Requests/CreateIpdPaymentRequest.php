@@ -34,16 +34,9 @@ class CreateIpdPaymentRequest extends FormRequest
         {
             $rules = IpdPayment::$rules;
 
-            $ipdPatienId = $this->request->get('ipd_patient_department_id');
-            // get tottal charges
-            $totalCharges = IpdCharge::whereIpdPatientDepartmentId($ipdPatienId)->get()->sum('applied_charge');
-            $ipdBill = IpdBill::whereIpdPatientDepartmentId($ipdPatienId)->first();
-            $totalPayment = IpdPayment::whereIpdPatientDepartmentId($ipdPatienId)->get()->sum('amount');
-            $bedDetails = IpdPatientDepartment::with('bed')->find($ipdPatienId);
-            $totalCharges += $bedDetails->bed->charge;
-
-            $maxAmount = ($ipdBill) ? $ipdBill->net_payable_amount : $totalCharges - $totalPayment;
-            $maxAmount = round((float)$maxAmount, 2);
+            // at most what the patient still owes on the whole stay (beds, daily fees, acts, exams, pharmacy)
+            $ipd = IpdPatientDepartment::findOrFail($this->request->get('ipd_patient_department_id'));
+            $maxAmount = \App\Repositories\IpdBillRepository::outstanding($ipd);
             $rules['amount'] = "required|numeric|between:1,$maxAmount";
 
             return $rules;

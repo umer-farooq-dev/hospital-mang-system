@@ -48,8 +48,11 @@ class IpdPaymentController extends AppBaseController
     {
         try {
             $input = $request->all();
+            // the clinic's own methods (cash, cheque, Orange Money, Moov Money...) are never an online gateway,
+            // even when their code is the gateway's old number (Orange Money = 3 = Stripe)
+            $gatewayMode = array_key_exists((int) $input['payment_mode'], \App\Models\PaymentMethod::options()) ? 0 : (int) $input['payment_mode'];
 
-            if($input['payment_mode'] == IpdPayment::PAYMENT_MODES_STRIPE){
+            if($gatewayMode == IpdPayment::PAYMENT_MODES_STRIPE){
 
                 $result = $this->ipdPaymentRepository->stripeSession($input);
 
@@ -59,7 +62,7 @@ class IpdPaymentController extends AppBaseController
                     $result
                 ],'Stripe session created successfully');
 
-            }elseif($input['payment_mode'] == IpdPayment::PAYMENT_MODES_RAZORPAY){
+            }elseif($gatewayMode == IpdPayment::PAYMENT_MODES_RAZORPAY){
 
                 return $this->sendResponse([
                     'ipdID' => $input['ipd_patient_department_id'],
@@ -67,7 +70,7 @@ class IpdPaymentController extends AppBaseController
                     'payment_type' => $input['payment_mode'],
                 ],'Razorpay session created successfully');
 
-        }elseif($input['payment_mode'] == IpdPayment::PAYMENT_MODES_FLUTTERWAVE){
+        }elseif($gatewayMode == IpdPayment::PAYMENT_MODES_FLUTTERWAVE){
 
             if(!in_array(strtoupper(getCurrentCurrency()),getFlutterWaveSupportedCurrencies())){
                     return $this->sendError(__('messages.payment.flutterwave_not_support'));
@@ -88,7 +91,7 @@ class IpdPaymentController extends AppBaseController
            $result = $this->ipdPaymentRepository->flutterWavePayment($input);
 
            return $this->sendResponse(['url' => $result,'payment_type' => $input['payment_mode']],'FlutterWave created successfully');
-            }elseif($input['payment_mode'] == IpdPayment::PAYMENT_MODES_PHONEPE){
+            }elseif($gatewayMode == IpdPayment::PAYMENT_MODES_PHONEPE){
                 // Create payment in phonePe wallet
                 if (strtoupper(getCurrentCurrency()) != 'INR') {
                     return $this->sendError(__('messages.payment.phonepe_support_inr'));
@@ -97,7 +100,7 @@ class IpdPaymentController extends AppBaseController
                 $result = $this->ipdPaymentRepository->phonePePayment($input);
 
                 return $this->sendResponse(['url' => $result,'payment_type' => $input['payment_mode']],'PhonePe created successfully');
-        }elseif($input['payment_mode'] == IpdPayment::PAYMENT_MODES_PAYSTACK){
+        }elseif($gatewayMode == IpdPayment::PAYMENT_MODES_PAYSTACK){
 
             return $this->sendResponse([
                 'ipdID' => $input['ipd_patient_department_id'],

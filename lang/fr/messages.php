@@ -1729,6 +1729,7 @@ return [
     ],
 
     'ipd_bill' => [
+        'generated' => 'Facture générée et patient sorti. Reste à payer par le patient : :amount, à encaisser à la Caisse.',
         'paid_amount' => 'Montant payé',
         'total_charges' => 'Total des frais',
         'gross_total' => 'Total brut',

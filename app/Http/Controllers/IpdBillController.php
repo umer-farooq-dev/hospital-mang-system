@@ -23,9 +23,12 @@ class IpdBillController extends AppBaseController
     public function store(CreateIpdBillRequest $request)
     {
         $input = $request->all();
+        $new = empty($input['bill_id']);
         $bill = $this->ipdBillRepository->saveBill($input);
+        $message = $new ? __('messages.ipd_bill.generated', ['amount' => formatMoney(max(0, (float) $bill->net_payable_amount))])
+            : __('messages.bill.bill').' '.__('messages.common.saved_successfully');
 
-        return $this->sendResponse($bill, __('messages.bill.bill').' '.__('messages.common.saved_successfully'));
+        return $this->sendResponse($bill, $message);
     }
 
     /** Interim bill: the bill so far, printable at any time without discharging. */

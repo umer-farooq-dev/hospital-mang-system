@@ -107,6 +107,14 @@ class IpdBillRepository extends BaseRepository
         return $lines;
     }
 
+    /** What the patient still owes on the stay (the saved bill once generated), plus $back already counted in it. */
+    public static function outstanding(IpdPatientDepartment $ipd, float $back = 0): float
+    {
+        $due = $ipd->bill ? (float) $ipd->bill->net_payable_amount : (float) app(self::class)->getBillList($ipd)['net_payable_amount'];
+
+        return round(max(0, $due) + $back, 2);
+    }
+
     /** Calendar days of a stay, the admission day and the last day both counted (Monday to Wednesday = 3). */
     public static function stayDays(\Illuminate\Support\Carbon $from, \Illuminate\Support\Carbon $to): int
     {

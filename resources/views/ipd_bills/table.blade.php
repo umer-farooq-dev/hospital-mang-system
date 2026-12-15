@@ -216,7 +216,7 @@
                 id="printIpdPatientDischargeSlipBtn" role="button" aria-pressed="true">{{ __('messages.ipd_patient.print_discharge_slip') }}</a>
             @if (!getLoggedinPatient())
                 @if (!$ipdPatientDepartment->bill_status)
-                    <button type="submit" class="btn mb-5 btn-light btn-active-light-primary me-2" id="saveIpdBillbtn">
+                    <button type="submit" class="btn mb-5 btn-primary me-2" id="saveIpdBillbtn"><i class="fas fa-file-invoice me-1"></i>
                         {{ __('messages.bill.generate_bill') . ' & ' . __('messages.ipd_bill.discharge_patient') }}
                     </button>
                 @endif
