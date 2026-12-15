@@ -13,7 +13,14 @@
         {{ Form::hidden('medicine', __('messages.medicine.medicine'), ['id' => 'Medicine']) }}
         <div class="d-flex flex-column">
             @include('flash::message')
-            <livewire:medicine-table/>
+            @php($usage = in_array(request('usage'), \App\Models\Medicine::USAGES, true) ? request('usage') : 'sale')
+            <ul class="nav nav-tabs mb-5">
+                @foreach (\App\Models\Medicine::USAGES as $tab)
+                    <li class="nav-item me-6"><a class="nav-link p-0 {{ $usage === $tab ? 'active' : '' }}" href="{{ route('medicines.index', ['usage' => $tab]) }}">{{ __('messages.medicine.usages.' . $tab) }}</a></li>
+                @endforeach
+            </ul>
+            <div class="text-muted fs-7 mb-4">{{ __('messages.medicine.usage_hints.' . $usage) }}</div>
+            <livewire:medicine-table :usage="$usage" wire:key="medicines-{{ $usage }}"/>
             {{--            @include('medicines.table')--}}
         </div>
         @include('partials.page.templates.templates')

@@ -37,6 +37,7 @@ class MedicineController extends AppBaseController
     public function store(CreateMedicineRequest $request)
     {
         $input = $request->all();
+        $input['selling_price'] = filled($input['selling_price'] ?? null) ? $input['selling_price'] : 0;
 
         $this->medicineRepository->create($input);
 
@@ -63,7 +64,9 @@ class MedicineController extends AppBaseController
 
     public function update(Medicine $medicine, UpdateMedicineRequest $request)
     {
-        $this->medicineRepository->update($request->all(), $medicine->id);
+        $input = $request->all();
+        $input['selling_price'] = filled($input['selling_price'] ?? null) ? $input['selling_price'] : 0;
+        $this->medicineRepository->update($input, $medicine->id);
 
         Flash::success(__('messages.medicine.medicine') . ' ' . __('messages.common.updated_successfully'));
 

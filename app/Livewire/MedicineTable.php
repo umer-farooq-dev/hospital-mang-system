@@ -18,6 +18,14 @@ class MedicineTable extends LivewireTableComponent
 
     protected $listeners = ['refresh' => '$refresh', 'resetPage'];
 
+    /** Pharmacy section shown: sale or operating (tabs of the page). */
+    public string $usage = 'sale';
+
+    public function mount(string $usage = 'sale'): void
+    {
+        $this->usage = in_array($usage, Medicine::USAGES, true) ? $usage : 'sale';
+    }
+
     // public function resetPage($pageName = 'page')
     // {
     //     $rowsPropertyData = $this->getRows()->toArray();
@@ -95,6 +103,6 @@ class MedicineTable extends LivewireTableComponent
     public function builder(): Builder
     {
         /** @var Medicine $query */
-        return Medicine::with('category', 'brand')->select('medicines.*');
+        return Medicine::with('category', 'brand')->where('usage', $this->usage)->select('medicines.*');
     }
 }

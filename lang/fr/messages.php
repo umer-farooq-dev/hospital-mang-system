@@ -1104,6 +1104,12 @@ return [
     ],
 
     'medicine' => [
+        'usage' => 'Section',
+        'usages' => ['sale' => 'Produits de vente', 'operating' => 'Fonctionnement'],
+        'usage_hints' => [
+            'sale' => 'Produits vendus aux patients : ordonnances et factures de pharmacie.',
+            'operating' => 'Produits utilisés par la clinique et non vendus : produits de laboratoire et de radiologie, matériel médico-technique, consommables.',
+        ],
         'medicine' => 'Médicament',
         'medicine_category' => 'Catégorie de médicament',
         'medicine_category_details' => 'Détails de la catégorie de médicament',

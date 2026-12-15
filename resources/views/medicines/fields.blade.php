@@ -13,6 +13,12 @@
     {{ Form::select('category_id', $categories, isset($medicine) ? $medicine->category_id : null, ['class' => 'form-select', 'placeholder' => __('messages.medicine.select_category'), 'id' => 'medicineCategoryId']) }}
 </div>
 
+<!-- Pharmacy section: for sale, or for the clinic's own work -->
+<div class="form-group col-md-6 mb-5">
+    {{ Form::label('usage', __('messages.medicine.usage') . ':', ['class' => 'form-label']) }}
+    {{ Form::select('usage', collect(\App\Models\Medicine::USAGES)->mapWithKeys(fn ($u) => [$u => __('messages.medicine.usages.' . $u)])->all(), $medicine->usage ?? (request('usage') === 'operating' ? 'operating' : 'sale'), ['class' => 'form-select']) }}
+</div>
+
 <!-- Quantity Field -->
 
 {{ Form::hidden('quantity', isset($medicine) ? $medicine->quantity : 0, ['class' => 'form-control', 'placeholder' => __('messages.item_stock.quantity'), 'id' => 'quantityId']) }}
