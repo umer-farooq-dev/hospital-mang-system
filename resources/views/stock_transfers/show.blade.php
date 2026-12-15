@@ -26,6 +26,13 @@
         @include('flash::message')
         <div class="card mb-7">
             <div class="card-body">
+                @if ($transfer->kind === 'requisition')
+                    {{-- printed as the clinic's "bon de commande / sortie" --}}
+                    <div class="d-none d-print-block mb-5">
+                        <div class="d-flex justify-content-between"><b>{{ getAppName() }}</b><span>{{ __('messages.stock.date') }} : {{ $transfer->requested_at?->format('d/m/Y') }}</span></div>
+                        <h2 class="text-center my-4">{{ __('messages.stock_transfer.order_title') }} N° {{ $transfer->number }}</h2>
+                    </div>
+                @endif
                 <div class="row mb-5">
                     <div class="col-md-3"><div class="text-muted">{{ __('messages.stock_transfer.from') }}</div><div class="fw-bold">{{ $transfer->fromStore->name ?? '' }}</div></div>
                     <div class="col-md-3"><div class="text-muted">{{ $transfer->isSupplierReturn() ? __('messages.stock.supplier') : ($transfer->isConsumption() ? __('messages.stock_transfer.service') : __('messages.stock_transfer.to')) }}</div>
@@ -54,6 +61,7 @@
                             <th class="text-end">{{ __('messages.stock_transfer.approved') }}</th>
                             <th class="text-end">{{ __('messages.stock_transfer.sent') }}</th>
                             @if ($doSend)<th class="text-end">{{ __('messages.stock_transfer.on_hand', ['store' => $transfer->fromStore->name ?? '']) }}</th>@endif
+                            @if ($transfer->kind === 'requisition')<th>{{ __('messages.stock_transfer.observations') }}</th>@endif
                         </tr>
                     </thead>
                     @foreach ($transfer->items as $line)
@@ -79,6 +87,9 @@
                                 @endif
                             </td>
                             @if ($doSend)<td class="text-end">{{ $line->stockable ? \App\Utils\Stock::onHand($line->stockable, (int) $transfer->from_store_id) : 0 }}</td>@endif
+                            @if ($transfer->kind === 'requisition')
+                                <td>{{ $line->quantity_sent === null ? '' : ((int) $line->quantity_sent === 0 ? __('messages.stock_transfer.not_available') : ((int) $line->quantity_sent < (int) $line->quantity_requested ? __('messages.stock_transfer.partly') : __('messages.stock_transfer.delivered'))) }}</td>
+                            @endif
                         </tr>
                     @endforeach
                 </table>

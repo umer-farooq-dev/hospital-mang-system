@@ -4032,6 +4032,13 @@ return [
         'deleted' => 'Kit supprimé.',
     ],
     'stock_transfer' => [
+        'order_title' => 'BON DE COMMANDE / SORTIE',
+        'observations' => 'Observations',
+        'not_available' => 'Non disponible',
+        'partly' => 'Livré en partie',
+        'delivered' => 'Livré',
+        'sent_notice' => 'Bon de commande :number traité par la pharmacie : :sent produit(s) livré(s) sur :count.',
+        'missing_notice' => 'Non disponibles ou en partie : :items.',
         'confirm_cancel' => 'Annuler ce document ? Les produits reviennent dans le dépôt.',
         'service' => 'Service',
         'give_service' => 'Remettre au service',
@@ -4051,7 +4058,7 @@ return [
         'none' => 'Aucun transfert.',
         'kinds' => [
             'consumption' => 'Consommation service',
-            'requisition' => 'Demande',
+            'requisition' => 'Bon de commande interne',
             'transfer' => 'Transfert',
             'return' => 'Retour',
             'supplier_return' => 'Retour fournisseur',

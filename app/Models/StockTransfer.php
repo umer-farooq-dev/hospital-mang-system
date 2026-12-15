@@ -157,7 +157,25 @@ class StockTransfer extends Model
                 throw new UnprocessableEntityHttpException(__('messages.stock_transfer.nothing_to_send'));
             }
             $this->update(['status' => self::SENT, 'sent_by' => $userId, 'sent_at' => now()]);
+            $this->notifyRequester();
         });
+    }
+
+    /** A service's request (bon de commande) answered: its requester and its depot's users learn what is coming and what is not available. */
+    private function notifyRequester(): void
+    {
+        if ($this->kind !== 'requisition') {
+            return;
+        }
+        $items = $this->items()->with('stockable')->get();
+        $missing = $items->filter(fn ($l) => (int) $l->quantity_sent < (int) $l->quantity_requested)
+            ->map(fn ($l) => ($l->stockable->name ?? '').' ('.(int) $l->quantity_sent.'/'.(int) $l->quantity_requested.')');
+        $title = __('messages.stock_transfer.sent_notice', ['number' => $this->number, 'sent' => $items->where('quantity_sent', '>', 0)->count(), 'count' => $items->count()])
+            .($missing->isNotEmpty() ? ' '.__('messages.stock_transfer.missing_notice', ['items' => $missing->implode(', ')]) : '');
+        $users = collect([$this->requested_by])->merge(Store::find($this->to_store_id)?->users()->pluck('users.id') ?? [])->filter()->unique();
+        foreach ($users as $userId) {
+            addNotification([\App\Models\Notification::NOTIFICATION_TYPE['Service'], $userId, \App\Models\Notification::NOTIFICATION_FOR[\App\Models\Notification::ADMIN], mb_substr($title, 0, 250)]);
+        }
     }
 
     /** The receiving store gets exactly the batches that left (same batch number, expiry and cost). */
