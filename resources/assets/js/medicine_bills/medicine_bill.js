@@ -89,6 +89,8 @@ listenChange(".medicinePurchaseId", function () {
         // the patient's payer list gives the price (insured patients)
         data: { patient_id: $("#prescriptionPatientId").val() || "" },
         success: function (result) {
+            // the product gives its category (générique, spécialité...): no need to choose it first
+            currentRow.find(".medicineBillCategoriesId").val(result.data.category_id).trigger("change.select2");
             $(salePriceId).val(parseFloat(result.data.selling_price).toFixed(2));
             $(availableQtyId).text(result.data.available_quantity);
             if (result.data.expiry_date !== null && result.data.expiry_date != "") {

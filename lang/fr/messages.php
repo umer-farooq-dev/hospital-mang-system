@@ -2126,6 +2126,7 @@ return [
     ],
 
     'medicine_bills' => [
+        'tax_locked' => 'Taxe du produit : seuls ceux qui gèrent les produits peuvent la changer.',
         'new_medicine_bill' => 'Nouvelle facture de médicaments',
         'medicine_bills' => 'Factures de médicaments',
         'medicine_bill' => 'Factures de médicaments',

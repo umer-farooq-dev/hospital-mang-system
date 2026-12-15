@@ -22,9 +22,9 @@
 
 <script id="medicineBillTemplate" type="text/x-jsrender">
     <tr>
-    <td class="table__item-desc">
+    <td class="table__item-desc d-none">
             <!-- <select class="form-select medicinebillCategories select2Selector" name="category_id[]" data-id="{{:uniqueId}}" required id="categoryChooseId{{:uniqueId}}" > -->
-            <select class="form-select medicinebillCategories select2Selector medicineBillCategoriesId" name="category_id[]" data-id="{{:uniqueId}}" required id="medicineBillCategoriesId{{:uniqueId}}" >
+            <select class="form-select medicinebillCategories select2Selector medicineBillCategoriesId" name="category_id[]" data-id="{{:uniqueId}}" id="medicineBillCategoriesId{{:uniqueId}}" >
             <option value="" disabled selected>Select your option</option>
                 {{for medicinesCategories}}
                     <option value="{{:key}}">{{:value}}</option>
@@ -39,7 +39,10 @@
                 {{/for}}
             </select> -->
             <select class="form-select medicinePurchaseId purchaseMedicineId" id="medicine{{:uniqueId}}" name="medicine[]" data-id="{{:uniqueId}}" required >
-                <!-- <option value="" disabled selected>Select your option</option> -->
+                <option value=""></option>
+                {{for medicines}}
+                    <option value="{{:key}}">{{:value}}</option>
+                {{/for}}
             </select>
         </td>
         <!-- <td>
@@ -59,7 +62,7 @@
         </td>
             <td>
             <div class="input-group">
-            <input type="number" class="form-control medicineBill-tax" value='0'  name="tax_medicine[]"  id="tax{{:uniqueId}}">
+            <input type="number" class="form-control medicineBill-tax" value='0'  name="tax_medicine[]"  id="tax{{:uniqueId}}" <?php echo canAccessRoute('medicines.edit') ? '' : 'readonly tabindex="-1" title="'.e(__('messages.medicine_bills.tax_locked')).'"'; ?>>
              <span class="input-group-text ms-0" id="amountTypeSymbol">%</span>
             </div>
         </td>
