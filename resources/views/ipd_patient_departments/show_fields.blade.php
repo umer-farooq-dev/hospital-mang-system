@@ -102,7 +102,7 @@
                                             <tbody>
                                                 <tr>
                                                     <td>{{ __('messages.user.gender') }}</td>
-                                                    <td>{{ $ipdPatientDepartment->patient->patientUser->gender == 0 ? 'Male' : 'Female' }}
+                                                    <td>{{ $ipdPatientDepartment->patient->patientUser->gender == 0 ? __('messages.blood_donor.male') : __('messages.blood_donor.female') }}
                                                     </td>
                                                 </tr>
                                                 <tr>
