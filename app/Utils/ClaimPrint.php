@@ -71,8 +71,17 @@ class ClaimPrint
                 return self::pharmacy(MedicineBill::with('saleMedicine.medicine')->find($line->source_id), $row);
             case 'ipd_bill':
                 $bill = IpdBill::find($line->source_id);
+                if (! $bill) {
+                    return [];
+                }
+                $rows = self::stay(IpdPatientDepartment::find($bill->ipd_patient_department_id), $row);
+                // The detail is rebuilt with today's rules; a bill made under other rules (prices, daily fees)
+                // keeps its own amount so the lines always add up to the invoice.
+                if (abs(array_sum(array_column($rows, 'total')) - (float) $bill->gross_total) > 1) {
+                    return [$row(__('messages.claims.print.hospitalisation'), $line->description, 1, $bill->gross_total)];
+                }
 
-                return $bill ? self::stay(IpdPatientDepartment::find($bill->ipd_patient_department_id), $row) : [];
+                return $rows;
         }
 
         return [$row(__('messages.claims.act'), $line->description, 1, $line->total)];
