@@ -136,9 +136,21 @@ class ExamOrder extends Model
         return $lines;
     }
 
+    /** Names of the acts among $lines already ordered for this patient today (a second time would bill it twice). */
+    public static function alreadyToday(int $patientId, array $lines): array
+    {
+        $taken = ExamOrderItem::whereHas('order', fn ($q) => $q->where('patient_id', $patientId)->whereDate('ordered_at', today()))
+            ->get(['testable_type', 'testable_id'])->map(fn ($i) => $i->testable_type.':'.$i->testable_id)->all();
+
+        return collect($lines)->filter(fn ($l) => in_array($l['type'].':'.$l['id'], $taken, true))->pluck('description')->values()->all();
+    }
+
     /** Save an order and its priced lines (from priceTests). Exams of an admitted patient go on the admission's bill. */
     public static function place(array $input, array $lines, ?int $userId): self
     {
+        if ($twice = self::alreadyToday((int) $input['patient_id'], $lines)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['tests' => __('messages.exam_orders.already_today', ['acts' => implode(', ', $twice)])]);
+        }
         $order = self::create([
             'patient_id' => $input['patient_id'],
             'ipd_patient_department_id' => IpdPatientDepartment::where('patient_id', $input['patient_id'])->where('discharge', 0)->latest('id')->value('id'),
