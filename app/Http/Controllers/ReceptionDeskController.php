@@ -61,6 +61,7 @@ class ReceptionDeskController extends AppBaseController
         $lines = $this->receptionDeskRepository->quote($patient, $this->visitInput($request, false));
         $total = fn ($key) => round(array_sum(array_map(fn ($l) => $l['split'][$key], $lines)), 2);
         $warnings = array_values(array_unique(array_merge(...array_map(fn ($l) => $l['split']['warnings'] ?? [], $lines ?: [['split' => []]]))));
+        $twice = \App\Models\ExamOrder::alreadyToday($patient->id, array_values(array_filter($lines, fn ($l) => $l['type'] !== 'consultation')));
 
         return $this->sendResponse([
             'lines' => array_map(fn ($l) => [
@@ -75,7 +76,7 @@ class ReceptionDeskController extends AppBaseController
             'patient_due' => $total('patient_amount'),
             // a paid consultation with this doctor is still valid: the desk asks whether it is the same condition
             'followup_available' => $this->receptionDeskRepository->followupAvailable($patient, $this->visitInput($request, false)),
-            'warnings' => array_merge(array_map(fn ($w) => __('messages.split.warnings.'.$w), $warnings),
+            'warnings' => array_merge($twice ? [__('messages.exam_orders.already_today', ['acts' => implode(', ', $twice)])] : [], array_map(fn ($w) => __('messages.split.warnings.'.$w), $warnings),
                 // a line at 0 is a price not set yet (doctor fee or act tariff): no receipt would be printed
                 array_map(fn ($l) => __('messages.reception_visit.zero_price', ['line' => $l['description']]),
                     array_filter($lines, fn ($l) => (float) $l['split']['gross'] <= 0))),

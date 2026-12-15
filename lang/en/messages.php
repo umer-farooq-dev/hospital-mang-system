@@ -3365,6 +3365,7 @@ return [
         'signature' => 'Doctor\'s signature and stamp',
     ],
     'exam_orders' => [
+        'already_today' => 'Already ordered today for this patient: :acts. Remove it so it is not billed twice.',
         'title' => 'Exam requests',
         'new' => 'New exam request',
         'exam' => 'Exam',
