@@ -110,6 +110,22 @@
                         {{ Form::label('proforma_validity_days', __('messages.proforma.validity_days') . ':', ['class' => 'form-label']) }}
                         {{ Form::number('proforma_validity_days', $settings['proforma_validity_days'] ?? 30, ['class' => 'form-control', 'min' => 0, 'max' => 3650, 'required']) }}
                     </div>
+                    <div class="col-md-6">
+                        {{ Form::label('claim_header_legal', __('messages.claims.print.header_legal') . ':', ['class' => 'form-label']) }}
+                        {{ Form::text('claim_header_legal', $settings['claim_header_legal'] ?? '', ['class' => 'form-control', 'maxlength' => 300, 'placeholder' => 'N° IFU : … RCCM : …']) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ Form::label('claim_footer', __('messages.claims.print.footer') . ':', ['class' => 'form-label']) }}
+                        {{ Form::text('claim_footer', $settings['claim_footer'] ?? '', ['class' => 'form-control', 'maxlength' => 300, 'placeholder' => 'Compte BOA n° … – Compte BCB n° …']) }}
+                    </div>
+                    <div class="col-md-8">
+                        {{ Form::label('claim_payment_terms', __('messages.claims.print.payment_terms') . ':', ['class' => 'form-label']) }}
+                        {{ Form::textarea('claim_payment_terms', $settings['claim_payment_terms'] ?? '', ['class' => 'form-control', 'rows' => 2, 'maxlength' => 500, 'placeholder' => __('messages.claims.print.payment_terms_example')]) }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ Form::label('claim_signatory', __('messages.claims.print.signatory') . ':', ['class' => 'form-label']) }}
+                        {{ Form::text('claim_signatory', $settings['claim_signatory'] ?? '', ['class' => 'form-control', 'maxlength' => 100, 'placeholder' => __('messages.claims.print.accounting')]) }}
+                    </div>
                     <div class="col-md-3 ms-auto"><button class="btn btn-primary w-100">{{ __('messages.common.save') }}</button></div>
                     <div class="col-12 fs-7 text-gray-700">{{ __('messages.claims.example') }} : <span class="fw-bold" id="claimNumberExample"></span></div>
                     <script>

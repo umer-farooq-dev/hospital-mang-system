@@ -7,7 +7,8 @@
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             <h1 class="mb-0">@yield('title') @include('claims.status', ['status' => $invoice->status])</h1>
             <div>
-                <button type="button" class="btn btn-outline-primary" onclick="window.print()">{{ __('messages.stock_transfer.print') }}</button>
+                <a href="{{ route('claims.print', [$invoice->id, 'detail']) }}" target="_blank" class="btn btn-primary"><i class="fas fa-print me-1"></i>{{ __('messages.claims.print.detail') }}</a>
+                <a href="{{ route('claims.print', [$invoice->id, 'summary']) }}" target="_blank" class="btn btn-outline-primary ms-2"><i class="fas fa-list me-1"></i>{{ __('messages.claims.print.summary') }}</a>
                 @if ($invoice->status === 'issued' && canAccessRoute('claims.cancel'))
                     {{ Form::open(['route' => ['claims.cancel', $invoice->id], 'method' => 'post', 'class' => 'd-inline']) }}
                     <button type="submit" class="btn btn-light-danger ms-2">{{ __('messages.stock_transfer.cancel') }}</button>
