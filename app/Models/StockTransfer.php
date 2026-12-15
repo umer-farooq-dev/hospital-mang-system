@@ -172,9 +172,14 @@ class StockTransfer extends Model
             ->map(fn ($l) => ($l->stockable->name ?? '').' ('.(int) $l->quantity_sent.'/'.(int) $l->quantity_requested.')');
         $title = __('messages.stock_transfer.sent_notice', ['number' => $this->number, 'sent' => $items->where('quantity_sent', '>', 0)->count(), 'count' => $items->count()])
             .($missing->isNotEmpty() ? ' '.__('messages.stock_transfer.missing_notice', ['items' => $missing->implode(', ')]) : '');
-        $users = collect([$this->requested_by])->merge(Store::find($this->to_store_id)?->users()->pluck('users.id') ?? [])->filter()->unique();
-        foreach ($users as $userId) {
-            addNotification([\App\Models\Notification::NOTIFICATION_TYPE['Service'], $userId, \App\Models\Notification::NOTIFICATION_FOR[\App\Models\Notification::ADMIN], mb_substr($title, 0, 250)]);
+        // a notice that cannot be sent never stops the goods
+        try {
+            $users = collect([$this->requested_by])->merge(DB::table('store_user')->where('store_id', $this->to_store_id)->pluck('user_id'))->filter()->unique();
+            foreach ($users as $userId) {
+                addNotification([\App\Models\Notification::NOTIFICATION_TYPE['Service'], $userId, \App\Models\Notification::NOTIFICATION_FOR[\App\Models\Notification::ADMIN], mb_substr($title, 0, 250)]);
+            }
+        } catch (\Throwable $e) {
+            report($e);
         }
     }
 
