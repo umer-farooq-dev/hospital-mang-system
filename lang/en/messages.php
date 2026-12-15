@@ -4345,6 +4345,8 @@ return [
         ],
     ],
     'doctor_fees' => [
+        'receipt' => 'Receipt no.',
+        'act' => 'Act',
         'title' => 'Doctor fees',
         'statements' => 'Doctor fee statements',
         'statement' => 'Fee statement',

@@ -4355,6 +4355,8 @@ return [
         ],
     ],
     'doctor_fees' => [
+        'receipt' => 'N° reçu',
+        'act' => 'Acte',
         'title' => 'Honoraires médecins',
         'statements' => 'Relevés d’honoraires',
         'statement' => 'Relevé d’honoraires',
