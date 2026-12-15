@@ -262,7 +262,10 @@ class CashierRepository
     {
         $ids = $receipt->lines()->where('payable_type', 'medicine_bill')->pluck('payable_id');
         foreach (MedicineBill::whereIn('id', $ids)->get() as $bill) {
-            $bill->update(['payment_status' => $status, 'payment_type' => MedicineBill::MEDICINE_BILL_CASH]);
+            // the pharmacy bill shows how the cashier was paid (cash, cheque, Orange Money...)
+            $method = (int) $receipt->payment_method;
+            $type = match ($method) { 1 => MedicineBill::MEDICINE_BILL_CASH, 2 => MedicineBill::MEDICINE_BILL_CHEQUE, default => MedicineBill::CLINIC_METHOD_OFFSET + $method };
+            $bill->update(['payment_status' => $status, 'payment_type' => $type]);
             $bill->syncStock();
         }
         if ($status !== MedicineBill::UNPAID) {

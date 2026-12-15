@@ -3,7 +3,7 @@
         class="fas fa-eye text-success"></i></a>
 {{--  @if (isset($row->payment_status) && $row->payment_status == false)  --}}
 
-    @if ($row->payment_type == \App\Models\MedicineBill::MEDICINE_BILL_CASH || $row->payment_type == \App\Models\MedicineBill::MEDICINE_BILL_CHEQUE)
+    @if ($row->isOfflinePayment())
         <a href="{{ route('medicine-bills.edit', [$row->id]) }}" title="<?php echo __('messages.common.edit'); ?>"
             class="btn px-2 edit-btn text-primary fs-3 py-2 {{getCurrentLoginUserLanguageName()=='ar' ? 'me-1' : ''}}">
             <i class="fa-solid fa-pen-to-square"></i>

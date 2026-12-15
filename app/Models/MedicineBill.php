@@ -127,6 +127,34 @@ class MedicineBill extends Model
         self::MEDICINE_BILL_CHEQUE => 'Cheque',
     ];
 
+    /** The clinic's other payment methods (Orange Money, Moov Money...) are stored as 100 + their code, clear of the gateways (2-6). */
+    const CLINIC_METHOD_OFFSET = 100;
+
+    /** Pharmacy payment methods: cash and cheque, the clinic's other methods (Settings > Master lists), then enabled gateways. */
+    public static function paymentOptions(): array
+    {
+        $clinic = PaymentMethod::options();
+        $options = [self::MEDICINE_BILL_CASH => PaymentMethod::label(1) ?? __('messages.cash'), self::MEDICINE_BILL_CHEQUE => PaymentMethod::label(2) ?? __('messages.cheque')];
+        foreach ($clinic as $code => $label) {
+            if (! in_array((int) $code, [1, 2], true)) {
+                $options[self::CLINIC_METHOD_OFFSET + (int) $code] = $label;
+            }
+        }
+
+        return $options + array_diff_key(getPurchaseMedicinePaymentTypes(), [self::MEDICINE_BILL_CASH => 1, self::MEDICINE_BILL_CHEQUE => 1]);
+    }
+
+    public static function paymentLabel($type): string
+    {
+        return self::paymentOptions()[(int) $type] ?? (string) $type;
+    }
+
+    /** Paid at the counter (not through an online gateway): the bill can still be edited. */
+    public function isOfflinePayment(): bool
+    {
+        return in_array((int) $this->payment_type, [self::MEDICINE_BILL_CASH, self::MEDICINE_BILL_CHEQUE], true) || (int) $this->payment_type >= self::CLINIC_METHOD_OFFSET;
+    }
+
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class, 'patient_id');
