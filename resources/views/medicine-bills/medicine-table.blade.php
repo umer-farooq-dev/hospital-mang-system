@@ -224,9 +224,9 @@
 
                         <div>
                             @if (isset($medicineBill))
-                                {{ Form::select('payment_type', \App\Models\MedicineBill::PAYMENT_TYPE, null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode', 'required']) }}
+                                {{ Form::select('payment_type', \App\Models\MedicineBill::paymentOptions(), null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode', 'required']) }}
                             @else
-                                {{ Form::select('payment_type', getPurchaseMedicinePaymentTypes(), null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode', 'required']) }}
+                                {{ Form::select('payment_type', \App\Models\MedicineBill::paymentOptions(), null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode', 'required']) }}
                             @endif
                         </div>
                     </div>
