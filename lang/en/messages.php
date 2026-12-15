@@ -4022,6 +4022,13 @@ return [
         'deleted' => 'Kit deleted.',
     ],
     'stock_transfer' => [
+        'order_title' => 'INTERNAL ORDER / ISSUE',
+        'observations' => 'Observations',
+        'not_available' => 'Not available',
+        'partly' => 'Partly delivered',
+        'delivered' => 'Delivered',
+        'sent_notice' => 'Request :number handled by the pharmacy: :sent of :count product(s) delivered.',
+        'missing_notice' => 'Not available or partly: :items.',
         'confirm_cancel' => 'Undo this document? The goods go back to the store.',
         'service' => 'Service',
         'give_service' => 'Give to the service',
