@@ -115,6 +115,28 @@ class IpdBillRepository extends BaseRepository
         return round(max(0, $due) + $back, 2);
     }
 
+    /** Who did what on the stay: money taken (with the cashier), products billed (with who billed), medicines given (with the nurse). */
+    public static function traceability(IpdPatientDepartment $ipd): array
+    {
+        $paymentIds = IpdPayment::where('ipd_patient_department_id', $ipd->id)->pluck('id');
+        $cautionIds = \App\Models\AdvancedPayment::where('ipd_patient_department_id', $ipd->id)->pluck('id');
+        $money = \App\Models\ReceiptLine::with('receipt.user', 'receipt.payments')
+            ->where(fn ($q) => $q->where(fn ($q) => $q->where('payable_type', 'ipd_payment')->whereIn('payable_id', $paymentIds))
+                ->orWhere(fn ($q) => $q->where('payable_type', 'advance_payment')->whereIn('payable_id', $cautionIds))
+                ->orWhere(fn ($q) => $q->where('payable_type', 'ipd_bill')->whereIn('payable_id', IpdBill::where('ipd_patient_department_id', $ipd->id)->pluck('id'))))
+            ->get()->sortBy(fn ($l) => $l->receipt->created_at)->values();
+        $names = fn ($id) => $id ? (User::find($id)?->full_name ?? '') : '';
+        $products = self::medicineBillsFor($ipd)->with('saleMedicine.medicine')->orderBy('bill_date')->get()
+            ->flatMap(fn ($bill) => $bill->saleMedicine->map(fn ($s) => ['date' => \Illuminate\Support\Carbon::parse($bill->bill_date), 'bill' => $bill->bill_number,
+                'product' => $s->medicine->name ?? '', 'qty' => $s->sale_quantity, 'amount' => (float) $s->sale_price * $s->sale_quantity,
+                'by' => $names($bill->dispensed_by ?? null)]));
+        $given = \App\Models\MedicationAdministration::with('item.medicine')->where('ipd_patient_department_id', $ipd->id)
+            ->whereNotNull('administered_at')->orderBy('administered_at')->get()
+            ->map(fn ($a) => ['at' => $a->administered_at, 'product' => $a->item?->medicine?->name ?? '', 'status' => $a->status, 'by' => $names($a->recorded_by), 'note' => $a->note]);
+
+        return ['money' => $money, 'products' => $products, 'given' => $given];
+    }
+
     /** Calendar days of a stay, the admission day and the last day both counted (Monday to Wednesday = 3). */
     public static function stayDays(\Illuminate\Support\Carbon $from, \Illuminate\Support\Carbon $to): int
     {
