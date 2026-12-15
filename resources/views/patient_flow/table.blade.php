@@ -4,7 +4,11 @@
     <table class="table table-row-dashed align-middle">
         <thead>
             <tr class="text-muted fw-bolder text-uppercase fs-7">
-                <th>{{ $filters['tab'] === 'by_service' ? __('messages.patient_flow.service') : __('messages.cashier.nature') }}</th>
+                <th>{{ $filters['tab'] === 'by_service' ? __('messages.patient_flow.service') : ($filters['tab'] === 'by_doctor' ? __('messages.cashier.doctor') : __('messages.cashier.nature')) }}</th>
+                @if ($filters['tab'] === 'by_doctor')
+                    <th class="text-end">{{ __('messages.patient_flow.consultations') }}</th>
+                    <th class="text-end">{{ __('messages.patient_flow.exams') }}</th>
+                @endif
                 <th class="text-end">{{ __('messages.patient_flow.count') }}</th>
                 <th class="text-end">{{ __('messages.split.gross') }}</th>
                 <th class="text-end">{{ __('messages.split.discount') }}</th>
@@ -14,7 +18,9 @@
         </thead>
         <tbody>
             @forelse ($report['groups'] as $name => $g)
-                <tr><td>{{ $name }}</td><td class="text-end">{{ $g['count'] }}</td><td class="text-end text-nowrap">{{ formatAmount($g['total']) }}</td>
+                <tr><td>{{ $name }}</td>
+                    @if ($filters['tab'] === 'by_doctor')<td class="text-end">{{ $g['consultations'] }}</td><td class="text-end">{{ $g['exams'] }}</td>@endif
+                    <td class="text-end">{{ $g['count'] }}</td><td class="text-end text-nowrap">{{ formatAmount($g['total']) }}</td>
                     <td class="text-end text-nowrap">{{ formatAmount($g['discount']) }}</td><td class="text-end text-nowrap">{{ formatAmount($g['payer_amount']) }}</td>
                     <td class="text-end text-nowrap fw-bold">{{ formatAmount($g['paid']) }}</td></tr>
             @empty

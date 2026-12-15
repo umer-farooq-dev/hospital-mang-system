@@ -15,18 +15,20 @@
 @endsection
 @section('content')
     @php
-        $query = array_filter(['from' => $filters['from']->toDateString(), 'to' => $filters['to']->toDateString(), 'department' => $filters['department']]);
+        $query = array_filter(['from' => $filters['from']->toDateString(), 'to' => $filters['to']->toDateString(), 'department' => $filters['department'], 'doctor' => $filters['doctor']]);
     @endphp
     <div class="container-fluid">
         <div class="card">
             <div class="card-body">
                 <form method="GET" action="{{ route('patient-flow.index') }}" class="row g-3 align-items-end mb-5">
                     <input type="hidden" name="tab" value="{{ $filters['tab'] }}">
-                    <div class="col-md-3"><label class="form-label">{{ __('messages.reception_report.from') }}</label><input type="date" name="from" class="form-control" value="{{ $query['from'] }}"></div>
-                    <div class="col-md-3"><label class="form-label">{{ __('messages.reception_report.to') }}</label><input type="date" name="to" class="form-control" value="{{ $query['to'] }}"></div>
+                    <div class="col-md-2"><label class="form-label">{{ __('messages.reception_report.from') }}</label><input type="date" name="from" class="form-control" value="{{ $query['from'] }}"></div>
+                    <div class="col-md-2"><label class="form-label">{{ __('messages.reception_report.to') }}</label><input type="date" name="to" class="form-control" value="{{ $query['to'] }}"></div>
                     <div class="col-md-3"><label class="form-label">{{ __('messages.patient_flow.service') }}</label>
                         {{ Form::select('department', $departments, $filters['department'], ['class' => 'form-select', 'placeholder' => __('messages.filter.All')]) }}</div>
-                    <div class="col-md-3 d-flex gap-2">
+                    <div class="col-md-3"><label class="form-label">{{ __('messages.cashier.doctor') }}</label>
+                        {{ Form::select('doctor', $doctors, $filters['doctor'], ['class' => 'form-select', 'data-control' => 'select2', 'placeholder' => __('messages.filter.All')]) }}</div>
+                    <div class="col-md-2 d-flex gap-2">
                         <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
                         <a href="{{ route('patient-flow.print', $query + ['tab' => $filters['tab']]) }}" target="_blank" class="btn btn-light-primary"><i class="fas fa-print"></i></a>
                     </div>
