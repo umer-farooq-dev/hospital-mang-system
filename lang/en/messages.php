@@ -4276,6 +4276,14 @@ return [
         'line_error' => 'Line :line (:name) could not be saved.',
     ],
     'claims' => [
+        'kind' => 'Type',
+        'kinds' => ['care' => 'Care', 'stay' => 'Hospital stays'],
+        'all_kinds' => 'All types',
+        'recap' => 'Summary',
+        'recap_title' => 'Summary of invoices',
+        'recap_hint' => 'Summary: choose the payer, the type and the issue dates; all its invoices of the period are printed, grouped by company.',
+        'no_company' => 'No company',
+        'stay_series' => 'Separate numbering for hospital stay invoices',
         'print' => [
             'detail' => 'Invoices per patient',
             'summary' => 'Summary invoice',
@@ -4322,6 +4330,7 @@ return [
             'due' => 'Due date',
             'payment_mode' => 'Payment method',
             'payment_mode_example' => 'Bank transfer / Cheque / Cash',
+            'invoice_no' => 'Invoice no.',
         ],
         'prefix' => 'Prefix',
         'suffix' => 'Suffix',
