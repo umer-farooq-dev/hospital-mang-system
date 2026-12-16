@@ -24,7 +24,7 @@ class ClaimController extends AppBaseController
 
         return view('claims.index', [
             'invoices' => $invoices, 'insurances' => $insurances, 'status' => $status,
-            'settings' => Setting::whereIn('key', ['claim_invoice_format', 'claim_invoice_digits', 'proforma_validity_days', 'claim_header_legal', 'claim_payment_terms', 'claim_footer', 'claim_signatory'])->pluck('value', 'key'),
+            'settings' => Setting::whereIn('key', ['claim_invoice_format', 'claim_invoice_digits', 'proforma_validity_days', 'claim_header_legal', 'claim_payment_terms', 'claim_payment_mode', 'claim_footer', 'claim_signatory'])->pluck('value', 'key'),
         ]);
     }
 
@@ -74,7 +74,7 @@ class ClaimController extends AppBaseController
         $claimInvoice->load('insurance', 'lines.patient.patientUser', 'lines.policy');
 
         return view('claims.print_'.$kind, ['invoice' => $claimInvoice, 'settings' => getSettingValue(),
-            'texts' => Setting::whereIn('key', ['claim_header_legal', 'claim_payment_terms', 'claim_footer', 'claim_signatory'])->pluck('value', 'key'),
+            'texts' => Setting::whereIn('key', ['claim_header_legal', 'claim_payment_terms', 'claim_payment_mode', 'claim_footer', 'claim_signatory'])->pluck('value', 'key'),
             'patients' => $kind === 'detail' ? \App\Utils\ClaimPrint::patients($claimInvoice) : collect()]);
     }
 
@@ -95,7 +95,7 @@ class ClaimController extends AppBaseController
         $parts = $request->validate(['claim_number_format' => ['required', \Illuminate\Validation\Rule::in(array_keys(\App\Models\ClaimInvoice::NUMBER_FORMATS))],
             'claim_number_prefix' => ['nullable', 'string', 'max:15', 'regex:/^[A-Za-z0-9._ -]*$/'], 'claim_number_suffix' => ['nullable', 'string', 'max:15', 'regex:/^[A-Za-z0-9._ -]*$/']]);
         $data = $request->validate(['claim_invoice_digits' => 'required|integer|min:1|max:8', 'proforma_validity_days' => 'required|integer|min:0|max:3650',
-            'claim_header_legal' => 'nullable|string|max:300', 'claim_payment_terms' => 'nullable|string|max:500', 'claim_footer' => 'nullable|string|max:300', 'claim_signatory' => 'nullable|string|max:100']);
+            'claim_header_legal' => 'nullable|string|max:300', 'claim_payment_terms' => 'nullable|string|max:500', 'claim_payment_mode' => 'nullable|string|max:100', 'claim_footer' => 'nullable|string|max:300', 'claim_signatory' => 'nullable|string|max:100']);
         $data['claim_invoice_format'] = \App\Models\ClaimInvoice::numberingPattern($parts['claim_number_format'], $parts['claim_number_prefix'] ?? null, $parts['claim_number_suffix'] ?? null);
         foreach ($data as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => (string) $value]);
