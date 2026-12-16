@@ -4319,6 +4319,12 @@ return [
         'none' => 'No movement or stock in the period.',
         'no_store' => 'No store of this type. Create the stores (Paediatrics, Emergency, Maternity...) under Stores with the type "Ward".',
     ],
+    'category_usage' => [
+        'label' => 'Use of its products',
+        'keep' => 'Do not change',
+        'hint' => 'Choosing Sale or Internal use moves every product of this category (e.g. lab reagents = internal use, consumables = sale).',
+        'done' => ':count product(s) set to ":usage".',
+    ],
     'claims' => [
         'voucher_edit_hint' => 'A voucher number is missing or wrong? Correct it here before creating the invoices: it is also saved on the visit, exam or hospital stay.',
         'kind' => 'Type',
