@@ -75,9 +75,8 @@ class IpdBillRepository extends BaseRepository
             $lines->push(['type' => __('messages.ipd_patient.package'), 'description' => $ipd->package->name, 'date' => $admitted, 'kind' => 'hospitalisation',
                 'amount' => $list ? $list->priceFor($ipd->package, $admitted) : (float) $ipd->package->total_amount]);
         }
-        // Daily fees of the stay (e.g. visit, nursing care): every calendar day from admission to the end, both counted.
-        $end = $ipd->bill?->created_at ?? ($ipd->discharge_date ? \Illuminate\Support\Carbon::parse($ipd->discharge_date) : now());
-        $days = self::stayDays($admitted, $end);
+        // Daily fees of the stay (e.g. visit, nursing care): as many days as the room is charged.
+        $days = $this->dailyUnits($ipd, $list);
         $default = \App\Models\PriceList::defaultList();
         foreach (self::dailyCharges() as $charge) {
             $notCovered = \App\Models\ItemPrice::notCovered($charge, $ipd->patientInsurance?->insurance);
@@ -135,6 +134,22 @@ class IpdBillRepository extends BaseRepository
             ->map(fn ($a) => ['at' => $a->administered_at, 'product' => $a->item?->medicine?->name ?? '', 'status' => $a->status, 'by' => $names($a->recorded_by), 'note' => $a->note]);
 
         return ['money' => $money, 'products' => $products, 'given' => $given];
+    }
+
+    /**
+     * Days of daily fees: the same number of days as the room (bed charge basis "day" or "night"), so the visit,
+     * the nursing care and the room carry the same quantity. Billed by the hour or with no bed: calendar days.
+     */
+    public function dailyUnits(IpdPatientDepartment $ipd, $list = null): int
+    {
+        $basis = \App\Models\Setting::where('key', 'bed_charge_basis')->value('value');
+        $lines = $basis === 'hour' ? collect() : $this->bedLines($ipd, $list);
+        if ($lines->isNotEmpty()) {
+            return max(1, (int) $lines->sum('units'));
+        }
+        $end = $ipd->bill?->created_at ?? ($ipd->discharge_date ? \Illuminate\Support\Carbon::parse($ipd->discharge_date) : now());
+
+        return self::stayDays(\Illuminate\Support\Carbon::parse($ipd->admission_date), $end);
     }
 
     /** Calendar days of a stay, the admission day and the last day both counted (Monday to Wednesday = 3). */
