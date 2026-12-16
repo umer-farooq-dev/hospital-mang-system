@@ -1325,6 +1325,8 @@ $border-color: rgba(#ccd5db, 1);
     // all tabs visible: a second row rather than a scrollbar
     flex-wrap: wrap !important;
     overflow: visible !important;
+    // tabs follow each other from the left; a second row is not spread over the width
+    justify-content: flex-start !important;
     gap: .5rem;
     padding-bottom: .25rem;
 
@@ -1362,6 +1364,31 @@ $border-color: rgba(#ccd5db, 1);
 // a button label stays on one line
 .btn {
     white-space: nowrap;
+}
+
+// Page header: space between the title and its buttons
+.container-fluid > .d-md-flex.justify-content-between {
+    gap: 1rem;
+}
+
+// Page header buttons (edit, print, back...): the same space between rows as between buttons when they wrap
+.container-fluid > .d-md-flex > .text-end,
+.container-fluid > .d-flex > .text-end,
+.container-fluid > .d-md-flex.justify-content-between > div:last-child:not(:first-child) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .5rem;
+
+    > .btn,
+    > a,
+    > form,
+    > .dropdown,
+    > .btn-group,
+    > form > .btn {
+        margin: 0 !important;
+    }
 }
 
 // ---------------------------------------------------------------------------
