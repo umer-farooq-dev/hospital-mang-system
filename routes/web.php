@@ -808,6 +808,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('stock-counts/{stockCount}/approve', [\App\Http\Controllers\StockCountController::class, 'approveCount'])->name('stock-counts.approve');
         Route::post('stock-counts/{stockCount}/cancel', [\App\Http\Controllers\StockCountController::class, 'cancel'])->name('stock-counts.cancel');
         Route::get('stock-transfers', [\App\Http\Controllers\StockTransferController::class, 'index'])->name('stock-transfers.index')->middleware('modules');
+        Route::get('stock-ddg', [\App\Http\Controllers\DepartmentStoreController::class, 'index'])->name('stock-ddg.index')->middleware('xlsx');
         Route::get('stock-transfers/create', [\App\Http\Controllers\StockTransferController::class, 'create'])->name('stock-transfers.create');
         Route::post('stock-transfers', [\App\Http\Controllers\StockTransferController::class, 'store'])->name('stock-transfers.store');
         Route::get('stock-transfers/{stockTransfer}', [\App\Http\Controllers\StockTransferController::class, 'show'])->name('stock-transfers.show');

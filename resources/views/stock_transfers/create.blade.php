@@ -37,7 +37,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-5">
                         {{ Form::label('from_store_id', __('messages.stock_transfer.from') . ':', ['class' => 'form-label required']) }}
-                        {{ Form::select('from_store_id', $isRequisition ? $allStores : $myStores, old('from_store_id', $isRequisition ? null : \App\Utils\Stock::defaultStoreId()), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
+                        {{ Form::select('from_store_id', $isRequisition ? $allStores : $myStores, old('from_store_id', request('from_store_id') ?: ($isRequisition ? null : \App\Utils\Stock::defaultStoreId())), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
                     </div>
                     <div class="col-md-4 mb-5">
                         @if ($kind === 'consumption')
@@ -48,7 +48,7 @@
                             {{ Form::select('supplier_id', $suppliers, old('supplier_id'), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
                         @else
                             {{ Form::label('to_store_id', __('messages.stock_transfer.to') . ':', ['class' => 'form-label required']) }}
-                            {{ Form::select('to_store_id', $isRequisition ? $myStores : $allStores, old('to_store_id'), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
+                            {{ Form::select('to_store_id', $isRequisition ? $myStores : $allStores, old('to_store_id', request('to_store_id')), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}
                         @endif
                     </div>
                     <div class="col-md-4 mb-5">
