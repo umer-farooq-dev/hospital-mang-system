@@ -16,6 +16,7 @@
             <div class="card-body">
                 <div class="d-flex flex-wrap gap-5 mb-5">
                     <div><span class="text-muted">{{ __('messages.claims.period') }}:</span> {{ $from->format('d/m/Y') }} – {{ $to->format('d/m/Y') }}</div>
+                    <div><span class="text-muted">{{ __('messages.claims.kind') }}:</span> {{ $kind ? __('messages.claims.kinds.' . $kind) : __('messages.claims.all_kinds') }}</div>
                     <div><span class="text-muted">{{ __('messages.insurance.billing_option') }}:</span> {{ __('messages.insurance.billing_options.' . ($insurance->billing_option ?: 'monthly')) }}</div>
                     <div><span class="text-muted">{{ __('messages.claims.lines') }}:</span> {{ $lines->count() }}</div>
                     <div><span class="text-muted">{{ __('messages.claims.claimed') }}:</span> <b>{{ formatMoney($lines->sum('payer_amount')) }}</b></div>
@@ -26,6 +27,7 @@
                     {{ Form::hidden('insurance_id', $insurance->id) }}
                     {{ Form::hidden('from', $from->toDateString()) }}
                     {{ Form::hidden('to', $to->toDateString()) }}
+                    {{ Form::hidden('kind', $kind) }}
                     <div class="col-md-5">{{ Form::text('note', null, ['class' => 'form-control', 'maxlength' => 500, 'placeholder' => __('messages.stock_transfer.note')]) }}</div>
                     <div class="col-md-3"><button type="submit" class="btn btn-primary w-100">{{ __('messages.claims.make') }}</button></div>
                     {{ Form::close() }}

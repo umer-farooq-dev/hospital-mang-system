@@ -29,7 +29,7 @@ class ClaimInvoice extends Model
 
     const STATUSES = [self::ISSUED, self::PARTIAL, self::PAID, self::CLOSED, self::CANCELLED];
 
-    protected $fillable = ['number', 'insurance_id', 'billing_option', 'period_from', 'period_to', 'issued_on', 'due_on', 'status', 'is_opening',
+    protected $fillable = ['number', 'insurance_id', 'billing_option', 'kind', 'period_from', 'period_to', 'issued_on', 'due_on', 'status', 'is_opening',
         'total_claimed', 'note', 'created_by', 'cancelled_by', 'cancelled_at'];
 
     protected $casts = ['period_from' => 'date', 'period_to' => 'date', 'issued_on' => 'date', 'due_on' => 'date', 'total_claimed' => 'float', 'cancelled_at' => 'datetime'];
@@ -94,11 +94,29 @@ class ClaimInvoice extends Model
             '{mm}' => $date->format('m'), '{yy}' => $date->format('y'), '{yyyy}' => $date->format('Y')]);
     }
 
-    public static function newNumber(Carbon $date): string
+    // care = consultations, exams and pharmacy; stay = hospital stays (never on the same invoice)
+    const KINDS = ['care', 'stay'];
+
+    public static function kindOf(string $sourceType): string
     {
-        $pattern = (string) Stock::setting('claim_invoice_format', '{seq}/{mm}/{yy}');
+        return $sourceType === 'ipd_bill' ? 'stay' : 'care';
+    }
+
+    /** Hospital stays numbered in their own series (admin pattern), or with care when no pattern is set. */
+    public static function staySeries(): ?string
+    {
+        return Stock::setting('claim_stay_invoice_format', '') ?: null;
+    }
+
+    public static function newNumber(Carbon $date, string $kind = 'care'): string
+    {
+        $stayPattern = self::staySeries();
+        $pattern = $kind === 'stay' && $stayPattern ? $stayPattern : (string) Stock::setting('claim_invoice_format', '{seq}/{mm}/{yy}');
         $digits = (int) Stock::setting('claim_invoice_digits', 4);
         $scope = self::query();
+        if ($stayPattern) {
+            $kind === 'stay' ? $scope->where('kind', 'stay') : $scope->where('kind', '!=', 'stay');
+        }
         if (str_contains($pattern, '{mm}')) {
             $scope->whereYear('issued_on', $date->year)->whereMonth('issued_on', $date->month);
         } elseif (str_contains($pattern, '{yy}') || str_contains($pattern, '{yyyy}')) {
@@ -122,7 +140,7 @@ class ClaimInvoice extends Model
     /**
      * Acts of the period whose payer share is not claimed yet, as claim line values plus a grouping key.
      */
-    public static function eligible(int $insuranceId, Carbon $from, Carbon $to): Collection
+    public static function eligible(int $insuranceId, Carbon $from, Carbon $to, ?string $kind = null): Collection
     {
         $policies = PatientInsurance::where('insurance_id', $insuranceId)->pluck('id')->all();
         $from = $from->copy()->startOfDay();
@@ -184,26 +202,28 @@ class ClaimInvoice extends Model
             $line['payer_amount'] = round($line['payer_amount'] - ($paidBefore[$line['source_type'].':'.$line['source_id']] ?? 0), 2);
 
             return $line;
-        })->filter(fn ($line) => $line['payer_amount'] > 0)->sortBy('service_date')->values();
+        })->filter(fn ($line) => $line['payer_amount'] > 0 && (! $kind || self::kindOf($line['source_type']) === $kind))->sortBy('service_date')->values();
     }
 
     /** Make the claim invoices of a period for one insurer; returns them (none when nothing is due). */
-    public static function generate(int $insuranceId, Carbon $from, Carbon $to, int $userId, ?string $note = null): Collection
+    public static function generate(int $insuranceId, Carbon $from, Carbon $to, int $userId, ?string $note = null, ?string $kind = null): Collection
     {
-        return DB::transaction(function () use ($insuranceId, $from, $to, $userId, $note) {
+        return DB::transaction(function () use ($insuranceId, $from, $to, $userId, $note, $kind) {
             DB::table('insurances')->where('id', $insuranceId)->lockForUpdate()->first(); // one generation at a time per insurer
             $insurance = Insurance::findOrFail($insuranceId);
             $option = in_array($insurance->billing_option, Insurance::BILLING_OPTIONS, true) ? $insurance->billing_option : 'monthly';
-            $lines = self::eligible($insuranceId, $from, $to);
-            $groups = match ($option) {
-                'per_visit' => $lines->map(fn ($line) => collect([$line])),
-                'per_admission' => $lines->groupBy('group')->values(),
-                default => $lines->isEmpty() ? collect() : collect([$lines]),
-            };
+            $lines = self::eligible($insuranceId, $from, $to, $kind);
+            // care and hospital stays always on separate invoices, each with its billing option
+            $groups = $lines->groupBy(fn ($line) => self::kindOf($line['source_type']))->sortKeys()->flatMap(fn (Collection $part) => match ($option) {
+                'per_visit' => $part->map(fn ($line) => collect([$line])),
+                'per_admission' => $part->groupBy('group')->values(),
+                default => collect([$part->values()]),
+            });
             $today = now();
 
             return $groups->map(function (Collection $group) use ($insurance, $option, $from, $to, $today, $userId, $note) {
-                $invoice = self::create(['number' => self::newNumber($today), 'insurance_id' => $insurance->id, 'billing_option' => $option,
+                $groupKind = self::kindOf($group->first()['source_type']);
+                $invoice = self::create(['number' => self::newNumber($today, $groupKind), 'insurance_id' => $insurance->id, 'billing_option' => $option, 'kind' => $groupKind,
                     'period_from' => $from->toDateString(), 'period_to' => $to->toDateString(), 'issued_on' => $today->toDateString(),
                     'due_on' => $insurance->credit_days ? $today->copy()->addDays($insurance->credit_days)->toDateString() : null,
                     'status' => self::ISSUED, 'total_claimed' => round($group->sum('payer_amount'), 2), 'note' => $note, 'created_by' => $userId]);

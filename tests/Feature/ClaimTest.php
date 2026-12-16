@@ -107,6 +107,7 @@ class ClaimTest extends TestCase
             $t->string('number');
             $t->unsignedInteger('insurance_id');
             $t->string('billing_option');
+            $t->string('kind', 10)->default('care');
             $t->date('period_from');
             $t->date('period_to');
             $t->date('issued_on');
@@ -193,16 +194,21 @@ class ClaimTest extends TestCase
         $this->assertSame(['opd_visit', 'exam_item', 'opd_visit', 'medicine_bill', 'ipd_bill'], $eligible->pluck('source_type')->all(),
             'not the uninsured visit, the December visit, the unpaid pharmacy bill or the admission exam (on the admission bill)');
 
+        $this->assertSame(['ipd_bill'], ClaimInvoice::eligible(1, $from, $to, 'stay')->pluck('source_type')->all(), 'hospital stays only');
+        $this->assertCount(4, ClaimInvoice::eligible(1, $from, $to, 'care'));
+
         $invoices = ClaimInvoice::generate(1, $from, $to, 1);
-        $this->assertCount(1, $invoices, 'monthly: one batch');
-        $invoice = $invoices->first();
-        $this->assertEquals(4800 + 2400 + 4800 + 1600 + 36000, $invoice->total_claimed);
-        $this->assertSame(now()->addDays(30)->toDateString(), $invoice->due_on->toDateString());
-        $ipdLine = $invoice->lines()->where('source_type', 'ipd_bill')->first();
+        $this->assertSame(['care', 'stay'], $invoices->pluck('kind')->all(), 'monthly: one batch of care, one of hospital stays, never mixed');
+        [$care, $stay] = $invoices->all();
+        $this->assertEquals(4800 + 2400 + 4800 + 1600, $care->total_claimed);
+        $this->assertEquals(36000, $stay->total_claimed);
+        $this->assertSame(now()->addDays(30)->toDateString(), $care->due_on->toDateString());
+        $ipdLine = $stay->lines()->where('source_type', 'ipd_bill')->first();
         $this->assertEquals([50000, 9000, 'H-1'], [$ipdLine->total, $ipdLine->patient_amount, $ipdLine->voucher_number], 'T.M. = total - reductions - payer');
 
         $this->assertTrue(ClaimInvoice::eligible(1, $from, $to)->isEmpty(), 'nothing is claimed twice');
-        $invoice->cancel(1);
+        $care->cancel(1);
+        $stay->cancel(1);
         $this->assertCount(5, ClaimInvoice::eligible(1, $from, $to), 'a cancelled invoice frees its acts');
     }
 
@@ -220,35 +226,45 @@ class ClaimTest extends TestCase
         $this->assertCount(1, ClaimInvoice::generate(1, Carbon::parse('2026-12-01'), Carbon::parse('2026-12-31'), 1));
     }
 
+    public function test_hospital_stays_can_have_their_own_numbering(): void
+    {
+        $this->seedActs();
+        \App\Models\Setting::create(['key' => 'claim_stay_invoice_format', 'value' => 'HOS-{seq}/{mm}/{yy}']);
+        $invoices = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1);
+        $month = now()->format('m/y');
+        $this->assertSame(['0001/'.$month, 'HOS-0001/'.$month], $invoices->pluck('number')->all(), 'each series counts on its own');
+    }
+
     public function test_a_partial_payment_is_recorded_and_the_rejected_line_moves_to_the_patient(): void
     {
         $this->seedActs();
         $this->settlementTables();
-        $invoice = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1)->first();
+        [$invoice, $stay] = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1)->all();
         $lines = $invoice->lines()->get()->keyBy('source_type');
         $input = [];
         foreach ($invoice->lines as $line) {
             $input[$line->id] = ['paid' => $line->payer_amount];
         }
         $input[$lines['exam_item']->id] = ['paid' => 0, 'reason' => 2];                // NFS refused
-        $input[$lines['ipd_bill']->id] = ['paid' => 30000];                            // 6 000 still due on the admission
 
         $payment = $invoice->settle($input, ['paid_on' => '2026-11-25', 'reference' => 'VIR-1'], 1);
-        $this->assertEquals(4800 + 4800 + 1600 + 30000, $payment->amount);
-        $this->assertSame('partial', $invoice->fresh()->status);
-        $this->assertEquals(6000, $invoice->fresh()->outstanding(), 'the rejected line is not owed any more');
+        $this->assertEquals(4800 + 4800 + 1600, $payment->amount);
+        $this->assertSame('closed', $invoice->fresh()->status, 'nothing due, not all paid (one line refused)');
         $exam = $lines['exam_item']->fresh();
         $this->assertSame(['rejected', 2], [$exam->status, $exam->rejection_reason]);
-
         $exam->settleRejected('to_patient');
         $this->assertSame('to_patient', $exam->fresh()->status);
 
-        $invoice->fresh()->settle([$lines['ipd_bill']->id => ['paid' => 6000]], ['paid_on' => '2026-11-28'], 1);
-        $this->assertSame('closed', $invoice->fresh()->status, 'nothing due, not all paid (one line refused)');
+        $ipdLine = $stay->lines()->first();
+        $stay->settle([$ipdLine->id => ['paid' => 30000]], ['paid_on' => '2026-11-25'], 1); // 6 000 still due on the admission
+        $this->assertSame('partial', $stay->fresh()->status);
+        $this->assertEquals(6000, $stay->fresh()->outstanding());
+        $stay->fresh()->settle([$ipdLine->id => ['paid' => 6000]], ['paid_on' => '2026-11-28'], 1);
+        $this->assertSame('paid', $stay->fresh()->status);
 
         $entries = ClaimInvoice::statementEntries(1);
         $this->assertEquals(0, round($entries->sum('amount'), 2), 'statement balance = what is still owed');
-        $this->assertCount(4, $entries, 'invoice, two payments, the refused line');
+        $this->assertCount(6, $entries, 'two invoices, three payments, the refused line');
     }
 
     public function test_a_resubmitted_line_claims_only_what_was_not_paid(): void
@@ -270,8 +286,8 @@ class ClaimTest extends TestCase
         $visitId = DB::table('opd_patient_departments')->where('voucher_number', 'B-1')->value('id');
         DB::table('opd_diagnoses')->insert([['opd_patient_department_id' => $visitId, 'icd10_code' => 'B50'], ['opd_patient_department_id' => $visitId, 'icd10_code' => null]]);
         DB::table('ipd_diagnoses')->insert(['ipd_patient_department_id' => 1, 'icd10_code' => 'O82']);
-        $invoice = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1)->first();
-        $codes = $invoice->lines->mapWithKeys(fn ($l) => [$l->source_type.':'.$l->voucher_number => $l->icd10Codes()])->all();
+        $lines = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1)->flatMap->lines;
+        $codes = $lines->mapWithKeys(fn ($l) => [$l->source_type.':'.$l->voucher_number => $l->icd10Codes()])->all();
         $this->assertSame(['B50'], $codes['opd_visit:B-1']);
         $this->assertSame(['O82'], $codes['ipd_bill:H-1'], 'the admission diagnoses');
         $this->assertSame([], $codes['medicine_bill:'] ?? []);

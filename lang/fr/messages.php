@@ -4286,6 +4286,14 @@ return [
         'line_error' => "Ligne :line (:name) n'a pas pu être enregistrée.",
     ],
     'claims' => [
+        'kind' => 'Type',
+        'kinds' => ['care' => 'Soins', 'stay' => 'Hospitalisations'],
+        'all_kinds' => 'Tous les types',
+        'recap' => 'Récapitulatif',
+        'recap_title' => 'Récapitulatif des factures',
+        'recap_hint' => "Récapitulatif : choisissez le tiers payant, le type et les dates d'émission ; toutes ses factures de la période sont imprimées, regroupées par société.",
+        'no_company' => 'Sans société',
+        'stay_series' => "Numérotation séparée pour les factures d'hospitalisation",
         'print' => [
             'detail' => 'Factures par patient',
             'summary' => 'Facture récapitulative',
@@ -4332,6 +4340,7 @@ return [
             'due' => 'Échéance',
             'payment_mode' => 'Mode de règlement',
             'payment_mode_example' => 'Virement bancaire / Chèque / Espèce',
+            'invoice_no' => 'N° facture',
         ],
         'prefix' => 'Préfixe',
         'suffix' => 'Suffixe',

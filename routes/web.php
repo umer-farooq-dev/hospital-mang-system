@@ -845,6 +845,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('third-party/claims/create', [\App\Http\Controllers\ClaimController::class, 'create'])->name('claims.create');
         Route::post('third-party/claims', [\App\Http\Controllers\ClaimController::class, 'store'])->name('claims.store');
         Route::post('third-party/claims/settings', [\App\Http\Controllers\ClaimController::class, 'updateSettings'])->name('claims.settings');
+        Route::get('third-party/claims-recap', [\App\Http\Controllers\ClaimController::class, 'recap'])->name('claims.recap');
         Route::get('third-party/claims/{claimInvoice}', [\App\Http\Controllers\ClaimController::class, 'show'])->name('claims.show');
         Route::get('third-party/claims/{claimInvoice}/print/{kind}', [\App\Http\Controllers\ClaimController::class, 'print'])->name('claims.print');
         Route::get('third-party/doctor-fees', [\App\Http\Controllers\DoctorFeeController::class, 'index'])->name('doctor-fees.index')->middleware('xlsx')->middleware('modules');
