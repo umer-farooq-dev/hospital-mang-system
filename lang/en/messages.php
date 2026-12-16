@@ -4276,6 +4276,7 @@ return [
         'line_error' => 'Line :line (:name) could not be saved.',
     ],
     'claims' => [
+        'voucher_edit_hint' => 'A voucher number is missing or wrong? Correct it here before creating the invoices: it is also saved on the visit, exam or hospital stay.',
         'kind' => 'Type',
         'kinds' => ['care' => 'Care', 'stay' => 'Hospital stays'],
         'all_kinds' => 'All types',

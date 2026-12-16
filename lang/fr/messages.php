@@ -4286,6 +4286,7 @@ return [
         'line_error' => "Ligne :line (:name) n'a pas pu être enregistrée.",
     ],
     'claims' => [
+        'voucher_edit_hint' => "Un N° de bon manque ou est faux ? Corrigez-le ici avant de créer les factures : il est aussi enregistré sur la consultation, l'examen ou l'hospitalisation.",
         'kind' => 'Type',
         'kinds' => ['care' => 'Soins', 'stay' => 'Hospitalisations'],
         'all_kinds' => 'Tous les types',

@@ -21,9 +21,10 @@
                     <div><span class="text-muted">{{ __('messages.claims.lines') }}:</span> {{ $lines->count() }}</div>
                     <div><span class="text-muted">{{ __('messages.claims.claimed') }}:</span> <b>{{ formatMoney($lines->sum('payer_amount')) }}</b></div>
                 </div>
-                @include('claims.lines_table', ['rows' => $lines->map(fn ($l) => (object) ($l + ['patient' => $patients[$l['patient_id']] ?? null, 'status' => null]))])
+                @if ($lines->isNotEmpty())<div class="form-text mb-3">{{ __('messages.claims.voucher_edit_hint') }}</div>@endif
+                @include('claims.lines_table', ['rows' => $lines->map(fn ($l) => (object) ($l + ['patient' => $patients[$l['patient_id']] ?? null, 'status' => null])), 'voucherForm' => 'claimStoreForm'])
                 @if ($lines->isNotEmpty())
-                    {{ Form::open(['route' => 'claims.store', 'method' => 'post', 'class' => 'row g-3 justify-content-end align-items-end mt-3']) }}
+                    {{ Form::open(['route' => 'claims.store', 'method' => 'post', 'class' => 'row g-3 justify-content-end align-items-end mt-3', 'id' => 'claimStoreForm']) }}
                     {{ Form::hidden('insurance_id', $insurance->id) }}
                     {{ Form::hidden('from', $from->toDateString()) }}
                     {{ Form::hidden('to', $to->toDateString()) }}
