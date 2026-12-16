@@ -4038,7 +4038,7 @@ return [
             'stock_manager' => 'Stock manager',
             'pharmacy_head' => 'Head of pharmacy',
         ],
-        'transfers' => 'Transfers',
+        'transfers' => 'Requisitions and transfers',
         'number' => 'Number',
         'from' => 'From store',
         'to' => 'To store',
@@ -4055,7 +4055,7 @@ return [
         ],
         'new' => [
             'consumption' => 'Goods for a service',
-            'requisition' => 'New requisition',
+            'requisition' => 'New internal order form',
             'transfer' => 'New transfer',
             'return' => 'New return',
             'supplier_return' => 'Return to supplier',
@@ -4146,6 +4146,7 @@ return [
         'wrong_status' => 'This count has already moved to another step. Reload the page.',
     ],
     'purchase_order' => [
+        'hint' => 'Order from the pharmacy to an outside supplier. For a department (paediatrics, emergency, maternity...) asking the pharmacy for products, use "Requisitions and transfers" > Internal order form.',
         'orders' => 'Purchase orders',
         'order' => 'Purchase order',
         'new' => 'New purchase order',
