@@ -14,7 +14,7 @@ class ExamOrder extends Model
 {
     protected $table = 'exam_orders';
 
-    protected $fillable = ['patient_id', 'ipd_patient_department_id', 'doctor_id', 'patient_insurance_id', 'price_list_id', 'voucher_number', 'price_ceiling', 'ordered_at', 'user_id', 'notes'];
+    protected $fillable = ['patient_id', 'ipd_patient_department_id', 'supplementary', 'doctor_id', 'patient_insurance_id', 'price_list_id', 'voucher_number', 'price_ceiling', 'ordered_at', 'user_id', 'notes'];
 
     protected $casts = [
         'patient_id' => 'integer',
@@ -46,6 +46,7 @@ class ExamOrder extends Model
             'price_list_id' => 'nullable|integer|exists:price_lists,id',
             'voucher_number' => 'nullable|string|max:50',
             'notes' => 'nullable|string|max:1000',
+            'complement_ipd_id' => 'nullable|integer|exists:ipd_patient_departments,id',
             'tests' => 'required|array|min:1',
             'tests.*' => ['string', 'regex:'.self::TEST_KEY],
         ];
@@ -75,6 +76,12 @@ class ExamOrder extends Model
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
+    }
+
+    /** The hospital stay the order belongs to (current admission, or a discharged stay for a forgotten act). */
+    public function admission(): BelongsTo
+    {
+        return $this->belongsTo(IpdPatientDepartment::class, 'ipd_patient_department_id');
     }
 
     public function doctor(): BelongsTo
@@ -145,6 +152,33 @@ class ExamOrder extends Model
         return collect($lines)->filter(fn ($l) => in_array($l['type'].':'.$l['id'], $taken, true))->pluck('description')->values()->all();
     }
 
+    /** Discharged stays of a patient (latest first): a forgotten act can still be added to them, on a supplementary invoice. */
+    public static function closedStays(int $patientId): \Illuminate\Support\Collection
+    {
+        return IpdPatientDepartment::where('patient_id', $patientId)->where(fn ($q) => $q->where('discharge', 1)->orWhere('bill_status', 1))
+            ->latest('id')->take(5)->get();
+    }
+
+    /**
+     * A forgotten act of a discharged stay is priced as the stay: its policy, price list, voucher and ceiling.
+     * Returns the input unchanged when no such stay is chosen.
+     */
+    public static function withComplement(array $input): array
+    {
+        $stay = filled($input['complement_ipd_id'] ?? null)
+            ? self::closedStays((int) ($input['patient_id'] ?? 0))->firstWhere('id', (int) $input['complement_ipd_id']) : null;
+        if (! $stay) {
+            unset($input['complement_ipd_id']);
+
+            return $input;
+        }
+
+        return array_merge($input, ['complement_ipd_id' => $stay->id, 'patient_insurance_id' => $stay->patient_insurance_id,
+            'price_list_id' => $stay->price_list_id ?: ($input['price_list_id'] ?? null),
+            'voucher_number' => filled($input['voucher_number'] ?? null) ? $input['voucher_number'] : $stay->voucher_number,
+            'price_ceiling' => $stay->price_ceiling]);
+    }
+
     /** Save an order and its priced lines (from priceTests). Exams of an admitted patient go on the admission's bill. */
     public static function place(array $input, array $lines, ?int $userId): self
     {
@@ -153,7 +187,9 @@ class ExamOrder extends Model
         }
         $order = self::create([
             'patient_id' => $input['patient_id'],
-            'ipd_patient_department_id' => IpdPatientDepartment::where('patient_id', $input['patient_id'])->where('discharge', 0)->latest('id')->value('id'),
+            // a forgotten act of a discharged stay (supplementary invoice), else the current admission if any
+            'ipd_patient_department_id' => ($input['complement_ipd_id'] ?? null) ?: IpdPatientDepartment::where('patient_id', $input['patient_id'])->where('discharge', 0)->latest('id')->value('id'),
+            'supplementary' => ! empty($input['complement_ipd_id']),
             'doctor_id' => $input['doctor_id'] ?? null,
             // only a policy of this patient counts
             'patient_insurance_id' => PatientInsurance::where('patient_id', $input['patient_id'])->find($input['patient_insurance_id'] ?? null)?->id,

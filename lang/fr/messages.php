@@ -4285,6 +4285,17 @@ return [
         'bad_price' => 'Ligne :line : prix non compris, laissé inchangé.',
         'line_error' => "Ligne :line (:name) n'a pas pu être enregistrée.",
     ],
+    'supplementary' => [
+        'label' => "Acte oublié d'une hospitalisation (facture complémentaire)",
+        'none' => 'Non, examen du jour',
+        'option' => 'Hospitalisation :number du :from au :to',
+        'hint' => "Le patient est sorti et un acte de son hospitalisation a été oublié : il va sur une facture complémentaire, la première facture ne change pas. La prise en charge, la grille, le N° de bon et le plafond de l'hospitalisation sont repris ; le patient paie sa part à la caisse.",
+        'claim_line' => 'Complément hospitalisation :number · :act',
+        'payer' => 'Assureur',
+        'patient' => 'Patient',
+        'items' => 'Actes ajoutés après la sortie (facture complémentaire)',
+        'items_hint' => "Hors de la facture d'hospitalisation : part patient payée à la caisse, part assureur sur une facture tiers payant complémentaire.",
+    ],
     'claims' => [
         'voucher_edit_hint' => "Un N° de bon manque ou est faux ? Corrigez-le ici avant de créer les factures : il est aussi enregistré sur la consultation, l'examen ou l'hospitalisation.",
         'kind' => 'Type',

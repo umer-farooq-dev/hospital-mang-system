@@ -59,7 +59,7 @@ class CashierRepository
         $visits = OpdPatientDepartment::with('doctor.doctorUser', 'doctor.department')
             ->where('patient_id', $patientId)->whereNotNull('patient_amount')->where('patient_amount', '>', 0)->get();
         $exams = ExamOrderItem::with('order.doctor.doctorUser')->where('patient_amount', '>', 0)
-            ->whereHas('order', fn ($q) => $q->where('patient_id', $patientId)->whereNull('ipd_patient_department_id'))->get();
+            ->whereHas('order', fn ($q) => $q->where('patient_id', $patientId)->where(fn ($q) => $q->whereNull('ipd_patient_department_id')->orWhere('supplementary', true)))->get();
         $paidVisits = $this->paid('opd_visit', $visits->pluck('id')->all());
         $paidExams = $this->paid('exam_item', $exams->pluck('id')->all());
         // Pharmacy bills not tied to an admission (those go on the admission bill).

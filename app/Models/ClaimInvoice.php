@@ -102,6 +102,12 @@ class ClaimInvoice extends Model
         return $sourceType === 'ipd_bill' ? 'stay' : 'care';
     }
 
+    /** Kind of a line to claim: a forgotten act of a stay (supplementary invoice) is a hospital stay line. */
+    public static function lineKind(array $line): string
+    {
+        return $line['kind'] ?? self::kindOf($line['source_type']);
+    }
+
     /** Hospital stays numbered in their own series (admin pattern), or with care when no pattern is set. */
     public static function staySeries(): ?string
     {
@@ -160,14 +166,18 @@ class ClaimInvoice extends Model
                 'group' => 'patient:'.$v->patient_id.':'.Carbon::parse($v->appointment_date)->toDateString()]);
         }
 
-        $exams = ExamOrderItem::with('order')->where('payer_amount', '>', 0)->whereNotIn('id', self::claimed('exam_item'))
-            ->whereHas('order', fn ($q) => $q->whereIn('patient_insurance_id', $policies)->whereNull('ipd_patient_department_id')->whereBetween('ordered_at', [$from, $to]))->get();
+        $exams = ExamOrderItem::with('order.admission')->where('payer_amount', '>', 0)->whereNotIn('id', self::claimed('exam_item'))
+            ->whereHas('order', fn ($q) => $q->whereIn('patient_insurance_id', $policies)->where(fn ($q) => $q->whereNull('ipd_patient_department_id')->orWhere('supplementary', true))
+                ->whereBetween('ordered_at', [$from, $to]))->get();
         foreach ($exams as $e) {
             $day = Carbon::parse($e->order->ordered_at)->toDateString();
+            // a forgotten act of a discharged stay: its own invoice of the stay's kind, the first invoice unchanged
+            $stay = $e->order->supplementary ? $e->order->admission : null;
             $lines->push(['source_type' => 'exam_item', 'source_id' => $e->id, 'patient_id' => $e->order->patient_id, 'patient_insurance_id' => $e->order->patient_insurance_id,
-                'voucher_number' => $e->order->voucher_number, 'service_date' => $day, 'description' => (string) $e->description,
+                'voucher_number' => $e->order->voucher_number, 'service_date' => $day,
+                'description' => $stay ? __('messages.supplementary.claim_line', ['number' => $stay->ipd_number, 'act' => $e->description]) : (string) $e->description,
                 'total' => (float) $e->total, 'patient_amount' => (float) $e->patient_amount, 'payer_amount' => (float) $e->payer_amount,
-                'group' => 'patient:'.$e->order->patient_id.':'.$day]);
+                'group' => $stay ? 'supplementary:'.$e->order->id : 'patient:'.$e->order->patient_id.':'.$day] + ($stay ? ['kind' => 'stay'] : []));
         }
 
         // Pharmacy bills once the medicines have been given (paid or dispensed); admission bills go on the admission's claim.
@@ -202,7 +212,7 @@ class ClaimInvoice extends Model
             $line['payer_amount'] = round($line['payer_amount'] - ($paidBefore[$line['source_type'].':'.$line['source_id']] ?? 0), 2);
 
             return $line;
-        })->filter(fn ($line) => $line['payer_amount'] > 0 && (! $kind || self::kindOf($line['source_type']) === $kind))->sortBy('service_date')->values();
+        })->filter(fn ($line) => $line['payer_amount'] > 0 && (! $kind || self::lineKind($line) === $kind))->sortBy('service_date')->values();
     }
 
     /** Make the claim invoices of a period for one insurer; returns them (none when nothing is due). */
@@ -226,7 +236,7 @@ class ClaimInvoice extends Model
                 return $line;
             });
             // care and hospital stays always on separate invoices, each with its billing option
-            $groups = $lines->groupBy(fn ($line) => self::kindOf($line['source_type']))->sortKeys()->flatMap(fn (Collection $part) => match ($option) {
+            $groups = $lines->groupBy(fn ($line) => self::lineKind($line))->sortKeys()->flatMap(fn (Collection $part) => match ($option) {
                 'per_visit' => $part->map(fn ($line) => collect([$line])),
                 'per_admission' => $part->groupBy('group')->values(),
                 default => collect([$part->values()]),
@@ -234,13 +244,13 @@ class ClaimInvoice extends Model
             $today = now();
 
             return $groups->map(function (Collection $group) use ($insurance, $option, $from, $to, $today, $userId, $note) {
-                $groupKind = self::kindOf($group->first()['source_type']);
+                $groupKind = self::lineKind($group->first());
                 $invoice = self::create(['number' => self::newNumber($today, $groupKind), 'insurance_id' => $insurance->id, 'billing_option' => $option, 'kind' => $groupKind,
                     'period_from' => $from->toDateString(), 'period_to' => $to->toDateString(), 'issued_on' => $today->toDateString(),
                     'due_on' => $insurance->credit_days ? $today->copy()->addDays($insurance->credit_days)->toDateString() : null,
                     'status' => self::ISSUED, 'total_claimed' => round($group->sum('payer_amount'), 2), 'note' => $note, 'created_by' => $userId]);
                 foreach ($group as $line) {
-                    $invoice->lines()->create(collect($line)->except('group')->all() + ['status' => ClaimLine::PENDING]);
+                    $invoice->lines()->create(collect($line)->except(['group', 'kind'])->all() + ['status' => ClaimLine::PENDING]);
                 }
 
                 return $invoice;

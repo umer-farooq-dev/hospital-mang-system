@@ -221,6 +221,24 @@
                     </table>
                 </div>
             </div>
+            @if (!empty($bill['supplementary_items']) && $bill['supplementary_items']->isNotEmpty())
+                <div class="card border border-warning mb-5">
+                    <div class="card-body py-4">
+                        <h6 class="mb-1">{{ __('messages.supplementary.items') }}</h6>
+                        <div class="form-text mb-3">{{ __('messages.supplementary.items_hint') }}</div>
+                        @foreach ($bill['supplementary_items'] as $item)
+                            <div class="border-top py-2">
+                                <div class="d-flex justify-content-between gap-3"><span class="fw-bold">{{ $item->description }}</span><span class="text-muted text-nowrap">{{ \Illuminate\Support\Carbon::parse($item->order->ordered_at)->format('d/m/Y') }}</span></div>
+                                <div class="d-flex flex-wrap fs-7" style="column-gap: 1.25rem; row-gap: .15rem">
+                                    <span>{{ __('messages.claims.total') }} : <b class="text-nowrap">{{ formatMoney($item->total) }}</b></span>
+                                    <span>{{ __('messages.supplementary.payer') }} : <b class="text-nowrap">{{ formatMoney($item->payer_amount) }}</b></span>
+                                    <span>{{ __('messages.supplementary.patient') }} : <b class="text-nowrap">{{ formatMoney($item->patient_amount) }}</b></span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
             <a href="{{ url('ipd-bills/' . $ipdPatientDepartment->id . '/pdf') }}" target="_blank"
                 class="btn btn-success mb-5 btn-active-light-primary me-2 {{ $ipdPatientDepartment->bill ? '' : 'disabled' }} "
                 id="printBillBtn" role="button" aria-pressed="true">{{ __('messages.bill.print_bill') }}</a>

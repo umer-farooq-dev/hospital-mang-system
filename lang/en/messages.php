@@ -4275,6 +4275,17 @@ return [
         'bad_price' => 'Line :line: price not understood, left unchanged.',
         'line_error' => 'Line :line (:name) could not be saved.',
     ],
+    'supplementary' => [
+        'label' => 'Forgotten act of a hospital stay (supplementary invoice)',
+        'none' => "No, today's exam",
+        'option' => 'Stay :number from :from to :to',
+        'hint' => "The patient was discharged and an act of the stay was forgotten: it goes on a supplementary invoice, the first invoice does not change. The stay's cover, price list, voucher number and ceiling are used; the patient pays their share at the cashier.",
+        'claim_line' => 'Stay supplement :number · :act',
+        'payer' => 'Insurer',
+        'patient' => 'Patient',
+        'items' => 'Acts added after discharge (supplementary invoice)',
+        'items_hint' => "Outside the stay's bill: patient share paid at the cashier, insurer share on a supplementary insurer invoice.",
+    ],
     'claims' => [
         'voucher_edit_hint' => 'A voucher number is missing or wrong? Correct it here before creating the invoices: it is also saved on the visit, exam or hospital stay.',
         'kind' => 'Type',

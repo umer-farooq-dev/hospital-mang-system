@@ -50,19 +50,20 @@ class ExamOrderController extends AppBaseController
             'priceLists' => PriceList::options(),
             'defaultList' => PriceList::defaultList()?->id,
             'patientId' => $request->integer('patient_id') ?: null,
+            'closedStays' => $request->integer('patient_id') ? ExamOrder::closedStays($request->integer('patient_id')) : collect(),
         ]);
     }
 
     public function getQuote(Request $request)
     {
-        $lines = ExamOrder::priceTests((array) $request->input('tests', []), $request->all());
+        $lines = ExamOrder::priceTests((array) $request->input('tests', []), ExamOrder::withComplement($request->all()));
 
         return $this->sendResponse(['html' => view('exam_orders.quote', compact('lines'))->render()], '');
     }
 
     public function store(Request $request)
     {
-        $input = $request->validate(ExamOrder::rules(), [], ['tests' => __('messages.exam_orders.exams')]);
+        $input = ExamOrder::withComplement($request->validate(ExamOrder::rules(), [], ['tests' => __('messages.exam_orders.exams')]));
         $lines = ExamOrder::priceTests($input['tests'], $input);
         if (! $lines) {
             throw ValidationException::withMessages(['tests' => __('messages.exam_orders.no_valid_test')]);
