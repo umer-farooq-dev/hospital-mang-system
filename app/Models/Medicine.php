@@ -161,7 +161,12 @@ class Medicine extends Model
         'price_rule' => 'price_rule', 'regle_de_prix' => 'price_rule', 'type_de_produit' => 'price_rule',
         // the clinic's price file: FORME PRODUIT, NOM PRODUIT, PRIX PRODUIT, PRIX P.C.
         'nom_produit' => 'name', 'forme_produit' => 'category', 'prix_produit' => 'selling_price',
-        'prix_p.c.' => 'list_price', 'prix_p.c' => 'list_price', 'prix_pc' => 'list_price', 'prix_prise_en_charge' => 'list_price'];
+        'prix_p.c.' => 'list_price', 'prix_p.c' => 'list_price', 'prix_pc' => 'list_price', 'prix_prise_en_charge' => 'list_price',
+        // sale product or for the clinic's own use (reagents, cleaning...): vente / fonctionnement
+        'usage' => 'usage', 'utilisation' => 'usage', 'fournisseur' => 'brand', 'marque' => 'brand'];
+
+    // Words of an import file for the product's use.
+    const IMPORT_USAGES = ['vente' => 'sale', 'sale' => 'sale', 'fonctionnement' => 'operating', 'operating' => 'operating', 'interne' => 'operating'];
 
     // Fields whose text is matched to a master list label.
     const IMPORT_LISTS = ['dosage_form' => 'dosage_form', 'route' => 'medicine_route', 'unit' => 'medicine_unit'];
@@ -206,9 +211,21 @@ class Medicine extends Model
                     }
                 }
             }
-            // a category of the file not known yet is created (Générique, Consommable, Réactif labo...)
+            // a category of the file not known yet is created (Générique, Consommable, Réactif labo...), and a supplier/brand too
             if (isset($data['category']) && ! isset($categories[$key($data['category'])])) {
                 $categories[$key($data['category'])] = Category::create(['name' => $data['category'], 'is_active' => true])->id;
+            }
+            if (isset($data['brand']) && ! isset($brands[$key($data['brand'])])) {
+                $brands[$key($data['brand'])] = Brand::create(['name' => $data['brand']])->id;
+            }
+            if (isset($data['usage'])) {
+                $usage = self::IMPORT_USAGES[\Illuminate\Support\Str::ascii($key($data['usage']))] ?? null;
+                if ($usage === null) {
+                    $summary['unknown']['usage'][$data['usage']] = $data['usage'];
+                    unset($data['usage']);
+                } else {
+                    $data['usage'] = $usage;
+                }
             }
             foreach (['category' => [$categories, 'category_id'], 'brand' => [$brands, 'brand_id']] as $field => [$known, $column]) {
                 if (isset($data[$field])) {

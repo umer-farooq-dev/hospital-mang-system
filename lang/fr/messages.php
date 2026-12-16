@@ -4329,6 +4329,12 @@ return [
         'none' => 'Aucun mouvement ni stock sur la période.',
         'no_store' => "Aucun dépôt de ce type. Créez les dépôts (Pédiatrie, Urgences, Maternité...) dans Dépôts avec le type « Service ».",
     ],
+    'category_usage' => [
+        'label' => 'Utilisation de ses produits',
+        'keep' => 'Ne pas changer',
+        'hint' => "Choisir Vente ou Fonctionnement fait passer tous les produits de cette catégorie (ex. réactifs de laboratoire = fonctionnement, consommables = vente).",
+        'done' => ':count produit(s) passés en « :usage ».',
+    ],
     'claims' => [
         'voucher_edit_hint' => "Un N° de bon manque ou est faux ? Corrigez-le ici avant de créer les factures : il est aussi enregistré sur la consultation, l'examen ou l'hospitalisation.",
         'kind' => 'Type',

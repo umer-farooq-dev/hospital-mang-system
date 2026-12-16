@@ -80,6 +80,7 @@ function renderCategoryData(id) {
             if (result.success) {
                 let category = result.data;
                 $("#editMedicineCategoryId").val(category.id);
+                $("#editCategoryUsage").val("");
                 $("#editCategoryName").val(category.name);
                 if (category.is_active === 1)
                     $("#editCategoryIsActive").prop("checked", true);

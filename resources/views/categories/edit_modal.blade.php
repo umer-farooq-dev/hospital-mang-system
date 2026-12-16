@@ -19,6 +19,13 @@
                     </div>
                 </div>
                 <div class="row">
+                    <div class="form-group col-sm-12 mb-5">
+                        {{ Form::label('products_usage', __('messages.category_usage.label') . ':', ['class' => 'form-label']) }}
+                        {{ Form::select('products_usage', collect(\App\Models\Medicine::USAGES)->mapWithKeys(fn ($u) => [$u => __('messages.medicine.usages.' . $u)])->all(), null, ['class' => 'form-select', 'id' => 'editCategoryUsage', 'placeholder' => __('messages.category_usage.keep')]) }}
+                        <div class="form-text">{{ __('messages.category_usage.hint') }}</div>
+                    </div>
+                </div>
+                <div class="row">
                     <div class="form-group col-sm-12 d-flex flex-column">
                         {{ Form::label('active', __('messages.common.status').':', ['class' => 'form-label']) }}
                         <div class="form-check form-switch">

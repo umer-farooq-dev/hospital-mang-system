@@ -29,6 +29,7 @@ class MedicineImportTest extends TestCase
             $t->string('salt_composition')->nullable();
             $t->integer('quantity')->default(0);
             $t->integer('available_quantity')->default(0);
+            $t->string('usage', 10)->default('sale');
             $t->timestamps();
         });
         foreach (['categories', 'brands'] as $table) {
@@ -114,5 +115,21 @@ class MedicineImportTest extends TestCase
         $this->assertSame(9800.0, (float) \App\Models\ItemPrice::where(['priceable_type' => 'medicine', 'priceable_id' => $suture->id, 'price_list_id' => 2])->value('price'));
         $this->assertFalse(\App\Models\ItemPrice::notCovered($suture));
         $this->assertTrue(\App\Models\ItemPrice::notCovered(Medicine::where('name', 'BANDELETTE GLYCEMIE')->first()), 'P.C. 0 = not covered');
+    }
+
+    public function test_reagents_are_imported_for_internal_use_with_their_supplier(): void
+    {
+        $summary = Medicine::importRows([
+            ['Nom' => 'Glycémie (réactif)', 'Catégorie' => 'Réactifs et consommables de laboratoire', 'Fournisseur' => 'CYPRESS ou THERMO', 'Utilisation' => 'Fonctionnement'],
+            ['Nom' => 'Gant stérile 7,5 paire', 'Catégorie' => 'Consommables', 'Utilisation' => 'Vente'],
+            ['Nom' => 'Film radio P/F-8/10', 'Utilisation' => 'n\'importe quoi'],
+        ], 1, 1);
+
+        $reagent = Medicine::where('name', 'Glycémie (réactif)')->first();
+        $this->assertSame('operating', $reagent->usage);
+        $this->assertSame('CYPRESS ou THERMO', DB::table('brands')->where('id', $reagent->brand_id)->value('name'), 'the supplier is created');
+        $this->assertSame('sale', Medicine::where('name', 'Gant stérile 7,5 paire')->value('usage'));
+        $this->assertSame(3, $summary['created']);
+        $this->assertArrayHasKey('usage', $summary['unknown'], 'an unknown use is reported, not guessed');
     }
 }

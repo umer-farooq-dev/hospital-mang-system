@@ -51,8 +51,14 @@ class CategoryController extends AppBaseController
         $input = $request->all();
         $input['is_active'] = ! isset($input['is_active']) ? false : true;
         $this->categoryRepository->update($input, $category->id);
+        $message = __('messages.medicine.medicine_category').' '.__('messages.common.updated_successfully');
+        // all products of the category become sale products or for the clinic's own use
+        if (in_array($request->input('products_usage'), Medicine::USAGES, true)) {
+            $count = Medicine::where('category_id', $category->id)->update(['usage' => $request->input('products_usage')]);
+            $message .= '. '.__('messages.category_usage.done', ['count' => $count, 'usage' => __('messages.medicine.usages.'.$request->input('products_usage'))]);
+        }
 
-        return $this->sendSuccess(__('messages.medicine.medicine_category').' '.__('messages.common.updated_successfully'));
+        return $this->sendSuccess($message);
     }
 
     public function destroy(Category $category)
