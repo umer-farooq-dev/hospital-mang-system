@@ -134,7 +134,10 @@
                                             {{ __('messages.cashier.total_to_pay') }}: @php($fmt = currencyFormatSettings())<span class="fw-bolder text-primary" id="cashierTotal" data-symbol="{{ getCurrencySymbol() }}" data-decimals="{{ $fmt['decimals'] }}" data-dec="{{ $fmt['decimal_separator'] }}" data-thousands="{{ $fmt['thousands_separator'] }}" data-position="{{ $fmt['symbol_position'] }}">{{ formatMoney($items->sum('outstanding')) }}</span>
                                             <span class="ms-6 text-muted fs-6">{{ __('messages.cashier.change') }}: <span id="cashierChange">{{ formatMoney(0) }}</span></span>
                                         </div>
-                                        {{ Form::submit(__('messages.cashier.validate'), ['class' => 'btn btn-primary']) }}
+                                        <div class="d-flex gap-3">
+                                            <a href="{{ route('cashier.index') }}" class="btn btn-light">{{ __('messages.common.cancel') }}</a>
+                                            {{ Form::submit(__('messages.cashier.validate'), ['class' => 'btn btn-primary']) }}
+                                        </div>
                                     </div>
                                     {{ Form::close() }}
                                 @endif

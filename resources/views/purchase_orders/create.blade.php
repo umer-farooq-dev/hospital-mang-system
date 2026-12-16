@@ -15,6 +15,7 @@
         @include('layouts.errors')
         <div class="card">
             <div class="card-body">
+                <div class="form-text mb-5">{{ __('messages.purchase_order.hint') }}</div>
                 {{ Form::open(['route' => 'purchase-orders.store', 'method' => 'post']) }}
                 <div class="row">
                     <div class="col-md-3 mb-5">
