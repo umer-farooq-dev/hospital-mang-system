@@ -12,6 +12,12 @@ function refreshExamQuote () {
 function loadExamPayers () {
     let select = $('#examPolicyId');
     let patientId = $('#examPatientId').val();
+    // another patient: reload with the patient's discharged stays (forgotten act, supplementary invoice)
+    let form = $('#examOrderForm');
+    if (patientId && String(form.data('patient') || '') !== String(patientId) && form.data('create-url')) {
+        window.location = form.data('create-url') + '?patient_id=' + patientId;
+        return;
+    }
     select.find('option:not(:first)').remove();
     if (!patientId) {
         refreshExamQuote();
@@ -36,7 +42,7 @@ listenChange('#examPolicyId', function () {
     refreshExamQuote();
 });
 
-listenChange('#examPriceListId, #examDoctorId, #examTests, #examVoucher', refreshExamQuote);
+listenChange('#examPriceListId, #examDoctorId, #examTests, #examVoucher, #examComplement', refreshExamQuote);
 
 document.addEventListener('DOMContentLoaded', function () {
     if ($('#examPatientId').val()) {

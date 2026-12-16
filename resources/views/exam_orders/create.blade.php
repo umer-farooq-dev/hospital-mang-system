@@ -17,7 +17,7 @@
             @include('layouts.errors')
             <div class="card">
                 <div class="card-body">
-                    {{ Form::open(['route' => 'exam-orders.store', 'method' => 'post', 'id' => 'examOrderForm', 'data-quote-url' => route('exam-orders.quote')]) }}
+                    {{ Form::open(['route' => 'exam-orders.store', 'method' => 'post', 'id' => 'examOrderForm', 'data-quote-url' => route('exam-orders.quote'), 'data-create-url' => route('exam-orders.create'), 'data-patient' => $patientId]) }}
                     {{ Form::hidden('from', request('from')) }}
                     <div class="row">
                         <div class="col-md-4 mb-5">
@@ -43,6 +43,15 @@
                             {{ Form::label('voucher_number', __('messages.split.voucher_number') . ':', ['class' => 'form-label']) }}
                             {{ Form::text('voucher_number', old('voucher_number'), ['class' => 'form-control', 'id' => 'examVoucher', 'maxlength' => 50, 'placeholder' => __('messages.split.voucher_hint')]) }}
                         </div>
+                        @if ($closedStays->isNotEmpty())
+                            <div class="col-md-12 mb-5">
+                                {{ Form::label('complement_ipd_id', __('messages.supplementary.label') . ':', ['class' => 'form-label']) }}
+                                {{ Form::select('complement_ipd_id', $closedStays->mapWithKeys(fn ($s) => [$s->id => __('messages.supplementary.option', ['number' => $s->ipd_number,
+                                    'from' => \Illuminate\Support\Carbon::parse($s->admission_date)->format('d/m/Y'), 'to' => $s->discharge_date ? \Illuminate\Support\Carbon::parse($s->discharge_date)->format('d/m/Y') : '…'])])->all(),
+                                    old('complement_ipd_id'), ['class' => 'form-select', 'id' => 'examComplement', 'placeholder' => __('messages.supplementary.none')]) }}
+                                <div class="form-text">{{ __('messages.supplementary.hint') }}</div>
+                            </div>
+                        @endif
                         <div class="col-md-12 mb-5">
                             {{ Form::label('tests', __('messages.exam_orders.exams') . ':', ['class' => 'form-label']) }}
                             <span class="required"></span>

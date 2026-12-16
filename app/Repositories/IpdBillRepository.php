@@ -335,7 +335,9 @@ class IpdBillRepository extends BaseRepository
         $bill['charges'] = IpdCharge::with(['chargecategory'])
             ->whereIpdPatientDepartmentId($ipdPatientDepartment->id)->get();
         $bill['extra_lines'] = $this->extraLines($ipd, $list);
-        $bill['exam_items'] = \App\Models\ExamOrderItem::with('order')->whereHas('order', fn ($q) => $q->where('ipd_patient_department_id', $ipd->id))->get();
+        // the stay's exams; acts added after the discharge (supplementary invoice) are billed apart
+        $bill['exam_items'] = \App\Models\ExamOrderItem::with('order')->whereHas('order', fn ($q) => $q->where('ipd_patient_department_id', $ipd->id)->where('supplementary', false))->get();
+        $bill['supplementary_items'] = \App\Models\ExamOrderItem::with('order')->whereHas('order', fn ($q) => $q->where('ipd_patient_department_id', $ipd->id)->where('supplementary', true))->get();
         $bill['advances'] = self::advancesFor($ipd)->get();
         $bill['price_list'] = $list;
         $bill['policy'] = $policy;

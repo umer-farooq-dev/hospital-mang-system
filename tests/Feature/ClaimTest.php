@@ -57,6 +57,7 @@ class ClaimTest extends TestCase
             $t->id();
             $t->unsignedInteger('patient_id');
             $t->unsignedBigInteger('ipd_patient_department_id')->nullable();
+            $t->boolean('supplementary')->default(false);
             $t->unsignedBigInteger('patient_insurance_id')->nullable();
             $t->string('voucher_number')->nullable();
             $t->dateTime('ordered_at');
@@ -328,5 +329,23 @@ class ClaimTest extends TestCase
         $this->assertSame('B-9', $lines->firstWhere('source_type', 'opd_visit')->voucher_number);
         $this->assertSame('B-9', DB::table('opd_patient_departments')->where('id', $visitId)->value('voucher_number'), 'kept on the visit');
         $this->assertSame('PH-1', $lines->firstWhere('source_type', 'medicine_bill')->voucher_number, 'pharmacy: on the claim line only');
+    }
+
+    public function test_an_act_forgotten_after_discharge_goes_on_a_supplementary_invoice(): void
+    {
+        $this->seedActs();
+        DB::table('ipd_patient_departments')->where('id', 1)->update(['ipd_number' => 'HOS-1']);
+        // after the stay was billed, the lab brings a forgotten request: tied to the stay, outside its bill
+        DB::table('exam_orders')->insert(['id' => 3, 'patient_id' => 7, 'ipd_patient_department_id' => 1, 'supplementary' => true, 'patient_insurance_id' => 10, 'voucher_number' => 'H-1', 'ordered_at' => '2026-11-20 09:00']);
+        DB::table('exam_order_items')->insert(['exam_order_id' => 3, 'description' => 'Ionogramme', 'total' => 5000, 'payer_amount' => 4000, 'patient_amount' => 1000]);
+
+        $stayLines = ClaimInvoice::eligible(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 'stay');
+        $this->assertSame(['ipd_bill', 'exam_item'], $stayLines->pluck('source_type')->all(), 'the stay and its forgotten act, not the exam already on the stay bill');
+        $this->assertStringContainsString('HOS-1', $stayLines->last()['description']);
+
+        DB::table('insurances')->where('id', 1)->update(['billing_option' => 'per_admission']);
+        $invoices = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1, null, 'stay');
+        $this->assertSame([36000.0, 4000.0], $invoices->pluck('total_claimed')->map(fn ($v) => (float) $v)->all(), 'the first invoice unchanged, the act on a second one');
+        $this->assertSame(['stay', 'stay'], $invoices->pluck('kind')->all());
     }
 }
