@@ -281,4 +281,23 @@ class ClaimTest extends TestCase
         $insurer->update(['claim_columns' => ['icd10', 'nonsense']]);
         $this->assertSame(['icd10'], $insurer->fresh()->claimColumns());
     }
+
+    public function test_invoice_lines_show_the_payer_and_patient_share_and_add_up_to_the_claimed_amount(): void
+    {
+        $row = fn ($total, $payer = null, $covered = true) => ['category' => 'X', 'description' => 'x', 'qty' => 1, 'unit' => $total, 'total' => $total, 'payer' => $payer, 'covered' => $covered];
+
+        // a stay: room and nursing care with their own shares, the doctor's visit not covered
+        $rows = \App\Utils\ClaimPrint::share([$row(28750, 28750.0), $row(3450, 3450.0), $row(5000, 0.0, false)], 32200);
+        $this->assertSame([28750.0, 3450.0, 0.0], array_column($rows, 'payer'));
+        $this->assertSame([0.0, 0.0, 5000.0], array_column($rows, 'patient'));
+
+        // a pharmacy bill: the covered products share the payer amount, an uncovered one is paid by the patient
+        $rows = \App\Utils\ClaimPrint::share([$row(1000), $row(3000), $row(200, null, false)], 3200);
+        $this->assertSame([800.0, 2400.0, 0.0], array_column($rows, 'payer'));
+        $this->assertSame(200.0, $rows[2]['patient']);
+
+        // rounding never changes the claimed total
+        $rows = \App\Utils\ClaimPrint::share([$row(1000), $row(1000), $row(1000)], 2000);
+        $this->assertEquals(2000, array_sum(array_column($rows, 'payer')));
+    }
 }

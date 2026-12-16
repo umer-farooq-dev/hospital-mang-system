@@ -123,6 +123,10 @@
                         {{ Form::textarea('claim_payment_terms', $settings['claim_payment_terms'] ?? '', ['class' => 'form-control', 'rows' => 2, 'maxlength' => 500, 'placeholder' => __('messages.claims.print.payment_terms_example')]) }}
                     </div>
                     <div class="col-md-4">
+                        {{ Form::label('claim_payment_mode', __('messages.claims.print.payment_mode') . ':', ['class' => 'form-label']) }}
+                        {{ Form::text('claim_payment_mode', $settings['claim_payment_mode'] ?? '', ['class' => 'form-control', 'maxlength' => 100, 'placeholder' => __('messages.claims.print.payment_mode_example')]) }}
+                    </div>
+                    <div class="col-md-4">
                         {{ Form::label('claim_signatory', __('messages.claims.print.signatory') . ':', ['class' => 'form-label']) }}
                         {{ Form::text('claim_signatory', $settings['claim_signatory'] ?? '', ['class' => 'form-control', 'maxlength' => 100, 'placeholder' => __('messages.claims.print.accounting')]) }}
                     </div>

@@ -41,6 +41,9 @@
     <div class="doit">{{ __('messages.claims.print.owes') }} : {{ $invoice->insurance->name ?? '' }}</div>
     @if ($invoice->insurance?->address)<div style="white-space: pre-line">{{ $invoice->insurance->address }}</div>@endif
     @if ($invoice->insurance?->phone)<div>{{ __('messages.claims.print.phone') }} : {{ $invoice->insurance->phone }}</div>@endif
+    @foreach (['tax_id', 'trade_register', 'tax_regime', 'tax_division'] as $field)
+        @if ($invoice->insurance?->{$field})<div>{{ __('messages.insurance.' . $field) }} : {{ $invoice->insurance->{$field} }}</div>@endif
+    @endforeach
     <div class="muted">{{ __('messages.claims.period') }} : {{ $invoice->period_from->format('d/m/Y') }} – {{ $invoice->period_to->format('d/m/Y') }}</div>
 </div></div>
 <table>
@@ -60,7 +63,7 @@
     <tr><td><b>{{ __('messages.claims.print.rest') }} :</b></td><td class="num"><b>{{ formatAmount($invoice->lines->sum('payer_amount')) }}</b></td></tr>
 </table></div></div>
 <div class="words">{{ __('messages.claims.print.stopped_at') }} <b>{{ \App\Utils\ClaimPrint::inWords($invoice->lines->sum('payer_amount')) }}</b></div>
-<div class="sign"><div></div><div><b>{{ mb_strtoupper($texts['claim_signatory'] ?? __('messages.claims.print.accounting')) }}</b></div></div>
+<div class="sign"><div></div><div><b>{{ mb_strtoupper(__('messages.claims.print.accounting')) }}</b>@if (!empty($texts['claim_signatory']) && mb_strtolower(trim($texts['claim_signatory'])) !== mb_strtolower(__('messages.claims.print.accounting')))<br><br><br><b>{{ $texts['claim_signatory'] }}</b>@endif</div></div>
 </div>
 </body>
 </html>

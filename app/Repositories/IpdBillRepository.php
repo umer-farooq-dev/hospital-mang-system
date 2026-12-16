@@ -350,27 +350,33 @@ class IpdBillRepository extends BaseRepository
         $ceiling = fn (int $units) => $ipd->price_ceiling ? (float) $ipd->price_ceiling * max(1, $units) : null;
         $split = fn ($amount, $category, $date, $kind, $units = 1) => \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId,
             ['price_ceiling' => $ceiling($units)] + $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind]);
+        // each line keeps its payer share ('payer_amount'), printed line by line on the insurer's invoice
         foreach ($bill['charges'] as $charge) {
             $s = $split($charge->applied_charge, $charge->charge_category_id, $charge->date, 'act');
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
+            $charge->setAttribute('split_payer_amount', $s['payer_amount']);
         }
         foreach ($bill['exam_items'] as $item) {
             $cover += $item->discount_amount + $item->payer_amount; // split when the exam was requested
             $payer += $item->payer_amount;
         }
-        foreach ($bill['bed_lines'] as $line) {
+        $bill['bed_lines'] = $bill['bed_lines']->map(function ($line) use ($split, &$cover, &$payer) {
             $s = $split($line['total'], null, $line['from'], 'hospitalisation', (int) $line['units']);
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
-        }
-        foreach ($bill['extra_lines'] as $line) {
+
+            return $line + ['payer_amount' => $s['payer_amount']];
+        });
+        $bill['extra_lines'] = $bill['extra_lines']->map(function ($line) use ($policy, $departmentId, $ceiling, $options, &$cover, &$payer) {
             // a daily fee no insurer covers (e.g. the doctor's visit) is paid by the patient
             $s = \App\Utils\PriceSplit::compute((float) $line['amount'], $policy, $departmentId, ['price_ceiling' => $ceiling((int) ($line['units'] ?? 1))] + $options + ['charge_category_id' => $line['charge_category_id'] ?? null,
                 'date' => $line['date'], 'item_kind' => $line['kind'] ?? null, 'not_covered' => $line['not_covered'] ?? false]);
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
-        }
+
+            return $line + ['payer_amount' => $s['payer_amount']];
+        });
         $bill['cover_amount'] = round($cover, 2);
         $bill['payer_amount'] = round($payer, 2); // what the insurer is claimed for (P6)
         $bill['advances_total'] = (float) $bill['advances']->sum('amount');
