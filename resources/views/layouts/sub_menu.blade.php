@@ -951,6 +951,12 @@
             <a class="nav-link p-0 {{ Request::is('stock-transfers*') ? 'active' : '' }}" href="{{ route('stock-transfers.index') }}">{{ __('messages.stock_transfer.transfers') }}</a>
         </li>
         @endcanroute
+        @canroute('stock-ddg.index')
+        <li
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('categories*', 'brands*', 'medicines*', 'medicine-purchase*', 'used-medicine*', 'medicine-bills*', 'stock*', 'stores*', 'suppliers*') ? 'd-none' : '' }}">
+            <a class="nav-link p-0 {{ Request::is('stock-ddg*') ? 'active' : '' }}" href="{{ route('stock-ddg.index') }}">{{ __('messages.ddg.title') }}</a>
+        </li>
+        @endcanroute
         @canroute('stock-kits.index')
         <li
             class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('categories*', 'brands*', 'medicines*', 'medicine-purchase*', 'used-medicine*', 'medicine-bills*', 'stock*', 'stores*', 'suppliers*') ? 'd-none' : '' }}">
