@@ -44,11 +44,35 @@ class IpdBillTest extends TestCase
         $this->assertSame([3, 1], $lines->pluck('units')->all());
         $this->assertEquals(50000, $lines->sum('total'));
 
+        // daily fees carry the same number of days as the rooms
+        $this->assertSame(4, app(IpdBillRepository::class)->dailyUnits(IpdPatientDepartment::find(1)));
+
         \App\Models\Setting::create(['key' => 'bed_charge_basis', 'value' => 'night']); // midnights: 7→8, 8→9 in A1; 9→10 in C2
         $this->assertSame([2, 1], app(IpdBillRepository::class)->bedLines(IpdPatientDepartment::find(1), null)->pluck('units')->all());
+        $this->assertSame(3, app(IpdBillRepository::class)->dailyUnits(IpdPatientDepartment::find(1)));
     }
 
-    public function test_daily_fees_count_every_calendar_day_of_the_stay(): void
+    public function test_a_stay_under_24_hours_has_one_day_of_room_and_one_day_of_fees(): void
+    {
+        Schema::create('settings', fn (Blueprint $t) => [$t->id(), $t->string('key'), $t->text('value')->nullable(), $t->timestamps()]);
+        Schema::create('beds', fn (Blueprint $t) => [$t->id(), $t->string('name'), $t->double('charge'), $t->timestamps()]);
+        Schema::create('ipd_bills', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('ipd_patient_department_id'), $t->timestamps()]);
+        Schema::create('ipd_patient_departments', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('bed_id'), $t->dateTime('admission_date'), $t->timestamps()]);
+        Schema::create('bed_assigns', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('bed_id'), $t->unsignedBigInteger('ipd_patient_department_id'),
+            $t->dateTime('assign_date'), $t->dateTime('discharge_date')->nullable(), $t->timestamps()]);
+        DB::table('beds')->insert([['id' => 1, 'name' => 'A1-01', 'charge' => 15000], ['id' => 2, 'name' => 'C2-01', 'charge' => 3000]]);
+        DB::table('ipd_patient_departments')->insert(['id' => 1, 'bed_id' => 2, 'admission_date' => '2026-12-15 18:41']);
+        DB::table('bed_assigns')->insert([
+            ['bed_id' => 1, 'ipd_patient_department_id' => 1, 'assign_date' => '2026-12-15 18:41', 'discharge_date' => '2026-12-15 18:50'],
+            ['bed_id' => 2, 'ipd_patient_department_id' => 1, 'assign_date' => '2026-12-15 18:50', 'discharge_date' => '2026-12-16 17:45'],
+        ]);
+
+        // 23 hours over two calendar days: one day of room, so one day of visit and nursing care, not two
+        $this->assertSame(1, app(IpdBillRepository::class)->bedLines(IpdPatientDepartment::find(1), null)->sum('units'));
+        $this->assertSame(1, app(IpdBillRepository::class)->dailyUnits(IpdPatientDepartment::find(1)));
+    }
+
+    public function test_calendar_days_of_a_stay_when_billed_by_the_hour_or_without_bed(): void
     {
         // the clinic: admitted Monday, out Wednesday = Monday, Tuesday, Wednesday
         $this->assertSame(3, IpdBillRepository::stayDays(Carbon::parse('2026-12-07 23:00'), Carbon::parse('2026-12-09 06:00')));
