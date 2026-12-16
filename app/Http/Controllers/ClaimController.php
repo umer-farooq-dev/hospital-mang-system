@@ -54,8 +54,10 @@ class ClaimController extends AppBaseController
     public function store(Request $request)
     {
         $data = $request->validate(['insurance_id' => 'required|exists:insurances,id', 'from' => 'required|date', 'to' => 'required|date|after_or_equal:from',
-            'note' => 'nullable|string|max:500', 'kind' => ['nullable', \Illuminate\Validation\Rule::in(ClaimInvoice::KINDS)]]);
-        $invoices = ClaimInvoice::generate((int) $data['insurance_id'], Carbon::parse($data['from']), Carbon::parse($data['to']), getLoggedInUserId(), $data['note'] ?? null, $data['kind'] ?? null);
+            'note' => 'nullable|string|max:500', 'kind' => ['nullable', \Illuminate\Validation\Rule::in(ClaimInvoice::KINDS)],
+            'vouchers' => 'nullable|array', 'vouchers.*' => 'nullable|string|max:50'], [], ['vouchers.*' => __('messages.claims.voucher')]);
+        $invoices = ClaimInvoice::generate((int) $data['insurance_id'], Carbon::parse($data['from']), Carbon::parse($data['to']), getLoggedInUserId(), $data['note'] ?? null, $data['kind'] ?? null,
+            $data['vouchers'] ?? []);
         if ($invoices->isEmpty()) {
             Flash::error(__('messages.claims.nothing'));
 

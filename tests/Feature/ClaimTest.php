@@ -316,4 +316,17 @@ class ClaimTest extends TestCase
         $rows = \App\Utils\ClaimPrint::share([$row(1000), $row(1000), $row(1000)], 2000);
         $this->assertEquals(2000, array_sum(array_column($rows, 'payer')));
     }
+
+    public function test_a_voucher_number_typed_before_invoicing_goes_on_the_invoice_and_the_act(): void
+    {
+        $this->seedActs();
+        $visitId = DB::table('opd_patient_departments')->where('voucher_number', 'B-1')->value('id');
+        $billId = DB::table('medicine_bills')->where('payer_amount', '>', 0)->value('id');
+        $lines = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1, null, 'care',
+            ['opd_visit:'.$visitId => ' B-9 ', 'medicine_bill:'.$billId => 'PH-1'])->flatMap->lines;
+
+        $this->assertSame('B-9', $lines->firstWhere('source_type', 'opd_visit')->voucher_number);
+        $this->assertSame('B-9', DB::table('opd_patient_departments')->where('id', $visitId)->value('voucher_number'), 'kept on the visit');
+        $this->assertSame('PH-1', $lines->firstWhere('source_type', 'medicine_bill')->voucher_number, 'pharmacy: on the claim line only');
+    }
 }

@@ -206,13 +206,25 @@ class ClaimInvoice extends Model
     }
 
     /** Make the claim invoices of a period for one insurer; returns them (none when nothing is due). */
-    public static function generate(int $insuranceId, Carbon $from, Carbon $to, int $userId, ?string $note = null, ?string $kind = null): Collection
+    /**
+     * @param  array<string, ?string>  $vouchers  voucher numbers typed before invoicing, by "source_type:source_id"
+     *                                           (the cashier forgot one): kept on the act too
+     */
+    public static function generate(int $insuranceId, Carbon $from, Carbon $to, int $userId, ?string $note = null, ?string $kind = null, array $vouchers = []): Collection
     {
-        return DB::transaction(function () use ($insuranceId, $from, $to, $userId, $note, $kind) {
+        return DB::transaction(function () use ($insuranceId, $from, $to, $userId, $note, $kind, $vouchers) {
             DB::table('insurances')->where('id', $insuranceId)->lockForUpdate()->first(); // one generation at a time per insurer
             $insurance = Insurance::findOrFail($insuranceId);
             $option = in_array($insurance->billing_option, Insurance::BILLING_OPTIONS, true) ? $insurance->billing_option : 'monthly';
-            $lines = self::eligible($insuranceId, $from, $to, $kind);
+            $lines = self::eligible($insuranceId, $from, $to, $kind)->map(function ($line) use ($vouchers) {
+                $key = $line['source_type'].':'.$line['source_id'];
+                if (array_key_exists($key, $vouchers) && trim((string) $vouchers[$key]) !== (string) $line['voucher_number']) {
+                    $line['voucher_number'] = trim((string) $vouchers[$key]) ?: null;
+                    self::keepVoucher($line['source_type'], (int) $line['source_id'], $line['voucher_number']);
+                }
+
+                return $line;
+            });
             // care and hospital stays always on separate invoices, each with its billing option
             $groups = $lines->groupBy(fn ($line) => self::kindOf($line['source_type']))->sortKeys()->flatMap(fn (Collection $part) => match ($option) {
                 'per_visit' => $part->map(fn ($line) => collect([$line])),
@@ -234,6 +246,17 @@ class ClaimInvoice extends Model
                 return $invoice;
             })->values();
         });
+    }
+
+    /** A voucher number corrected before invoicing goes back on the visit, the exam request or the admission. */
+    private static function keepVoucher(string $type, int $id, ?string $voucher): void
+    {
+        match ($type) {
+            'opd_visit' => DB::table('opd_patient_departments')->where('id', $id)->update(['voucher_number' => $voucher]),
+            'exam_item' => DB::table('exam_orders')->whereIn('id', ExamOrderItem::whereKey($id)->select('exam_order_id'))->update(['voucher_number' => $voucher]),
+            'ipd_bill' => DB::table('ipd_patient_departments')->whereIn('id', IpdBill::whereKey($id)->select('ipd_patient_department_id'))->update(['voucher_number' => $voucher]),
+            default => null, // pharmacy bills have no voucher of their own: only on the claim line
+        };
     }
 
     /** Status from the lines: something still owed, all paid, or settled otherwise. */
