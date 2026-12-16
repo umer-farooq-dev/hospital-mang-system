@@ -15,6 +15,9 @@
     @canroute('imaging-count.index')
     <a href="{{ route('imaging-count.index') }}" class="btn {{ Request::is('imaging-count*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-x-ray me-1"></i>{{ __('messages.imaging_count.title') }}</a>
     @endcanroute
+    @canroute('monthly-summary.index')
+    <a href="{{ route('monthly-summary.index') }}" class="btn {{ Request::is('monthly-summary*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-calendar-alt me-1"></i>{{ __('messages.monthly_summary.title') }}</a>
+    @endcanroute
     @canroute('cashier-control.index')
     <a href="{{ route('cashier-control.index') }}" class="btn {{ Request::is('cashier-control*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-user-shield me-1"></i>{{ __('messages.cashier_control.title') }}</a>
     @endcanroute

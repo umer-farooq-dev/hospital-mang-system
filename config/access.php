@@ -478,6 +478,7 @@ return [
         Controllers\CashJournalController::class.'@print' => ['cash_journal', 'list'],
         Controllers\PatientFlowController::class.'@print' => ['patient_flow', 'list'],
         Controllers\ImagingCountController::class.'@index' => ['patient_flow', 'list'],
+        Controllers\MonthlySummaryController::class.'@index' => ['patient_flow', 'list'],
 
         // Staff answer a complaint; only the patient edits it.
         Controllers\ComplaintController::class.'@responseEdit' => ['complaint_responses', 'edit'],
