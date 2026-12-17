@@ -27,13 +27,13 @@
                     <table class="table table-row-dashed align-middle">
                         <thead>
                             <tr class="text-muted fs-7 text-uppercase">
-                                <th>{{ __('messages.stock.store') }}</th>
-                                <th>{{ __('messages.stock.code') }}</th>
-                                <th>{{ __('messages.stock.type') }}</th>
-                                <th>{{ __('messages.mar_stock.ward') }}</th>
-                                <th class="min-w-250px">{{ __('messages.stock.users') }}</th>
-                                <th>{{ __('messages.stock.sort') }}</th>
-                                <th>{{ __('messages.stock.can_sell') }}</th>
+                                <th style="min-width: 160px">{{ __('messages.stock.store') }}</th>
+                                <th style="min-width: 90px">{{ __('messages.stock.code') }}</th>
+                                <th style="min-width: 140px">{{ __('messages.stock.type') }}</th>
+                                <th style="min-width: 135px; white-space: normal">{{ __('messages.mar_stock.ward') }}</th>
+                                <th style="min-width: 190px; white-space: normal">{{ __('messages.stock.users') }}</th>
+                                <th style="min-width: 80px">{{ __('messages.stock.sort') }}</th>
+                                <th style="white-space: normal; min-width: 80px">{{ __('messages.stock.can_sell') }}</th>
                                 <th>{{ __('messages.common.active') }}</th>
                             </tr>
                         </thead>
