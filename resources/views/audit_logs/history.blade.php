@@ -22,7 +22,7 @@
             <div class="card mb-5">
                 <div class="card-header min-h-50px align-items-center">
                     <div class="d-flex flex-wrap align-items-center gap-3">
-                        <span class="badge badge-light-{{ $badges[$log->event] ?? 'primary' }}">{{ __('messages.audit_log.history_events.'.$log->event) }}</span>
+                        <span class="badge bg-light-{{ $badges[$log->event] ?? 'primary' }} text-{{ $badges[$log->event] ?? 'primary' }}">{{ __('messages.audit_log.history_events.'.$log->event) }}</span>
                         <span class="fw-bold">{{ $log->record_name }} #{{ $log->auditable_id }}</span>
                     </div>
                     <div class="text-muted fs-7">

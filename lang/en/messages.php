@@ -2500,6 +2500,7 @@ return [
             'medicine_id' => 'Medicine',
             'dosage' => 'Dosage',
             'supplementary' => 'Forgotten act',
+            'ipd_number' => "Admission No.",
         ],
         'models' => [
             'Receipt' => 'Receipt',
