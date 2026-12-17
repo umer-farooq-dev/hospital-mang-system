@@ -38,6 +38,7 @@ class InsuranceRepository extends BaseRepository
     {
         $diseaseItemInputArray = Arr::only($input, ['disease_name', 'disease_charge']);
 
+        $input = $this->benefitLimits($input);
         $insurance = Insurance::create(Arr::except($input, ['disease_name', 'disease_charge', 'coverage', 'website_logo']));
         $this->saveLogo($insurance, $input);
         $this->syncCoverageRules($insurance, $input['coverage'] ?? []);
@@ -66,6 +67,30 @@ class InsuranceRepository extends BaseRepository
         }
     }
 
+    /** Yearly maximum per person and modules (name, kinds of service, yearly maximum) from the form; empty rows dropped. */
+    private function benefitLimits(array $input): array
+    {
+        $input['annual_limit'] = filled($input['annual_limit'] ?? null) ? $input['annual_limit'] : null;
+        if (array_key_exists('coverage_modules', $input)) {
+            $modules = [];
+            foreach ((array) $input['coverage_modules'] as $row) {
+                $kinds = array_values(array_intersect((array) ($row['kinds'] ?? []), CoverageRule::KINDS));
+                if (! filled($row['name'] ?? null) && ! $kinds) {
+                    continue;
+                }
+                $validator = Validator::make($row, ['name' => 'required|string|max:100', 'cap' => 'required|numeric|min:0'], [],
+                    ['name' => __('messages.coverage.module_name'), 'cap' => __('messages.coverage.module_cap')]);
+                if ($validator->fails() || ! $kinds) {
+                    throw new UnprocessableEntityHttpException($validator->fails() ? $validator->errors()->first() : __('messages.coverage.module_kinds_required'));
+                }
+                $modules[] = ['name' => trim($row['name']), 'kinds' => $kinds, 'cap' => (float) $row['cap']];
+            }
+            $input['coverage_modules'] = $modules ?: null;
+        }
+
+        return $input;
+    }
+
     /** Replace the payer's coverage rules with the rows of the form. */
     public function syncCoverageRules(Insurance $insurance, array $rows): void
     {
@@ -75,6 +100,7 @@ class InsuranceRepository extends BaseRepository
             $validator = Validator::make($row, CoverageRule::rules(), [], [
                 'coverage_percent' => __('messages.coverage.percent'), 'max_amount' => __('messages.coverage.max_amount'),
                 'discount_percent' => __('messages.coverage.discount'), 'item_kind' => __('messages.coverage.kind'),
+                'price_ceiling' => __('messages.coverage.price_ceiling'), 'annual_max' => __('messages.coverage.annual_max'),
             ]);
             if ($validator->fails()) {
                 throw new UnprocessableEntityHttpException($validator->errors()->first());
@@ -89,6 +115,8 @@ class InsuranceRepository extends BaseRepository
                 'not_covered' => ! empty($row['not_covered']),
                 'needs_approval' => ! empty($row['needs_approval']),
                 'max_amount' => $row['max_amount'] ?? null,
+                'price_ceiling' => $row['price_ceiling'] ?? null,
+                'annual_max' => $row['annual_max'] ?? null,
             ]);
         }
     }
@@ -124,6 +152,7 @@ class InsuranceRepository extends BaseRepository
     {
         $diseaseItemInputArray = Arr::only($input, ['disease_name', 'disease_charge']);
 
+        $input = $this->benefitLimits($input);
         $insurance->update(Arr::except($input, ['coverage', 'website_logo']));
         $this->saveLogo($insurance, $input);
         $this->syncCoverageRules($insurance, $input['coverage'] ?? []);

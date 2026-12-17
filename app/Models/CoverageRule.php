@@ -13,7 +13,7 @@ class CoverageRule extends Model
 {
     protected $table = 'coverage_rules';
 
-    protected $fillable = ['insurance_id', 'doctor_department_id', 'charge_category_id', 'item_kind', 'coverage_percent', 'discount_percent', 'not_covered', 'needs_approval', 'max_amount'];
+    protected $fillable = ['insurance_id', 'doctor_department_id', 'charge_category_id', 'item_kind', 'coverage_percent', 'discount_percent', 'not_covered', 'needs_approval', 'max_amount', 'price_ceiling', 'annual_max'];
 
     // kinds of service a rule can target (labels: messages.coverage.kinds.*)
     const KINDS = ['consultation', 'laboratory', 'imaging', 'act', 'hospitalisation', 'pharmacy'];
@@ -27,6 +27,8 @@ class CoverageRule extends Model
         'not_covered' => 'boolean',
         'needs_approval' => 'boolean',
         'max_amount' => 'float',
+        'price_ceiling' => 'float',
+        'annual_max' => 'float',
     ];
 
     public static function rules(): array
@@ -38,6 +40,8 @@ class CoverageRule extends Model
             'coverage_percent' => 'nullable|numeric|min:0|max:100',
             'discount_percent' => 'nullable|numeric|min:0|max:100',
             'max_amount' => 'nullable|numeric|min:0',
+            'price_ceiling' => 'nullable|numeric|min:0',
+            'annual_max' => 'nullable|numeric|min:0',
         ];
     }
 

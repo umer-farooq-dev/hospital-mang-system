@@ -4,8 +4,6 @@ namespace App\Utils;
 
 use App\Models\CoverageRule;
 use App\Models\DoctorDepartment;
-use App\Models\ExamOrderItem;
-use App\Models\OpdPatientDepartment;
 use App\Models\PatientInsurance;
 use Illuminate\Support\Carbon;
 
@@ -88,18 +86,26 @@ class PriceSplit
                 $warnings[] = 'approval_needed';
             } else {
                 $coverage = (float) ($rule?->coverage_percent ?? $policy->effective_coverage ?? 0);
-                // the insurer's ceiling for the act (back of the card): its % applies up to that price only
-                $ceiling = (float) ($options['price_ceiling'] ?? 0);
+                // the insurer's ceiling for the act: typed at the desk (back of the card) or from its schedule of
+                // benefits, per act or per day (a line of several days gets it once per day); its % applies up to it
+                $units = max(1, (int) ($options['units'] ?? 1));
+                $ceilings = array_filter([(float) ($options['price_ceiling'] ?? 0), $rule?->price_ceiling ? $rule->price_ceiling * $units : 0]);
+                $ceiling = $ceilings ? min($ceilings) : 0;
                 $covered = $ceiling > 0 ? min($base, $ceiling) : $base;
                 if ($covered < $base) {
                     $warnings[] = 'ceiling_applied';
                 }
                 $payer = $covered * $coverage / 100;
-                $caps = array_filter([$rule?->max_amount, $policy->visit_limit, self::annualLeft($policy, $date, $options['ignore_visit_id'] ?? null)],
+                $caps = array_filter([$rule?->max_amount, $policy->visit_limit, self::annualLeft($policy, $date, $options)],
                     fn ($cap) => $cap !== null);
+                $yearly = self::yearlyLeft($policy, $rule, $date, $options);
                 if ($caps && $payer > min($caps)) {
                     $payer = max(0, min($caps));
                     $warnings[] = 'limit_reached';
+                }
+                if ($yearly !== null && $payer > $yearly) {
+                    $payer = max(0, $yearly);
+                    $warnings[] = 'annual_limit_reached';
                 }
             }
         }
@@ -134,20 +140,49 @@ class PriceSplit
         }
     }
 
-    /** What is left of the policy's annual limit, or null when it has none. */
-    private static function annualLeft(PatientInsurance $policy, Carbon $date, $ignoreVisitId): ?float
+    /**
+     * What is left of the yearly maximum per person (the policy's, else the payer's), or null when none.
+     * $options: ignore_visit_id / ignore_ipd_id / ignore_medicine_bill_id (the document priced again),
+     * pending (payer amounts of the other lines of the same document, by kind).
+     */
+    private static function annualLeft(PatientInsurance $policy, Carbon $date, array $options = []): ?float
     {
-        if ($policy->annual_limit === null) {
+        $limit = $policy->annual_limit ?? $policy->insurance?->annual_limit;
+        if ($limit === null) {
             return null;
         }
-        $used = OpdPatientDepartment::where('patient_insurance_id', $policy->id)
-            ->whereYear('appointment_date', $date->year)
-            ->when($ignoreVisitId, fn ($q) => $q->where('id', '!=', $ignoreVisitId))
-            ->sum('payer_amount');
-        $used += ExamOrderItem::whereHas('order', fn ($q) => $q->where('patient_insurance_id', $policy->id)->whereYear('ordered_at', $date->year))
-            ->sum('payer_amount');
 
-        return max(0, $policy->annual_limit - (float) $used);
+        return max(0, (float) $limit - CoverageUsage::used($policy, $date, null, null, self::ignored($options)) - array_sum((array) ($options['pending'] ?? [])));
+    }
+
+    /**
+     * What is left this year of the guarantee's maximum (schedule of benefits) and of the modules holding this kind
+     * of service; the smallest, or null when none applies.
+     */
+    private static function yearlyLeft(PatientInsurance $policy, ?CoverageRule $rule, Carbon $date, array $options): ?float
+    {
+        $kind = $options['item_kind'] ?? null;
+        $pending = (array) ($options['pending'] ?? []);
+        $left = [];
+        if ($rule?->annual_max !== null) {
+            $kinds = $rule->item_kind ? [$rule->item_kind] : null;
+            $left[] = (float) $rule->annual_max - CoverageUsage::used($policy, $date, $kinds, $rule->charge_category_id, self::ignored($options))
+                - ($kinds ? array_sum(array_intersect_key($pending, array_flip($kinds))) : array_sum($pending));
+        }
+        foreach ((array) ($policy->insurance?->coverage_modules ?? []) as $module) {
+            $kinds = (array) ($module['kinds'] ?? []);
+            if ($kind && in_array($kind, $kinds, true) && isset($module['cap']) && $module['cap'] !== '') {
+                $left[] = (float) $module['cap'] - CoverageUsage::used($policy, $date, $kinds, null, self::ignored($options))
+                    - array_sum(array_intersect_key($pending, array_flip($kinds)));
+            }
+        }
+
+        return $left ? max(0, min($left)) : null;
+    }
+
+    private static function ignored(array $options): array
+    {
+        return ['visit_id' => $options['ignore_visit_id'] ?? null, 'ipd_id' => $options['ignore_ipd_id'] ?? null, 'medicine_bill_id' => $options['ignore_medicine_bill_id'] ?? null];
     }
 
     private static function money(float $amount): float

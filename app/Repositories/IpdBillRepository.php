@@ -350,8 +350,16 @@ class IpdBillRepository extends BaseRepository
         // each line with its kind of service, so a payer's rules per kind (e.g. staff: never on medicines) apply
         // the ceiling is per act: a line of several days (bed, daily fee) gets it once per day
         $ceiling = fn (int $units) => $ipd->price_ceiling ? (float) $ipd->price_ceiling * max(1, $units) : null;
-        $split = fn ($amount, $category, $date, $kind, $units = 1) => \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId,
-            ['price_ceiling' => $ceiling($units)] + $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind]);
+        // yearly maximums: this stay's own bill is left out of what was used, its lines already priced count as pending
+        $pending = [];
+        $options += ['ignore_ipd_id' => $ipd->id];
+        $split = function ($amount, $category, $date, $kind, $units = 1) use ($policy, $departmentId, $ceiling, $options, &$pending) {
+            $s = \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId,
+                ['price_ceiling' => $ceiling($units), 'units' => $units, 'pending' => $pending] + $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind]);
+            $pending[$kind ?? 'other'] = ($pending[$kind ?? 'other'] ?? 0) + $s['payer_amount'];
+
+            return $s;
+        };
         // each line keeps its payer share ('payer_amount'), printed line by line on the insurer's invoice
         foreach ($bill['charges'] as $charge) {
             $s = $split($charge->applied_charge, $charge->charge_category_id, $charge->date, 'act');
@@ -370,10 +378,12 @@ class IpdBillRepository extends BaseRepository
 
             return $line + ['payer_amount' => $s['payer_amount']];
         });
-        $bill['extra_lines'] = $bill['extra_lines']->map(function ($line) use ($policy, $departmentId, $ceiling, $options, &$cover, &$payer) {
+        $bill['extra_lines'] = $bill['extra_lines']->map(function ($line) use ($policy, $departmentId, $ceiling, $options, &$cover, &$payer, &$pending) {
             // a daily fee no insurer covers (e.g. the doctor's visit) is paid by the patient
-            $s = \App\Utils\PriceSplit::compute((float) $line['amount'], $policy, $departmentId, ['price_ceiling' => $ceiling((int) ($line['units'] ?? 1))] + $options + ['charge_category_id' => $line['charge_category_id'] ?? null,
+            $units = (int) ($line['units'] ?? 1);
+            $s = \App\Utils\PriceSplit::compute((float) $line['amount'], $policy, $departmentId, ['price_ceiling' => $ceiling($units), 'units' => $units, 'pending' => $pending] + $options + ['charge_category_id' => $line['charge_category_id'] ?? null,
                 'date' => $line['date'], 'item_kind' => $line['kind'] ?? null, 'not_covered' => $line['not_covered'] ?? false]);
+            $pending[$line['kind'] ?? 'other'] = ($pending[$line['kind'] ?? 'other'] ?? 0) + $s['payer_amount'];
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
 
