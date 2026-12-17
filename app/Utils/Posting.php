@@ -61,7 +61,9 @@ class Posting
     /** Every account key the admin can set: fixed ones, then one per payment method, register, income and expense head, transfer destination. */
     public static function accountKeys(): array
     {
-        $keys = array_combine(array_keys(self::ACCOUNTS), array_map(fn ($k) => __('messages.posting.keys.'.$k), array_keys(self::ACCOUNTS)));
+        // some keys contain a dot (revenue.opd_visit), which __() would read as nesting: look them up in the list
+        $labels = (array) __('messages.posting.keys');
+        $keys = array_combine(array_keys(self::ACCOUNTS), array_map(fn ($k) => $labels[$k] ?? $k, array_keys(self::ACCOUNTS)));
         // set: a receipt posts the sale against this account, then the money clears it; empty: money against revenue in one entry
         $keys['receipt_clearing'] = __('messages.posting.receipt_clearing');
         // revenue of exams and acts of one speciality; empty: the exams account
