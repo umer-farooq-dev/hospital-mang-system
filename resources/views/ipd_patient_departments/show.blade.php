@@ -38,6 +38,11 @@
                         <button type="button" class="btn btn-warning {{getCurrentLoginUserLanguageName() == 'ar' ? 'ms-2' : 'me-2'}}" data-bs-toggle="modal" data-bs-target="#changeBedModal"><i class="fas fa-exchange-alt me-1"></i>{{ __('messages.room_change.button') }}</button>
                     @endcanroute
                 @endif
+                @if ($ipdPatientDepartment->bill_status && $ipdPatientDepartment->bill)
+                    @canroute('ipd.bill.reopen')
+                        <button type="button" class="btn btn-light-danger {{getCurrentLoginUserLanguageName() == 'ar' ? 'ms-2' : 'me-2'}}" data-bs-toggle="modal" data-bs-target="#billReopenModal"><i class="fas fa-file-signature me-1"></i>{{ __('messages.bill_revision.reopen') }}</button>
+                    @endcanroute
+                @endif
                 @canroute('ipd.discharge.show')
                     <a href="{{ route('ipd.discharge.show', $ipdPatientDepartment->id) }}"
                        class="btn btn-info {{getCurrentLoginUserLanguageName() == 'ar' ? 'ms-2' : 'me-2'}}"><i class="fas fa-door-open me-1"></i>{{ __('messages.discharge.discharge') }}</a>
@@ -49,6 +54,10 @@
     </div>
 @endsection
 @section('content')
+    @if ($ipdPatientDepartment->bill_status && $ipdPatientDepartment->bill && canAccessRoute('ipd.bill.reopen'))
+        @include('bill_revisions.modal', ['id' => 'billReopenModal', 'action' => route('ipd.bill.reopen', $ipdPatientDepartment->id), 'field' => 'reason',
+            'title' => __('messages.bill_revision.reopen_title'), 'hint' => __('messages.bill_revision.reopen_hint'), 'button' => __('messages.bill_revision.reopen'), 'ajax' => true])
+    @endif
 
     {{Form::hidden('ipdDiagnosisCreateUrl',route('ipd.diagnosis.store'),['id'=>'showIpdDiagnosisCreateUrl'])}}
     {{Form::hidden('ipdDiagnosisUrl',route('ipd.diagnosis.index'),['id'=>'showIpdDiagnosisUrl'])}}
@@ -119,6 +128,12 @@
                 <div class="col-12">
                     @include('flash::message')
                     @include('layouts.errors')
+                    @php $openRevision = \App\Models\BillRevision::where('subject_type', 'ipd')->where('subject_id', $ipdPatientDepartment->id)->whereNull('closed_at')->latest('id')->first(); @endphp
+                    @if ($openRevision && ! $ipdPatientDepartment->bill_status)
+                        <div class="alert alert-warning d-flex align-items-start mb-0"><i class="fas fa-exclamation-triangle me-3 mt-1"></i>
+                            <div>{{ __('messages.bill_revision.open_notice', ['user' => $openRevision->user?->full_name, 'date' => $openRevision->created_at->format('d/m/Y H:i')]) }}
+                                <b>{{ $openRevision->reason }}</b></div></div>
+                    @endif
                 </div>
             </div>
             @include('ipd_patient_departments.show_fields')
@@ -151,7 +166,9 @@
     {{--    <script src="{{ asset('assets/js/moment.min.js') }}"></script>--}}
 @endsection
 @section('scripts')
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @if (getPaymentCredentials('razorpay_enable'))
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @endif
     <script>
         let options = {
             'key': "{{ getPaymentCredentials('razorpay_key') }}",
@@ -183,7 +200,7 @@
         }
         let stripe = '';
         @if (getPaymentCredentials('stripe_key'))
-            stripe = Stripe("{{ getPaymentCredentials('stripe_key') }}");
+            stripe = typeof Stripe === 'undefined' ? '' : Stripe("{{ getPaymentCredentials('stripe_key') }}");
         @endif
 
         $('#IPDtab a').click(function (e) {

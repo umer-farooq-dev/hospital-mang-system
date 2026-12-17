@@ -119,6 +119,7 @@ class ClaimTest extends TestCase
             $t->unsignedBigInteger('created_by')->nullable();
             $t->unsignedBigInteger('cancelled_by')->nullable();
             $t->dateTime('cancelled_at')->nullable();
+            $t->text('cancel_reason')->nullable();
             $t->timestamps();
         });
         Schema::create('claim_lines', function (Blueprint $t) {

@@ -10,9 +10,7 @@
                 <a href="{{ route('claims.print', [$invoice->id, 'detail']) }}" target="_blank" class="btn btn-primary"><i class="fas fa-print me-1"></i>{{ __('messages.claims.print.detail') }}</a>
                 <a href="{{ route('claims.print', [$invoice->id, 'summary']) }}" target="_blank" class="btn btn-outline-primary ms-2"><i class="fas fa-list me-1"></i>{{ __('messages.claims.print.summary') }}</a>
                 @if ($invoice->status === 'issued' && canAccessRoute('claims.cancel'))
-                    {{ Form::open(['route' => ['claims.cancel', $invoice->id], 'method' => 'post', 'class' => 'd-inline']) }}
-                    <button type="submit" class="btn btn-light-danger ms-2">{{ __('messages.stock_transfer.cancel') }}</button>
-                    {{ Form::close() }}
+                    <button type="button" class="btn btn-light-danger ms-2" data-bs-toggle="modal" data-bs-target="#claimCancelModal">{{ __('messages.stock_transfer.cancel') }}</button>
                 @endif
                 <a href="{{ route('claims.index') }}" class="btn btn-outline-primary ms-2">{{ __('messages.common.back') }}</a>
             </div>
@@ -22,6 +20,12 @@
 @section('content')
     <div class="container-fluid">
         @include('flash::message')
+        @if ($invoice->status === 'cancelled' && $invoice->cancel_reason)
+            <div class="alert alert-danger"><b>{{ __('messages.bill_revision.reason') }} :</b> {{ $invoice->cancel_reason }}
+                <span class="text-muted ms-2">{{ \App\Models\User::find($invoice->cancelled_by)?->full_name }} · {{ $invoice->cancelled_at?->format('d/m/Y H:i') }}</span></div>
+        @endif
+        @include('bill_revisions.modal', ['id' => 'claimCancelModal', 'action' => route('claims.cancel', $invoice->id), 'field' => 'cancel_reason',
+            'title' => __('messages.bill_revision.cancel_claim_title'), 'hint' => __('messages.bill_revision.cancel_claim_hint'), 'button' => __('messages.bill_revision.cancel_claim_title'), 'ajax' => false])
         <div class="card mb-7">
             <div class="card-body">
                 <div class="d-flex justify-content-between flex-wrap mb-7">

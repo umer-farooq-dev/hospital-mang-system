@@ -74,15 +74,41 @@ class AuditLog extends Model
         'medicine_bill' => [MedicineBill::class, [SaleMedicine::class => 'medicine_bill_id']],
         'opd_visit' => [OpdPatientDepartment::class, []],
         'exam_order' => [ExamOrder::class, [ExamOrderItem::class => 'exam_order_id']],
+        // a hospital stay and everything added to it: who added, changed or removed what
+        'ipd' => [IpdPatientDepartment::class, [IpdCharge::class => 'ipd_patient_department_id', IpdPrescription::class => 'ipd_patient_department_id',
+            IpdDiagnosis::class => 'ipd_patient_department_id', IpdConsultantRegister::class => 'ipd_patient_department_id',
+            IpdOperation::class => 'ipd_patient_department_id', IpdTimeline::class => 'ipd_patient_department_id',
+            IpdPayment::class => 'ipd_patient_department_id', IpdBill::class => 'ipd_patient_department_id', BedAssign::class => 'ipd_patient_department_id',
+            AdvancedPayment::class => 'ipd_patient_department_id', ExamOrder::class => 'ipd_patient_department_id',
+            MedicationAdministration::class => 'ipd_patient_department_id']],
     ];
+
+    /** One line saying what changed, for the journal of a stay. */
+    public function summary(): string
+    {
+        $parts = [];
+        foreach ($this->changes() as $field => [$before, $after]) {
+            $value = $this->event === 'deleted' ? $before : $after;
+            if ($this->event !== 'updated' && ($value === null || $value === '')) {
+                continue;
+            }
+            $parts[] = self::fieldLabel($field).' : '.($this->event === 'updated'
+                ? self::displayValue($field, $before).' → '.self::displayValue($field, $after) : self::displayValue($field, $value));
+            if (count($parts) === 4) {
+                break;
+            }
+        }
+
+        return Str::limit(implode(' · ', $parts), 220);
+    }
 
     // never shown in a history: bookkeeping and link columns (the header already says who, when and which record)
     const HIDDEN_FIELDS = ['id', 'created_at', 'updated_at', 'deleted_at', 'user_id', 'payable_type', 'payable_id', 'receipt_id',
         'cash_session_id', 'cash_counter_id', 'bill_id', 'invoice_id', 'medicine_bill_id', 'exam_order_id', 'testable_type', 'testable_id',
-        'patient_id', 'custom_field', 'currency_symbol'];
+        'patient_id', 'custom_field', 'currency_symbol', 'ipd_patient_department_id'];
 
     // amounts shown in the hospital's currency format
-    const MONEY_FIELDS = ['amount', 'total', 'discount_amount', 'payer_amount', 'patient_amount', 'amount_received', 'change_given',
+    const MONEY_FIELDS = ['gross_total', 'other_charges', 'total_charges', 'total_payments', 'net_payable_amount', 'reduction_amount', 'applied_charge', 'price_ceiling', 'amount', 'total', 'discount_amount', 'payer_amount', 'patient_amount', 'amount_received', 'change_given',
         'standard_charge', 'net_amount', 'price', 'paid_amount', 'total_amount', 'sale_price', 'amount_paid', 'balance'];
 
     /** Readable value of a field in a history line. */
@@ -96,6 +122,30 @@ class AuditLog extends Model
         }
         if (in_array($field, ['payment_method', 'payment_mode'], true)) {
             return PaymentMethod::label($value) ?? (string) $value;
+        }
+        if ($field === 'bed_id') {
+            return Bed::find($value)?->name ?? (string) $value;
+        }
+        if ($field === 'bed_type_id') {
+            return BedType::find($value)?->title ?? (string) $value;
+        }
+        if ($field === 'charge_id') {
+            return Charge::find($value)?->code ?? (string) $value;
+        }
+        if ($field === 'medicine_id') {
+            return Medicine::find($value)?->name ?? (string) $value;
+        }
+        if (in_array($field, ['discharged_by', 'recorded_by', 'created_by', 'cancelled_by', 'closed_by'], true)) {
+            return User::find($value)?->full_name ?? (string) $value;
+        }
+        if (in_array($field, ['bill_status', 'discharge', 'is_active', 'supplementary'], true) && in_array((string) $value, ['0', '1'], true)) {
+            return $value ? __('messages.common.yes') : __('messages.common.no');
+        }
+        // dates written by the database or as ISO text: 15/12/2026 13:28
+        if (is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2})?)?/', $value)) {
+            $date = Carbon::parse($value)->timezone(config('app.timezone'));
+
+            return strlen($value) === 10 ? $date->format('d/m/Y') : $date->format('d/m/Y H:i');
         }
         if (in_array($field, ['doctor_id'], true)) {
             return Doctor::with('doctorUser')->find($value)?->doctorUser?->full_name ?? (string) $value;

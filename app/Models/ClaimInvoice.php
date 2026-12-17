@@ -30,7 +30,7 @@ class ClaimInvoice extends Model
     const STATUSES = [self::ISSUED, self::PARTIAL, self::PAID, self::CLOSED, self::CANCELLED];
 
     protected $fillable = ['number', 'insurance_id', 'billing_option', 'kind', 'period_from', 'period_to', 'issued_on', 'due_on', 'status', 'is_opening',
-        'total_claimed', 'note', 'created_by', 'cancelled_by', 'cancelled_at'];
+        'total_claimed', 'note', 'created_by', 'cancelled_by', 'cancelled_at', 'cancel_reason'];
 
     protected $casts = ['period_from' => 'date', 'period_to' => 'date', 'issued_on' => 'date', 'due_on' => 'date', 'total_claimed' => 'float', 'cancelled_at' => 'datetime'];
 
@@ -282,14 +282,18 @@ class ClaimInvoice extends Model
         $this->update(['status' => $status]);
     }
 
-    public function cancel(int $userId): void
+    public function cancel(int $userId, ?string $reason = null): void
     {
-        DB::transaction(function () use ($userId) {
+        DB::transaction(function () use ($userId, $reason) {
             $fresh = self::lockForUpdate()->findOrFail($this->id);
             if ($fresh->status === self::CANCELLED || $fresh->lines()->where(fn ($q) => $q->where('paid_amount', '>', 0)->orWhere('status', '!=', ClaimLine::PENDING))->exists()) {
                 throw new UnprocessableEntityHttpException(__('messages.claims.cannot_cancel'));
             }
-            $this->update(['status' => self::CANCELLED, 'cancelled_by' => $userId, 'cancelled_at' => now()]);
+            $this->update(['status' => self::CANCELLED, 'cancelled_by' => $userId, 'cancelled_at' => now(), 'cancel_reason' => $reason]);
+            if ($reason !== null) {
+                BillRevision::create(['subject_type' => 'claim', 'subject_id' => $this->id, 'action' => BillRevision::CANCEL,
+                    'reason' => $reason, 'amount_before' => $this->total_claimed, 'user_id' => $userId]);
+            }
         });
     }
 

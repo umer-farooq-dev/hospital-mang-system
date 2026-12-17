@@ -137,6 +137,45 @@ class IpdBillRepository extends BaseRepository
     }
 
     /**
+     * Reopen an issued hospital bill so items can be added or removed (for instance after an insurer refused it).
+     * The reason is kept; an insurer invoice that still carries the bill must be cancelled first.
+     */
+    public static function reopen(IpdPatientDepartment $ipd, string $reason, int $userId): \App\Models\BillRevision
+    {
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($ipd, $reason, $userId) {
+            $ipd = IpdPatientDepartment::lockForUpdate()->findOrFail($ipd->id);
+            $bill = $ipd->bill;
+            if (! $ipd->bill_status || ! $bill) {
+                throw new \Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException(__('messages.bill_revision.not_issued'));
+            }
+            $claim = \App\Models\ClaimLine::with('invoice')->where('source_type', 'ipd_bill')->where('source_id', $bill->id)
+                ->whereHas('invoice', fn ($q) => $q->where('status', '!=', \App\Models\ClaimInvoice::CANCELLED))->first();
+            if ($claim) {
+                throw new \Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException(
+                    __('messages.bill_revision.claimed', ['number' => $claim->invoice->number]));
+            }
+            $ipd->bill_status = 0;
+            $ipd->save();
+
+            return \App\Models\BillRevision::create(['subject_type' => 'ipd', 'subject_id' => $ipd->id, 'action' => \App\Models\BillRevision::REOPEN,
+                'reason' => $reason, 'amount_before' => $bill->gross_total, 'user_id' => $userId]);
+        });
+    }
+
+    /** A reopened bill saved again: issued once more, with its new amount on the open revision. */
+    private static function reissue(IpdBill $bill): void
+    {
+        $ipd = IpdPatientDepartment::find($bill->ipd_patient_department_id);
+        if (! $ipd || $ipd->bill_status) {
+            return;
+        }
+        $ipd->bill_status = 1;
+        $ipd->save();
+        \App\Models\BillRevision::where('subject_type', 'ipd')->where('subject_id', $ipd->id)->whereNull('closed_at')
+            ->update(['amount_after' => $bill->fresh()->gross_total, 'closed_by' => getLoggedInUserId(), 'closed_at' => now()]);
+    }
+
+    /**
      * Days of daily fees: the same number of days as the room (bed charge basis "day" or "night"), so the visit,
      * the nursing care and the room carry the same quantity. Billed by the hour or with no bed: calendar days.
      */
@@ -207,6 +246,7 @@ class IpdBillRepository extends BaseRepository
     {
         if (isset($input['bill_id'])) {
             $bill = $this->update($input, $input['bill_id']);
+            self::reissue($bill);
             self::claimAdvances($bill->ipd_patient_department_id);
             self::claimMedicineBills($bill->ipd_patient_department_id);
             $this->storeCover($bill);

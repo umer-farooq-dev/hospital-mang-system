@@ -123,10 +123,11 @@ class ClaimController extends AppBaseController
             'texts' => Setting::whereIn('key', ['claim_header_legal', 'claim_footer', 'claim_signatory'])->pluck('value', 'key')]);
     }
 
-    public function cancel(ClaimInvoice $claimInvoice)
+    public function cancel(Request $request, ClaimInvoice $claimInvoice)
     {
+        $reason = $request->validate(['cancel_reason' => 'required|string|min:3|max:1000'])['cancel_reason'];
         try {
-            $claimInvoice->cancel(getLoggedInUserId());
+            $claimInvoice->cancel(getLoggedInUserId(), $reason);
             Flash::success(__('messages.claims.cancelled'));
         } catch (HttpException $e) {
             Flash::error($e->getMessage());
