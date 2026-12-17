@@ -1636,6 +1636,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
 
         // IPD Bill
         Route::post('ipd-bills', [IpdBillController::class, 'store'])->name('ipd.bills.store');
+        Route::post('ipd-bills/{ipdPatientDepartment}/reopen', [IpdBillController::class, 'reopen'])->name('ipd.bill.reopen');
 
         // OPD Patient routes
         Route::get('opds', [OpdPatientDepartmentController::class, 'index'])

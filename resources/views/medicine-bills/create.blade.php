@@ -40,7 +40,9 @@
     @include('medicine-bills.add_patient_modal')
 @endsection
 @section('scripts')
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @if (getPaymentCredentials('razorpay_enable'))
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @endif
     <script>
         let options = {
             'key': "{{ getPaymentCredentials('razorpay_key') }}",
@@ -81,7 +83,7 @@
 
         let stripe = '';
         @if (getPaymentCredentials('stripe_key'))
-            stripe = Stripe('{{ getPaymentCredentials('stripe_key') }}');
+            stripe = typeof Stripe === 'undefined' ? '' : Stripe('{{ getPaymentCredentials('stripe_key') }}');
         @endif
     </script>
 @endsection

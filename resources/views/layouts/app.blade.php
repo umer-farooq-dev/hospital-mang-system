@@ -60,12 +60,15 @@
     <script src="{{ asset('assets/js/third-party.js') }}"></script>
     <script src="{{ asset('messages.js') }}"></script>
     <script src="{{ mix('js/pages.js') }}"></script>
-    <script src="https://js.stripe.com/v3/"></script>
+    {{-- online payment scripts (1+ MB) only when the gateway is switched on in the settings --}}
+    @php $gateways = \App\Models\Setting::whereIn('key', ['stripe_enable', 'razorpay_enable'])->pluck('value', 'key'); @endphp
+    @if (! empty($gateways['stripe_enable']))
+        <script src="https://js.stripe.com/v3/"></script>
+    @endif
     <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.10/clipboard.min.js"></script>
-
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <script src="https://npmcdn.com/flatpickr@4.5.2/dist/l10n"></script>
-    <script src="https://npmcdn.com/flatpickr@4.5.2/dist/l10n"></script>
+    @if (! empty($gateways['razorpay_enable']))
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @endif
 
     @yield('page_scripts')
     <script>

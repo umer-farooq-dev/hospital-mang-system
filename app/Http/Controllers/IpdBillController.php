@@ -31,6 +31,15 @@ class IpdBillController extends AppBaseController
         return $this->sendResponse($bill, $message);
     }
 
+    /** Reopen an issued bill to add or remove items; the reason is kept in the stay's traceability. */
+    public function reopen(\Illuminate\Http\Request $request, IpdPatientDepartment $ipdPatientDepartment)
+    {
+        $reason = $request->validate(['reason' => 'required|string|min:3|max:1000'])['reason'];
+        IpdBillRepository::reopen($ipdPatientDepartment, $reason, getLoggedInUserId());
+
+        return $this->sendSuccess(__('messages.bill_revision.reopened'));
+    }
+
     /** Interim bill: the bill so far, printable at any time without discharging. */
     public function interimBill(IpdPatientDepartment $ipdPatientDepartment)
     {

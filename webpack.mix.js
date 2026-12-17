@@ -612,6 +612,7 @@ mix.js(
         "resources/assets/js/patients/mrz.js",
         "resources/assets/js/patients/registration.js",
         "resources/assets/js/reception_desk/reception_desk.js",
+        "resources/assets/js/bill_revisions/bill_revisions.js",
         "resources/assets/js/admins/admin.js",
         "resources/assets/js/admins/create-edit.js",
         "resources/assets/js/accountants/accountants.js",

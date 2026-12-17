@@ -42,8 +42,12 @@
     </div>
 @endsection
 @section('scripts')
-    <script src="https://js.stripe.com/v3/"></script>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @if (getPaymentCredentials('stripe_enable'))
+        <script src="https://js.stripe.com/v3/"></script>
+    @endif
+    @if (getPaymentCredentials('razorpay_enable'))
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    @endif
     <script>
         let appointmentOptions = {
             'key': "{{ getPaymentCredentials('razorpay_key') }}",
@@ -86,7 +90,7 @@
         }
         let stripeKey = '';
         @if (getPaymentCredentials('stripe_key'))
-            stripeKey = Stripe('{{ getPaymentCredentials('stripe_key') }}');
+            stripeKey = typeof Stripe === 'undefined' ? '' : Stripe('{{ getPaymentCredentials('stripe_key') }}');
         @endif
     </script>
     {{--  backend/js/moment-round/moment-round.js --}}

@@ -77,7 +77,7 @@
 
         let stripe = '';
         @if (getPaymentCredentials('stripe_key'))
-            stripe = Stripe("{{ getPaymentCredentials('stripe_key') }}");
+            stripe = typeof Stripe === 'undefined' ? '' : Stripe("{{ getPaymentCredentials('stripe_key') }}");
         @endif
     </script>
 @endsection

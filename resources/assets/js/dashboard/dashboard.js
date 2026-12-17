@@ -1,7 +1,10 @@
 // document.addEventListener('DOMContentLoaded', loadSuperAdminDashboardData)
 
+// element.init fires once per Livewire element: wait until they are all set up, then ask for the chart once.
+let dashboardChartTimer = null;
 Livewire.hook("element.init", () => {
-    loadSuperAdminDashboardData();
+    clearTimeout(dashboardChartTimer);
+    dashboardChartTimer = setTimeout(loadSuperAdminDashboardData, 150);
 });
 
 let incomeChartCanvasAttr = "";
