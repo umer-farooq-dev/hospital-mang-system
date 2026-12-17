@@ -17,6 +17,11 @@
         <div class="form-text">{{ __('messages.insurance.coverage_hint') }}</div>
     </div>
     <div class="form-group col-sm-6 mb-5">
+        {{ Form::label('annual_limit', __('messages.coverage.annual_limit') . ':', ['class' => 'form-label']) }}
+        {{ Form::number('annual_limit', isset($insurance) && $insurance->annual_limit !== null ? $insurance->annual_limit + 0 : null, ['class' => 'form-control', 'min' => 0, 'step' => 'any', 'placeholder' => __('messages.coverage.no_limit')]) }}
+        <div class="form-text">{{ __('messages.coverage.annual_limit_hint') }}</div>
+    </div>
+    <div class="form-group col-sm-6 mb-5">
         {{ Form::label('service_tax', __('messages.insurance.service_tax') . ':', ['class' => 'form-label fs-6']) }}
         
         {{ Form::text('service_tax', null, ['class' => 'form-control  service-tax price-input', 'placeholder' => __('messages.insurance.service_tax')]) }}
@@ -142,50 +147,62 @@
             <button type="button" class="btn btn-primary" id="addCoverageRule">{{ __('messages.common.add') }}</button>
         </div>
         <div class="table-responsive">
-            <table class="table table-striped align-middle" id="coverageRulesTable" data-next-index="{{ isset($insurance) ? $insurance->coverageRules->count() : 0 }}">
-                <thead>
-                    <tr class="text-muted fw-bolder fs-7 text-uppercase">
-                        <th>{{ __('messages.coverage.department') }}</th>
-                        <th>{{ __('messages.coverage.charge_category') }}</th>
-                        <th>{{ __('messages.coverage.kind') }}</th>
-                        <th style="width: 120px">{{ __('messages.coverage.percent') }} %</th>
-                        <th style="width: 120px">{{ __('messages.coverage.discount') }} %</th>
-                        <th class="text-center">{{ __('messages.coverage.not_covered') }}</th>
-                        <th class="text-center">{{ __('messages.coverage.needs_approval') }}</th>
-                        <th style="width: 140px">{{ __('messages.coverage.max_amount') }}</th>
-                        <th></th>
-                    </tr>
-                </thead>
+            <style>
+                #coverageRulesTable .coverage-row > td { padding: .75rem .5rem !important; border-bottom: 1px dashed var(--bs-gray-300); }
+                #coverageRulesTable .form-label { font-size: .75rem; margin-bottom: .2rem; white-space: nowrap; }
+            </style>
+            <table class="table align-middle mb-0" id="coverageRulesTable" data-next-index="{{ isset($insurance) ? $insurance->coverageRules->count() : 0 }}">
                 <tbody>
                     @foreach (isset($insurance) ? $insurance->coverageRules : [] as $rule)
-<tr class="coverage-row">
-    <td>{{ Form::select('coverage[' . $loop->index . '][doctor_department_id]', $departments, $rule->doctor_department_id, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.all_departments')]) }}</td>
-    <td>{{ Form::select('coverage[' . $loop->index . '][charge_category_id]', $chargeCategories, $rule->charge_category_id, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_category')]) }}</td>
-    <td>{{ Form::select('coverage[' . $loop->index . '][item_kind]', $coverageKinds, $rule->item_kind, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_kind')]) }}</td>
-    <td><input type="number" class="form-control form-control-sm" name="coverage[{{ $loop->index }}][coverage_percent]" value="{{ $rule->coverage_percent !== null ? $rule->coverage_percent + 0 : '' }}" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_percent') }}"></td>
-    <td><input type="number" class="form-control form-control-sm" name="coverage[{{ $loop->index }}][discount_percent]" value="{{ $rule->discount_percent !== null ? $rule->discount_percent + 0 : '' }}" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_discount') }}"></td>
-    <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[{{ $loop->index }}][not_covered]" value="1" {{ $rule->not_covered ? 'checked' : '' }}></td>
-    <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[{{ $loop->index }}][needs_approval]" value="1" {{ $rule->needs_approval ? 'checked' : '' }}></td>
-    <td><input type="number" class="form-control form-control-sm" name="coverage[{{ $loop->index }}][max_amount]" value="{{ $rule->max_amount !== null ? $rule->max_amount + 0 : '' }}" min="0" step="any"></td>
-    <td class="text-center"><a href="javascript:void(0)" class="delete-coverage-rule btn px-1 text-danger fs-3" title="{{ __('messages.common.delete') }}"><i class="fa-solid fa-trash"></i></a></td>
-</tr>
+                        @include('insurances.coverage_row', ['i' => $loop->index, 'rule' => $rule])
                     @endforeach
                 </tbody>
             </table>
         </div>
         <template id="coverageRuleTemplate">
-<tr class="coverage-row">
-    <td>{{ Form::select('coverage[__INDEX__][doctor_department_id]', $departments, null, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.all_departments')]) }}</td>
-    <td>{{ Form::select('coverage[__INDEX__][charge_category_id]', $chargeCategories, null, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_category')]) }}</td>
-    <td>{{ Form::select('coverage[__INDEX__][item_kind]', $coverageKinds, null, ['class' => 'form-select form-select-sm', 'placeholder' => __('messages.coverage.any_kind')]) }}</td>
-    <td><input type="number" class="form-control form-control-sm" name="coverage[__INDEX__][coverage_percent]" value="" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_percent') }}"></td>
-    <td><input type="number" class="form-control form-control-sm" name="coverage[__INDEX__][discount_percent]" value="" min="0" max="100" step="0.01" placeholder="{{ __('messages.coverage.payer_discount') }}"></td>
-    <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[__INDEX__][not_covered]" value="1" ></td>
-    <td class="text-center"><input type="checkbox" class="form-check-input" name="coverage[__INDEX__][needs_approval]" value="1" ></td>
-    <td><input type="number" class="form-control form-control-sm" name="coverage[__INDEX__][max_amount]" value="" min="0" step="any"></td>
-    <td class="text-center"><a href="javascript:void(0)" class="delete-coverage-rule btn px-1 text-danger fs-3" title="{{ __('messages.common.delete') }}"><i class="fa-solid fa-trash"></i></a></td>
-</tr>
+            @include('insurances.coverage_row', ['i' => '__INDEX__', 'rule' => null])
         </template>
+        @php($modules = array_values((array) (isset($insurance) ? ($insurance->coverage_modules ?? []) : [])))
+        <div class="mt-6">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <div class="fw-bold">{{ __('messages.coverage.modules') }}</div>
+                    <div class="text-muted fs-7">{{ __('messages.coverage.modules_hint') }}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-light-primary" id="addCoverageModule">{{ __('messages.common.add') }}</button>
+            </div>
+            <input type="hidden" name="coverage_modules" value="">
+            <div class="table-responsive">
+                <table class="table table-striped align-middle mb-0" id="coverageModulesTable" data-next-index="{{ count($modules) }}">
+                    <thead>
+                        <tr class="text-muted fw-bolder fs-7 text-uppercase">
+                            <th style="min-width: 200px">{{ __('messages.coverage.module_name') }}</th>
+                            <th style="min-width: 280px">{{ __('messages.coverage.module_kinds') }}</th>
+                            <th style="min-width: 150px">{{ __('messages.coverage.module_cap') }}</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($modules as $i => $module)
+                            <tr class="coverage-module-row">
+                                <td><input type="text" class="form-control form-control-sm" name="coverage_modules[{{ $i }}][name]" value="{{ $module['name'] ?? '' }}" maxlength="100"></td>
+                                <td>{{ Form::select('coverage_modules[' . $i . '][kinds][]', $coverageKinds, $module['kinds'] ?? [], ['class' => 'form-select form-select-sm', 'multiple' => true, 'size' => 3]) }}</td>
+                                <td><input type="number" class="form-control form-control-sm" name="coverage_modules[{{ $i }}][cap]" value="{{ isset($module['cap']) ? $module['cap'] + 0 : '' }}" min="0" step="any"></td>
+                                <td class="text-center"><a href="javascript:void(0)" class="delete-coverage-module btn px-1 text-danger fs-3" title="{{ __('messages.common.delete') }}"><i class="fa-solid fa-trash"></i></a></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <template id="coverageModuleTemplate">
+                <tr class="coverage-module-row">
+                    <td><input type="text" class="form-control form-control-sm" name="coverage_modules[__INDEX__][name]" value="" maxlength="100" placeholder="{{ __('messages.coverage.module_example') }}"></td>
+                    <td>{{ Form::select('coverage_modules[__INDEX__][kinds][]', $coverageKinds, [], ['class' => 'form-select form-select-sm', 'multiple' => true, 'size' => 3]) }}</td>
+                    <td><input type="number" class="form-control form-control-sm" name="coverage_modules[__INDEX__][cap]" value="" min="0" step="any"></td>
+                    <td class="text-center"><a href="javascript:void(0)" class="delete-coverage-module btn px-1 text-danger fs-3" title="{{ __('messages.common.delete') }}"><i class="fa-solid fa-trash"></i></a></td>
+                </tr>
+            </template>
+        </div>
         @if ($notCoveredActs = \App\Models\ItemPrice::notCoveredOptions())
             <div class="mt-6">
                 {{ Form::label('covered_acts', __('messages.coverage.covered_acts') . ':', ['class' => 'form-label']) }}

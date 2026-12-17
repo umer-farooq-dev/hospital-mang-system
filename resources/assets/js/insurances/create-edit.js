@@ -138,3 +138,15 @@ listenClick('#addCoverageRule', function () {
 listenClick('.delete-coverage-rule', function () {
     $(this).closest('tr').remove();
 });
+
+// Modules of the schedule of benefits: name, kinds of service and a yearly maximum
+listenClick('#addCoverageModule', function () {
+    let table = $('#coverageModulesTable');
+    let index = parseInt(table.data('next-index')) || 0;
+    table.find('tbody').append($('#coverageModuleTemplate').html().replace(/__INDEX__/g, index));
+    table.data('next-index', index + 1);
+});
+
+listenClick('.delete-coverage-module', function () {
+    $(this).closest('tr').remove();
+});

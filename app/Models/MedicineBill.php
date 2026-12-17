@@ -220,7 +220,7 @@ class MedicineBill extends Model
         // products no insurer covers are paid in full by the patient; the payer's share is worked out on the rest
         $uncovered = $policy ? min((float) $this->net_amount, (float) $this->saleMedicine()->with('medicine')->get()
             ->filter(fn ($line) => $line->medicine && ItemPrice::notCovered($line->medicine))->sum(fn ($line) => $line->sale_price * $line->sale_quantity)) : 0.0;
-        $split = \App\Utils\PriceSplit::compute((float) $this->net_amount - $uncovered, $policy, $departmentId, ['date' => $this->bill_date ?? now(), 'charge_category_id' => $category ?: null, 'item_kind' => 'pharmacy']);
+        $split = \App\Utils\PriceSplit::compute((float) $this->net_amount - $uncovered, $policy, $departmentId, ['date' => $this->bill_date ?? now(), 'charge_category_id' => $category ?: null, 'item_kind' => 'pharmacy', 'ignore_medicine_bill_id' => $this->id]);
         $this->forceFill(['patient_insurance_id' => $policy?->id, 'payer_amount' => $split['payer_amount'], 'patient_amount' => round($split['patient_amount'] + $uncovered, 2)])->saveQuietly();
     }
 

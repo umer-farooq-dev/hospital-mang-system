@@ -30,6 +30,8 @@ class PriceSplitTest extends TestCase
             $t->string('name');
             $t->string('insurance_code')->default('X');
             $t->decimal('coverage_percent', 5, 2)->nullable();
+            $t->decimal('annual_limit', 15, 2)->nullable();
+            $t->json('coverage_modules')->nullable();
             $t->double('discount')->nullable();
             $t->boolean('status')->default(1);
             $t->timestamps();
@@ -58,6 +60,8 @@ class PriceSplitTest extends TestCase
             $t->boolean('not_covered')->default(false);
             $t->boolean('needs_approval')->default(false);
             $t->decimal('max_amount', 15, 2)->nullable();
+            $t->decimal('price_ceiling', 15, 2)->nullable();
+            $t->decimal('annual_max', 15, 2)->nullable();
             $t->timestamps();
         });
         Schema::create('doctor_departments', function (Blueprint $t) {
@@ -75,13 +79,21 @@ class PriceSplitTest extends TestCase
         Schema::create('exam_orders', function (Blueprint $t) {
             $t->id();
             $t->unsignedBigInteger('patient_insurance_id')->nullable();
+            $t->unsignedBigInteger('ipd_patient_department_id')->nullable();
+            $t->boolean('supplementary')->default(false);
             $t->dateTime('ordered_at');
         });
         Schema::create('exam_order_items', function (Blueprint $t) {
             $t->id();
             $t->unsignedBigInteger('exam_order_id');
+            $t->string('testable_type')->default('pathology_test');
+            $t->unsignedBigInteger('testable_id')->default(1);
             $t->decimal('payer_amount', 15, 2)->default(0);
         });
+        Schema::create('medicine_bills', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('patient_insurance_id')->nullable(), $t->unsignedBigInteger('ipd_patient_department_id')->nullable(),
+            $t->dateTime('bill_date'), $t->decimal('payer_amount', 15, 2)->default(0)]);
+        Schema::create('ipd_patient_departments', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('patient_insurance_id')->nullable()]);
+        Schema::create('ipd_bills', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('ipd_patient_department_id'), $t->decimal('payer_amount', 15, 2)->default(0), $t->timestamps()]);
         Schema::create('users', fn (Blueprint $t) => $t->id());
         (require base_path('database/migrations/2026_11_20_120000_create_audit_logs_table.php'))->up();
 
@@ -220,5 +232,53 @@ class PriceSplitTest extends TestCase
         // with the department's 10 %: compounded by default (réduction sur réduction)
         $this->assertSame(19.0, PriceSplit::compute(10000, null, 1, ['extra_discount' => 10])['discount_percent']);
         $this->assertSame(0.0, PriceSplit::compute(10000, null, null, ['extra_discount' => null])['discount_amount']);
+    }
+
+    public function test_schedule_of_benefits_ceiling_per_act_and_per_day(): void
+    {
+        // BAREME: GP consultation 80 % up to 8 000; room 80 % up to 25 000 per night
+        CoverageRule::create(['insurance_id' => $this->insurer->id, 'item_kind' => 'consultation', 'doctor_department_id' => 1, 'price_ceiling' => 8000]);
+        CoverageRule::create(['insurance_id' => $this->insurer->id, 'item_kind' => 'hospitalisation', 'price_ceiling' => 25000]);
+        DB::table('doctor_departments')->where('id', 1)->update(['discount_percent' => null]);
+
+        $gp = PriceSplit::compute(10000, $this->policy(), 1, ['item_kind' => 'consultation']);
+        $this->assertSame([6400.0, 3600.0, ['ceiling_applied']], [$gp['payer_amount'], $gp['patient_amount'], $gp['warnings']]);
+
+        $room = PriceSplit::compute(3 * 28750, $this->policy(), 2, ['item_kind' => 'hospitalisation', 'units' => 3]);
+        $this->assertSame(60000.0, $room['payer_amount'], '3 nights x 25 000 x 80 %');
+    }
+
+    public function test_schedule_of_benefits_yearly_maximums(): void
+    {
+        $policy = $this->policy();
+        // pharmacy 90 000 a year: 85 000 already paid this year (and some last year, not counted)
+        CoverageRule::create(['insurance_id' => $this->insurer->id, 'item_kind' => 'pharmacy', 'annual_max' => 90000]);
+        DB::table('medicine_bills')->insert([['patient_insurance_id' => $policy->id, 'bill_date' => '2026-03-01', 'payer_amount' => 85000],
+            ['patient_insurance_id' => $policy->id, 'bill_date' => '2025-06-01', 'payer_amount' => 50000]]);
+        $drugs = PriceSplit::compute(10000, $policy, null, ['item_kind' => 'pharmacy', 'date' => '2026-11-24']);
+        $this->assertSame([5000.0, 5000.0, ['annual_limit_reached']], [$drugs['payer_amount'], $drugs['patient_amount'], $drugs['warnings']]);
+        $this->assertSame(8000.0, PriceSplit::compute(10000, $policy, null, ['item_kind' => 'pharmacy', 'date' => '2026-11-24', 'ignore_medicine_bill_id' => 1])['payer_amount'],
+            'the bill priced again is not counted twice');
+
+        // module Hospitalisation & maternité 300 000 a year: a stay already billed 290 000
+        $this->insurer->update(['coverage_modules' => [['name' => 'Hospitalisation', 'kinds' => ['hospitalisation'], 'cap' => 300000]]]);
+        DB::table('ipd_patient_departments')->insert(['id' => 1, 'patient_insurance_id' => $policy->id]);
+        DB::table('ipd_bills')->insert(['ipd_patient_department_id' => 1, 'payer_amount' => 290000, 'created_at' => '2026-05-10']);
+        $stay = PriceSplit::compute(25000, $policy->fresh('insurance'), 2, ['item_kind' => 'hospitalisation', 'date' => '2026-11-24']);
+        $this->assertSame(10000.0, $stay['payer_amount']);
+        $this->assertSame(20000.0, PriceSplit::compute(25000, $policy->fresh('insurance'), 2, ['item_kind' => 'hospitalisation', 'date' => '2026-11-24', 'ignore_ipd_id' => 1])['payer_amount'],
+            'a stay billed again leaves its own bill out');
+        // other lines of the same bill count as already used
+        $this->assertSame(4000.0, PriceSplit::compute(25000, $policy->fresh('insurance'), 2, ['item_kind' => 'hospitalisation', 'date' => '2026-11-24', 'ignore_ipd_id' => 1, 'pending' => ['hospitalisation' => 296000]])['payer_amount']);
+    }
+
+    public function test_the_insurer_yearly_maximum_per_person(): void
+    {
+        $this->insurer->update(['annual_limit' => 2500000]);
+        $policy = $this->policy();
+        DB::table('opd_patient_departments')->insert(['patient_insurance_id' => $policy->id, 'appointment_date' => '2026-02-01', 'payer_amount' => 2495000]);
+        $this->assertSame(5000.0, PriceSplit::compute(10000, $policy->fresh('insurance'), 2, ['date' => '2026-11-24'])['payer_amount']);
+        $this->assertSame(8000.0, PriceSplit::compute(10000, $this->policy(['annual_limit' => 5000000])->load('insurance'), 2, ['date' => '2026-11-24'])['payer_amount'],
+            "the policy's own maximum replaces the insurer's");
     }
 }

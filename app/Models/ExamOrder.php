@@ -116,6 +116,7 @@ class ExamOrder extends Model
         $at = $input['ordered_at'] ?? now();
 
         $lines = [];
+        $pending = []; // payer shares of the order's other lines, for the yearly maximums
         foreach (array_unique($tests) as $key) {
             [$type, $id] = explode(':', $key) + [null, null];
             $test = isset(self::TEST_TYPES[$type]) && ctype_digit((string) $id) ? self::TEST_TYPES[$type]::find((int) $id) : null;
@@ -123,7 +124,7 @@ class ExamOrder extends Model
                 continue;
             }
             $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'price_ceiling' => $input['price_ceiling'] ?? null, 'charge_category_id' => $test->charge_category_id,
-                'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null,
+                'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null, 'pending' => $pending,
                 'not_covered' => ItemPrice::notCovered($test, $policy?->insurance)];
             $gross = $list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test);
             $split = PriceSplit::compute($gross, $policy, $departmentId, $options);
@@ -132,6 +133,7 @@ class ExamOrder extends Model
             if (in_array('not_covered', $split['warnings'] ?? [], true) && $default && $list && $list->id !== $default->id) {
                 $split = PriceSplit::compute($default->priceFor($test, $at), $policy, $departmentId, $options);
             }
+            $pending[self::ITEM_KINDS[$type] ?? 'other'] = ($pending[self::ITEM_KINDS[$type] ?? 'other'] ?? 0) + $split['payer_amount'];
             $lines[] = [
                 'type' => $type,
                 'id' => $test->id,
