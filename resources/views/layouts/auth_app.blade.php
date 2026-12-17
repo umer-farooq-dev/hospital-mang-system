@@ -9,7 +9,7 @@
     <link rel="canonical" href="{{ route('front') }}" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
 
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/third-party.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ versionedAsset('assets/css/third-party.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css') }}">
     <link href="{{ mix('/assets/css/custom-auth.css') }}" rel="stylesheet" type="text/css" />
     @include('layouts.brand_head')
@@ -19,8 +19,8 @@
     @livewireStyles
     <!-- Scripts -->
     @livewireScripts
-    <script src="{{ asset('assets/js/third-party.js') }}"></script>
-    <script src="{{ asset('messages.js') }}"></script>
+    <script src="{{ versionedAsset('assets/js/third-party.js') }}"></script>
+    <script src="{{ versionedAsset('messages.js') }}"></script>
     {{-- <script src="{{ asset('js/pages.js') }}"></script> --}}
     @yield('scripts')
     <script>

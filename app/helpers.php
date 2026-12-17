@@ -1801,3 +1801,16 @@ function applyNewPassword(?User $user, array &$input): void
         $user->forceFill(['password' => \Illuminate\Support\Facades\Hash::make($password)])->save();
     }
 }
+
+if (! function_exists('versionedAsset')) {
+    /**
+     * Link to a public file with its change time (?v=...), so browsers may keep it for a long
+     * time and still fetch the new file right after an update.
+     */
+    function versionedAsset(string $path): string
+    {
+        $file = public_path($path);
+
+        return asset($path).(is_file($file) ? '?v='.filemtime($file) : '');
+    }
+}
