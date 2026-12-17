@@ -2510,6 +2510,7 @@ return [
             'medicine_id' => 'Médicament',
             'dosage' => 'Posologie',
             'supplementary' => 'Acte oublié',
+            'ipd_number' => "N° d'hospitalisation",
         ],
         'models' => [
             'Receipt' => 'Reçu',

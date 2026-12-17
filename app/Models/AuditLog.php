@@ -129,6 +129,23 @@ class AuditLog extends Model
         if ($field === 'bed_type_id') {
             return BedType::find($value)?->title ?? (string) $value;
         }
+        if ($field === 'price_list_id') {
+            return PriceList::find($value)?->label ?? (string) $value;
+        }
+        if ($field === 'patient_insurance_id') {
+            $policy = PatientInsurance::with('insurance')->find($value);
+
+            return $policy ? trim(($policy->insurance?->name ?? '').' '.($policy->policy_number ?? '')) : (string) $value;
+        }
+        if ($field === 'charge_type_id') {
+            return MasterListItem::labels('charge_type')[$value] ?? (string) $value;
+        }
+        if ($field === 'charge_category_id') {
+            return ChargeCategory::find($value)?->name ?? (string) $value;
+        }
+        if ($field === 'case_id' && is_numeric($value)) {
+            return PatientCase::find($value)?->case_id ?? (string) $value;
+        }
         if ($field === 'charge_id') {
             return Charge::find($value)?->code ?? (string) $value;
         }

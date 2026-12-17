@@ -116,7 +116,7 @@
                         <tr>
                             <td class="text-nowrap">{{ $log->created_at->format('d/m/Y H:i') }}</td>
                             <td class="text-nowrap">{{ $log->user?->full_name ?? '—' }}</td>
-                            <td><span class="badge badge-light-{{ ['created' => 'success', 'updated' => 'warning', 'deleted' => 'danger'][$log->event] ?? 'primary' }}">{{ __('messages.audit_log.history_events.'.$log->event) }}</span></td>
+                            <td>@php $c = ['created' => 'success', 'updated' => 'warning', 'deleted' => 'danger'][$log->event] ?? 'primary'; @endphp<span class="badge bg-light-{{ $c }} text-{{ $c }}">{{ __('messages.audit_log.history_events.'.$log->event) }}</span></td>
                             <td class="text-nowrap">{{ $log->record_name }}</td>
                             <td class="text-muted fs-7" style="min-width:320px;white-space:normal">{{ $log->summary() }}</td>
                         </tr>
