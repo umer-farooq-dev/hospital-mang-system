@@ -83,7 +83,7 @@
     <script src="{{ mix('js/front-third-party.js') }}"></script>
     <script src="{{ asset('web_front/kliniko/js/bootstrap.min.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
-    <script src="{{ asset('messages.js') }}"></script>
+    <script src="{{ versionedAsset('messages.js') }}"></script>
     @routes('website')
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
     <script src="{{ mix('js/front-pages.js') }}"></script>

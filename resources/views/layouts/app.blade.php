@@ -17,12 +17,12 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
-    <link href="{{ asset('assets/css/third-party.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ versionedAsset('assets/css/third-party.css') }}" rel="stylesheet" type="text/css" />
     @livewireStyles
     <link rel="stylesheet" type="text/css"
-        href="{{ asset('vendor/rappasoft/livewire-tables/css/laravel-livewire-tables.min.css') }}">
+        href="{{ versionedAsset('vendor/rappasoft/livewire-tables/css/laravel-livewire-tables.min.css') }}">
     <link rel="stylesheet" type="text/css"
-        href="{{ asset('vendor/rappasoft/livewire-tables/css/laravel-livewire-tables-thirdparty.min.css') }}">
+        href="{{ versionedAsset('vendor/rappasoft/livewire-tables/css/laravel-livewire-tables-thirdparty.min.css') }}">
 
     {{-- light / dark mode: the header switch swaps these files in place (data-light / data-dark), no reload --}}
     @foreach (['style', 'plugins'] as $themeFile)
@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" data-dark-only media="{{ $darkMode ? 'all' : 'not all' }}">
     @include('layouts.brand_head', ['inApp' => true])
     @if (getCurrentLoginUserLanguageName() == 'ar')
-        <link href="{{ asset('assets/css/rtl.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ versionedAsset('assets/css/rtl.css') }}" rel="stylesheet" type="text/css" />
     @endif
 
 
@@ -54,11 +54,11 @@
     {{--    <link rel="stylesheet" href="{{ asset('assets/css/livewire-table.css') }}"> --}}
     @routes
     @livewireScripts
-    <script src="{{ asset('vendor/rappasoft/livewire-tables/js/laravel-livewire-tables.min.js') }}"></script>
-    <script src="{{ asset('vendor/rappasoft/livewire-tables/js/laravel-livewire-tables-thirdparty.min.js') }}"></script>
+    <script src="{{ versionedAsset('vendor/rappasoft/livewire-tables/js/laravel-livewire-tables.min.js') }}"></script>
+    <script src="{{ versionedAsset('vendor/rappasoft/livewire-tables/js/laravel-livewire-tables-thirdparty.min.js') }}"></script>
 
-    <script src="{{ asset('assets/js/third-party.js') }}"></script>
-    <script src="{{ asset('messages.js') }}"></script>
+    <script src="{{ versionedAsset('assets/js/third-party.js') }}"></script>
+    <script src="{{ versionedAsset('messages.js') }}"></script>
     <script src="{{ mix('js/pages.js') }}"></script>
     {{-- online payment scripts (1+ MB) only when the gateway is switched on in the settings --}}
     @php $gateways = \App\Models\Setting::whereIn('key', ['stripe_enable', 'razorpay_enable'])->pluck('value', 'key'); @endphp
