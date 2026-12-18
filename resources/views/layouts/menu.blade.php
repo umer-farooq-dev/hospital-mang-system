@@ -74,6 +74,15 @@
         </li>
         @endcanroute
     @endmodule
+    {{-- Admission check --}}
+    @canroute('admission-control.index')
+                <li class="nav-item {{ Request::is('admission-control*') ? 'active' : '' }}">
+                    <a class="nav-link  d-flex align-items-center py-3" href="{{ route('admission-control.index') }}">
+                        <span class="aside-menu-icon me-3"><i class="fas fa-clipboard-check"></i></span>
+                        <span class="aside-menu-title">{{ __('messages.admission_control.title') }}</span>
+                    </a>
+                </li>
+                @endcanroute
     {{-- Third-party billing --}}
     @module('Claims', $modules)
         @canroute('claims.index')
@@ -1106,6 +1115,14 @@
                 @endcanroute
             @endmodule
             {{-- Cashier --}}
+             @canroute('admission-control.index')
+             <li class="nav-item {{ Request::is('admission-control*') ? 'active' : '' }}">
+                 <a class="nav-link  d-flex align-items-center py-3" href="{{ route('admission-control.index') }}">
+                     <span class="aside-menu-icon me-3"><i class="fas fa-clipboard-check"></i></span>
+                     <span class="aside-menu-title">{{ __('messages.admission_control.title') }}</span>
+                 </a>
+             </li>
+             @endcanroute
             @module('Cashier', $modules)
                 @canroute('cashier.index')
                 <li class="nav-item {{ Request::is('cashier*', 'cash-counters*', 'receipts*', 'cash-sessions*', 'cash-journal*', 'patient-flow*', 'imaging-count*', 'monthly-summary*') ? 'active' : '' }}">
@@ -1999,6 +2016,14 @@
                 </li>
                 @endcanroute
             @endmodule
+            @canroute('admission-control.index')
+            <li class="nav-item {{ Request::is('admission-control*') ? 'active' : '' }}">
+                <a class="nav-link  d-flex align-items-center py-3" href="{{ route('admission-control.index') }}">
+                    <span class="aside-menu-icon me-3"><i class="fas fa-clipboard-check"></i></span>
+                    <span class="aside-menu-title">{{ __('messages.admission_control.title') }}</span>
+                </a>
+            </li>
+            @endcanroute
             @module('Claims', $modules)
                 @canroute('claims.index')
                 <li class="nav-item {{ Request::is('third-party*') ? 'active' : '' }}">

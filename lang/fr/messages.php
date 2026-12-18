@@ -1258,6 +1258,7 @@ return [
 
     // prescription keys
     'prescription' => [
+        'exam_search' => "Rechercher un examen dans la liste (labo, imagerie, forfaits)",
         'physical_information_name' => 'Nom de l\'information physique',
         'physical_information_value' => 'Valeur de l\'information physique',
         'rx' => 'Rx',
@@ -2642,6 +2643,7 @@ return [
             'settings' => 'Paramètres',
         ],
         'modules' => [
+            'admission_control' => 'Contrôle admission',
             'dashboard' => 'Tableau de bord',
             'reception_desk' => 'Bureau d\'accueil',
             'patients' => 'Patients',
@@ -2854,6 +2856,8 @@ return [
     'reception' => [
         'mrz_scanner' => 'Scanner de carte (MRZ)',
         'mrz_scanner_hint' => "Un champ de la fiche patient reçoit ce que tape le scanner de carte d'identité (les trois lignes du dos de la carte, comme un clavier) ; la fiche se remplit. Pas besoin de webcam.",
+        'email_verification' => "Vérification de l'e-mail obligatoire",
+        'email_verification_hint' => "Activé : un nouveau compte doit confirmer son e-mail avant de se connecter. Désactivé : les comptes créés par la clinique se connectent tout de suite.",
         'mrz_scanner_placeholder' => 'Scanner : posez la carte sous le scanner',
         'mrz_scanner_invalid' => "Le texte du scanner n'est pas une carte d'identité lisible. Scannez à nouveau la carte.",
         'default_payer' => 'Payeur proposé en premier (consultations, examens, admissions)',
@@ -3534,6 +3538,8 @@ return [
         ],
     ],
     'patient_flow' => [
+        'act' => 'Acte',
+        'act_hint' => 'Ex. prise de voie veineuse',
         'consultations' => 'Consultations',
         'exams' => 'Examens et actes',
         'title' => 'État de passage des patients',
@@ -4429,7 +4435,24 @@ return [
         'hint' => "Choisir Vente ou Fonctionnement fait passer tous les produits de cette catégorie (ex. réactifs de laboratoire = fonctionnement, consommables = vente).",
         'done' => ':count produit(s) passés en « :usage ».',
     ],
+    'admission_control' => [
+        'title' => 'Contrôle admission',
+        'intro' => "Consultations, examens et hospitalisations de la période : vérifiez les montants et complétez le N° de bon, la police, le matricule et la société avant de facturer les assurances.",
+        'type' => 'Type',
+        'types' => ['opd_visit' => 'Consultation', 'exam_order' => 'Examens', 'ipd' => 'Hospitalisation'],
+        'only_incomplete' => 'Seulement les dossiers incomplets',
+        'count' => 'Dossiers',
+        'incomplete' => 'Incomplets',
+        'payer' => 'Payeur',
+        'self_pay' => 'Paiement direct',
+        'none' => 'Aucun dossier sur la période.',
+        'saved' => 'Dossier complété.',
+        'amounts' => 'Montants',
+        'payer_short' => 'Assureur :',
+        'patient_short' => 'Patient :',
+    ],
     'claims' => [
+        'entered_by' => 'Saisi par :name',
         'voucher_edit_hint' => "Un N° de bon manque ou est faux ? Corrigez-le ici avant de créer les factures : il est aussi enregistré sur la consultation, l'examen ou l'hospitalisation.",
         'kind' => 'Type',
         'kinds' => ['care' => 'Soins', 'stay' => 'Hospitalisations'],

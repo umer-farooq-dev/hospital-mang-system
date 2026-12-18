@@ -28,6 +28,30 @@ class ClaimPrint
         return mb_strtoupper($words).' '.mb_strtoupper(__('messages.claims.print.currency_words'));
     }
 
+    /**
+     * One row per invoice and patient, as on the payer's list: an invoice of several patients is one invoice
+     * per patient (N°-1, N°-2... in the order of the detailed print), with the patient's company.
+     */
+    public static function rows(Collection $invoices): Collection
+    {
+        return $invoices->flatMap(function (ClaimInvoice $invoice) {
+            $invoice->loadMissing('lines.patient.patientUser', 'lines.policy');
+            $byPatient = $invoice->lines->groupBy('patient_id')->values();
+
+            return $byPatient->map(fn ($lines, $i) => (object) [
+                'number' => $invoice->number.($byPatient->count() > 1 ? '-'.($i + 1) : ''),
+                'date' => $lines->min('service_date'),
+                'patient' => $lines->first()->patient,
+                'voucher' => $lines->pluck('voucher_number')->filter()->unique()->implode(', '),
+                'policy' => $lines->first()->policy,
+                'company' => trim((string) ($lines->first()->policy->group_name ?? '')),
+                'patient_amount' => (float) $lines->sum('patient_amount'),
+                'payer_amount' => (float) $lines->sum('payer_amount'),
+                'total' => (float) $lines->sum('total'),
+            ]);
+        })->values();
+    }
+
     /** One section per patient of the invoice: patient, policy, categories of lines, totals. */
     public static function patients(ClaimInvoice $invoice): Collection
     {

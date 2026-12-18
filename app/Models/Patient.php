@@ -110,7 +110,7 @@ class Patient extends Model
         if (self::$registrationSettings === null) {
             $values = Setting::whereIn('key', [
                 'patient_required_fields', 'patient_portal_login', 'patient_duplicate_check', 'patient_duplicate_fields', 'reception_webcam',
-                'reception_id_scan', 'id_scan_document_type', 'id_scan_save_as', 'default_payer', 'reception_mrz_scanner',
+                'reception_id_scan', 'id_scan_document_type', 'id_scan_save_as', 'default_payer', 'reception_mrz_scanner', 'email_verification',
             ])->pluck('value', 'key');
             $list = fn ($key, $allowed) => array_values(array_intersect($allowed, explode(',', (string) $values->get($key, ''))));
 
@@ -127,6 +127,8 @@ class Patient extends Model
                 'id_scan_document_type' => $values->get('id_scan_document_type') ?: null, // ID document type set on the form
                 'id_scan_save_as' => $values->get('id_scan_save_as') ?: null,             // document type of the saved card image
                 'default_payer' => $values->get('default_payer') === 'policy' ? 'policy' : 'self', // payer chosen first on visits and exams
+                // off: accounts made by the clinic can log in at once, without confirming their e-mail
+                'email_verification' => (bool) $values->get('email_verification', 0),
             ];
         }
 

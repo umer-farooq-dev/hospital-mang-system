@@ -165,6 +165,12 @@ class MedicineBill extends Model
         return $this->belongsTo(Doctor::class, 'doctor_id');
     }
 
+    /** The patient's policy the bill was priced with. */
+    public function patientInsurance(): BelongsTo
+    {
+        return $this->belongsTo(PatientInsurance::class);
+    }
+
     public function saleMedicine(): hasMany
     {
         return $this->hasMany(SaleMedicine::class, 'medicine_bill_id');

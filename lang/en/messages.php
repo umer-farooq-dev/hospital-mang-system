@@ -1252,6 +1252,7 @@ return [
 
     // prescription keys
     'prescription' => [
+        'exam_search' => "Search an exam in the list (lab, imaging, packages)",
         'prescription' => 'Prescription',
         'prescriptions' => 'Prescriptions',
         'prescription_details' => 'Prescription Details',
@@ -2632,6 +2633,7 @@ return [
             'settings' => 'Settings',
         ],
         'modules' => [
+            'admission_control' => 'Admission check',
             'dashboard' => 'Dashboard',
             'reception_desk' => 'Reception Desk',
             'patients' => 'Patients',
@@ -2844,6 +2846,8 @@ return [
     'reception' => [
         'mrz_scanner' => 'Desk MRZ scanner',
         'mrz_scanner_hint' => 'A field on the patient form receives what a desk ID scanner types (the three lines of the back of the card, as a keyboard); the form fills itself. No webcam needed.',
+        'email_verification' => "E-mail confirmation required",
+        'email_verification_hint' => "On: a new account must confirm its e-mail before logging in. Off: accounts made by the clinic can log in at once.",
         'mrz_scanner_placeholder' => 'Scanner: place the card under the scanner',
         'mrz_scanner_invalid' => 'The scanner text is not a readable ID card. Scan the card again.',
         'default_payer' => 'Payer chosen first on visits, exams and admissions',
@@ -3524,6 +3528,8 @@ return [
         ],
     ],
     'patient_flow' => [
+        'act' => 'Act',
+        'act_hint' => 'e.g. IV line',
         'consultations' => 'Consultations',
         'exams' => 'Exams and acts',
         'title' => 'Patient flow',
@@ -4419,7 +4425,24 @@ return [
         'hint' => 'Choosing Sale or Internal use moves every product of this category (e.g. lab reagents = internal use, consumables = sale).',
         'done' => ':count product(s) set to ":usage".',
     ],
+    'admission_control' => [
+        'title' => 'Admission check',
+        'intro' => 'Consultations, exams and stays of the period: check the amounts and complete the voucher, policy, member number and company before invoicing insurers.',
+        'type' => 'Type',
+        'types' => ['opd_visit' => 'Consultation', 'exam_order' => 'Exams', 'ipd' => 'Hospital stay'],
+        'only_incomplete' => 'Incomplete records only',
+        'count' => 'Records',
+        'incomplete' => 'Incomplete',
+        'payer' => 'Payer',
+        'self_pay' => 'Self-pay',
+        'none' => 'No record in the period.',
+        'saved' => 'Record completed.',
+        'amounts' => 'Amounts',
+        'payer_short' => 'Insurer :',
+        'patient_short' => 'Patient :',
+    ],
     'claims' => [
+        'entered_by' => 'Entered by :name',
         'voucher_edit_hint' => 'A voucher number is missing or wrong? Correct it here before creating the invoices: it is also saved on the visit, exam or hospital stay.',
         'kind' => 'Type',
         'kinds' => ['care' => 'Care', 'stay' => 'Hospital stays'],

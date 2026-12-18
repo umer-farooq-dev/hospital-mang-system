@@ -1027,6 +1027,8 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
     });
 
     Route::middleware('access:Admin|Accountant|Receptionist')->group(function () {
+        Route::get('admission-control', [\App\Http\Controllers\AdmissionControlController::class, 'index'])->name('admission-control.index');
+        Route::post('admission-control/{type}/{id}', [\App\Http\Controllers\AdmissionControlController::class, 'update'])->name('admission-control.update')->where('id', '[0-9]+');
         //services routes
         Route::resource('services', ServiceController::class)->parameters(['services' => 'service']);
         Route::get('services', [ServiceController::class, 'index'])

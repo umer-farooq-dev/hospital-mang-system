@@ -99,4 +99,34 @@ class ClaimLine extends Model
 
         return $query ? $query->whereNotNull('icd10_code')->where('icd10_code', '!=', '')->distinct()->pluck('icd10_code')->all() : [];
     }
+
+    /**
+     * Who entered each act in the system ("source_type:source_id" => user name): the person who made the exam
+     * request, otherwise the author of the visit, pharmacy bill or stay bill in the audit log.
+     */
+    public static function authors(iterable $rows): array
+    {
+        $models = ['opd_visit' => OpdPatientDepartment::class, 'medicine_bill' => MedicineBill::class, 'ipd_bill' => IpdBill::class];
+        $ids = [];
+        foreach ($rows as $row) {
+            $ids[$row->source_type][] = (int) $row->source_id;
+        }
+        $names = [];
+        if (! empty($ids['exam_item'])) {
+            foreach (ExamOrderItem::with('order.user')->whereIn('id', $ids['exam_item'])->get() as $item) {
+                $names['exam_item:'.$item->id] = $item->order?->user?->full_name;
+            }
+        }
+        foreach ($models as $type => $class) {
+            if (empty($ids[$type])) {
+                continue;
+            }
+            $logs = AuditLog::with('user')->where('event', 'created')->where('auditable_type', $class)->whereIn('auditable_id', $ids[$type])->get();
+            foreach ($logs as $log) {
+                $names[$type.':'.$log->auditable_id] = $log->user?->full_name;
+            }
+        }
+
+        return array_filter($names);
+    }
 }
