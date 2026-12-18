@@ -29,6 +29,7 @@
         .num { text-align: right; white-space: nowrap; }
         .totals td { padding: 3px 4px; }
         .totals tr.strong td { font-weight: bold; font-size: 1.1em; border-top: 1px solid #333; }
+        .products { font-size: .85em; color: #444; margin-top: 2px; }
         .footer { margin-top: 10px; font-size: .9em; border: 1px dashed #777; padding: 6px; }
         .sign { margin-top: 14px; display: flex; justify-content: space-between; }
         .void { color: #b91c1c; font-weight: bold; text-align: center; border: 2px solid #b91c1c; padding: 4px; margin-top: 6px; }
@@ -96,7 +97,12 @@
         <tbody>
             @foreach ($receipt->lines as $line)
                 <tr>
-                    <td>{{ $line->description }}</td>
+                    <td>
+                        {{ $line->description }}
+                        @if ($line->payable_type === 'medicine_bill' && ($products = optional($line->payable)->itemsSummary()))
+                            <div class="products">{{ $products }}</div>
+                        @endif
+                    </td>
                     <td class="num">{{ formatAmount($line->total) }}</td>
                     <td class="num">1</td>
                     <td class="num">{{ formatAmount($line->total) }}</td>

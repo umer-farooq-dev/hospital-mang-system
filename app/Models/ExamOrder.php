@@ -45,6 +45,7 @@ class ExamOrder extends Model
             'patient_insurance_id' => 'nullable|integer|exists:patient_insurances,id',
             'price_list_id' => 'nullable|integer|exists:price_lists,id',
             'voucher_number' => 'nullable|string|max:50',
+            'price_ceiling' => 'nullable|numeric|min:0',
             'notes' => 'nullable|string|max:1000',
             'complement_ipd_id' => 'nullable|integer|exists:ipd_patient_departments,id',
             'tests' => 'required|array|min:1',

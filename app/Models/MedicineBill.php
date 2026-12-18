@@ -170,6 +170,18 @@ class MedicineBill extends Model
         return $this->hasMany(SaleMedicine::class, 'medicine_bill_id');
     }
 
+    /** The products of the bill for the cashier and the receipt: "PARACETAMOL 1G × 2, ACUPAN 20MG". */
+    public function itemsSummary(): string
+    {
+        $this->loadMissing('saleMedicine.medicine');
+
+        return $this->saleMedicine->map(function ($line) {
+            $qty = (float) $line->sale_quantity;
+
+            return trim(($line->medicine->name ?? '').($qty > 1 ? ' × '.rtrim(rtrim(number_format($qty, 2, '.', ''), '0'), '.') : ''));
+        })->filter()->implode(', ');
+    }
+
     public function store(): BelongsTo
     {
         return $this->belongsTo(Store::class);

@@ -42,7 +42,7 @@ listenChange('#examPolicyId', function () {
     refreshExamQuote();
 });
 
-listenChange('#examPriceListId, #examDoctorId, #examTests, #examVoucher, #examComplement', refreshExamQuote);
+listenChange('#examPriceListId, #examDoctorId, #examTests, #examVoucher, #examCeiling, #examComplement', refreshExamQuote);
 
 document.addEventListener('DOMContentLoaded', function () {
     if ($('#examPatientId').val()) {

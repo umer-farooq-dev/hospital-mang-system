@@ -57,7 +57,7 @@
                                     {{ Form::select('dose_interval[]', \App\Models\MasterListItem::options('dose_interval', $prescription->dose_interval), $prescription->dose_interval, ['class' => 'form-select prescriptionMedicineMealId']) }}
                                 </td>
                                 <td>
-                                    {{ Form::textarea('comment[]', $prescription->comment, ['class' => 'form-control', 'rows' => 1, 'placeholder' => __('messages.prescription.comment')]) }}
+                                    {{ Form::textarea('comment[]', $prescription->comment, ['class' => 'form-control', 'rows' => 1, 'placeholder' => __('messages.prescription.comment_hint')]) }}
                                 </td>
                                 <td class="text-center">
                                     <a href="javascript:void(0)" title="{{ __('messages.common.delete') }}"
@@ -88,7 +88,7 @@
                                 {{ Form::select('dose_interval[]', \App\Models\MasterListItem::options('dose_interval'), null, ['class' => 'form-select prescriptionMedicineMealId']) }}
                             </td>
                             <td>
-                                {{ Form::textarea('comment[]', null, ['class' => 'form-control', 'rows' => 1, 'placeholder' => __('messages.prescription.comment')]) }}
+                                {{ Form::textarea('comment[]', null, ['class' => 'form-control', 'rows' => 1, 'placeholder' => __('messages.prescription.comment_hint')]) }}
                             </td>
                             <td class="text-center">
                                 <a href="javascript:void(0)" title="{{ __('messages.common.delete') }}"
