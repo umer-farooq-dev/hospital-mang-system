@@ -32,6 +32,10 @@ class LoginController extends Controller
 
         $user = getLoggedInUser();
 
+        if ($user->email_verified_at == null && ! \App\Models\Patient::registrationSettings()['email_verification']) {
+            // e-mail confirmation not required (Settings > Reception): the account is confirmed at its first login
+            $user->forceFill(['email_verified_at' => now()])->save();
+        }
         if ($user->email_verified_at == null) {
             auth()->logout();
             Flash::error(__('messages.verification.verify_your_email_address'));

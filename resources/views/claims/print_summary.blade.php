@@ -46,17 +46,19 @@
     @endforeach
     <div class="muted">{{ __('messages.claims.period') }} : {{ $invoice->period_from->format('d/m/Y') }} – {{ $invoice->period_to->format('d/m/Y') }}</div>
 </div></div>
-<table>
-    <thead><tr><th colspan="8">{{ mb_strtoupper($invoice->insurance->name ?? '') }}</th></tr>
-    <tr><th>{{ __('messages.claims.print.reference') }}</th><th>{{ __('messages.stock.date') }}</th><th>{{ __('messages.claims.print.name') }}</th><th>{{ __('messages.claims.print.voucher_card') }}</th><th>{{ __('messages.claims.print.policy') }}</th><th>{{ __('messages.claims.print.member') }}</th><th class="num">{{ __('messages.claims.print.ticket') }}</th><th class="num">{{ __('messages.claims.print.to_pay') }}</th></tr></thead>
+@foreach ($companies as $company => $list)
+<table style="margin-bottom:8px">
+    <thead><tr><th colspan="8">{{ $company !== '' ? mb_strtoupper($company) : __('messages.claims.no_company') }}</th></tr>
+    <tr><th>{{ __('messages.claims.print.invoice_no') }}</th><th>{{ __('messages.stock.date') }}</th><th>{{ __('messages.claims.print.name') }}</th><th>{{ __('messages.claims.print.voucher_card') }}</th><th>{{ __('messages.claims.print.policy') }}</th><th>{{ __('messages.claims.print.member') }}</th><th class="num">{{ __('messages.claims.print.ticket') }}</th><th class="num">{{ __('messages.claims.print.to_pay') }}</th></tr></thead>
     <tbody>
-        @foreach ($invoice->lines->sortBy('service_date') as $l)
-            <tr><td>{{ $l->description }}</td><td class="num">{{ $l->service_date->format('d/m/Y') }}</td><td>{{ $l->patient->patientUser->full_name ?? '' }}</td><td>{{ $l->voucher_number }}</td>
-                <td>{{ $l->policy->policy_number ?? '' }}</td><td>{{ $l->policy->member_number ?? '' }}</td><td class="num">{{ formatAmount($l->patient_amount) }}</td><td class="num">{{ formatAmount($l->payer_amount) }}</td></tr>
+        @foreach ($list as $r)
+            <tr><td>{{ $r->number }}</td><td class="num">{{ $r->date?->format('d/m/Y') }}</td><td>{{ $r->patient->patientUser->full_name ?? '' }}</td><td>{{ $r->voucher }}</td>
+                <td>{{ $r->policy->policy_number ?? '' }}</td><td>{{ $r->policy->member_number ?? '' }}</td><td class="num">{{ formatAmount($r->patient_amount) }}</td><td class="num">{{ formatAmount($r->payer_amount) }}</td></tr>
         @endforeach
-        <tr class="sub"><td colspan="6">{{ __('messages.claims.print.total') }} {{ $invoice->insurance->name ?? '' }}</td><td class="num">{{ formatAmount($invoice->lines->sum('patient_amount')) }}</td><td class="num">{{ formatAmount($invoice->lines->sum('payer_amount')) }}</td></tr>
+        <tr class="sub"><td colspan="6">{{ __('messages.claims.print.total') }} {{ $company !== '' ? mb_strtoupper($company) : __('messages.claims.no_company') }}</td><td class="num">{{ formatAmount($list->sum('patient_amount')) }}</td><td class="num">{{ formatAmount($list->sum('payer_amount')) }}</td></tr>
     </tbody>
 </table>
+@endforeach
 <div class="totals"><div class="box" style="flex:0 0 45%; margin-left:auto"><table>
     <tr><td>{{ __('messages.claims.print.total') }} :</td><td class="num">{{ formatAmount($invoice->lines->sum('total')) }}</td></tr>
     <tr><td>{{ __('messages.claims.print.ticket') }} :</td><td class="num">{{ formatAmount($invoice->lines->sum('patient_amount')) }}</td></tr>

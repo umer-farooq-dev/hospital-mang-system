@@ -36,6 +36,9 @@ class PatientFlowRepository
             'tab' => in_array($input['tab'] ?? '', self::TABS, true) ? $input['tab'] : 'detailed',
             'department' => (int) ($input['department'] ?? 0) ?: null,
             'doctor' => (int) ($input['doctor'] ?? 0) ?: null,
+            // service of any line (a speciality, the laboratory, an imaging category, the pharmacy) and words of the act
+            'service' => trim((string) ($input['service'] ?? '')) ?: null,
+            'act' => trim((string) ($input['act'] ?? '')) ?: null,
         ];
     }
 
@@ -50,6 +53,7 @@ class PatientFlowRepository
             $line->setRelation('item', match ($line->payable_type) {
                 'opd_visit' => \App\Models\OpdPatientDepartment::with('doctor.doctorUser', 'doctor.department', 'patientInsurance.insurance')->find($line->payable_id),
                 'exam_item' => \App\Models\ExamOrderItem::with('order.doctor.doctorUser', 'order.patientInsurance.insurance')->find($line->payable_id),
+                'medicine_bill' => \App\Models\MedicineBill::with('saleMedicine.medicine', 'patientInsurance.insurance')->find($line->payable_id),
                 default => null,
             });
         });
@@ -61,19 +65,21 @@ class PatientFlowRepository
             $doctor = $isVisit ? $item?->doctor : ($isExam ? $item?->order?->doctor : null);
             $policy = $isVisit ? $item?->patientInsurance : ($isExam ? $item?->order?->patientInsurance : null);
             $receipt = $line->receipt;
+            $isPharmacy = $line->payable_type === 'medicine_bill';
+            $policy = $isPharmacy ? $item?->patientInsurance : $policy;
 
             return [
                 'date' => $receipt->created_at,
                 'receipt_number' => $receipt->receipt_number,
                 'patient_number' => $receipt->patient->patient_unique_id ?? '',
                 'patient' => $receipt->patient->patientUser->full_name ?? '',
-                'nature' => $line->description,
+                'nature' => $line->description.($isPharmacy && $item && ($products = $item->itemsSummary()) ? ' : '.$products : ''),
                 'doctor' => $doctor?->doctorUser?->full_name,
                 'doctor_id' => $doctor?->id,
                 'kind' => $isVisit ? 'consultation' : ($isExam ? 'exam' : 'other'),
                 'department_id' => $isVisit ? $doctor?->doctor_department_id : null,
-                'service' => ! $isVisit && ! $isExam ? __('messages.cashier.'.$line->payable_type) : ($isVisit ? ($doctor?->department?->title ?? __('messages.common.n/a'))
-                    : __('messages.exam_orders.'.(($item?->testable_type ?? '') === 'radiology_test' ? 'imaging' : (($item?->testable_type ?? '') === 'package' ? 'packages' : (($item?->testable_type ?? '') === 'charge' ? 'acts' : 'laboratory'))))),
+                'service' => $isPharmacy ? __('messages.ipd_bill_extra.pharmacy') : (! $isVisit && ! $isExam ? __('messages.cashier.'.$line->payable_type)
+                    : ($isVisit ? ($doctor?->department?->title ?? __('messages.common.n/a')) : self::examService($item))),
                 'payer' => $policy?->insurance?->name,
                 'total' => $line->total,
                 'discount' => $line->discount_amount,
@@ -87,10 +93,27 @@ class PatientFlowRepository
         return $rows;
     }
 
+    /** Service of an exam: the imaging category (Radiodiagnostic, Échographie, Scanner...), the act's category, packages or the laboratory. */
+    private static function examService($item): string
+    {
+        $test = $item?->testable();
+
+        return match ($item?->testable_type) {
+            'radiology_test' => __('messages.exam_orders.imaging').($test?->radiologycategory?->name ? ' · '.$test->radiologycategory->name : ''),
+            'charge' => $test?->chargecategory?->name ?? __('messages.exam_orders.acts'),
+            'package' => __('messages.exam_orders.packages'),
+            default => __('messages.exam_orders.laboratory'),
+        };
+    }
+
     /** Rows of the chosen tab, and the totals. */
     public function report(array $filters): array
     {
-        $all = $this->rows($filters)->when($filters['department'], fn ($rows, $dep) => $rows->where('department_id', $dep)->values())
+        $period = $this->rows($filters);
+        $services = $period->pluck('service')->filter()->unique()->sort()->values()->all();
+        $all = $period->when($filters['department'], fn ($rows, $dep) => $rows->where('department_id', $dep)->values())
+            ->when($filters['service'], fn ($rows, $service) => $rows->where('service', $service)->values())
+            ->when($filters['act'], fn ($rows, $act) => $rows->filter(fn ($r) => mb_stripos((string) $r['nature'], $act) !== false)->values())
             ->when($filters['doctor'], fn ($rows, $doctor) => $rows->where('doctor_id', $doctor)->values());
         $valid = $all->where('status', 'valid')->values();
         $totals = fn (Collection $rows) => [
@@ -100,7 +123,7 @@ class PatientFlowRepository
         ];
         $group = fn (string $key) => $valid->groupBy($key)->map($totals)->sortKeys();
 
-        return match ($filters['tab']) {
+        return ['services' => $services] + match ($filters['tab']) {
             'general' => ['groups' => $group('nature'), 'totals' => $totals($valid)],
             'by_service' => ['groups' => $group('service'), 'totals' => $totals($valid)],
             // the doctors' month: consultations and exams per doctor, cashed and billed to payers

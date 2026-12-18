@@ -81,7 +81,10 @@ class ClaimController extends AppBaseController
         abort_unless(in_array($kind, ['detail', 'summary'], true), 404);
         $claimInvoice->load('insurance', 'lines.patient.patientUser', 'lines.policy');
 
+        $rows = \App\Utils\ClaimPrint::rows(collect([$claimInvoice]));
+
         return view('claims.print_'.$kind, ['invoice' => $claimInvoice, 'settings' => getSettingValue(),
+            'rows' => $rows, 'companies' => $rows->sortBy('company')->groupBy('company'),
             'texts' => Setting::whereIn('key', ['claim_header_legal', 'claim_payment_terms', 'claim_payment_mode', 'claim_footer', 'claim_signatory'])->pluck('value', 'key'),
             'patients' => $kind === 'detail' ? \App\Utils\ClaimPrint::patients($claimInvoice) : collect()]);
     }
@@ -100,22 +103,7 @@ class ClaimController extends AppBaseController
             ->whereDate('issued_on', '>=', $data['from'])->whereDate('issued_on', '<=', $data['to'])
             ->when($data['kind'] ?? null, fn ($q, $kind) => $q->where('kind', $kind))
             ->orderBy('issued_on')->orderBy('id')->get();
-        // one row per invoice and patient (an invoice of several patients prints one invoice per patient: N°-1, N°-2...)
-        $rows = $invoices->flatMap(function (ClaimInvoice $invoice) {
-            $byPatient = $invoice->lines->groupBy('patient_id')->values();
-
-            return $byPatient->map(fn ($lines, $i) => (object) [
-                'number' => $invoice->number.($byPatient->count() > 1 ? '-'.($i + 1) : ''),
-                'date' => $lines->min('service_date'),
-                'patient' => $lines->first()->patient,
-                'voucher' => $lines->pluck('voucher_number')->filter()->unique()->implode(', '),
-                'policy' => $lines->first()->policy,
-                'company' => trim((string) ($lines->first()->policy->group_name ?? '')),
-                'patient_amount' => (float) $lines->sum('patient_amount'),
-                'payer_amount' => (float) $lines->sum('payer_amount'),
-                'total' => (float) $lines->sum('total'),
-            ]);
-        });
+        $rows = \App\Utils\ClaimPrint::rows($invoices);
 
         return view('claims.print_recap', ['insurance' => $insurance, 'from' => Carbon::parse($data['from']), 'to' => Carbon::parse($data['to']),
             'kind' => $data['kind'] ?? null, 'companies' => $rows->sortBy('company')->groupBy('company'), 'rows' => $rows,

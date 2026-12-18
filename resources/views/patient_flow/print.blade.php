@@ -19,7 +19,9 @@
 <div class="no-print" style="text-align:right"><button onclick="window.print()">{{ __('messages.cashier.print') }}</button></div>
 <h2 style="margin:0">{{ $settings['company_name']->value ?? getAppName() }}</h2>
 <div>{{ __('messages.patient_flow.title') }} · {{ __('messages.patient_flow.tabs.' . $filters['tab']) }} · {{ $filters['from']->format('d/m/Y') }} – {{ $filters['to']->format('d/m/Y') }}
-    @if ($filters['department']) · {{ $departments[$filters['department']] ?? '' }} @endif</div>
+    @if ($filters['department']) · {{ $departments[$filters['department']] ?? '' }} @endif
+    @if ($filters['service']) · {{ $filters['service'] }} @endif
+    @if ($filters['act']) · {{ $filters['act'] }} @endif</div>
 @include('patient_flow.table')
 </body>
 </html>

@@ -21,9 +21,9 @@
             </div>
         </div>
     </nav>
-    {{-- Language, theme, notifications, install and profile: on the dashboard, and on pages without section buttons (so the buttons keep the whole width) --}}
-    @if ($showHeaderTools)
+    {{-- The profile menu (logout) is on every page; language, theme, notifications and install only where there is room. --}}
     <ul class="nav align-items-center flex-nowrap">
+    @if ($showHeaderTools)
         @role('Patient')
             @php
                 $patientUniqueId = Auth::user()->patient->patient_unique_id;
@@ -191,14 +191,15 @@
                 });
             </script>
         </li>
+    @endif
         <li class="px-xxl-3 px-2">
             <div class="dropdown d-flex align-items-center py-4">
                 <div class="image image-circle image-mini">
                     <img src="{{ Auth::user()->image_url ?? '' }}" class="img-fluid" alt="profile image">
                 </div>
                 <button class="btn ps-2 pe-0 text-gray-600" type="button" id="dropdownMenuButton1"
-                    data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                    {{ Auth::user()->full_name ?? '' }}
+                    data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" title="{{ Auth::user()->full_name ?? '' }}">
+                    <span class="{{ $showHeaderTools ? '' : 'd-none d-xxl-inline' }}">{{ Auth::user()->full_name ?? '' }}</span>
                     <i class="fa-solid fa-angle-down"></i>
                 </button>
                 <div class="dropdown-menu py-7 pb-4 my-2" aria-labelledby="dropdownMenuButton1">
@@ -278,6 +279,6 @@
             </button>
         </li>
     </ul>
-    @endif
+
 </header>
 <div class="bg-overlay" id="nav-overly"></div>

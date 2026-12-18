@@ -77,6 +77,16 @@
             </div>
             <div class="text-muted fs-7">{{ __('messages.reception.mrz_scanner_hint') }}</div>
         </div>
+        <div class="col-md-12 mb-3">
+            <div class="d-flex align-items-center">
+                <span class="form-label mb-0">{{ __('messages.reception.email_verification') }}:</span>
+                <label class="form-check form-switch form-switch-sm ms-3">
+                    <input type="checkbox" name="email_verification" class="form-check-input" value="1" {{ $reception['email_verification'] ? 'checked' : '' }}>
+                    <span class="custom-switch-indicator"></span>
+                </label>
+            </div>
+            <div class="text-muted fs-7">{{ __('messages.reception.email_verification_hint') }}</div>
+        </div>
         <div class="col-md-4 mb-3">
             {{ Form::label('default_payer', __('messages.reception.default_payer') . ':', ['class' => 'form-label']) }}
             {{ Form::select('default_payer', ['self' => __('messages.reception.default_payers.self'), 'policy' => __('messages.reception.default_payers.policy')], $reception['default_payer'], ['class' => 'form-select']) }}

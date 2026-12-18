@@ -69,6 +69,12 @@ class ExamOrder extends Model
         return array_filter($tests);
     }
 
+    /** Who made the request. */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function items(): HasMany
     {
         return $this->hasMany(ExamOrderItem::class);

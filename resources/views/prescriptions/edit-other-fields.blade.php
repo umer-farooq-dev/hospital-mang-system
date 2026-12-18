@@ -2,6 +2,7 @@
     <div class="col-md-12">
         <div class="form-group mb-5">
             {{ Form::label('test', __('messages.prescription.test').(':'), ['class' => 'form-label']) }}
+            @include('prescriptions.exam_picker')
             {{ Form::textarea('test', null, ['class' => 'form-control', 'rows' => 5, 'placeholder' => __('messages.prescription.test')]) }}
         </div>
     </div>
