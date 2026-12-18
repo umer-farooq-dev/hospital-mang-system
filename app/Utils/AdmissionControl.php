@@ -52,7 +52,10 @@ class AdmissionControl
 
         if (! $type || $type === 'ipd') {
             $stays = IpdPatientDepartment::with('patient.patientUser', 'patientInsurance.insurance', 'bill', 'bed')
-                ->whereBetween('admission_date', [$from, $to])->get();
+                // stays present in the period: admitted before its end and not discharged before its start
+                ->where('admission_date', '<=', $to)
+                ->where(fn ($q) => $q->whereNull('discharge_date')->orWhere('discharge_date', '>=', $from))
+                ->get();
             $authors = self::authors(IpdPatientDepartment::class, $stays->pluck('id'));
             foreach ($stays as $s) {
                 $bill = $s->bill;
