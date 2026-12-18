@@ -3953,6 +3953,9 @@ return [
         'portal_setting' => 'Les patients voient leurs résultats diffusés dans le portail patient',
     ],
     'ipd_bill_extra' => [
+        'insurer_invoice' => 'Facture assureur',
+        'insurer_invoice_hint' => "Facture de l'assurance pour ce séjour, au format de la clinique. Elle est créée une fois avec son numéro puis réimprimée à chaque clic.",
+        'insurer_invoice_none' => "Rien à facturer à l'assurance pour ce séjour : la facture doit être émise et une part assureur doit exister.",
         'pharmacy' => 'Pharmacie',
         'interim_bill' => 'Facture intermédiaire',
         'cover_amount' => 'Prise en charge (réduction + part assureur)',

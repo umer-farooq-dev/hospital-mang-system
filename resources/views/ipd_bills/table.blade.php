@@ -254,5 +254,14 @@
                 @endif
             @endif
         </form>
+        @if ($ipdPatientDepartment->bill_status && $ipdPatientDepartment->bill && $ipdPatientDepartment->patient_insurance_id && !getLoggedinPatient())
+            @canroute('ipd.bill.insurer_invoice')
+                <form method="POST" action="{{ route('ipd.bill.insurer_invoice', $ipdPatientDepartment->id) }}" target="_blank" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn mb-5 btn-light-success me-2"><i class="fas fa-file-invoice-dollar me-1"></i>{{ __('messages.ipd_bill_extra.insurer_invoice') }}</button>
+                </form>
+                <div class="form-text mb-3">{{ __('messages.ipd_bill_extra.insurer_invoice_hint') }}</div>
+            @endcanroute
+        @endif
     </div>
 </div>
