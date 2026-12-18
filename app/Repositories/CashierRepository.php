@@ -63,7 +63,7 @@ class CashierRepository
         $paidVisits = $this->paid('opd_visit', $visits->pluck('id')->all());
         $paidExams = $this->paid('exam_item', $exams->pluck('id')->all());
         // Pharmacy bills not tied to an admission (those go on the admission bill).
-        $bills = MedicineBill::with('store')->where('patient_id', $patientId)->whereNull('ipd_patient_department_id')
+        $bills = MedicineBill::with('store', 'saleMedicine.medicine')->where('patient_id', $patientId)->whereNull('ipd_patient_department_id')
             ->where('payment_status', MedicineBill::UNPAID)->get();
         $paidBills = $this->paid('medicine_bill', $bills->pluck('id')->all());
         // What a payer refused and was moved to the patient (P6).
@@ -91,7 +91,7 @@ class CashierRepository
         ]))->concat($bills->map(fn ($b) => [
             'type' => 'medicine_bill', 'id' => $b->id, 'date' => \Illuminate\Support\Carbon::parse($b->bill_date ?? $b->created_at),
             'description' => __('messages.ipd_bill_extra.pharmacy').' · '.$b->bill_number,
-            'detail' => $b->store->name ?? '',
+            'detail' => trim($b->itemsSummary().' · '.($b->store->name ?? ''), ' ·'),
             'total' => (float) $b->net_amount, 'payer' => (float) $b->payer_amount,
             'discount' => round(max(0, (float) $b->net_amount - (float) $b->payer_amount - $b->patientShare()), 2),
             'outstanding' => round($b->patientShare() - (float) ($paidBills[$b->id] ?? 0), 2),

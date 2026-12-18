@@ -43,6 +43,14 @@
                             {{ Form::label('voucher_number', __('messages.split.voucher_number') . ':', ['class' => 'form-label']) }}
                             {{ Form::text('voucher_number', old('voucher_number'), ['class' => 'form-control', 'id' => 'examVoucher', 'maxlength' => 50, 'placeholder' => __('messages.split.voucher_hint')]) }}
                         </div>
+                        <div class="col-md-4 mb-5">
+                            {{ Form::label('price_ceiling', __('messages.reception_visit.ceiling') . ':', ['class' => 'form-label']) }}
+                            <div class="input-group">
+                                {{ Form::number('price_ceiling', old('price_ceiling'), ['class' => 'form-control', 'id' => 'examCeiling', 'min' => 0, 'step' => 1, 'placeholder' => __('messages.reception_visit.ceiling_none')]) }}
+                                <span class="input-group-text">{{ getCurrencySymbol() }}</span>
+                            </div>
+                            <div class="form-text">{{ __('messages.reception_visit.ceiling_hint') }}</div>
+                        </div>
                         @if ($closedStays->isNotEmpty())
                             <div class="col-md-12 mb-5">
                                 {{ Form::label('complement_ipd_id', __('messages.supplementary.label') . ':', ['class' => 'form-label']) }}
