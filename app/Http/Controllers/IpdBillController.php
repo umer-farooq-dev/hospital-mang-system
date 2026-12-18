@@ -40,6 +40,22 @@ class IpdBillController extends AppBaseController
         return $this->sendSuccess(__('messages.bill_revision.reopened'));
     }
 
+    /** The insurer's invoice of the stay at discharge, in the clinic's format (made once, then reprinted). */
+    public function insurerInvoice(IpdPatientDepartment $ipdPatientDepartment)
+    {
+        $invoice = \App\Models\ClaimInvoice::forStay($ipdPatientDepartment, getLoggedInUserId());
+        if (! $invoice) {
+            \Laracasts\Flash\Flash::error(__('messages.ipd_bill_extra.insurer_invoice_none'));
+
+            return redirect()->route('ipd.patient.show', $ipdPatientDepartment->id);
+        }
+        $invoice->load('insurance', 'lines.patient.patientUser', 'lines.policy');
+
+        return view('claims.print_detail', ['invoice' => $invoice, 'settings' => getSettingValue(),
+            'texts' => \App\Models\Setting::whereIn('key', ['claim_header_legal', 'claim_payment_terms', 'claim_payment_mode', 'claim_footer', 'claim_signatory'])->pluck('value', 'key'),
+            'patients' => \App\Utils\ClaimPrint::patients($invoice)]);
+    }
+
     /** Interim bill: the bill so far, printable at any time without discharging. */
     public function interimBill(IpdPatientDepartment $ipdPatientDepartment)
     {

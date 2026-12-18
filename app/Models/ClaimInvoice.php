@@ -258,6 +258,42 @@ class ClaimInvoice extends Model
         });
     }
 
+    /**
+     * The insurer's invoice of one discharged stay, made at discharge: the stay's active invoice if there is one,
+     * otherwise a new invoice (normal numbering) holding only this stay. Null when the stay owes the insurer nothing.
+     */
+    public static function forStay(IpdPatientDepartment $ipd, int $userId): ?self
+    {
+        return DB::transaction(function () use ($ipd, $userId) {
+            $bill = IpdBill::where('ipd_patient_department_id', $ipd->id)->lockForUpdate()->first();
+            $insuranceId = $ipd->patientInsurance?->insurance_id;
+            if (! $bill || ! $ipd->bill_status || ! $insuranceId) {
+                return null;
+            }
+            $existing = ClaimLine::where('source_type', 'ipd_bill')->where('source_id', $bill->id)
+                ->whereHas('invoice', fn ($q) => $q->where('status', '!=', self::CANCELLED))->first();
+            if ($existing) {
+                return $existing->invoice;
+            }
+            DB::table('insurances')->where('id', $insuranceId)->lockForUpdate()->first();
+            $day = Carbon::parse($bill->created_at);
+            $line = self::eligible($insuranceId, $day, $day)->first(fn ($l) => $l['source_type'] === 'ipd_bill' && (int) $l['source_id'] === $bill->id);
+            if (! $line) {
+                return null;
+            }
+            $insurance = Insurance::findOrFail($insuranceId);
+            $today = now();
+            $kind = self::lineKind($line);
+            $invoice = self::create(['number' => self::newNumber($today, $kind), 'insurance_id' => $insuranceId, 'billing_option' => 'per_admission', 'kind' => $kind,
+                'period_from' => Carbon::parse($ipd->admission_date)->toDateString(), 'period_to' => Carbon::parse($ipd->discharge_date ?? $bill->created_at)->toDateString(),
+                'issued_on' => $today->toDateString(), 'due_on' => $insurance->credit_days ? $today->copy()->addDays($insurance->credit_days)->toDateString() : null,
+                'status' => self::ISSUED, 'total_claimed' => round($line['payer_amount'], 2), 'created_by' => $userId]);
+            $invoice->lines()->create(collect($line)->except(['group', 'kind'])->all() + ['status' => ClaimLine::PENDING]);
+
+            return $invoice;
+        });
+    }
+
     /** A voucher number corrected before invoicing goes back on the visit, the exam request or the admission. */
     private static function keepVoucher(string $type, int $id, ?string $voucher): void
     {

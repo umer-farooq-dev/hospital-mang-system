@@ -3943,6 +3943,9 @@ return [
         'portal_setting' => 'Patients see their released results in the patient portal',
     ],
     'ipd_bill_extra' => [
+        'insurer_invoice' => 'Insurer invoice',
+        'insurer_invoice_hint' => "The insurer's invoice of this stay in the clinic's format. It is made once with its number, then reprinted on each click.",
+        'insurer_invoice_none' => 'Nothing to invoice to the insurer for this stay: the bill must be issued and have an insurer share.',
         'pharmacy' => 'Pharmacy',
         'interim_bill' => 'Interim bill',
         'cover_amount' => 'Payer\'s cover (reduction + share)',
