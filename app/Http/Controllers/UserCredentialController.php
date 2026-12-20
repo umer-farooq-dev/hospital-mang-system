@@ -15,6 +15,8 @@ class UserCredentialController extends AppBaseController
     // letters and digits that cannot be confused when read on paper (no 0/o, 1/l/i)
     const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 
+    const FORMATS = ['random', 'name_digits', 'name_123'];
+
     public function index(Request $request)
     {
         $roles = Department::where('is_active', 1)->where('name', '!=', 'Patient')->orderBy('id')->get();
@@ -33,14 +35,15 @@ class UserCredentialController extends AppBaseController
 
     public function generate(Request $request)
     {
-        $data = $request->validate(['users' => 'required|array|min:1', 'users.*' => 'integer']);
+        $data = $request->validate(['users' => 'required|array|min:1', 'users.*' => 'integer', 'format' => 'nullable|in:'.implode(',', self::FORMATS)]);
+        $format = $data['format'] ?? 'random';
         $users = User::with('department')->whereIn('id', $data['users'])->where('id', '!=', Auth::id())
             ->whereHas('department', fn ($q) => $q->where('name', '!=', 'Patient'))
             ->orderBy('department_id')->orderBy('first_name')->get();
         $slips = [];
-        DB::transaction(function () use ($users, &$slips) {
+        DB::transaction(function () use ($users, $format, &$slips) {
             foreach ($users as $user) {
-                $password = self::password();
+                $password = self::passwordFor($user, $format);
                 $user->forceFill(['password' => Hash::make($password), 'must_change_password' => true])->save();
                 $slips[] = ['name' => trim($user->first_name.' '.$user->last_name), 'role' => $user->department->display_name ?? '',
                     'email' => $user->email, 'password' => $password];
@@ -49,6 +52,19 @@ class UserCredentialController extends AppBaseController
 
         return response()->view('credentials.slips', ['slips' => $slips, 'url' => rtrim(config('app.url'), '/').'/login'])
             ->header('Cache-Control', 'no-store, private');
+    }
+
+    /** Temporary password in the format the admin chose (always changed at the first login). */
+    public static function passwordFor(User $user, string $format): string
+    {
+        $name = strtolower((string) \Illuminate\Support\Str::ascii(strtok(trim((string) $user->first_name), ' ') ?: ''));
+        $name = preg_replace('/[^a-z]/', '', $name) ?: 'suka';
+
+        return match ($format) {
+            'name_digits' => $name.random_int(100, 999),
+            'name_123' => $name.'123',
+            default => self::password(),
+        };
     }
 
     public static function password(int $length = 8): string

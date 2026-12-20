@@ -4427,7 +4427,7 @@ return [
     ],
     'credentials' => [
         'title' => 'Login credentials',
-        'intro' => 'Tick the people then click Generate. Each one gets a different temporary password, printed on a slip to cut out. At the first login they choose their own password. Temporary passwords are shown only once.',
+        'intro' => 'Tick the people then click Generate. Each one gets a temporary password in the chosen format, printed on a slip to cut out. At the first login they choose their own password. Temporary passwords are shown only once.',
         'role' => 'Role',
         'all_roles' => 'All roles',
         'search' => 'Name or e-mail',
@@ -4436,6 +4436,8 @@ return [
         'status' => 'Password',
         'pending' => 'Temporary, not changed yet',
         'own' => 'Chosen by the person',
+        'format' => 'Password format',
+        'formats' => ['random' => 'Random (safest)', 'name_digits' => 'First name + 3 random digits', 'name_123' => 'First name + 123'],
         'select_all' => 'Tick all',
         'generate' => 'Generate and print slips',
         'confirm' => 'The ticked people will get a new temporary password. Their old password will stop working. Continue?',
