@@ -227,6 +227,8 @@ Route::post('2fa-verify', [TwofactorAuthenticationController::class, 'verify'])-
 Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function () {
     Route::get('profile', [UserController::class, 'editProfile']);
     Route::post('change-password', [UserController::class, 'changePassword']);
+    Route::get('first-password', [\App\Http\Controllers\FirstPasswordController::class, 'show'])->name('password.first');
+    Route::post('first-password', [\App\Http\Controllers\FirstPasswordController::class, 'update'])->name('password.first.update');
     Route::post('profile-update', [UserController::class, 'profileUpdate']);
     Route::post('update-language', [UserController::class, 'updateLanguage']);
     Route::match(['get', 'post'], 'theme-mode', [UserController::class, 'changeThemeMode'])->name('user.mode');
@@ -1301,6 +1303,8 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('dashboard', [HomeController::class, 'dashboard'])->name('dashboard');
         Route::post('dashboard-chart', [HomeController::class, 'dashboardChart'])->name('dashboard.chart');
         Route::get('users', [UserController::class, 'index'])->name('users.index');
+        Route::get('user-credentials', [\App\Http\Controllers\UserCredentialController::class, 'index'])->name('user-credentials.index');
+        Route::post('user-credentials', [\App\Http\Controllers\UserCredentialController::class, 'generate'])->name('user-credentials.generate');
         Route::get('users-details/{user?}', [UserController::class, 'show'])->name('users.show');
         Route::get('users-details-modal/{user?}', [UserController::class, 'showModal'])->name('users.show.modal');
         Route::get('users/create', [UserController::class, 'create'])->name('users.create');

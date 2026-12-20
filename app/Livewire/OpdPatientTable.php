@@ -121,7 +121,8 @@ class OpdPatientTable extends LivewireTableComponent
             ->with(['patient.patientUser', 'doctor.doctorUser', 'patient.opd'])->select('opd_patient_departments.*');
         // a doctor sees the patients sent to him (reception chooses the doctor of the visit)
         if (getLoggedInUser()->hasRole('Doctor')) {
-            $query->where('doctor_id', getLoggedInUser()->owner_id);
+            $user = getLoggedInUser();
+            $query->where('doctor_id', $user->owner_id ?: \App\Models\Doctor::where('user_id', $user->id)->value('id'));
         }
 
         return $query;

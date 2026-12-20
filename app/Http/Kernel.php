@@ -65,6 +65,7 @@ class Kernel extends HttpKernel
             VerifyCsrfToken::class,
             SubstituteBindings::class,
             \App\Http\Middleware\SecurityHeaders::class,
+            \App\Http\Middleware\ForcePasswordChange::class,
         ],
 
         'api' => [
@@ -99,6 +100,7 @@ class Kernel extends HttpKernel
         'access' => CheckAccess::class,
         'xss' => XSS::class,
         'checkUserStatus' => CheckUserStatus::class,
+        'forcePasswordChange' => \App\Http\Middleware\ForcePasswordChange::class,
         'modules' => CheckModule::class,
         'xlsx' => \App\Http\Middleware\ExportTables::class,
         'setLanguage' => SetLanguage::class,

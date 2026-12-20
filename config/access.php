@@ -305,6 +305,7 @@ return [
         Controllers\LunchBreakController::class => 'lunch_breaks',
         Controllers\PrescriptionController::class => 'prescriptions',
         Controllers\UserController::class => 'users',
+        Controllers\UserCredentialController::class => 'users',
         Controllers\adminController::class => 'admins',
         Controllers\NurseController::class => 'nurses',
         Controllers\ReceptionistController::class => 'receptionists',

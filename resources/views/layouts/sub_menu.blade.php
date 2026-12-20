@@ -151,9 +151,16 @@
 @if (Auth::user()->hasRole('Admin') || hasCustomRole())
     @canroute('users.index')
     <li
-        class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('users*', 'admins*', 'accountants*', 'nurses*', 'lab-technicians*', 'receptionists*', 'pharmacists*') ? 'd-none' : '' }}">
+        class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('users*', 'admins*', 'accountants*', 'nurses*', 'lab-technicians*', 'receptionists*', 'pharmacists*', 'user-credentials*') ? 'd-none' : '' }}">
         <a class="nav-link p-0 {{ Request::is('users*') ? 'active' : '' }}" href="{{ route('users.index') }}">
             {{ __('messages.users') }}
+        </a>
+    </li>
+    @endcanroute
+    @canroute('user-credentials.index')
+    <li class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('users*', 'admins*', 'accountants*', 'nurses*', 'lab-technicians*', 'receptionists*', 'pharmacists*', 'user-credentials*') ? 'd-none' : '' }}">
+        <a class="nav-link p-0 {{ Request::is('user-credentials*') ? 'active' : '' }}" href="{{ route('user-credentials.index') }}">
+            {{ __('messages.credentials.title') }}
         </a>
     </li>
     @endcanroute
