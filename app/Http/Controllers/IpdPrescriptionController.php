@@ -130,7 +130,8 @@ class IpdPrescriptionController extends AppBaseController
 
     public function convertToPDF(IpdPrescription $ipdPrescription)
     {
-        $pdf = PDF::loadView('ipd_prescriptions.show_ipd_prescription_data_pdf', compact('ipdPrescription'));
+        $ipdPrescription->load('ipdPrescriptionItems.medicine', 'patient.patient.patientUser', 'patient.doctor.doctorUser', 'patient.doctor.department');
+        $pdf = PDF::loadView('prescriptions.ordonnance', ['o' => \App\Utils\Ordonnance::fromIpd($ipdPrescription)])->setPaper('a5', 'portrait');
 
         return $pdf->stream('prescription.pdf');
     }

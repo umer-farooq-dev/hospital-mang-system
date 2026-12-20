@@ -43,6 +43,23 @@
         @endcanroute
     @endmodule
 
+    {{-- ipds/opds --}}
+    <?php
+    $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
+    ?>
+    @if ($opd)
+        <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
+            <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
+                title="{{ __('messages.opd_patient.opd_patient_out') }}">
+                <span class="aside-menu-icon me-3">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </span>
+                <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+                <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+            </a>
+        </li>
+    @endif
+
     {{-- Doctors' register --}}
     @canroute('doctor-register.index')
     <li class="nav-item {{ Request::is('doctor-register*') ? 'active' : '' }}">
@@ -241,23 +258,6 @@
 
 
 
-
-    {{-- ipds/opds --}}
-    <?php
-    $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
-    ?>
-    @if ($opd)
-        <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
-            <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
-                title="{{ __('messages.opd_patient.opd_patient_out') }}">
-                <span class="aside-menu-icon me-3">
-                    <i class="fa-solid fa-stethoscope"></i>
-                </span>
-                <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-                <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-            </a>
-        </li>
-    @endif
 
     {{-- Billing --}}
     <?php
@@ -712,6 +712,23 @@
     @endif
     @if (Auth::user()->email_verified_at != null)
         @role('Doctor')
+            {{-- ipds/opds --}}
+            <?php
+            $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
+            ?>
+            @if ($opd)
+                <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
+                    <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
+                        title="{{ __('messages.opd_patient.opd_patient_out') }}">
+                        <span class="aside-menu-icon me-3">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </span>
+                        <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+                        <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+                    </a>
+                </li>
+            @endif
+
             @module('Appointments', $modules)
                 @canroute('appointments.index')
                 <li class="nav-item  {{ Request::is('appointments*','patient-queue*') ? 'active' : '' }}">
@@ -884,23 +901,6 @@
 
 
 
-
-            {{-- ipds/opds --}}
-            <?php
-            $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
-            ?>
-            @if ($opd)
-                <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
-                    <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
-                        title="{{ __('messages.opd_patient.opd_patient_out') }}">
-                        <span class="aside-menu-icon me-3">
-                            <i class="fa-solid fa-stethoscope"></i>
-                        </span>
-                        <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-                        <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-                    </a>
-                </li>
-            @endif
 
             {{-- Live Consultation --}}
             <?php
@@ -1093,6 +1093,23 @@
                 </li>
                 @endcanroute
             @endmodule
+
+            {{-- ipds/opds --}}
+            <?php
+            $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
+            ?>
+            @if ($opd)
+                <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
+                    <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
+                        title="{{ __('messages.opd_patient.opd_patient_out') }}">
+                        <span class="aside-menu-icon me-3">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </span>
+                        <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+                        <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+                    </a>
+                </li>
+            @endif
 
             {{-- Doctors' register --}}
             @canroute('doctor-register.index')
@@ -1344,23 +1361,6 @@
 
 
 
-            {{-- ipds/opds --}}
-            <?php
-            $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
-            ?>
-            @if ($opd)
-                <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
-                    <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
-                        title="{{ __('messages.opd_patient.opd_patient_out') }}">
-                        <span class="aside-menu-icon me-3">
-                            <i class="fa-solid fa-stethoscope"></i>
-                        </span>
-                        <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-                        <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-                    </a>
-                </li>
-            @endif
-
             {{-- Live Meeting --}}
             @module('Live Meetings', $modules)
                 @canroute('live.meeting.index')
@@ -1599,6 +1599,23 @@
         @endrole
 
         @role('Nurse')
+            {{-- ipds/opds --}}
+            <?php
+            $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
+            ?>
+            @if ($opd)
+                <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
+                    <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
+                        title="{{ __('messages.opd_patient.opd_patient_out') }}">
+                        <span class="aside-menu-icon me-3">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </span>
+                        <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+                        <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
+                    </a>
+                </li>
+            @endif
+
             {{-- Bed Manager --}}
             <?php $bedNurseMGT = getMenuLinks(\App\Models\User::MAIN_BED_MGT);
             ?>
@@ -1666,23 +1683,6 @@
 
 
 
-
-            {{-- ipds/opds --}}
-            <?php
-            $opd = getMenuLinks(\App\Models\User::MAIN_OPD);
-            ?>
-            @if ($opd)
-                <li class="nav-item  {{ Request::is('opds*') ? 'active' : '' }}">
-                    <a class="nav-link  d-flex align-items-center py-3" href="{{ $opd }}"
-                        title="{{ __('messages.opd_patient.opd_patient_out') }}">
-                        <span class="aside-menu-icon me-3">
-                            <i class="fa-solid fa-stethoscope"></i>
-                        </span>
-                        <span class="aside-menu-title">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-                        <span class="d-none">{{ __('messages.opd_patient.opd_patient_out') }}</span>
-                    </a>
-                </li>
-            @endif
 
             @if (moduleExists('Holiday'))
                 @canroute('calendar.view')

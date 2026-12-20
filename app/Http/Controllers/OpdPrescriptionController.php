@@ -131,7 +131,8 @@ class OpdPrescriptionController extends AppBaseController
 
     public function convertToPDF(OpdPrescription $opdPrescription)
     {
-        $pdf = PDF::loadView('opd_prescriptions.show_opd_prescription_data_pdf', compact('opdPrescription'));
+        $opdPrescription->load('opdPrescriptionItems.medicine', 'patient.patient.patientUser', 'patient.doctor.doctorUser', 'patient.doctor.department');
+        $pdf = PDF::loadView('prescriptions.ordonnance', ['o' => \App\Utils\Ordonnance::fromOpd($opdPrescription)])->setPaper('a5', 'portrait');
 
         return $pdf->stream('prescription.pdf');
     }
