@@ -44,7 +44,7 @@
                 <div class="row"><span>{{ __('messages.credentials.address') }}</span><b>{{ $url }}</b></div>
                 <div class="row"><span>{{ __('messages.credentials.login') }}</span><b>{{ $slip['email'] }}</b></div>
                 <div class="row"><span>{{ __('messages.credentials.password') }}</span><b class="pw">{{ $slip['password'] }}</b></div>
-                <div class="note">{{ __('messages.credentials.slip_note') }}</div>
+                <div class="note">{{ $mustChange ? __('messages.credentials.slip_note') : __('messages.credentials.slip_note_keep') }}</div>
             </div>
         @endforeach
     </div>

@@ -33,20 +33,26 @@
 
                 <form method="POST" action="{{ route('user-credentials.generate') }}" target="_blank" id="credentialsForm">
                     @csrf
+                    <div class="d-flex flex-wrap align-items-center gap-6 mb-5 p-4 rounded bg-light">
+                        <div class="d-flex align-items-center gap-2">
+                            <label class="form-label mb-0 text-nowrap fw-bold" for="credentialsFormat">{{ __('messages.credentials.format') }}</label>
+                            <select name="format" id="credentialsFormat" class="form-select form-select-sm w-auto">
+                                @foreach (\App\Http\Controllers\UserCredentialController::FORMATS as $format)
+                                    <option value="{{ $format }}">{{ __('messages.credentials.formats.' . $format) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <label class="form-check form-check-custom mb-0">
+                            <input type="checkbox" name="must_change" value="1" class="form-check-input">
+                            <span class="form-check-label">{{ __('messages.credentials.must_change_option') }}</span>
+                        </label>
+                    </div>
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-                        <label class="form-check form-check-custom">
+                        <label class="form-check form-check-custom mb-0">
                             <input type="checkbox" class="form-check-input" id="credentialsAll">
                             <span class="form-check-label">{{ __('messages.credentials.select_all') }}</span>
                         </label>
-                        <div class="d-flex flex-wrap align-items-center gap-4">
-                            <div class="d-flex align-items-center gap-2">
-                                <label class="form-label mb-0 text-nowrap" for="credentialsFormat">{{ __('messages.credentials.format') }}</label>
-                                <select name="format" id="credentialsFormat" class="form-select form-select-sm w-auto">
-                                    @foreach (\App\Http\Controllers\UserCredentialController::FORMATS as $format)
-                                        <option value="{{ $format }}">{{ __('messages.credentials.formats.' . $format) }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                        <div class="d-flex align-items-center gap-4">
                             <span class="text-muted"><b class="text-dark" id="credentialsCount">0</b> {{ __('messages.credentials.selected') }}</span>
                             <button type="submit" class="btn btn-primary" id="credentialsSubmit" disabled>
                                 <i class="fas fa-print me-1"></i>{{ __('messages.credentials.generate') }}</button>
