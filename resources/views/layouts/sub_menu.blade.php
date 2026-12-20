@@ -215,7 +215,7 @@
     {{-- @module('Accounts',$modules) --}}
     @canroute('admins.index')
     <li
-        class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('admins*', 'users*', 'accountants*', 'nurses*', 'lab-technicians*', 'receptionists*', 'pharmacists*') ? 'd-none' : '' }}">
+        class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('admins*', 'users*', 'accountants*', 'nurses*', 'lab-technicians*', 'receptionists*', 'pharmacists*', 'user-credentials*') ? 'd-none' : '' }}">
         <a class="nav-link p-0 {{ Request::is('admins*') ? 'active' : '' }}" href="{{ route('admins.index') }}">
             {{ __('messages.admin') }}
         </a>
@@ -684,7 +684,7 @@
     @module('Accountants', $modules)
         @canroute('accountants.index')
         <li
-            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('accountants*', 'admins*', 'users*', 'nurses*', 'lab-technicians*', 'receptionists*', 'pharmacists*') ? 'd-none' : '' }}">
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('accountants*', 'admins*', 'users*', 'nurses*', 'lab-technicians*', 'receptionists*', 'pharmacists*', 'user-credentials*') ? 'd-none' : '' }}">
             <a class="nav-link p-0 {{ Request::is('accountants*') ? 'active' : '' }}"
                 href="{{ route('accountants.index') }}">
                 {{ __('messages.accountants') }}
@@ -697,7 +697,7 @@
     @module('Nurses', $modules)
         @canroute('nurses.index')
         <li
-            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('nurses*', 'admins*', 'users*', 'accountants*', 'lab-technicians*', 'receptionists*', 'pharmacists*') ? 'd-none' : '' }}">
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('nurses*', 'admins*', 'users*', 'accountants*', 'lab-technicians*', 'receptionists*', 'pharmacists*', 'user-credentials*') ? 'd-none' : '' }}">
             <a class="nav-link p-0 {{ Request::is('nurses*') ? 'active' : '' }}" href="{{ route('nurses.index') }}">
                 {{ __('messages.nurses') }}
             </a>
@@ -711,7 +711,7 @@
     @module('Receptionists', $modules)
         @canroute('receptionists.index')
         <li
-            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('receptionists*', 'users*', 'admins*', 'accountants*', 'nurses*', 'lab-technicians*', 'pharmacists*') ? 'd-none' : '' }}">
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('receptionists*', 'users*', 'admins*', 'accountants*', 'nurses*', 'lab-technicians*', 'pharmacists*', 'user-credentials*') ? 'd-none' : '' }}">
             <a class="nav-link p-0 {{ Request::is('receptionists*') ? 'active' : '' }}"
                 href="{{ route('receptionists.index') }}">
                 {{ __('messages.receptionists') }}
@@ -724,7 +724,7 @@
     @module('Lab Technicians', $modules)
         @canroute('lab-technicians.index')
         <li
-            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('lab-technicians*', 'admins*', 'users*', 'accountants*', 'nurses*', 'receptionists*', 'pharmacists*') ? 'd-none' : '' }}">
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('lab-technicians*', 'admins*', 'users*', 'accountants*', 'nurses*', 'receptionists*', 'pharmacists*', 'user-credentials*') ? 'd-none' : '' }}">
             <a class="nav-link p-0 {{ Request::is('lab-technicians*') ? 'active' : '' }}"
                 href="{{ route('lab-technicians.index') }}">
                 {{ __('messages.lab_technicians') }}
@@ -737,7 +737,7 @@
     @module('Pharmacists', $modules)
         @canroute('pharmacists.index')
         <li
-            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('pharmacists*', 'users*', 'admins*', 'accountants*', 'nurses*', 'lab-technicians*', 'receptionists*') ? 'd-none' : '' }}">
+            class="nav-item position-relative mx-xl-3 mb-3 mb-xl-0 {{ !Request::is('pharmacists*', 'users*', 'admins*', 'accountants*', 'nurses*', 'lab-technicians*', 'receptionists*', 'user-credentials*') ? 'd-none' : '' }}">
             <a class="nav-link p-0 {{ Request::is('pharmacists*') ? 'active' : '' }}"
                 href="{{ route('pharmacists.index') }}">
                 {{ __('messages.pharmacists') }}
