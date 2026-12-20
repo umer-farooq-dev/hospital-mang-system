@@ -247,7 +247,7 @@ class PrescriptionController extends AppBaseController
 
         $medicines = $this->prescriptionRepository->getMedicineData($id);
 
-        $pdf = PDF::loadView('prescriptions.prescription_pdf', compact('prescription', 'medicines', 'data'));
+        $pdf = PDF::loadView('prescriptions.ordonnance', ['o' => \App\Utils\Ordonnance::fromPrescription($prescription['prescription'])])->setPaper('a5', 'portrait');
 
         return $pdf->stream($prescription['prescription']->patient->patientUser->full_name . '-' . $prescription['prescription']->id);
     }
