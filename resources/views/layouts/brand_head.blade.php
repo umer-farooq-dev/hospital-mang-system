@@ -9,6 +9,6 @@
 @endif
 <script>
     if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () { navigator.serviceWorker.register('{{ asset('sw.js') }}').catch(function () {}); });
+        window.addEventListener('load', function () { navigator.serviceWorker.register('{{ asset('sw.js') }}?v={{ @filemtime(public_path('sw.js')) }}', { scope: '/' }).catch(function () {}); });
     }
 </script>
