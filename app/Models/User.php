@@ -228,6 +228,7 @@ class User extends Authenticatable implements HasMedia, MustVerifyEmail
         'last_name',
         'email',
         'password',
+        'must_change_password',
         'designation',
         'phone',
         'gender',
