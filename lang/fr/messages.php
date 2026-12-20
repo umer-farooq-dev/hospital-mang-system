@@ -4437,7 +4437,7 @@ return [
     ],
     'credentials' => [
         'title' => 'Identifiants de connexion',
-        'intro' => 'Cochez les personnes puis cliquez sur Générer. Chacune reçoit un mot de passe provisoire différent, imprimé sur une fiche à découper. À sa première connexion elle choisit son propre mot de passe. Les mots de passe provisoires ne sont affichés qu\'une seule fois.',
+        'intro' => 'Cochez les personnes puis cliquez sur Générer. Chacune reçoit un mot de passe provisoire dans le format choisi, imprimé sur une fiche à découper. À sa première connexion elle choisit son propre mot de passe. Les mots de passe provisoires ne sont affichés qu\'une seule fois.',
         'role' => 'Rôle',
         'all_roles' => 'Tous les rôles',
         'search' => 'Nom ou e-mail',
@@ -4446,6 +4446,8 @@ return [
         'status' => 'Mot de passe',
         'pending' => 'Provisoire, pas encore changé',
         'own' => 'Choisi par la personne',
+        'format' => 'Format du mot de passe',
+        'formats' => ['random' => 'Aléatoire (le plus sûr)', 'name_digits' => 'Prénom + 3 chiffres au hasard', 'name_123' => 'Prénom + 123'],
         'select_all' => 'Tout cocher',
         'generate' => 'Générer et imprimer les fiches',
         'confirm' => 'Les personnes cochées recevront un nouveau mot de passe provisoire. Leur ancien mot de passe ne marchera plus. Continuer ?',
