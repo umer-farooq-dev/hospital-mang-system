@@ -37,20 +37,21 @@ class UserCredentialController extends AppBaseController
     {
         $data = $request->validate(['users' => 'required|array|min:1', 'users.*' => 'integer', 'format' => 'nullable|in:'.implode(',', self::FORMATS)]);
         $format = $data['format'] ?? 'random';
+        $mustChange = $request->boolean('must_change');
         $users = User::with('department')->whereIn('id', $data['users'])->where('id', '!=', Auth::id())
             ->whereHas('department', fn ($q) => $q->where('name', '!=', 'Patient'))
             ->orderBy('department_id')->orderBy('first_name')->get();
         $slips = [];
-        DB::transaction(function () use ($users, $format, &$slips) {
+        DB::transaction(function () use ($users, $format, $mustChange, &$slips) {
             foreach ($users as $user) {
                 $password = self::passwordFor($user, $format);
-                $user->forceFill(['password' => Hash::make($password), 'must_change_password' => true])->save();
+                $user->forceFill(['password' => Hash::make($password), 'must_change_password' => $mustChange])->save();
                 $slips[] = ['name' => trim($user->first_name.' '.$user->last_name), 'role' => $user->department->display_name ?? '',
                     'email' => $user->email, 'password' => $password];
             }
         });
 
-        return response()->view('credentials.slips', ['slips' => $slips, 'url' => rtrim(config('app.url'), '/').'/login'])
+        return response()->view('credentials.slips', ['slips' => $slips, 'mustChange' => $mustChange, 'url' => rtrim(config('app.url'), '/').'/login'])
             ->header('Cache-Control', 'no-store, private');
     }
 
