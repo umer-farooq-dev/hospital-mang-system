@@ -324,6 +324,14 @@
                         </div>
                         <div class="col-md-4 text-muted fs-7 d-flex align-items-end">{{ __('messages.ipd_daily.hint') }}</div>
                     </div>
+                    <div class="row mb-5">
+                        <div class="col-md-8">
+                            {{ Form::label('ipd_stay_charges', __('messages.ipd_daily.stay_title') . ':', ['class' => 'form-label']) }}
+                            <input type="hidden" name="ipd_stay_charges[]" value="">
+                            {{ Form::select('ipd_stay_charges[]', $chargeOptions, $stayIds, ['class' => 'form-select', 'multiple' => true, 'data-control' => 'select2', 'id' => 'ipd_stay_charges', 'data-placeholder' => __('messages.ipd_daily.stay_placeholder')] + ($canEdit ? [] : ['disabled' => 'disabled'])) }}
+                        </div>
+                        <div class="col-md-4 text-muted fs-7 d-flex align-items-end">{{ __('messages.ipd_daily.stay_hint') }}</div>
+                    </div>
                     @if ($canEdit)
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="text-muted fs-7">{{ __('messages.price_list.periods_time_hint') }}</div>
