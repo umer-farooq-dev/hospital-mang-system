@@ -182,7 +182,8 @@ class UserRepository extends BaseRepository
     public function updateUser($input, $userId)
     {
         try {
-            $user = $this->update($input, $userId);
+            $user = $this->update(\Illuminate\Support\Arr::except($input, ['department_id']), $userId);
+            \App\Utils\AccessRole::apply($user, $input['access_role'] ?? null);
             if (isset($input['image']) && ! empty($input['image'])) {
                 $user->clearMediaCollection(User::COLLECTION_PROFILE_PICTURES);
                 $fileExtension = getFileName('User', $input['image']);

@@ -14,6 +14,17 @@
         {{ Form::label('email', __('messages.user.email') . ':', ['class' => 'form-label required']) }}
         {{ Form::email('email', null, ['class' => 'form-control', 'required', 'tabindex' => '3', 'id' => 'userEmail', 'placeholder' => __('messages.user.email'), 'autocomplete' => 'off']) }}
     </div>
+    @if ($isEdit && isset($user))
+        <div class="col-lg-6 mb-5">
+            <label for="accessRole" class="form-label">{{ __('messages.access_role.label') }}:</label>
+            <select name="access_role" id="accessRole" class="form-select">
+                @foreach (\App\Utils\AccessRole::options($user) as $roleOption)
+                    <option value="{{ $roleOption->id }}" @selected((int) $user->department_id === (int) $roleOption->id)>{{ $roleOption->display_name }}</option>
+                @endforeach
+            </select>
+            <div class="form-text">{{ __('messages.access_role.hint') }}</div>
+        </div>
+    @endif
     @if (!$isEdit)
         <div class="col-lg-6 mb-5">
             {{ Form::label('department_id', __('messages.employee_payroll.role') . ':', ['class' => 'form-label']) }}

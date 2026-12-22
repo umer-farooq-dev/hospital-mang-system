@@ -4435,6 +4435,10 @@ return [
         'hint' => "Choisir Vente ou Fonctionnement fait passer tous les produits de cette catégorie (ex. réactifs de laboratoire = fonctionnement, consommables = vente).",
         'done' => ':count produit(s) passés en « :usage ».',
     ],
+    'access_role' => [
+        'label' => 'Rôle d\'accès au logiciel',
+        'hint' => 'Décide des menus et des droits de la personne. Les rôles Admission ou Chef admission se choisissent ici.',
+    ],
     'ordonnance' => [
         'title' => 'Ordonnance médicale',
         'date' => 'Date',

@@ -82,6 +82,8 @@ class adminRepository extends BaseRepository
             $input['dob'] = (! empty($input['dob'])) ? $input['dob'] : null;
             $admin->update($input);
 
+            \App\Utils\AccessRole::apply($admin->fresh(), $input['access_role'] ?? null);
+
             return true;
         } catch (Exception $e) {
             throw new UnprocessableEntityHttpException($e->getMessage());

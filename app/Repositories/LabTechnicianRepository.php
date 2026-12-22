@@ -106,6 +106,8 @@ class LabTechnicianRepository extends BaseRepository
                 }
             }
 
+            \App\Utils\AccessRole::apply($labTechnician->user->fresh(), $input['access_role'] ?? null);
+
             return true;
         } catch (Exception $e) {
             throw new UnprocessableEntityHttpException($e->getMessage());

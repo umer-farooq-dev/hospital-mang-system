@@ -100,6 +100,8 @@ class NurseRepository extends BaseRepository
                 }
             }
 
+            \App\Utils\AccessRole::apply($nurse->user->fresh(), $input['access_role'] ?? null);
+
             return true;
         } catch (Exception $e) {
             throw new UnprocessableEntityHttpException($e->getMessage());
