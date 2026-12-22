@@ -107,7 +107,8 @@
     </div>
 </div>
 <hr>
-@include('layouts.new_password_fields')
+@include('users.access_role', ['accessUser' => $nurse->user ?? null])
+    @include('layouts.new_password_fields')
 <div class="row mt-3">
     <div class="col-md-12 mb-3">
         <h5>{{ __('messages.user.address_details') }}</h5>

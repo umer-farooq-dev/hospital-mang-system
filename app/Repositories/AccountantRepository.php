@@ -105,6 +105,8 @@ class AccountantRepository extends BaseRepository
                 }
             }
 
+            \App\Utils\AccessRole::apply($accountant->user->fresh(), $input['access_role'] ?? null);
+
             return true;
         } catch (Exception $e) {
             throw new UnprocessableEntityHttpException($e->getMessage());

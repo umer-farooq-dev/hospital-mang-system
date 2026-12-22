@@ -104,6 +104,8 @@ class PharmacistRepository extends BaseRepository
             throw new UnprocessableEntityHttpException($e->getMessage());
         }
 
-        return true;
+        \App\Utils\AccessRole::apply($pharmacist->user->fresh(), $input['access_role'] ?? null);
+
+            return true;
     }
 }

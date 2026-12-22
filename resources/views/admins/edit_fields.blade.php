@@ -96,6 +96,7 @@
         </div>
 
     </div>
+    @include('users.access_role', ['accessUser' => $admin ?? null])
     @include('layouts.new_password_fields')
     <div class="row mt-3">
         <div class="d-flex justify-content-end">

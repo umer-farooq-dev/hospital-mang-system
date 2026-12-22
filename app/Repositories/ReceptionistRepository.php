@@ -103,6 +103,8 @@ class ReceptionistRepository extends BaseRepository
                 }
             }
 
+            \App\Utils\AccessRole::apply($receptionist->user->fresh(), $input['access_role'] ?? null);
+
             return true;
         } catch (Exception $e) {
             throw new UnprocessableEntityHttpException($e->getMessage());

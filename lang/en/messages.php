@@ -4425,6 +4425,10 @@ return [
         'hint' => 'Choosing Sale or Internal use moves every product of this category (e.g. lab reagents = internal use, consumables = sale).',
         'done' => ':count product(s) set to ":usage".',
     ],
+    'access_role' => [
+        'label' => 'Software access role',
+        'hint' => 'Decides the menus and rights of the person. Roles like Admission or Chef admission are chosen here.',
+    ],
     'ordonnance' => [
         'title' => 'Medical prescription',
         'date' => 'Date',

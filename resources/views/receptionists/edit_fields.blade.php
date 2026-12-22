@@ -111,6 +111,7 @@
             </div>
         </div>
     </div>
+    @include('users.access_role', ['accessUser' => $receptionist->user ?? null])
     @include('layouts.new_password_fields')
     <div class="row mt-3">
         <div class="col-md-12 mb-3">
