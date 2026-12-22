@@ -91,8 +91,10 @@ class IpdBillRepository extends BaseRepository
                 'amount' => round($days * $unit, 2), 'units' => $days, 'charge_category_id' => $charge->charge_category_id,
                 'not_covered' => $notCovered]);
         }
-        // Fees billed once per stay (e.g. prise de voie veineuse).
-        foreach (self::stayCharges() as $charge) {
+        // Fees billed once per stay (e.g. prise de voie veineuse); a bill issued before they were set keeps its lines.
+        $since = Setting::where('key', 'ipd_stay_charges_since')->value('value');
+        $billedBefore = $ipd->bill && $since && $ipd->bill->created_at && $ipd->bill->created_at->lt(\Illuminate\Support\Carbon::parse($since));
+        foreach ($billedBefore ? [] : self::stayCharges() as $charge) {
             $notCovered = \App\Models\ItemPrice::notCovered($charge, $ipd->patientInsurance?->insurance);
             $priceList = $notCovered ? ($default ?? $list) : $list;
             $unit = $priceList ? $priceList->priceFor($charge, $admitted) : (float) $charge->standard_charge;
