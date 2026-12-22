@@ -91,6 +91,18 @@ class IpdBillRepository extends BaseRepository
                 'amount' => round($days * $unit, 2), 'units' => $days, 'charge_category_id' => $charge->charge_category_id,
                 'not_covered' => $notCovered]);
         }
+        // Fees billed once per stay (e.g. prise de voie veineuse).
+        foreach (self::stayCharges() as $charge) {
+            $notCovered = \App\Models\ItemPrice::notCovered($charge, $ipd->patientInsurance?->insurance);
+            $priceList = $notCovered ? ($default ?? $list) : $list;
+            $unit = $priceList ? $priceList->priceFor($charge, $admitted) : (float) $charge->standard_charge;
+            if ($unit <= 0) {
+                continue;
+            }
+            $lines->push(['type' => __('messages.ipd_daily.stay_fee'), 'date' => $admitted, 'kind' => 'hospitalisation',
+                'description' => $charge->code, 'amount' => round($unit, 2), 'units' => 1,
+                'charge_category_id' => $charge->charge_category_id, 'not_covered' => $notCovered]);
+        }
         // Operations priced by K (not cancelled).
         foreach (\App\Models\IpdOperation::with('operations')->where('ipd_patient_department_id', $ipd->id)->orderBy('operation_date')->get() as $operation) {
             if ($operation->isBillable() && $operation->total_fee > 0) {
@@ -201,6 +213,14 @@ class IpdBillRepository extends BaseRepository
     public static function dailyCharges(): \Illuminate\Support\Collection
     {
         $ids = array_filter(explode(',', (string) Setting::where('key', 'ipd_daily_charges')->value('value')));
+
+        return $ids ? \App\Models\Charge::whereIn('id', $ids)->orderBy('code')->get() : collect();
+    }
+
+    /** Acts billed once on every stay (Price lists screen > Fees once per stay). */
+    public static function stayCharges(): \Illuminate\Support\Collection
+    {
+        $ids = array_filter(explode(',', (string) Setting::where('key', 'ipd_stay_charges')->value('value')));
 
         return $ids ? \App\Models\Charge::whereIn('id', $ids)->orderBy('code')->get() : collect();
     }
