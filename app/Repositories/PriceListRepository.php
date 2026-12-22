@@ -55,6 +55,9 @@ class PriceListRepository
         if ($stayCharges !== null) {
             $ids = \App\Models\Charge::whereIn('id', array_filter(array_map('intval', $stayCharges)))->pluck('id')->all();
             \App\Models\Setting::updateOrCreate(['key' => 'ipd_stay_charges'], ['value' => implode(',', $ids)]);
+            if ($ids && ! \App\Models\Setting::where('key', 'ipd_stay_charges_since')->exists()) {
+                \App\Models\Setting::create(['key' => 'ipd_stay_charges_since', 'value' => now()->toDateTimeString()]);
+            }
         }
         if ($bedBasis !== null && in_array($bedBasis, IpdBillRepository::BED_BASES, true)) {
             \App\Models\Setting::updateOrCreate(['key' => 'bed_charge_basis'], ['value' => $bedBasis]);
