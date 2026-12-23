@@ -105,6 +105,8 @@ class StockTest extends TestCase
             $t->unsignedBigInteger('store_id')->nullable();
             $t->unsignedBigInteger('supplier_id')->nullable();
             $t->unsignedBigInteger('purchase_order_id')->nullable();
+            $t->timestamp('validated_at')->nullable();
+            $t->unsignedBigInteger('validated_by')->nullable();
             $t->float('total')->default(0);
             $t->float('discount')->default(0);
             $t->float('tax')->default(0);
@@ -121,6 +123,7 @@ class StockTest extends TestCase
             $t->unsignedBigInteger('stockable_id');
             $t->integer('reorder_level')->default(0);
             $t->integer('reorder_quantity')->default(0);
+            $t->integer('max_level')->default(0);
             $t->timestamps();
         });
         Schema::create('purchase_orders', function (Blueprint $t) {

@@ -31,7 +31,8 @@ class PurchaseMedicine extends Model
     /** The stock clerk's receipts wait for the pharmacist when the setting asks it; the pharmacist's own are validated. */
     public static function needsValidation(): bool
     {
-        return \App\Utils\Stock::setting('stock_entry_validation', '0') === '1' && ! canAccessRoute('medicine-purchase.validate');
+        // work done by the system (imports, console) is not waiting for anyone
+        return auth()->check() && \App\Utils\Stock::setting('stock_entry_validation', '0') === '1' && ! canAccessRoute('medicine-purchase.validate');
     }
 
     public function isPending(): bool
