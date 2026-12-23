@@ -4476,6 +4476,7 @@ return [
         'returned' => 'Caution déjà rendue',
         'nothing' => 'Il n\'y a rien à rendre sur ce séjour.',
         'no_receipt' => 'Aucun reçu de caution valide n\'a été trouvé pour ce séjour.',
+        'not_enough_cash' => 'Caisse insuffisante : il faut :amount mais votre caisse ne contient que :available en :method. Faites d\'abord un transfert de fonds vers votre caisse, puis rendez la caution.',
         'note' => 'Reste de caution rendu à la sortie',
     ],
     'access_role' => [

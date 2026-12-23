@@ -284,6 +284,14 @@ class CashierRepository
             if (! $receipt) {
                 throw ValidationException::withMessages(['receipt' => __('messages.advance_return.no_receipt')]);
             }
+            // the money leaves this cashier's drawer: never give back more than it holds for that payment method
+            $available = (float) ($session->netByMethod()[$receipt->payment_method] ?? 0);
+            if ($available + 0.001 < $amount) {
+                throw ValidationException::withMessages(['amount' => __('messages.advance_return.not_enough_cash', [
+                    'amount' => formatMoney($amount), 'available' => formatMoney(max(0, $available)),
+                    'method' => \App\Models\PaymentMethod::label($receipt->payment_method) ?? '',
+                ])]);
+            }
             $refund = Refund::create([
                 'receipt_id' => $receipt->id, 'cash_session_id' => $session->id, 'cash_counter_id' => $session->cash_counter_id,
                 'user_id' => $user->id, 'reason' => (int) (\App\Models\MasterListItem::where('type', Refund::REASON_LIST)->orderBy('sort_order')->value('code') ?? 0),
