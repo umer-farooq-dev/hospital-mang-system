@@ -17,7 +17,7 @@
             <div class="card mb-7">
                 <div class="card-body">
                     <h5 class="mb-4">{{ __('messages.stock_count.new') }}</h5>
-                    {{ Form::open(['route' => 'stock-counts.store', 'method' => 'post', 'class' => 'row g-3 align-items-end']) }}
+                    {{ Form::open(['route' => 'stock-counts.store', 'method' => 'post', 'class' => 'row g-3 align-items-end', 'onsubmit' => "this.querySelector('[type=submit]').disabled = true"]) }}
                     <div class="col-md-3">
                         {{ Form::label('store_id', __('messages.stock.store') . ':', ['class' => 'form-label required']) }}
                         {{ Form::select('store_id', $stores, \App\Utils\Stock::defaultStoreId(), ['class' => 'form-select', 'required']) }}

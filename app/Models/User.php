@@ -385,6 +385,10 @@ class User extends Authenticatable implements HasMedia, MustVerifyEmail
 
     public function sendEmailVerificationNotification()
     {
+        // no mail when the clinic does not ask new accounts to verify their e-mail (Paramètres > Accueil)
+        if (! (\App\Models\Patient::registrationSettings()['email_verification'] ?? false)) {
+            return;
+        }
         // an account is never lost because the mail server is not set up or is down
         try {
             $this->notify(new CustomVerifyEmail);

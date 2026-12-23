@@ -50,7 +50,7 @@ class StockCount extends Model
     {
         $prefix = trim((string) Stock::setting('stock_count_prefix', 'SC')) ?: 'SC';
         $year = (int) now()->format('Y');
-        $last = self::where('number', 'like', $prefix.'-'.$year.'-%')->orderByDesc('id')->value('number');
+        $last = self::where('number', 'like', $prefix.'-'.$year.'-%')->orderByRaw('LENGTH(number) DESC')->orderByDesc('number')->value('number');
 
         return Certificate::nextNumber($prefix, $year, $last);
     }
@@ -59,8 +59,18 @@ class StockCount extends Model
     public static function open(int $storeId, bool $blind, ?string $note, int $userId): self
     {
         return DB::transaction(function () use ($storeId, $blind, $note, $userId) {
-            $count = self::create(['number' => self::newNumber(), 'store_id' => $storeId, 'status' => self::DRAFT, 'blind' => $blind,
-                'note' => $note, 'created_by' => $userId]);
+            // two sheets started at the same moment could get the same number: take the next one
+            for ($try = 1; ; $try++) {
+                try {
+                    $count = self::create(['number' => self::newNumber(), 'store_id' => $storeId, 'status' => self::DRAFT, 'blind' => $blind,
+                        'note' => $note, 'created_by' => $userId]);
+                    break;
+                } catch (\Illuminate\Database\UniqueConstraintViolationException $e) {
+                    if ($try >= 5) {
+                        throw $e;
+                    }
+                }
+            }
             $batches = StockBatch::where('store_id', $storeId)->where('quantity', '!=', 0)->get();
             foreach ($batches as $batch) {
                 $count->lines()->create(['stock_batch_id' => $batch->id, 'stockable_type' => $batch->stockable_type, 'stockable_id' => $batch->stockable_id,
