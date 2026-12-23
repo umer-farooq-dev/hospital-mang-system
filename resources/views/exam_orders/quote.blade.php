@@ -10,6 +10,7 @@
             <thead>
                 <tr class="text-muted fs-7 text-uppercase">
                     <th>{{ __('messages.cashier.nature') }}</th>
+                    <th class="text-center" style="width:90px">{{ __('messages.exam_orders.quantity') }}</th>
                     <th class="text-end">{{ __('messages.split.gross') }}</th>
                     @if ($withCeiling ?? false)
                         <th class="text-end" style="width:150px">{{ __('messages.exam_orders.line_ceiling') }}</th>
@@ -23,6 +24,13 @@
                 @foreach ($lines as $line)
                     <tr>
                         <td>{{ $line['description'] }}</td>
+                        <td class="text-center">
+                            @if ($line['is_act'] ?? false)
+                                <input type="number" min="1" step="1" name="quantities[{{ $line['key'] }}]" value="{{ $line['quantity'] ?? 1 }}" class="form-control form-control-sm text-center exam-line-qty">
+                            @else
+                                1
+                            @endif
+                        </td>
                         <td class="text-end text-nowrap">{{ formatMoney($line['split']['gross']) }}</td>
                         @if ($withCeiling ?? false)
                             <td class="text-end">
@@ -39,6 +47,7 @@
             <tfoot>
                 <tr class="fw-bolder">
                     <td>{{ __('messages.cashier.total_amount') }}</td>
+                    <td></td>
                     <td class="text-end text-nowrap">{{ formatMoney($sum('gross')) }}</td>
                     @if ($withCeiling ?? false)
                         <td></td>

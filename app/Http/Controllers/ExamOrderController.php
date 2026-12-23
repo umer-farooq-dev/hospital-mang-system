@@ -39,6 +39,12 @@ class ExamOrderController extends AppBaseController
             __('messages.exam_orders.packages') => \App\Models\Package::orderBy('name')->get()
                 ->mapWithKeys(fn ($p) => ['package:'.$p->id => $p->name.' · '.formatMoney($p->total_amount)])->all(),
         ];
+        // acts of the tariff by category (e.g. Service Extra: bags, health booklets, ambulance per km)
+        foreach (\App\Models\Charge::with('chargeCategory:id,name')->orderBy('code')->get()
+            ->groupBy(fn ($c) => $c->chargeCategory->name ?? __('messages.exam_orders.acts'))->sortKeys() as $category => $acts) {
+            $tests[__('messages.exam_orders.acts').' · '.$category] = $acts->mapWithKeys(fn ($c) => ['charge:'.$c->id => $c->code.' · '.formatMoney($c->standard_charge)])->all();
+        }
+        $tests = array_filter($tests);
         $patients = Patient::with('patientUser')->get()->where('patientUser.status', 1)
             ->mapWithKeys(fn ($p) => [$p->id => $p->patientUser->full_name.' · '.$p->patient_unique_id])->sort()->all();
         $doctors = Doctor::with('doctorUser')->get()->where('doctorUser.status', 1)->pluck('doctorUser.full_name', 'id')->sort()->all();
