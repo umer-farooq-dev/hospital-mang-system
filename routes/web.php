@@ -514,6 +514,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('receipts/{receipt}/void/cancel', [ReceiptController::class, 'cancelVoidRequest'])->name('receipts.void.cancel');
         Route::post('cash-sessions/{cashSession}/approve', [ReceiptController::class, 'approveSession'])->name('cash-sessions.approve');
         Route::post('receipts/{receipt}/refund', [ReceiptController::class, 'refund'])->name('receipts.refund');
+        Route::post('ipds/{ipdPatientDepartment}/return-advance', [ReceiptController::class, 'returnAdvance'])->name('ipd.advance.return');
         Route::post('receipts/{receipt}/method', [ReceiptController::class, 'changeMethod'])->name('receipts.method');
         Route::post('receipts/{receipt}/doctor', [ReceiptController::class, 'changeDoctor'])->name('receipts.doctor');
         Route::get('cashier-control', [\App\Http\Controllers\CashierControlController::class, 'index'])->name('cashier-control.index');

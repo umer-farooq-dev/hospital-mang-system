@@ -254,6 +254,38 @@ class CashierRepository
         });
     }
 
+    /** Give back what is left of a stay's advance, out of the user's open session, with the advance's payment method. */
+    public function returnAdvance(\App\Models\IpdPatientDepartment $ipd, User $user, ?string $notes): Refund
+    {
+        return DB::transaction(function () use ($ipd, $user, $notes) {
+            \App\Models\IpdPatientDepartment::whereKey($ipd->id)->lockForUpdate()->first();
+            $amount = app(\App\Repositories\IpdBillRepository::class)->advanceToReturn($ipd);
+            if ($amount <= 0) {
+                throw ValidationException::withMessages(['amount' => __('messages.advance_return.nothing')]);
+            }
+            $session = $this->openSessionFor($user);
+            if (! $session) {
+                throw ValidationException::withMessages(['receipt' => __('messages.cashier.open_first')]);
+            }
+            $advanceIds = \App\Repositories\IpdBillRepository::advancesFor($ipd)->pluck('id');
+            $receipt = Receipt::whereNull('voided_at')->whereDoesntHave('refund')
+                ->whereHas('lines', fn ($q) => $q->where('payable_type', 'advance_payment')->whereIn('payable_id', $advanceIds))
+                ->latest('id')->first();
+            if (! $receipt) {
+                throw ValidationException::withMessages(['receipt' => __('messages.advance_return.no_receipt')]);
+            }
+            $refund = Refund::create([
+                'receipt_id' => $receipt->id, 'cash_session_id' => $session->id, 'cash_counter_id' => $session->cash_counter_id,
+                'user_id' => $user->id, 'reason' => (int) (\App\Models\MasterListItem::where('type', Refund::REASON_LIST)->orderBy('sort_order')->value('code') ?? 0),
+                'payment_method' => $receipt->payment_method, 'amount' => $amount, 'partial' => true,
+                'ipd_patient_department_id' => $ipd->id, 'notes' => $notes ?: __('messages.advance_return.note'),
+            ]);
+            $this->moveStayBalance($ipd->id, -$amount);
+
+            return $refund;
+        });
+    }
+
     /**
      * A pharmacy bill paid at the cashier is marked paid, so its medicines leave the store;
      * a voided or refunded receipt makes it unpaid again (the medicines come back unless dispensed).

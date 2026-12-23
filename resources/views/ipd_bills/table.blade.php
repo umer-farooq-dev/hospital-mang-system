@@ -217,6 +217,26 @@
                                     {{ formatMoney(round($bill['net_payable_amount'], 2)) }}
                                 </td>
                             </tr>
+                            @if (($bill['advance_returned'] ?? 0) > 0)
+                                <tr>
+                                    <td>{{ __('messages.advance_return.returned') }}:</td>
+                                    <td class="d-flex justify-content-end me-5">{{ formatMoney($bill['advance_returned']) }}</td>
+                                </tr>
+                            @endif
+                            @php($toReturn = max(0, round(-(float) $bill['net_payable_amount'], 2)))
+                            @if ($toReturn > 0)
+                                <tr class="bg-light-warning">
+                                    <td class="fw-bold text-warning">{{ __('messages.advance_return.to_return') }}:
+                                        <div class="text-muted fs-7 fw-normal">{{ __('messages.advance_return.hint') }}</div>
+                                    </td>
+                                    <td class="text-end pe-5">
+                                        <div class="fw-bolder fs-5 text-warning">{{ formatMoney($toReturn) }}</div>
+                                        @canroute('ipd.advance.return')
+                                        <button type="submit" form="ipdAdvanceReturnForm" class="btn btn-sm btn-warning mt-2"><i class="fas fa-hand-holding-usd me-1"></i>{{ __('messages.advance_return.button') }}</button>
+                                        @endcanroute
+                                    </td>
+                                </tr>
+                            @endif
                         </tbody>
                     </table>
                 </div>
@@ -254,6 +274,14 @@
                 @endif
             @endif
         </form>
+        @if (max(0, round(-(float) $bill['net_payable_amount'], 2)) > 0)
+            @canroute('ipd.advance.return')
+            <form method="POST" id="ipdAdvanceReturnForm" action="{{ route('ipd.advance.return', $bill['ipd_patient_department']->id) }}" class="d-none"
+                  data-msg="{{ __('messages.advance_return.confirm', ['amount' => formatMoney(max(0, round(-(float) $bill['net_payable_amount'], 2)))]) }}" onsubmit="return confirm(this.dataset.msg)">
+                @csrf
+            </form>
+            @endcanroute
+        @endif
         @if ($ipdPatientDepartment->bill_status && $ipdPatientDepartment->bill && $ipdPatientDepartment->patient_insurance_id && !getLoggedinPatient())
             @canroute('ipd.bill.insurer_invoice')
                 <form method="POST" action="{{ route('ipd.bill.insurer_invoice', $ipdPatientDepartment->id) }}" target="_blank" class="d-inline">

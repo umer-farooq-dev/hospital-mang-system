@@ -4439,6 +4439,17 @@ return [
         'hint' => "Choisir Vente ou Fonctionnement fait passer tous les produits de cette catégorie (ex. réactifs de laboratoire = fonctionnement, consommables = vente).",
         'done' => ':count produit(s) passés en « :usage ».',
     ],
+    'advance_return' => [
+        'to_return' => 'Caution à rendre au patient',
+        'hint' => 'La caution dépasse ce que le patient doit sur ce séjour.',
+        'button' => 'Rendre au patient',
+        'confirm' => 'Rendre :amount au patient maintenant ? La somme sort de votre caisse ouverte, avec le mode de paiement de la caution.',
+        'done' => ':amount rendus au patient. La sortie apparaît dans Reçus et dans le brouillard de caisse.',
+        'returned' => 'Caution déjà rendue',
+        'nothing' => 'Il n\'y a rien à rendre sur ce séjour.',
+        'no_receipt' => 'Aucun reçu de caution valide n\'a été trouvé pour ce séjour.',
+        'note' => 'Reste de caution rendu à la sortie',
+    ],
     'access_role' => [
         'label' => 'Rôle d\'accès au logiciel',
         'hint' => 'Décide des menus et des droits de la personne. Les rôles Admission ou Chef admission se choisissent ici.',

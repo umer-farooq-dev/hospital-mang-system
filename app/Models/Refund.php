@@ -13,7 +13,7 @@ class Refund extends Model
 {
     protected $table = 'refunds';
 
-    protected $fillable = ['receipt_id', 'cash_session_id', 'cash_counter_id', 'user_id', 'reason', 'payment_method', 'amount', 'notes'];
+    protected $fillable = ['receipt_id', 'cash_session_id', 'cash_counter_id', 'user_id', 'reason', 'payment_method', 'amount', 'notes', 'partial', 'ipd_patient_department_id'];
 
     protected $casts = [
         'reason' => 'integer',
