@@ -112,7 +112,13 @@ class ReceiptController extends AppBaseController
     /** Give back to the patient what is left of the stay's advance (caution). */
     public function returnAdvance(Request $request, \App\Models\IpdPatientDepartment $ipdPatientDepartment)
     {
-        $refund = app(\App\Repositories\CashierRepository::class)->returnAdvance($ipdPatientDepartment, getLoggedInUser(), $request->input('notes'));
+        try {
+            $refund = app(\App\Repositories\CashierRepository::class)->returnAdvance($ipdPatientDepartment, getLoggedInUser(), $request->input('notes'));
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Flash::error(collect($e->errors())->flatten()->first());
+
+            return redirect()->back();
+        }
         Flash::success(__('messages.advance_return.done', ['amount' => formatMoney($refund->amount)]));
 
         return redirect()->back();

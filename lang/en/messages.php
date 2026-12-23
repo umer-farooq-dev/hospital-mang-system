@@ -4466,6 +4466,7 @@ return [
         'returned' => 'Advance already given back',
         'nothing' => 'There is nothing to give back on this stay.',
         'no_receipt' => 'No valid advance receipt was found for this stay.',
+        'not_enough_cash' => 'Not enough money in your register: :amount is needed but it only holds :available in :method. Make a fund transfer to your register first, then give the advance back.',
         'note' => 'Advance balance given back at discharge',
     ],
     'access_role' => [
