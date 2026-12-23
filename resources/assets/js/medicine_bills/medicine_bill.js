@@ -355,13 +355,6 @@ listenSubmit("#createMedicinebillFormId", function (e) {
         return;
     }
 
-    let paymentType = "#paymentMode";
-    if ($(paymentType).val() == null || $(paymentType).val() == "") {
-        displayErrorMessage(Lang.get("js.payment_type"));
-        validate = false;
-        savebtnDisOff;
-        return false;
-    }
 
     if (validate) {
         $.ajax({

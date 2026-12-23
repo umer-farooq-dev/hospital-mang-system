@@ -219,14 +219,14 @@
                     <div class="d-flex justify-content-between mb-3">
                         <div>
                             <label
-                                class="fw-bold text-muted required py-3">{{ __('messages.purchase_medicine.payment_mode') }}</label>
+                                class="fw-bold text-muted py-3">{{ __('messages.purchase_medicine.payment_mode') }}</label>
                         </div>
 
                         <div>
                             @if (isset($medicineBill))
-                                {{ Form::select('payment_type', \App\Models\MedicineBill::paymentOptions(), null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode', 'required']) }}
+                                {{ Form::select('payment_type', \App\Models\MedicineBill::paymentOptions(), null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode']) }}
                             @else
-                                {{ Form::select('payment_type', \App\Models\MedicineBill::paymentOptions(), null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode', 'required']) }}
+                                {{ Form::select('payment_type', \App\Models\MedicineBill::paymentOptions(), null, ['placeholder' => __('messages.purchase_medicine.payment_mode'), 'class' => 'form-select medicine-payment-mode', 'placeholder' => __('messages.purchase_medicine.payment_mode'), 'id' => 'paymentMode']) }}
                             @endif
                         </div>
                     </div>

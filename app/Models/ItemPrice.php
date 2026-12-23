@@ -103,4 +103,24 @@ class ItemPrice extends Model
 
         return (float) ($default ? self::for($item, $default->id)?->doctor_share_percent : 0);
     }
+
+    /** Own prices typed on an item's form, one per price list (empty: the list's percentage applies). */
+    public static function saveListPrices(\Illuminate\Database\Eloquent\Model $item, array $prices): void
+    {
+        foreach ($prices as $listId => $price) {
+            $price = trim(str_replace([' ', ','], ['', '.'], (string) $price));
+            $existing = self::for($item, (int) $listId);
+            if ($price === '' || ! is_numeric($price)) {
+                if ($existing && ! $existing->not_covered) {
+                    $existing->delete();
+                } elseif ($existing) {
+                    $existing->update(['price' => null]);
+                }
+
+                continue;
+            }
+            self::updateOrCreate(['priceable_type' => self::typeOf($item), 'priceable_id' => $item->getKey(), 'price_list_id' => (int) $listId],
+                ['price' => round((float) $price, 2)]);
+        }
+    }
 }

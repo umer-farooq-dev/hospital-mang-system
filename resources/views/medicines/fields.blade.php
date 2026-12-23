@@ -24,11 +24,12 @@
 {{ Form::hidden('quantity', isset($medicine) ? $medicine->quantity : 0, ['class' => 'form-control', 'placeholder' => __('messages.item_stock.quantity'), 'id' => 'quantityId']) }}
 
 <!-- Name Field -->
+@if (\App\Models\Module::where('name', 'Medicine Brands')->where('is_active', true)->exists())
 <div class="form-group col-md-6 mb-5">
     {{ Form::label('brand_id', __('messages.medicine.brand') . ':', ['class' => 'form-label']) }}
-    <span class="required"></span>
     {{ Form::select('brand_id', $brands, isset($medicine) ? $medicine->brand_id : null, ['class' => 'form-select', 'placeholder' => __('messages.medicine.select_brand'), 'id' => 'medicineBrandId']) }}
 </div>
+@endif
 
 <!-- Salt Composition Field -->
 <div class="form-group col-md-6 mb-5">
@@ -72,10 +73,18 @@
 
 <!-- Selling Price Field -->
 <div class="form-group col-md-6 mb-5">
-    {{ Form::label('selling_price', __('messages.medicine.selling_price') . ':', ['class' => 'form-label']) }}
+    {{ Form::label('selling_price', __('messages.medicine.selling_price_cash') . ':', ['class' => 'form-label']) }}
     <span class="required"></span>
-    {{ Form::text('selling_price', null, ['class' => 'form-control price-input','placeholder'=>__('messages.medicine.selling_price')]) }}
+    {{ Form::text('selling_price', null, ['class' => 'form-control price-input','placeholder'=>__('messages.medicine.selling_price_cash')]) }}
 </div>
+@foreach (\App\Models\PriceList::where('is_active', true)->where('is_default', false)->orderBy('sort_order')->get() as $priceList)
+    <div class="form-group col-md-6 mb-5">
+        <label class="form-label" for="listPrice{{ $priceList->id }}">{{ __('messages.medicine.selling_price_list', ['list' => $priceList->label]) }}:</label>
+        <input type="text" name="list_prices[{{ $priceList->id }}]" id="listPrice{{ $priceList->id }}" class="form-control price-input"
+               value="{{ isset($medicine) ? \App\Models\ItemPrice::for($medicine, $priceList->id)?->price : '' }}"
+               placeholder="{{ __('messages.medicine.selling_price_list_hint', ['percent' => ($priceList->adjustment_percent > 0 ? '+' : '').rtrim(rtrim(number_format($priceList->adjustment_percent, 2, '.', ''), '0'), '.')]) }}">
+    </div>
+@endforeach
 
 <!-- Effect Field -->
 <div class="form-group col-md-6 mb-5">

@@ -39,7 +39,8 @@ class MedicineController extends AppBaseController
         $input = $request->all();
         $input['selling_price'] = filled($input['selling_price'] ?? null) ? $input['selling_price'] : 0;
 
-        $this->medicineRepository->create($input);
+        $medicine = $this->medicineRepository->create($input);
+        \App\Models\ItemPrice::saveListPrices($medicine, (array) $request->input('list_prices', []));
 
         Flash::success(__('messages.medicine.medicine') . ' ' . __('messages.common.saved_successfully'));
 
@@ -67,6 +68,7 @@ class MedicineController extends AppBaseController
         $input = $request->all();
         $input['selling_price'] = filled($input['selling_price'] ?? null) ? $input['selling_price'] : 0;
         $this->medicineRepository->update($input, $medicine->id);
+        \App\Models\ItemPrice::saveListPrices($medicine, (array) $request->input('list_prices', []));
 
         Flash::success(__('messages.medicine.medicine') . ' ' . __('messages.common.updated_successfully'));
 
