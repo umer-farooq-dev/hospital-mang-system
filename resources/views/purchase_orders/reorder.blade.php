@@ -60,6 +60,28 @@
                     @endcanroute
                     {{ Form::close() }}
                 @endif
+                @if (($over ?? collect())->isNotEmpty())
+                    <h4 class="mt-10 mb-3">{{ __('messages.stock_alerts.above_title') }}</h4>
+                    <div class="text-muted fs-7 mb-3">{{ __('messages.stock_alerts.above_hint') }}</div>
+                    <table class="table table-row-bordered align-middle">
+                        <thead>
+                            <tr class="text-muted fw-bolder fs-7 text-uppercase">
+                                <th>{{ __('messages.medicine.medicine') }}</th>
+                                <th class="text-end">{{ __('messages.stock.on_hand_short') }}</th>
+                                <th class="text-end">{{ __('messages.purchase_order.max_level') }}</th>
+                                <th class="text-end">{{ __('messages.stock_alerts.excess') }}</th>
+                            </tr>
+                        </thead>
+                        @foreach ($over as $row)
+                            <tr>
+                                <td>{{ $row['name'] }}</td>
+                                <td class="text-end fw-bold text-primary">{{ $row['on_hand'] }}</td>
+                                <td class="text-end">{{ $row['max'] }}</td>
+                                <td class="text-end">{{ $row['on_hand'] - $row['max'] }}</td>
+                            </tr>
+                        @endforeach
+                    </table>
+                @endif
             </div>
         </div>
     </div>

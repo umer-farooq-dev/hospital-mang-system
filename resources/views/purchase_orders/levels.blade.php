@@ -37,6 +37,7 @@
                             <th class="text-end">{{ __('messages.stock.on_hand_short') }}</th>
                             <th class="w-150px">{{ __('messages.purchase_order.level') }}</th>
                             <th class="w-150px">{{ __('messages.purchase_order.reorder_quantity') }}</th>
+                            <th class="w-150px">{{ __('messages.purchase_order.max_level') }}</th>
                         </tr>
                     </thead>
                     @foreach ($medicines as $medicine)
@@ -48,6 +49,7 @@
                             <td class="text-end">{{ (int) ($onHand[$medicine->id] ?? 0) }}</td>
                             <td>{{ Form::number('levels[' . $medicine->id . '][reorder_level]', $level->reorder_level ?? 0, ['class' => 'form-control form-control-sm', 'min' => 0] + ($canEdit ? [] : ['disabled' => 'disabled'])) }}</td>
                             <td>{{ Form::number('levels[' . $medicine->id . '][reorder_quantity]', $level->reorder_quantity ?? 0, ['class' => 'form-control form-control-sm', 'min' => 0] + ($canEdit ? [] : ['disabled' => 'disabled'])) }}</td>
+                            <td>{{ Form::number('levels[' . $medicine->id . '][max_level]', $level->max_level ?? 0, ['class' => 'form-control form-control-sm', 'min' => 0] + ($canEdit ? [] : ['disabled' => 'disabled'])) }}</td>
                         </tr>
                     @endforeach
                 </table>

@@ -17,6 +17,7 @@
 @section('content')
     <div class="container-fluid">
         @include('flash::message')
+        @include('stock.alerts_banner')
         <div class="card">
             <div class="card-body">
                 <form method="get" class="row g-3 mb-5">
