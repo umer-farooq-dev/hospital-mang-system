@@ -16,6 +16,7 @@
 @section('content')
     <div class="container-fluid">
         @include('flash::message')
+        @include('stock.alerts_banner')
         <div class="card">
             <div class="card-body">
                 <ul class="nav nav-tabs mb-5">

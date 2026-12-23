@@ -136,7 +136,8 @@ class PurchaseOrderController extends AppBaseController
                 'suggested' => StockLevel::suggested($level->reorder_level, $level->reorder_quantity, $have, $coming)];
         })->filter(fn ($row) => $row['medicine'] && $row['on_hand'] <= $row['level'])->sortBy(fn ($row) => $row['medicine']->name)->values();
 
-        return view('purchase_orders.reorder', ['stores' => $stores, 'storeId' => $storeId, 'rows' => $rows, 'suppliers' => Supplier::options()]);
+        return view('purchase_orders.reorder', ['stores' => $stores, 'storeId' => $storeId, 'rows' => $rows, 'suppliers' => Supplier::options(),
+            'over' => \App\Utils\StockAlerts::rows($storeId)['high']]);
     }
 
     /** Reorder level and quantity of each medicine in one store. */
@@ -162,13 +163,15 @@ class PurchaseOrderController extends AppBaseController
             'levels' => ['nullable', 'array'],
             'levels.*.reorder_level' => ['nullable', 'integer', 'min:0', 'max:1000000'],
             'levels.*.reorder_quantity' => ['nullable', 'integer', 'min:0', 'max:1000000'],
+            'levels.*.max_level' => ['nullable', 'integer', 'min:0', 'max:1000000'],
         ]);
         foreach ((array) ($data['levels'] ?? []) as $medicineId => $row) {
             if (! Medicine::whereKey($medicineId)->exists()) {
                 continue;
             }
             StockLevel::updateOrCreate(['store_id' => $data['store_id'], 'stockable_type' => Medicine::class, 'stockable_id' => (int) $medicineId],
-                ['reorder_level' => (int) ($row['reorder_level'] ?? 0), 'reorder_quantity' => (int) ($row['reorder_quantity'] ?? 0)]);
+                ['reorder_level' => (int) ($row['reorder_level'] ?? 0), 'reorder_quantity' => (int) ($row['reorder_quantity'] ?? 0),
+                    'max_level' => (int) ($row['max_level'] ?? 0)]);
         }
         Flash::success(__('messages.stock.saved'));
 

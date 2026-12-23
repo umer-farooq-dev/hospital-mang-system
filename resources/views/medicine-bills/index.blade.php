@@ -6,6 +6,7 @@
 @section('content')
     <div class="container-fluid">
         @include('flash::message')
+        @include('stock.alerts_banner')
         {{Form::hidden('billUrl',route('bills.index'),['id'=>'indexBillUrl','class'=>'billUrl'])}}
         {{Form::hidden('patientUrl',url('patients'),['id'=>'indexPatientUrl','class'=>'patientUrl'])}}
         {{ Form::hidden('billLang', __('messages.delete.bill'), ['id' => 'billLang']) }}
