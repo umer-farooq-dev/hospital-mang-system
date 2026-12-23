@@ -4448,6 +4448,16 @@ return [
         'hint' => "Choisir Vente ou Fonctionnement fait passer tous les produits de cette catégorie (ex. réactifs de laboratoire = fonctionnement, consommables = vente).",
         'done' => ':count produit(s) passés en « :usage ».',
     ],
+    'stock_entry' => [
+        'setting' => 'Validation des entrées par le pharmacien',
+        'setting_hint' => 'Une réception saisie par une personne sans le droit « Valider » des achats attend la validation : ses produits n\'entrent en stock qu\'à la validation. Le pharmacien qui saisit lui-même valide directement.',
+        'pending' => 'À valider',
+        'pending_long' => 'En attente de validation : rien n\'est encore en stock',
+        'validate' => 'Valider l\'entrée',
+        'validated' => 'Entrée :number validée : les produits sont en stock.',
+        'banner' => '{1} 1 réception attend votre validation.|[2,*] :n réceptions attendent votre validation.',
+        'see' => 'Voir',
+    ],
     'stock_alerts' => [
         'title' => 'Alertes de stock · :store',
         'low' => 'au seuil minimum ou en dessous',

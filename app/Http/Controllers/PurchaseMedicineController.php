@@ -137,6 +137,15 @@ class PurchaseMedicineController extends AppBaseController
         }
     }
 
+    /** The pharmacist validates a goods receipt typed by the stock clerk: its products enter the stock. */
+    public function approveEntry(PurchaseMedicine $medicinePurchase)
+    {
+        $medicinePurchase->validateEntry((int) getLoggedInUserId());
+        Flash::success(__('messages.stock_entry.validated', ['number' => $medicinePurchase->purchase_no]));
+
+        return redirect()->back();
+    }
+
     public function show(PurchaseMedicine $medicinePurchase)
     {
         $medicinePurchase->load(['purchasedMedcines.medicines']);

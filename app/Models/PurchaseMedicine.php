@@ -22,7 +22,47 @@ class PurchaseMedicine extends Model
             'store_id',
             'supplier_id',
             'purchase_order_id',
+            'validated_at',
+            'validated_by',
         ];
+
+    protected $casts = ['validated_at' => 'datetime'];
+
+    /** The stock clerk's receipts wait for the pharmacist when the setting asks it; the pharmacist's own are validated. */
+    public static function needsValidation(): bool
+    {
+        return \App\Utils\Stock::setting('stock_entry_validation', '0') === '1' && ! canAccessRoute('medicine-purchase.validate');
+    }
+
+    public function isPending(): bool
+    {
+        return $this->validated_at === null;
+    }
+
+    /** The pharmacist validates: every line's lot enters the store now. */
+    public function validateEntry(int $userId): void
+    {
+        \Illuminate\Support\Facades\DB::transaction(function () use ($userId) {
+            $fresh = self::lockForUpdate()->findOrFail($this->id);
+            if (! $fresh->isPending()) {
+                return;
+            }
+            $fresh->forceFill(['validated_at' => now(), 'validated_by' => $userId])->save();
+            foreach (PurchasedMedicine::where('purchase_medicines_id', $fresh->id)->get() as $line) {
+                PurchasedMedicine::receiveLine($line, $fresh);
+            }
+        });
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $purchase) {
+            if ($purchase->validated_at === null && ! self::needsValidation()) {
+                $purchase->validated_at = now();
+                $purchase->validated_by = auth()->id();
+            }
+        });
+    }
 
     const PURCHASE_MEDICINE_CASH = 0;
 

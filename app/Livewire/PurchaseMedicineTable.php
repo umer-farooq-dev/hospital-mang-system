@@ -41,6 +41,8 @@ class PurchaseMedicineTable extends LivewireTableComponent
         $this->setQueryStringStatus(false);
         $this->setDefaultSort('created_at', 'desc');
         $this->setPrimaryKey('id');
+        // the action column shows "Valider l'entrée" while a receipt waits for the pharmacist
+        $this->setAdditionalSelects(['purchase_medicines.validated_at']);
 
         $this->setThAttributes(function (Column $column) {
             if ($column->isField('id')) {

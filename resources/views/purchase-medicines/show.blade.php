@@ -7,7 +7,16 @@
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             @include('layouts.errors')
             <h1 class="mb-0">{{__('messages.purchase_medicine.purchase_medicine_details')}}</h1>
-            <div class="{{getCurrentLoginUserLanguageName()=='ar' ? 'text-start' : 'text-end'}} mt-4 mt-md-0">
+            <div class="{{getCurrentLoginUserLanguageName()=='ar' ? 'text-start' : 'text-end'}} mt-4 mt-md-0 d-flex align-items-center gap-3">
+                @if ($medicinePurchase->validated_at === null)
+                    <span class="badge bg-light-warning text-warning fs-7">{{ __('messages.stock_entry.pending_long') }}</span>
+                    @canroute('medicine-purchase.validate')
+                        <form method="POST" action="{{ route('medicine-purchase.validate', $medicinePurchase->id) }}">
+                            @csrf
+                            <button type="submit" class="btn btn-warning">{{ __('messages.stock_entry.validate') }}</button>
+                        </form>
+                    @endcanroute
+                @endif
                 <a href="{{ route('medicine-purchase.index') }}" class="btn btn-outline-primary {{getCurrentLoginUserLanguageName()=='ar' ? 'me-2' : 'ms-2'}}}">
                     {{ __('messages.common.back') }}
                 </a>
