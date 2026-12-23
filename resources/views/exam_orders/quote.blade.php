@@ -11,6 +11,9 @@
                 <tr class="text-muted fs-7 text-uppercase">
                     <th>{{ __('messages.cashier.nature') }}</th>
                     <th class="text-end">{{ __('messages.split.gross') }}</th>
+                    @if ($withCeiling ?? false)
+                        <th class="text-end" style="width:150px">{{ __('messages.exam_orders.line_ceiling') }}</th>
+                    @endif
                     <th class="text-end">{{ __('messages.split.discount') }}</th>
                     <th class="text-end">{{ __('messages.split.payer_share') }}</th>
                     <th class="text-end">{{ __('messages.split.patient_share') }}</th>
@@ -21,6 +24,12 @@
                     <tr>
                         <td>{{ $line['description'] }}</td>
                         <td class="text-end text-nowrap">{{ formatMoney($line['split']['gross']) }}</td>
+                        @if ($withCeiling ?? false)
+                            <td class="text-end">
+                                <input type="number" min="0" step="1" name="ceilings[{{ $line['key'] }}]" value="{{ $line['ceiling'] !== null ? (float) $line['ceiling'] : '' }}"
+                                       class="form-control form-control-sm text-end exam-line-ceiling" placeholder="{{ __('messages.exam_orders.line_ceiling_none') }}">
+                            </td>
+                        @endif
                         <td class="text-end text-nowrap">{{ formatMoney($line['split']['discount_amount']) }}</td>
                         <td class="text-end text-nowrap">{{ formatMoney($line['split']['payer_amount']) }}</td>
                         <td class="text-end text-nowrap fw-bold">{{ formatMoney($line['split']['patient_amount']) }}</td>
@@ -31,6 +40,9 @@
                 <tr class="fw-bolder">
                     <td>{{ __('messages.cashier.total_amount') }}</td>
                     <td class="text-end text-nowrap">{{ formatMoney($sum('gross')) }}</td>
+                    @if ($withCeiling ?? false)
+                        <td></td>
+                    @endif
                     <td class="text-end text-nowrap">{{ formatMoney($sum('discount_amount')) }}</td>
                     <td class="text-end text-nowrap">{{ formatMoney($sum('payer_amount')) }}</td>
                     <td class="text-end text-nowrap text-primary fs-5">{{ formatMoney($sum('patient_amount')) }}</td>

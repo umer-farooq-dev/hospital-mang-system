@@ -58,7 +58,9 @@ class ExamOrderController extends AppBaseController
     {
         $lines = ExamOrder::priceTests((array) $request->input('tests', []), ExamOrder::withComplement($request->all()));
 
-        return $this->sendResponse(['html' => view('exam_orders.quote', compact('lines'))->render()], '');
+        $withCeiling = filled($request->input('patient_insurance_id'));
+
+        return $this->sendResponse(['html' => view('exam_orders.quote', compact('lines', 'withCeiling'))->render()], '');
     }
 
     public function store(Request $request)
