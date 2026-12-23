@@ -3243,6 +3243,8 @@ return [
         'regards' => 'Cordialement,',
     ],
     'cashier' => [
+        'products_title' => 'produits payés maintenant',
+        'products_hint' => 'Décochez les produits que le patient ne paie pas maintenant : ils restent à payer sur une nouvelle facture.',
         'second_add' => 'Payer avec deux moyens de paiement',
         'second_method' => 'Deuxième moyen',
         'second_amount' => 'Montant (2e moyen)',

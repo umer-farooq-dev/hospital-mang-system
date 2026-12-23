@@ -93,6 +93,9 @@ class CashierController extends AppBaseController
             'second_amount' => 'nullable|numeric|min:0',
             'cheque_number' => 'nullable|string|max:50',
             'cheque_drawer' => 'nullable|string|max:100',
+            'products' => 'nullable|array',
+            'products.*' => 'array',
+            'products.*.*' => 'integer',
         ], [], ['items' => __('messages.cashier.items'), 'second_amount' => __('messages.cashier.second_amount')]);
 
         $receipt = $this->cashierRepository->collect($session, Auth::user(), $input['patient_id'], $input['items'], $input);

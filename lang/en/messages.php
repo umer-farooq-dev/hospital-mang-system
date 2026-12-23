@@ -3233,6 +3233,8 @@ return [
         'regards' => 'Kind regards,',
     ],
     'cashier' => [
+        'products_title' => 'products paid now',
+        'products_hint' => 'Untick the products the patient does not pay now: they stay to pay on a new bill.',
         'second_add' => 'Pay with two payment methods',
         'second_method' => 'Second method',
         'second_amount' => 'Amount (2nd method)',
