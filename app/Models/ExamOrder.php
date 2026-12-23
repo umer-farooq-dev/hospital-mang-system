@@ -46,6 +46,8 @@ class ExamOrder extends Model
             'price_list_id' => 'nullable|integer|exists:price_lists,id',
             'voucher_number' => 'nullable|string|max:50',
             'price_ceiling' => 'nullable|numeric|min:0',
+            'ceilings' => 'nullable|array',
+            'ceilings.*' => 'nullable|numeric|min:0',
             'notes' => 'nullable|string|max:1000',
             'complement_ipd_id' => 'nullable|integer|exists:ipd_patient_departments,id',
             'tests' => 'required|array|min:1',
@@ -130,7 +132,10 @@ class ExamOrder extends Model
             if (! $test) {
                 continue;
             }
-            $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'price_ceiling' => $input['price_ceiling'] ?? null, 'charge_category_id' => $test->charge_category_id,
+            // the insurer's ceiling typed on this exam's line, else the one typed for the whole request
+            $own = $input['ceilings'][$key] ?? null;
+            $own = filled($own) && is_numeric($own) ? (float) $own : null;
+            $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'price_ceiling' => $own ?? ($input['price_ceiling'] ?? null), 'charge_category_id' => $test->charge_category_id,
                 'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null, 'pending' => $pending,
                 'not_covered' => ItemPrice::notCovered($test, $policy?->insurance)];
             $gross = $list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test);
@@ -146,6 +151,8 @@ class ExamOrder extends Model
                 'id' => $test->id,
                 'description' => $test->test_name ?? $test->name ?? $test->code,
                 'split' => $split,
+                'key' => $key,
+                'ceiling' => $own,
             ];
         }
 
@@ -218,6 +225,7 @@ class ExamOrder extends Model
                 'discount_amount' => $line['split']['discount_amount'],
                 'payer_amount' => $line['split']['payer_amount'],
                 'patient_amount' => $line['split']['patient_amount'],
+                'price_ceiling' => $line['ceiling'] ?? null,
             ]);
         }
 

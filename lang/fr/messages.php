@@ -3510,6 +3510,8 @@ return [
         'signature' => 'Signature et cachet du médecin',
     ],
     'exam_orders' => [
+        'line_ceiling' => 'Plafond assureur',
+        'line_ceiling_none' => 'Aucun',
         'already_today' => 'Déjà demandé aujourd\'hui pour ce patient : :acts. Retirez-le pour ne pas le facturer deux fois.',
         'title' => 'Demandes d\'examens',
         'new' => 'Nouvelle demande d\'examens',

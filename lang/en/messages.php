@@ -3500,6 +3500,8 @@ return [
         'signature' => 'Doctor\'s signature and stamp',
     ],
     'exam_orders' => [
+        'line_ceiling' => 'Insurer ceiling',
+        'line_ceiling_none' => 'None',
         'already_today' => 'Already ordered today for this patient: :acts. Remove it so it is not billed twice.',
         'title' => 'Exam requests',
         'new' => 'New exam request',
