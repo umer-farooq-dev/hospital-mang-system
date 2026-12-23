@@ -42,6 +42,20 @@ class IpdBillRepository extends BaseRepository
             ->where(fn ($q) => $q->where('ipd_patient_department_id', $ipd->id)->orWhereNull('ipd_patient_department_id'));
     }
 
+    /** Part of the stay's advances already given back to the patient (partial refunds at the cashier). */
+    public static function advanceReturned(IpdPatientDepartment $ipd): float
+    {
+        return round((float) \App\Models\Refund::where('partial', true)->where('ipd_patient_department_id', $ipd->id)->sum('amount'), 2);
+    }
+
+    /** Advance left to give back: what the advances cover beyond everything the patient owes on the stay. */
+    public function advanceToReturn(IpdPatientDepartment $ipd): float
+    {
+        $bill = $this->getBillList($ipd);
+
+        return max(0, round(-(float) $bill['net_payable_amount'], 2));
+    }
+
     /** Stops the discharge (saving the bill) while the admin's checklist or balance rule is not met. */
     public function assertCanDischarge(IpdPatientDepartment $ipd, array $input): void
     {
@@ -453,7 +467,8 @@ class IpdBillRepository extends BaseRepository
         });
         $bill['cover_amount'] = round($cover, 2);
         $bill['payer_amount'] = round($payer, 2); // what the insurer is claimed for (P6)
-        $bill['advances_total'] = (float) $bill['advances']->sum('amount');
+        $bill['advance_returned'] = self::advanceReturned($ipdPatientDepartment);
+        $bill['advances_total'] = (float) $bill['advances']->sum('amount') - $bill['advance_returned'];
         $bill['payments'] = IpdPayment::whereIpdPatientDepartmentId($ipdPatientDepartment->id)->get();
 
         $bill['ipd_patient_department'] = $ipdPatientDepartment;

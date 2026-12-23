@@ -469,6 +469,7 @@ return [
         Controllers\ReceiptController::class.'@cancelVoidRequest' => ['receipts', 'approve'],
         Controllers\ReceiptController::class.'@approveSession' => ['receipts', 'approve'],
         Controllers\ReceiptController::class.'@refund' => ['receipts', 'delete'],
+        Controllers\ReceiptController::class.'@returnAdvance' => ['receipts', 'delete'],
         Controllers\ReceiptController::class.'@changeMethod' => ['receipts', 'edit'],
         Controllers\ReceiptController::class.'@changeDoctor' => ['receipts', 'edit'],
         // the direction's control of corrections per user

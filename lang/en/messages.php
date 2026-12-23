@@ -4429,6 +4429,17 @@ return [
         'hint' => 'Choosing Sale or Internal use moves every product of this category (e.g. lab reagents = internal use, consumables = sale).',
         'done' => ':count product(s) set to ":usage".',
     ],
+    'advance_return' => [
+        'to_return' => 'Advance to give back',
+        'hint' => 'The advance is more than what the patient owes on this stay.',
+        'button' => 'Give back to the patient',
+        'confirm' => 'Give :amount back to the patient now? The money leaves your open register, with the advance payment method.',
+        'done' => ':amount given back to the patient. It shows in Receipts and in the cash journal.',
+        'returned' => 'Advance already given back',
+        'nothing' => 'There is nothing to give back on this stay.',
+        'no_receipt' => 'No valid advance receipt was found for this stay.',
+        'note' => 'Advance balance given back at discharge',
+    ],
     'access_role' => [
         'label' => 'Software access role',
         'hint' => 'Decides the menus and rights of the person. Roles like Admission or Chef admission are chosen here.',

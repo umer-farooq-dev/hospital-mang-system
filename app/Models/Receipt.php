@@ -34,7 +34,7 @@ class Receipt extends Model
 
     public function refund(): HasOne
     {
-        return $this->hasOne(Refund::class);
+        return $this->hasOne(Refund::class)->where('partial', false);
     }
 
     /** 'valid', 'voided' or 'refunded'. */

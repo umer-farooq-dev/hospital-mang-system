@@ -109,6 +109,15 @@ class ReceiptController extends AppBaseController
     }
 
     /** Credit the consultation(s) of a receipt to another doctor, as the old "Changer médecin". */
+    /** Give back to the patient what is left of the stay's advance (caution). */
+    public function returnAdvance(Request $request, \App\Models\IpdPatientDepartment $ipdPatientDepartment)
+    {
+        $refund = app(\App\Repositories\CashierRepository::class)->returnAdvance($ipdPatientDepartment, getLoggedInUser(), $request->input('notes'));
+        Flash::success(__('messages.advance_return.done', ['amount' => formatMoney($refund->amount)]));
+
+        return redirect()->back();
+    }
+
     public function changeDoctor(Request $request, Receipt $receipt)
     {
         $input = $request->validate(['doctor_id' => 'required|integer|exists:doctors,id']);
