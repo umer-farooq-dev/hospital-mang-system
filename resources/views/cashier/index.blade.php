@@ -91,11 +91,12 @@
                                             <tbody>
                                                 @foreach ($items as $item)
                                                     <tr>
-                                                        <td><input type="checkbox" class="form-check-input cashier-line" name="items[]" value="{{ $item['key'] }}" data-amount="{{ $item['outstanding'] }}" checked></td>
+                                                        <td><input type="checkbox" class="form-check-input cashier-line" name="items[]" value="{{ $item['key'] }}" data-amount="{{ $item['outstanding'] }}" data-full="{{ $item['outstanding'] }}" checked></td>
                                                         <td class="text-nowrap">{{ $item['date']->format('d/m/Y H:i') }}</td>
                                                         <td>
                                                             {{ $item['description'] }}
                                                             <div class="text-muted fs-7">{{ $item['detail'] }}</div>
+
                                                         </td>
                                                         <td class="text-end text-nowrap">{{ formatMoney($item['total']) }}</td>
                                                         <td class="text-end text-nowrap">{{ formatMoney($item['discount']) }}</td>
@@ -106,6 +107,21 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    @foreach ($items->filter(fn ($i) => ! empty($i['products'])) as $item)
+                                        <div class="cashier-products border border-dashed border-success rounded p-3 mb-4" data-line="{{ $item['key'] }}">
+                                            <div class="fw-bold fs-7 mb-2">{{ $item['description'] }} · {{ __('messages.cashier.products_title') }}</div>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                @foreach ($item['products'] as $product)
+                                                    <label class="d-inline-flex align-items-center gap-2 fs-7 border rounded px-3 py-2 bg-light">
+                                                        <input type="checkbox" class="form-check-input cashier-product" name="products[{{ $item['id'] }}][]" value="{{ $product['id'] }}" data-gross="{{ $product['amount'] }}" checked>
+                                                        <span>{{ $product['name'] }} × {{ $product['quantity'] }}</span>
+                                                        <span class="text-muted text-nowrap">{{ formatMoney($product['amount']) }}</span>
+                                                    </label>
+                                                @endforeach
+                                            </div>
+                                            <div class="text-muted fs-8 mt-2">{{ __('messages.cashier.products_hint') }}</div>
+                                        </div>
+                                    @endforeach
                                     <div class="row g-4 align-items-end">
                                         <div class="col-md-3">
                                             {{ Form::label('payment_method', __('messages.cashier.payment_method') . ':', ['class' => 'form-label']) }}

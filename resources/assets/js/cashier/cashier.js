@@ -26,7 +26,30 @@ listenChange('#cashierPatient', function () {
     window.location.href = $('#cashierPage').data('index-url') + ($(this).val() ? '?patient=' + $(this).val() : '');
 });
 
-listenChange('.cashier-line', refreshCashierTotal);
+// pay only some products of a pharmacy bill: the line's amount follows the ticked products
+listenChange('.cashier-product', function () {
+    let box = $(this).closest('.cashier-products');
+    let line = $('.cashier-line[value="' + box.data('line') + '"]');
+    let all = 0, ticked = 0;
+    box.find('.cashier-product').each(function () {
+        let gross = parseFloat($(this).data('gross')) || 0;
+        all += gross;
+        if ($(this).is(':checked')) {
+            ticked += gross;
+        }
+    });
+    line.prop('checked', ticked > 0);
+    line.data('amount', all > 0 ? Math.round(parseFloat(line.data('full')) * ticked / all * 100) / 100 : 0);
+    refreshCashierTotal();
+});
+
+listenChange('.cashier-line', function () {
+    // the whole bill ticked or unticked: its products follow
+    let box = $('.cashier-products[data-line="' + $(this).val() + '"]');
+    box.find('.cashier-product').prop('checked', $(this).is(':checked'));
+    $(this).data('amount', $(this).is(':checked') ? parseFloat($(this).data('full')) : 0);
+    refreshCashierTotal();
+});
 listenKeyup('#cashierReceived', refreshCashierTotal);
 listenKeyup('[name=second_amount]', refreshCashierTotal);
 

@@ -95,6 +95,10 @@ class CashierRepository
             'total' => (float) $b->net_amount, 'payer' => (float) $b->payer_amount,
             'discount' => round(max(0, (float) $b->net_amount - (float) $b->payer_amount - $b->patientShare()), 2),
             'outstanding' => round($b->patientShare() - (float) ($paidBills[$b->id] ?? 0), 2),
+            // products, so the patient can pay some of them now (the rest stays on a new bill)
+            'products' => empty($paidBills[$b->id]) && $b->saleMedicine->count() > 1
+                ? $b->saleMedicine->map(fn ($l) => ['id' => $l->id, 'name' => $l->medicine->name ?? '', 'quantity' => (int) $l->sale_quantity,
+                    'amount' => round($l->sale_price * $l->sale_quantity, 2)])->values()->all() : [],
         ]))->concat($refused->map(fn ($l) => [
             'type' => 'claim_line', 'id' => $l->id, 'date' => \Illuminate\Support\Carbon::parse($l->settled_on ?? $l->updated_at),
             'description' => __('messages.claim_settlement.refused_by', ['payer' => $l->invoice->insurance->name ?? '']).' · '.$l->description,
@@ -146,6 +150,12 @@ class CashierRepository
     public function collect(CashSession $session, User $user, int $patientId, array $keys, array $payment): Receipt
     {
         return DB::transaction(function () use ($session, $user, $patientId, $keys, $payment) {
+            // only some products of a pharmacy bill are paid: the others go to a new unpaid bill first
+            foreach ((array) ($payment['products'] ?? []) as $billId => $lineIds) {
+                if (in_array('medicine_bill:'.(int) $billId, $keys, true)) {
+                    MedicineBill::where('patient_id', $patientId)->lockForUpdate()->find((int) $billId)?->splitOff((array) $lineIds);
+                }
+            }
             $items = $this->unpaidItems($patientId)->whereIn('key', $keys);
             if ($items->isEmpty()) {
                 throw ValidationException::withMessages(['items' => __('messages.cashier.nothing_selected')]);

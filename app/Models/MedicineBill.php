@@ -276,4 +276,36 @@ class MedicineBill extends Model
             }
         }
     }
+
+    /**
+     * The patient pays only some products now: the others move to a new unpaid bill (same patient, doctor,
+     * store and prescription) and both bills are priced again. Returns the new bill, or null when nothing moves.
+     */
+    public function splitOff(array $keepLineIds): ?self
+    {
+        if ((int) $this->payment_status !== self::UNPAID || $this->dispensed_at || $this->ipd_patient_department_id) {
+            return null;
+        }
+        $lines = $this->saleMedicine()->get();
+        $keep = $lines->whereIn('id', array_map('intval', $keepLineIds));
+        $move = $lines->whereNotIn('id', $keep->pluck('id')->all());
+        if ($keep->isEmpty() || $move->isEmpty()) {
+            return null;
+        }
+        $new = $this->replicate(['bill_number', 'patient_amount', 'payer_amount']);
+        $new->bill_number = generateUniqueBillNumber();
+        $new->discount = 0;
+        $new->save();
+        SaleMedicine::whereIn('id', $move->pluck('id'))->update(['medicine_bill_id' => $new->id]);
+        foreach ([$this, $new] as $bill) {
+            $rows = SaleMedicine::where('medicine_bill_id', $bill->id)->get();
+            $total = round($rows->sum(fn ($r) => $r->sale_price * $r->sale_quantity), 2);
+            $tax = round($rows->sum(fn ($r) => $r->sale_price * $r->sale_quantity * (float) $r->tax / 100), 2);
+            $discount = min((float) $bill->discount, $total);
+            $bill->forceFill(['total' => $total, 'tax_amount' => $tax, 'discount' => $discount, 'net_amount' => round($total + $tax - $discount, 2)])->save();
+            $bill->refresh()->settle();
+        }
+
+        return $new;
+    }
 }
