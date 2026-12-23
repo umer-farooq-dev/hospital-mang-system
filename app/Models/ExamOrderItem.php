@@ -22,7 +22,7 @@ class ExamOrderItem extends Model implements HasMedia
     public const FILE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'dcm', 'dicom'];
     protected $table = 'exam_order_items';
 
-    protected $fillable = ['exam_order_id', 'testable_type', 'testable_id', 'description', 'total', 'discount_amount', 'payer_amount', 'patient_amount', 'price_ceiling',
+    protected $fillable = ['exam_order_id', 'testable_type', 'testable_id', 'description', 'quantity', 'total', 'discount_amount', 'payer_amount', 'patient_amount', 'price_ceiling',
         'status', 'sample_number', 'collected_at', 'collected_by', 'result_entered_at', 'result_entered_by', 'validated_at', 'validated_by',
         'released_at', 'released_by', 'result_note', 'report_text'];
 
