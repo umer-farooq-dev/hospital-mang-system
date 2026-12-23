@@ -95,7 +95,7 @@ class Medicine extends Model
 
     public static $rules = [
         'category_id' => 'required',
-        'brand_id' => 'required',
+        'brand_id' => 'nullable|integer',
         'name' => 'required|min:2|unique:medicines,name',
         'selling_price' => 'required_unless:usage,operating', // an operating product is not sold
         'buying_price' => 'required',

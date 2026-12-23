@@ -1266,6 +1266,10 @@ function getMenuLinks($menu)
     if ($allDisabled->isEmpty()) {
         return false;
     }
+    // the pharmacy opens on its product list when it is available
+    if ($menu == User::MAIN_MEDICINES && ($products = $allDisabled->firstWhere('name', 'Medicines'))) {
+        return route($products->route);
+    }
 
     if ($allDisabled->count() != 2) {
         return route($allDisabled->last()->route);

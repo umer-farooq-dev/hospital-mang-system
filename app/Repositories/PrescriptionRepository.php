@@ -63,7 +63,7 @@ class PrescriptionRepository extends BaseRepository
             $patients = Patient::with('patientUser')
                 ->whereHas('patientUser', function (Builder $query) {
                     $query->where('status', 1);
-                })->get()->pluck('patientUser.full_name', 'id')->sort();
+                })->get()->mapWithKeys(fn ($p) => [$p->id => trim($p->patientUser->full_name.' · '.$p->patient_unique_id, ' ·')])->sort();
         }
 
         return $patients;
