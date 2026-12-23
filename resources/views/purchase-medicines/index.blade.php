@@ -6,6 +6,7 @@
     <div class="container-fluid">
         <div class="d-flex flex-column">
             @include('flash::message')
+        @include('stock.alerts_banner')
             {{Form::hidden('medicineUrl',route('medicines.index'),['id'=>'indexMedicineUrl'])}}
             {{ Form::hidden('medicines-show-modal', url('medicines-show-modal'), ['id'=>'medicinesShowModal']) }}
             {{ Form::hidden('medicineLang',__('messages.delete.medicine'), ['id' => 'medicineLang']) }}

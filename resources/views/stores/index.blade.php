@@ -110,6 +110,11 @@
                 {{ Form::open(['route' => 'stores.settings', 'method' => 'post']) }}
                 <div class="row">
                     <div class="col-md-6 mb-5">
+                        <label class="form-check form-switch"><input type="checkbox" class="form-check-input" name="stock_entry_validation" value="1" {{ ($settings['stock_entry_validation'] ?? '0') === '1' ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}>
+                            <span class="form-check-label">{{ __('messages.stock_entry.setting') }}</span></label>
+                        <div class="form-text">{{ __('messages.stock_entry.setting_hint') }}</div>
+                    </div>
+                    <div class="col-md-6 mb-5">
                         <label class="form-check form-switch"><input type="checkbox" class="form-check-input" name="stock_fefo" value="1" {{ ($settings['stock_fefo'] ?? '1') === '1' ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}>
                             <span class="form-check-label">{{ __('messages.stock.fefo') }}</span></label>
                         <div class="form-text">{{ __('messages.stock.fefo_hint') }}</div>

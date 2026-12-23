@@ -17,7 +17,7 @@ use Laracasts\Flash\Flash;
 /** Stores (admin): where stock is kept, who may use each one, and the stock rules. */
 class StoreController extends AppBaseController
 {
-    const SETTINGS = ['stock_fefo', 'stock_allow_negative', 'stock_sell_expired', 'stock_expiry_alert_days', 'pharmacy_default_store',
+    const SETTINGS = ['stock_entry_validation', 'stock_fefo', 'stock_allow_negative', 'stock_sell_expired', 'stock_expiry_alert_days', 'pharmacy_default_store',
         'stock_transfer_approval', 'stock_transfer_prefix', 'stock_count_blind', 'stock_count_prefix', 'purchase_order_prefix', 'pharmacy_charge_category', 'inventory_default_store', 'mar_auto_issue', 'mar_given_status'];
 
     public function index()
@@ -104,6 +104,7 @@ class StoreController extends AppBaseController
             'stock_allow_negative' => $request->boolean('stock_allow_negative') ? '1' : '0',
             'stock_sell_expired' => $request->boolean('stock_sell_expired') ? '1' : '0',
             'stock_transfer_approval' => $request->boolean('stock_transfer_approval') ? '1' : '0',
+            'stock_entry_validation' => $request->boolean('stock_entry_validation') ? '1' : '0',
             'stock_count_blind' => $request->boolean('stock_count_blind') ? '1' : '0',
             'mar_auto_issue' => $request->boolean('mar_auto_issue') ? '1' : '0',
         ];

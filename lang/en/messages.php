@@ -4438,6 +4438,16 @@ return [
         'hint' => 'Choosing Sale or Internal use moves every product of this category (e.g. lab reagents = internal use, consumables = sale).',
         'done' => ':count product(s) set to ":usage".',
     ],
+    'stock_entry' => [
+        'setting' => 'Goods receipts validated by the pharmacist',
+        'setting_hint' => 'A receipt typed by someone without the purchases "Validate" right waits: its products enter the stock only when validated. The pharmacist\'s own receipts are validated at once.',
+        'pending' => 'To validate',
+        'pending_long' => 'Waiting for validation: nothing in stock yet',
+        'validate' => 'Validate the receipt',
+        'validated' => 'Receipt :number validated: the products are in stock.',
+        'banner' => '{1} 1 receipt waits for your validation.|[2,*] :n receipts wait for your validation.',
+        'see' => 'See',
+    ],
     'stock_alerts' => [
         'title' => 'Stock alerts · :store',
         'low' => 'at or below the minimum',

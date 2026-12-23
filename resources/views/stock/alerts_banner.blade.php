@@ -21,3 +21,13 @@
         @endcanroute
     </div>
 @endif
+@canroute('medicine-purchase.validate')
+    @php($pendingEntries = \App\Models\PurchaseMedicine::whereNull('validated_at')->count())
+    @if ($pendingEntries > 0)
+        <div class="alert alert-info d-flex flex-wrap align-items-center gap-4 py-3 mb-5">
+            <i class="fas fa-clipboard-check fs-3"></i>
+            <div class="flex-grow-1 fw-bold">{{ trans_choice('messages.stock_entry.banner', $pendingEntries, ['n' => $pendingEntries]) }}</div>
+            <a href="{{ route('medicine-purchase.index') }}" class="btn btn-sm btn-info">{{ __('messages.stock_entry.see') }}</a>
+        </div>
+    @endif
+@endcanroute
