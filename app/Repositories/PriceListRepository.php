@@ -125,6 +125,8 @@ class PriceListRepository
         return [
             'name' => $data['name'],
             'doctor_department_id' => $data['doctor_department_id'] ?? null,
+            'doctor_id' => $data['doctor_id'] ?? null,
+            'urgent' => isset($data['urgent']) && $data['urgent'] !== '' ? (bool) $data['urgent'] : null,
             'specialty' => filled($data['specialty'] ?? null) ? trim($data['specialty']) : null,
             'price_list_id' => $data['price_list_id'] ?? null,
             'pregnancy' => isset($data['pregnancy']) && $data['pregnancy'] !== '' ? (bool) $data['pregnancy'] : null,

@@ -468,6 +468,7 @@ class IpdBillRepository extends BaseRepository
         $bill['cover_amount'] = round($cover, 2);
         $bill['payer_amount'] = round($payer, 2); // what the insurer is claimed for (P6)
         $bill['advance_returned'] = self::advanceReturned($ipdPatientDepartment);
+        $bill['advance_refunds'] = \App\Models\Refund::where('partial', true)->where('ipd_patient_department_id', $ipdPatientDepartment->id)->orderBy('id')->get();
         $bill['advances_total'] = (float) $bill['advances']->sum('amount') - $bill['advance_returned'];
         $bill['payments'] = IpdPayment::whereIpdPatientDepartmentId($ipdPatientDepartment->id)->get();
 

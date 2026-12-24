@@ -33,8 +33,28 @@ class Refund extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function ipdPatientDepartment(): BelongsTo
+    {
+        return $this->belongsTo(IpdPatientDepartment::class);
+    }
+
+    public function counter(): BelongsTo
+    {
+        return $this->belongsTo(CashCounter::class, 'cash_counter_id');
+    }
+
+    /** True for the advance left on a stay given back to the patient (not a cancelled receipt). */
+    public function isAdvanceReturn(): bool
+    {
+        return (bool) $this->partial && $this->ipd_patient_department_id;
+    }
+
     public function getReasonNameAttribute(): ?string
     {
+        if ($this->isAdvanceReturn()) {
+            return __('messages.advance_return.reason');
+        }
+
         return MasterListItem::label(self::REASON_LIST, $this->reason);
     }
 }

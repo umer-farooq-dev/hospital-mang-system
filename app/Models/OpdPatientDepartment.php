@@ -70,6 +70,7 @@ class OpdPatientDepartment extends Model
         'appointment_date',
         'case_id',
         'is_old_patient',
+        'is_urgent',
         'doctor_id',
         'standard_charge',
         'payment_mode',
@@ -143,7 +144,7 @@ class OpdPatientDepartment extends Model
         if (in_array('not_covered', $split['warnings'], true) && filled($input['price_list_id'] ?? null)
             && ($default = PriceList::defaultList()) && (int) $input['price_list_id'] !== $default->id
             && ($charge = DoctorOPDCharge::where('doctor_id', (int) ($input['doctor_id'] ?? 0))->first())) {
-            $split = PriceSplit::compute($default->consultationFee($charge, (int) ($input['patient_id'] ?? 0) ?: null, $input['appointment_date'] ?? now(), ! empty($input['pregnant'])) * ($followup ?? 1), $policy, $departmentId, [
+            $split = PriceSplit::compute($default->consultationFee($charge, (int) ($input['patient_id'] ?? 0) ?: null, $input['appointment_date'] ?? now(), ! empty($input['pregnant']), ! empty($input['urgent'])) * ($followup ?? 1), $policy, $departmentId, [
                 'date' => $input['appointment_date'] ?? now(), 'voucher_number' => $input['voucher_number'] ?? null, 'price_ceiling' => $input['price_ceiling'] ?? null, 'ignore_visit_id' => $visitId,
                 'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => 'consultation', 'not_covered' => true,
             ]);
@@ -234,6 +235,7 @@ class OpdPatientDepartment extends Model
         'notes' => 'string',
         'case_id' => 'integer',
         'is_old_patient' => 'boolean',
+        'is_urgent' => 'boolean',
         'doctor_id' => 'integer',
         'standard_charge' => 'double',
         'payment_mode' => 'integer',

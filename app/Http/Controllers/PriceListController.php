@@ -33,12 +33,13 @@ class PriceListController extends AppBaseController
         $rates = ConsultationRate::orderBy('sort_order')->orderBy('id')->get();
         $holidays = PublicHoliday::orderBy('date')->get();
         $departments = DoctorDepartment::orderBy('title')->pluck('title', 'id');
+        $doctors = \App\Models\Doctor::with('doctorUser')->get()->mapWithKeys(fn ($d) => [$d->id => $d->doctorUser?->full_name ?? ''])->filter()->sort();
         $dailyIds = \App\Repositories\IpdBillRepository::dailyCharges()->pluck('id')->all();
         $stayIds = \App\Repositories\IpdBillRepository::stayCharges()->pluck('id')->all();
         $chargeOptions = \App\Models\Charge::with('chargeCategory')->orderBy('code')->get()
             ->mapWithKeys(fn ($c) => [$c->id => trim($c->code.($c->chargeCategory ? ' — '.$c->chargeCategory->name : '').' · '.formatMoney($c->standard_charge))]);
 
-        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments', 'dailyIds', 'stayIds', 'chargeOptions'));
+        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments', 'doctors', 'dailyIds', 'stayIds', 'chargeOptions'));
     }
 
     public function updateRates(Request $request)

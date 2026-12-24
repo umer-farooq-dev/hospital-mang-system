@@ -463,13 +463,15 @@ return [
         Controllers\CashierController::class.'@transfer' => ['cashier', 'create'],
         Controllers\CashierController::class.'@printReceipt' => ['cashier', 'list'],
         Controllers\CashierController::class.'@printSession' => ['cashier', 'list'],
+        Controllers\CashierController::class.'@printRefund' => ['cashier', 'list'],
         // Undoing money is a supervisor's action (delete); correcting the method is an edit.
         Controllers\ReceiptController::class.'@void' => ['receipts', 'delete'],
         Controllers\ReceiptController::class.'@approveVoid' => ['receipts', 'approve'],
         Controllers\ReceiptController::class.'@cancelVoidRequest' => ['receipts', 'approve'],
         Controllers\ReceiptController::class.'@approveSession' => ['receipts', 'approve'],
         Controllers\ReceiptController::class.'@refund' => ['receipts', 'delete'],
-        Controllers\ReceiptController::class.'@returnAdvance' => ['receipts', 'delete'],
+        // the cashier gives back the advance left on a stay (from her own open register)
+        Controllers\ReceiptController::class.'@returnAdvance' => ['cashier', 'create'],
         Controllers\ReceiptController::class.'@changeMethod' => ['receipts', 'edit'],
         Controllers\ReceiptController::class.'@changeDoctor' => ['receipts', 'edit'],
         // the direction's control of corrections per user

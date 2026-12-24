@@ -121,7 +121,8 @@ class ReceiptController extends AppBaseController
         }
         Flash::success(__('messages.advance_return.done', ['amount' => formatMoney($refund->amount)]));
 
-        return redirect()->back();
+        // the bill page opens the paper to print and sign
+        return redirect()->back()->with('advance_refund_print', route('refunds.print', ['refund' => $refund->id, 'autoprint' => 1]));
     }
 
     public function changeDoctor(Request $request, Receipt $receipt)

@@ -164,6 +164,16 @@ class CashierController extends AppBaseController
         return view('cashier.receipt', compact('receipt', 'settings', 'followupDays', 'paper', 'doctor', 'footerText', 'policy', 'voucher'));
     }
 
+    /** Paper the patient signs when the advance left on his stay is given back. */
+    public function printRefund(\App\Models\Refund $refund)
+    {
+        $refund->load('receipt.patient.patientUser', 'user', 'counter', 'ipdPatientDepartment');
+        $settings = getSettingValue();
+        $paper = Setting::where('key', 'receipt_paper')->value('value') ?: 'a5';
+
+        return view('cashier.refund_receipt', compact('refund', 'settings', 'paper'));
+    }
+
     public function printSession(CashSession $cashSession)
     {
         $cashSession->load('counter', 'user', 'receipts.patient.patientUser', 'refunds.receipt.patient.patientUser', 'transfersOut.toCounter', 'transfersIn.fromCounter');
