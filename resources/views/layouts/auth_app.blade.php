@@ -66,6 +66,7 @@
     {{ Form::hidden('tooLong', __('messages.common.too_long'), ['class' => 'tooLong']) }}
     {{ Form::hidden('invalidNumber', __('messages.common.invalid_number'), ['class' => 'invalidNumber']) }}
     {{ Form::hidden('invalidNumber', __('messages.common.invalid_number'), ['class' => 'invalidNumber']) }}
+    @include('auth.password_eye')
 </body>
 
 </html>

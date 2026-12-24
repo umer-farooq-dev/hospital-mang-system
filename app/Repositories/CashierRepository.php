@@ -78,7 +78,7 @@ class CashierRepository
 
         $items = $visits->map(fn ($v) => [
             'type' => 'opd_visit', 'id' => $v->id, 'date' => $v->appointment_date,
-            'description' => __('messages.cashier.consultation').' · '.($v->doctor->doctorUser->full_name ?? ''),
+            'description' => __($v->is_urgent ? 'messages.reception_visit.urgent_consultation' : 'messages.cashier.consultation').' · '.($v->doctor->doctorUser->full_name ?? ''),
             'detail' => trim(($v->doctor->department->title ?? '').' · '.$v->opd_number, ' ·'),
             'total' => (float) $v->standard_charge, 'discount' => (float) $v->discount_amount, 'payer' => (float) $v->payer_amount,
             'outstanding' => round($v->patient_amount - (float) ($paidVisits[$v->id] ?? 0), 2),
@@ -283,6 +283,14 @@ class CashierRepository
                 ->latest('id')->first();
             if (! $receipt) {
                 throw ValidationException::withMessages(['receipt' => __('messages.advance_return.no_receipt')]);
+            }
+            // the cashier who took the advance gives it back, so it comes out of her register; when her register
+            // is closed (she is not there) another register (e.g. admission) can; a supervisor always can
+            if ((int) $receipt->cash_counter_id !== (int) $session->cash_counter_id && ! canAccessRoute('receipts.void.approve')
+                && ($takenBy = CashSession::with('user')->where('cash_counter_id', $receipt->cash_counter_id)->whereNull('closed_at')->latest('id')->first())) {
+                throw ValidationException::withMessages(['receipt' => __('messages.advance_return.other_cashier', [
+                    'name' => $receipt->user?->full_name ?? $takenBy->user?->full_name ?? '', 'counter' => $takenBy->counter?->name ?? '',
+                ])]);
             }
             // the money leaves this cashier's drawer: never give back more than it holds for that payment method
             $available = (float) ($session->netByMethod()[$receipt->payment_method] ?? 0);

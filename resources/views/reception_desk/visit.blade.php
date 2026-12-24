@@ -89,6 +89,15 @@
                                     <span class="form-check-label fw-bold">{{ __('messages.reception_visit.consultation') }}</span>
                                 </label>
                             </div>
+                            @if ($askUrgency)
+                                {{-- an emergency rate exists (Grilles tarifaires > Tarifs de consultation) --}}
+                                <div class="col-12">
+                                    <label class="form-check form-check-custom">
+                                        <input class="form-check-input" type="checkbox" name="urgent" value="1" id="visitUrgent">
+                                        <span class="form-check-label fw-bold text-danger">{{ __('messages.reception_visit.urgent') }}</span>
+                                    </label>
+                                </div>
+                            @endif
                             @if ($askPregnancy)
                                 {{-- a consultation rate depends on it (e.g. gynaecology: pregnant woman) --}}
                                 <div class="col-12">

@@ -18,7 +18,7 @@ class ConsultationRateTest extends TestCase
         Schema::create('users', fn (Blueprint $t) => [$t->id(), $t->date('dob')->nullable()]);
         Schema::create('patients', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('user_id')]);
         Schema::create('doctors', fn (Blueprint $t) => [$t->id(), $t->unsignedInteger('doctor_department_id')->nullable(), $t->string('specialist')->nullable()]);
-        Schema::create('consultation_rates', fn (Blueprint $t) => [$t->id(), $t->string('name'), $t->unsignedInteger('doctor_department_id')->nullable(), $t->string('specialty')->nullable(), $t->unsignedBigInteger('price_list_id')->nullable(), $t->boolean('pregnancy')->nullable(),
+        Schema::create('consultation_rates', fn (Blueprint $t) => [$t->id(), $t->string('name'), $t->unsignedInteger('doctor_department_id')->nullable(), $t->unsignedInteger('doctor_id')->nullable(), $t->string('specialty')->nullable(), $t->unsignedBigInteger('price_list_id')->nullable(), $t->boolean('pregnancy')->nullable(), $t->boolean('urgent')->nullable(),
             $t->unsignedSmallInteger('age_min')->nullable(), $t->unsignedSmallInteger('age_max')->nullable(), $t->string('days')->nullable(), $t->boolean('holidays')->default(false),
             $t->time('start_time')->nullable(), $t->time('end_time')->nullable(), $t->decimal('price', 12, 2), $t->unsignedSmallInteger('sort_order')->default(0),
             $t->boolean('is_active')->default(true), $t->timestamps()]);
@@ -84,5 +84,22 @@ class ConsultationRateTest extends TestCase
         $this->assertSame(5000.0, ConsultationRate::priceFor(6, 2, $wednesdayMorning, $cash, true));
         $this->assertSame(7000.0, ConsultationRate::priceFor(6, 2, $wednesdayMorning, $cash, false));
         $this->assertSame(7000.0, ConsultationRate::priceFor(6, 2, $wednesdayMorning, $insured, true));
+    }
+
+    public function test_emergency_rates(): void
+    {
+        $this->assertFalse(ConsultationRate::usesUrgency());
+        // the cardiologist (doctor 5) costs 15 000 in an emergency; service 3 too; listed last on purpose
+        ConsultationRate::create(['name' => 'Urgence cardio', 'doctor_id' => 5, 'urgent' => true, 'price' => 15000, 'sort_order' => 90]);
+        ConsultationRate::create(['name' => 'Urgence service 3', 'doctor_department_id' => 3, 'urgent' => true, 'price' => 15000, 'sort_order' => 91]);
+        $this->assertTrue(ConsultationRate::usesUrgency());
+        $at = '2026-12-09 10:00';
+
+        $this->assertNull(ConsultationRate::priceFor(5, 2, $at)); // normal visit: own fee
+        $this->assertSame(15000.0, ConsultationRate::priceFor(5, 2, $at, null, false, true));
+        $this->assertSame(15000.0, ConsultationRate::priceFor(3, 2, $at, null, false, true));
+        // another doctor in an emergency without an emergency rate: the normal grid
+        $this->assertSame(5000.0, ConsultationRate::priceFor(1, 2, $at, null, false, true));
+        $this->assertNull(ConsultationRate::priceFor(2, 2, $at, null, false, true));
     }
 }

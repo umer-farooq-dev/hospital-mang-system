@@ -116,6 +116,7 @@ class ReceptionDeskRepository
             'cashMethod' => CashierRepository::cashMethod(),
             'maxDiscount' => self::maxDiscountFor(auth()->user()),
             'askPregnancy' => \App\Models\ConsultationRate::usesPregnancy(),
+            'askUrgency' => \App\Models\ConsultationRate::usesUrgency(),
             'deskMaxDiscount' => self::maxDiscount(),
         ];
     }
@@ -142,12 +143,12 @@ class ReceptionDeskRepository
     }
 
     /** Fee of the doctor's consultation in the chosen price list. */
-    private function consultationFee(int $doctorId, ?int $priceListId, int $patientId, bool $pregnant = false): float
+    private function consultationFee(int $doctorId, ?int $priceListId, int $patientId, bool $pregnant = false, bool $urgent = false): float
     {
         $charge = DoctorOPDCharge::where('doctor_id', $doctorId)->first();
         $list = PriceList::find($priceListId) ?? PriceList::defaultList();
 
-        return $charge ? (float) ($list ? $list->consultationFee($charge, $patientId, now(), $pregnant) : $charge->standard_charge) : 0.0;
+        return $charge ? (float) ($list ? $list->consultationFee($charge, $patientId, now(), $pregnant, $urgent) : $charge->standard_charge) : 0.0;
     }
 
     /**
@@ -161,10 +162,10 @@ class ReceptionDeskRepository
         $input['patient_id'] = $patient->id;
         $lines = [];
         if (! empty($input['consultation']) && ! empty($input['doctor_id'])) {
-            $visitInput = $input + ['same_condition' => false, 'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null, $patient->id, ! empty($input['pregnant'])), 'appointment_date' => now()];
+            $visitInput = $input + ['same_condition' => false, 'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null, $patient->id, ! empty($input['pregnant']), ! empty($input['urgent'])), 'appointment_date' => now()];
             [, $split] = OpdPatientDepartment::splitFor($visitInput);
             $doctor = Doctor::with('doctorUser')->find($input['doctor_id']);
-            $lines[] = ['type' => 'consultation', 'description' => __('messages.cashier.consultation').' · '.($doctor?->doctorUser->full_name ?? ''), 'split' => $split];
+            $lines[] = ['type' => 'consultation', 'description' => __(! empty($input['urgent']) ? 'messages.reception_visit.urgent_consultation' : 'messages.cashier.consultation').' · '.($doctor?->doctorUser->full_name ?? ''), 'split' => $split];
         }
         foreach (ExamOrder::priceTests((array) ($input['tests'] ?? []), $input) as $line) {
             $lines[] = $line;
@@ -203,7 +204,7 @@ class ReceptionDeskRepository
                     'doctor_id' => (int) $input['doctor_id'],
                     'appointment_date' => now(),
                     'opd_number' => OpdPatientDepartment::generateUniqueOpdNumber(),
-                    'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null, $patient->id, ! empty($input['pregnant'])),
+                    'standard_charge' => $this->consultationFee((int) $input['doctor_id'], $input['price_list_id'] ?? null, $patient->id, ! empty($input['pregnant']), ! empty($input['urgent'])),
                     'payment_mode' => (int) ($input['payment_method'] ?? CashierRepository::cashMethod()),
                     'patient_insurance_id' => $input['patient_insurance_id'] ?? null,
                     'price_list_id' => $input['price_list_id'] ?? null,
@@ -211,6 +212,7 @@ class ReceptionDeskRepository
                     'price_ceiling' => filled($input['price_ceiling'] ?? null) ? $input['price_ceiling'] : null,
                     'extra_discount' => $input['extra_discount'] ?? null,
                     'same_condition' => ! empty($input['same_condition']),
+                    'is_urgent' => ! empty($input['urgent']),
                     'is_old_patient' => OpdPatientDepartment::where('patient_id', $patient->id)->exists(),
                 ]));
             }

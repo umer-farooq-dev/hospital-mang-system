@@ -184,6 +184,23 @@
                                     </select>
                                 </div>
                                 <div class="col-12 col-md-3">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.doctor') }}</label>
+                                    <select class="form-select" name="{{ $field }}[doctor_id]" {{ $off }}>
+                                        <option value="">{{ __('messages.consultation_rate.all_doctors') }}</option>
+                                        @foreach ($doctors as $id => $doctorName)
+                                            <option value="{{ $id }}" {{ $rate && $rate->doctor_id == $id ? 'selected' : '' }}>{{ $doctorName }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.urgent') }}</label>
+                                    <select class="form-select" name="{{ $field }}[urgent]" {{ $off }}>
+                                        <option value="">{{ __('messages.consultation_rate.urgent_any') }}</option>
+                                        <option value="1" {{ $rate && $rate->urgent === true ? 'selected' : '' }}>{{ __('messages.consultation_rate.urgent_yes') }}</option>
+                                        <option value="0" {{ $rate && $rate->urgent === false ? 'selected' : '' }}>{{ __('messages.consultation_rate.urgent_no') }}</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3">
                                     <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.pregnancy') }}</label>
                                     <select class="form-select" name="{{ $field }}[pregnancy]" {{ $off }}>
                                         <option value="">{{ __('messages.consultation_rate.pregnancy_any') }}</option>

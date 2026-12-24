@@ -220,7 +220,16 @@
                             @if (($bill['advance_returned'] ?? 0) > 0)
                                 <tr>
                                     <td>{{ __('messages.advance_return.returned') }}:</td>
-                                    <td class="d-flex justify-content-end me-5">{{ formatMoney($bill['advance_returned']) }}</td>
+                                    <td class="text-end pe-5">
+                                        <div>{{ formatMoney($bill['advance_returned']) }}</div>
+                                        @canroute('refunds.print')
+                                        @foreach ($bill['advance_refunds'] ?? [] as $advanceRefund)
+                                            <a href="{{ route('refunds.print', $advanceRefund->id) }}" target="_blank" class="btn btn-sm btn-light-primary mt-1">
+                                                <i class="fas fa-print me-1"></i>{{ __('messages.advance_return.print') }} N° {{ $advanceRefund->id }}
+                                            </a>
+                                        @endforeach
+                                        @endcanroute
+                                    </td>
                                 </tr>
                             @endif
                             @php($toReturn = max(0, round(-(float) $bill['net_payable_amount'], 2)))
@@ -293,3 +302,7 @@
         @endif
     </div>
 </div>
+@if (session('advance_refund_print'))
+    {{-- the advance was just given back: open its paper to print and sign --}}
+    <script>window.open(@json(session('advance_refund_print')), '_blank');</script>
+@endif
