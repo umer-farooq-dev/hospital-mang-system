@@ -139,6 +139,13 @@ class IpdPatientDepartmentController extends AppBaseController
         $cashier = app(\App\Repositories\CashierRepository::class);
         $cashier->assertCanCollect(Auth::user());
         $caution = \Illuminate\Support\Facades\DB::transaction(function () use ($data, $ipdPatientDepartment, $cashier) {
+            // a second click while the first one is saving: the same amount on the same stay a moment ago is not saved twice
+            IpdPatientDepartment::whereKey($ipdPatientDepartment->id)->lockForUpdate()->first();
+            $twice = \App\Models\AdvancedPayment::where('ipd_patient_department_id', $ipdPatientDepartment->id)
+                ->where('amount', $data['amount'])->where('created_at', '>=', now()->subMinutes(2))->exists();
+            if ($twice) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['amount' => __('messages.caution.twice', ['amount' => formatMoney($data['amount'])])]);
+            }
             $caution = \App\Models\AdvancedPayment::create([
                 'patient_id' => $ipdPatientDepartment->patient_id,
                 'ipd_patient_department_id' => $ipdPatientDepartment->id,

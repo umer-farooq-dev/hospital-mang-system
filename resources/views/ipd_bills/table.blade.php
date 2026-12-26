@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-lg-6 col-md-12">
+    <div class="col-xxl-6 col-12">
         <h5>{{ __('messages.ipd_charges') }}</h5>
         <div class="table-responsive-sm">
             <table
@@ -9,7 +9,7 @@
                         <th scope="col">{{ __('messages.account.type') }}</th>
                         <th scope="col">{{ __('messages.medicine.category') }}</th>
                         <th scope="col">{{ __('messages.ipd_patient_charges.date') }}</th>
-                        <th scope="col" class="d-flex justify-content-end me-5">{{ __('messages.invoice.amount') }}
+                        <th scope="col" class="text-end text-nowrap pe-5">{{ __('messages.invoice.amount') }}
                         </th>
                     </tr>
                 </thead>
@@ -19,7 +19,7 @@
                             <td>{{ $charge->charge_type }}</td>
                             <td>{{ $charge->chargecategory->name }}</td>
                             <td>{{ $charge->date->format('d/m/Y') }}</td>
-                            <td class="d-flex justify-content-end me-5">
+                            <td class="text-end text-nowrap pe-5">
                                 {{ checkNumberFormat($charge->applied_charge, strtoupper(getCurrentCurrency())) }}
                             </td>
                         </tr>
@@ -29,7 +29,7 @@
                             <td>{{ __('messages.exam_orders.exam') }}</td>
                             <td>{{ $exam->description }}</td>
                             <td>{{ $exam->order->ordered_at->format('d/m/Y') }}</td>
-                            <td class="d-flex justify-content-end me-5">{{ formatMoney($exam->total) }}</td>
+                            <td class="text-end text-nowrap pe-5">{{ formatMoney($exam->total) }}</td>
                         </tr>
                     @endforeach
                     @foreach ($bill['extra_lines'] ?? [] as $line)
@@ -37,7 +37,7 @@
                             <td>{{ $line['type'] }}</td>
                             <td>{{ $line['description'] }}</td>
                             <td>{{ $line['date']->format('d/m/Y') }}</td>
-                            <td class="d-flex justify-content-end me-5">{{ formatMoney($line['amount']) }}</td>
+                            <td class="text-end text-nowrap pe-5">{{ formatMoney($line['amount']) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -58,7 +58,7 @@
             </table>
         </div>
     </div>
-    <div class="col-lg-6 col-md-12">
+    <div class="col-xxl-6 col-12">
         <h5>{{ __('messages.account.payments') }}</h5>
         <div class="table-responsive-sm">
             <table
@@ -67,7 +67,7 @@
                     <tr class="{{getCurrentLoginUserLanguageName()=='ar' ? 'text-end' : 'text-start'}} text-muted fw-bolder fs-7 text-uppercase gs-0">
                         <th scope="col">{{ __('messages.ipd_payments.payment_mode') }}</th>
                         <th scope="col">{{ __('messages.ipd_patient_charges.date') }}</th>
-                        <th scope="col" class="d-flex justify-content-end me-5">
+                        <th scope="col" class="text-end text-nowrap pe-5">
                             {{ __('messages.ipd_bill.paid_amount') }}</th>
                     </tr>
                 </thead>
@@ -76,7 +76,7 @@
                         <tr>
                             <td>{{ $payment->payment_mode_name }}</td>
                             <td>{{ $payment->date->format('d/m/Y') }}</td>
-                            <td class="d-flex justify-content-end me-5">
+                            <td class="text-end text-nowrap pe-5">
                                 {{ checkNumberFormat($payment->amount, strtoupper(getCurrentCurrency())) }}
                             </td>
                         </tr>
@@ -134,14 +134,14 @@
                                         <div class="text-muted fs-7">{{ $line['bed']->name }} · {{ $line['units'] }} {{ __('messages.ipd_bill_extra.bases.' . $line['basis']) }} × {{ formatAmount($line['unit_price']) }}</div>
                                     @endforeach
                                 </td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold">
+                                <td class="text-end text-nowrap pe-5 font-weight-bold">
                                     <span id="bedCharge" data-amount={{$bill['bed_charges']}}>
                                         {{ checkNumberFormat($bill['bed_charges'], strtoupper(getCurrentCurrency())) }}
                                     </span>
                             </tr>
                             <tr>
                                 <td>{{ __('messages.ipd_bill.total_charges') . ':' }}</td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold">
+                                <td class="text-end text-nowrap pe-5 font-weight-bold">
                                     <span id="totalCharges" data-amount={{$bill['total_charges']}}>
                                         {{ checkNumberFormat($bill['total_charges'], strtoupper($bill['payment_currency']->currency_symbol ?? getCurrentCurrency())) }}
                                     </span>
@@ -151,7 +151,7 @@
                                     $grossTotal = $bill['total_charges']+ $bill['bed_charges']
                                 @endphp
                                 <td>{{ __('messages.ipd_bill.gross_total') . ':' }}</td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold">
+                                <td class="text-end text-nowrap pe-5 font-weight-bold">
                                     <span id="grossTotal" data-amount={{$grossTotal}}>
                                         {{ checkNumberFormat($grossTotal, strtoupper($bill['payment_currency']->currency_symbol ?? getCurrentCurrency())) }}
                                     </span>
@@ -160,22 +160,22 @@
                             <tr>
                                 <td>{{ __('messages.ipd_bill_extra.cover_amount') . ':' }}
                                     <div class="text-muted fs-7">{{ $bill['policy']?->option_label ?? __('messages.patient_insurance.self_pay') }}</div></td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold">
+                                <td class="text-end text-nowrap pe-5 font-weight-bold">
                                     <span id="coverAmount" data-amount="{{ $bill['cover_amount'] ?? 0 }}">-{{ formatMoney($bill['cover_amount'] ?? 0) }}</span>
                                 </td>
                             </tr>
                             <tr>
                                 <td>{{ __('messages.ipd_bill_extra.advances') . ':' }}</td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold">
+                                <td class="text-end text-nowrap pe-5 font-weight-bold">
                                     <span id="advancesTotal" data-amount="{{ $bill['advances_total'] ?? 0 }}">-{{ formatMoney($bill['advances_total'] ?? 0) }}</span>
                                 </td>
                             </tr>
                             <tr>
                                 <td>{{ __('messages.ipd_bill.discount_in_percentage') . ' (%) :' }}</td>
-                                <td class="text-right font-weight-bold  d-flex justify-content-end ">
-                                    <div class="input-group w-50 w-sm-50 w-xs-75 float-right ">
+                                <td class="text-end font-weight-bold">
+                                    <div class="input-group ms-auto" style="max-width: 160px">
                                         <input type="text"
-                                            class="form-control d-flex justify-content-end  price-input"
+                                            class="form-control text-end price-input"
                                             name="discount_in_percentage" id="discountPercent"
                                             value="{{ $bill['discount_in_percentage'] }}" required placeholder="0" {{getLoggedinPatient() == true ? 'disabled' : ''}}>
                                     </div>
@@ -183,26 +183,26 @@
                             </tr>
                             <tr>
                                 <td>{{ __('messages.ipd_bill.tax_in_percentage') . ' (%) :' }}</td>
-                                <td class="text-right font-weight-bold d-flex justify-content-end ">
-                                    <div class="input-group w-50 w-sm-50 w-xs-75 d-flex justify-content-end ">
+                                <td class="text-end font-weight-bold">
+                                    <div class="input-group ms-auto" style="max-width: 160px">
                                         <input type="text" name="tax_in_percentage" id="taxPercentage"
-                                            class="form-control text-right price-input"
+                                            class="form-control text-end price-input"
                                             value="{{ $bill['tax_in_percentage'] }}" required placeholder="0" {{getLoggedinPatient() == true ? 'disabled' : ''}}>
                                     </div>
                                 </td>
                             </tr>
                             <tr>
                                 <td>{{ __('messages.ipd_bill.other_charges') . ':' }}</td>
-                                <td class="text-right font-weight-bold d-flex justify-content-end ">
-                                    <div class="input-group w-50 w-sm-50 w-xs-75 d-flex justify-content-end ">
-                                        <input type="text" class="form-control  price-input" name="other_charges"
+                                <td class="text-end font-weight-bold">
+                                    <div class="input-group ms-auto" style="max-width: 160px">
+                                        <input type="text" class="form-control text-end price-input" name="other_charges"
                                             id="otherCharges" value="{{ $bill['other_charges'] }}" required placeholder="0" {{getLoggedinPatient() == true ? 'disabled' : ''}}>
                                     </div>
                                 </td>
                             </tr>
                             <tr>
                                 <td>{{ __('messages.ipd_bill.paid_amount') . ':' }}</td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold">
+                                <td class="text-end text-nowrap pe-5 font-weight-bold">
                                     {{--                                <span>{{ getCurrencySymbol() }}</span> --}}
                                     <span id="totalPayments" data-amount="{{$bill['total_payment']}}" >
                                         {{ checkNumberFormat($bill['total_payment'], strtoupper($bill['payment_currency']->currency_symbol ?? getCurrentCurrency())) }}
@@ -213,7 +213,7 @@
                                 <td class="font-weight-bold">{{ __('messages.ipd_bill.net_payable_amount') . ':' }}
                                     (<span id="billStatus" data-paid="{{ __('messages.invoice.paid') }}" data-unpaid="{{ __('messages.invoice.not_paid') }}"></span>)
                                 </td>
-                                <td class="d-flex justify-content-end me-5 font-weight-bold netPayabelAmount" data-format='@json(currencyFormatSettings() + ['symbol' => getCurrencySymbol()])'>
+                                <td class="text-end text-nowrap pe-5 font-weight-bold netPayabelAmount" data-format='@json(currencyFormatSettings() + ['symbol' => getCurrencySymbol()])'>
                                     {{ formatMoney(round($bill['net_payable_amount'], 2)) }}
                                 </td>
                             </tr>
