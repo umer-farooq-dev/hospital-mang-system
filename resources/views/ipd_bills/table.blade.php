@@ -1,7 +1,7 @@
 <div class="row">
-    <div class="col-xxl-6 col-12">
+    <div class="col-12 mb-5">
         <h5>{{ __('messages.ipd_charges') }}</h5>
-        <div class="table-responsive-sm">
+        <div class="table-responsive">
             <table
                 class="table table-responsive-sm table-striped align-middle table-row-dashed fs-6 gx-5 gy-5 no-footer w-100">
                 <thead class="thead-light">
@@ -58,7 +58,7 @@
             </table>
         </div>
     </div>
-    <div class="col-xxl-6 col-12">
+    <div class="col-12 col-xl-8 ms-xl-auto">
         <h5>{{ __('messages.account.payments') }}</h5>
         <div class="table-responsive-sm">
             <table
