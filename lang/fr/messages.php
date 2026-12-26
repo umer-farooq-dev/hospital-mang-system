@@ -3087,8 +3087,9 @@ return [
         'days' => 'jour(s)',
     ],
     'caution' => [
+        'twice' => 'Une caution de :amount vient d\'être enregistrée sur ce séjour (il y a moins de 2 minutes). Elle n\'a pas été enregistrée une deuxième fois. Vérifiez la liste des cautions.',
         'caution' => 'Caution',
-        'hint' => 'Montant laissé par le patient pendant l\'hospitalisation. Il est déduit de la facture du séjour ; le reçu est émis à la caisse. Plusieurs cautions sont possibles. S\'il reste de l\'argent à la sortie, remboursez-le depuis Caisse > Reçus.',
+        'hint' => 'Montant laissé par le patient pendant l\'hospitalisation. Il est déduit de la facture du séjour ; le reçu est émis à la caisse. Plusieurs cautions sont possibles. S\'il reste de l\'argent à la sortie, cliquez « Rendre au patient » sur la facture du séjour.',
         'number' => 'N°',
         'amount' => 'Montant',
         'total' => 'Total des cautions',

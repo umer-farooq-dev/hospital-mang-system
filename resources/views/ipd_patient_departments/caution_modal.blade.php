@@ -4,7 +4,8 @@
     <div class="modal fade" id="cautionModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                {{ Form::open(['route' => ['ipd.patient.caution', $ipdPatientDepartment->id], 'method' => 'post']) }}
+                {{-- one click only: the button is locked while the caution is being saved --}}
+                {{ Form::open(['route' => ['ipd.patient.caution', $ipdPatientDepartment->id], 'method' => 'post', 'onsubmit' => "if (this.dataset.sent) { return false; } this.dataset.sent = 1; this.querySelector('[type=submit]').disabled = true;"]) }}
                 <div class="modal-header">
                     <h3 class="modal-title">{{ __('messages.caution.caution') }}</h3>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

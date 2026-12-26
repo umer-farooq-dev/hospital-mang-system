@@ -3077,6 +3077,7 @@ return [
         'days' => 'day(s)',
     ],
     'caution' => [
+        'twice' => 'An advance of :amount was just saved on this stay (less than 2 minutes ago). It was not saved a second time. Check the list of advances.',
         'caution' => 'Deposit',
         'hint' => 'Money left by the patient during the stay. It is taken off the stay\'s bill; the receipt is issued at the cash desk. Several deposits are possible. Money left over at discharge is refunded from Cash desk > Receipts.',
         'number' => 'No.',
