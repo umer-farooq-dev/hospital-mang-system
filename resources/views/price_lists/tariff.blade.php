@@ -6,7 +6,12 @@
     <div class="container-fluid">
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             <h1 class="mb-0">@yield('title')</h1>
-            <a href="{{ route('price-lists.index') }}" class="btn btn-outline-primary">{{ __('messages.price_list.price_lists') }}</a>
+            <div class="d-flex gap-2">
+                @canroute('price-lists.import')
+                <a href="{{ route('price-lists.import') }}" class="btn btn-primary"><i class="fas fa-file-import me-1"></i>{{ __('messages.tariff_import.title') }}</a>
+                @endcanroute
+                <a href="{{ route('price-lists.index') }}" class="btn btn-outline-primary">{{ __('messages.price_list.price_lists') }}</a>
+            </div>
         </div>
     </div>
 @endsection

@@ -1,0 +1,8951 @@
+{
+ "name": "Référentiel RAMU/CNAMU — secteur privé (hôpital privé, polyclinique, clinique), décembre 2025",
+ "acts": [
+  {
+   "n": 1,
+   "section": "consultation",
+   "name": "Consultation du médecin spécialiste et Chirurgien-dentiste spécialiste / Médecin Kinésithérapeute et assimilés",
+   "price": 10000
+  },
+  {
+   "n": 2,
+   "section": "consultation",
+   "name": "Consultation infirmière / IDE",
+   "price": 2500
+  },
+  {
+   "n": 3,
+   "section": "consultation",
+   "name": "Consultation ingénieurs en soins infirmiers et obstétricaux / Kinésithérapeutes et assimilés",
+   "price": 4500
+  },
+  {
+   "n": 4,
+   "section": "consultation",
+   "name": "Consultation Maïeuticien/ Sage-femme",
+   "price": 2500
+  },
+  {
+   "n": 5,
+   "section": "consultation",
+   "name": "Consultation médecin généraliste / Nutritionniste / Chirurgien- dentiste",
+   "price": 7000
+  },
+  {
+   "n": 6,
+   "section": "consultation",
+   "name": "Mise en observation",
+   "price": 3000
+  },
+  {
+   "n": 7,
+   "section": "consultation",
+   "name": "hospitalisation",
+   "price": 6000
+  },
+  {
+   "n": 9,
+   "section": "acte",
+   "name": "Consultation d’orthophonie",
+   "price": 34500
+  },
+  {
+   "n": 10,
+   "section": "acte",
+   "name": "Abcès + fistule anale à trajet simple ou opératoire",
+   "price": 123500
+  },
+  {
+   "n": 11,
+   "section": "acte",
+   "name": "Abcès de la paroi avec ou sans AG",
+   "price": 123500
+  },
+  {
+   "n": 12,
+   "section": "acte",
+   "name": "Abcès de la prostate/incision/voie périnéale",
+   "price": 7000
+  },
+  {
+   "n": 13,
+   "section": "acte",
+   "name": "Abcès fosse iliaque",
+   "price": 123500
+  },
+  {
+   "n": 14,
+   "section": "acte",
+   "name": "Abcès profond du thorax sous AG",
+   "price": 90000
+  },
+  {
+   "n": 15,
+   "section": "acte",
+   "name": "Ablation d’ongle sous anesthésie",
+   "price": 40000
+  },
+  {
+   "n": 16,
+   "section": "acte",
+   "name": "Ablation d’un calcul postérieur par dissection complète du canal extérieur",
+   "price": 71300
+  },
+  {
+   "n": 17,
+   "section": "acte",
+   "name": "Ablation d’une glande salivaire autre que la parotide pour tumeur maligne",
+   "price": 100000
+  },
+  {
+   "n": 18,
+   "section": "acte",
+   "name": "Ablation de broche",
+   "price": 30000
+  },
+  {
+   "n": 19,
+   "section": "acte",
+   "name": "Ablation de clou",
+   "price": 60000
+  },
+  {
+   "n": 20,
+   "section": "acte",
+   "name": "Ablation de corps étranger (autres localisations)",
+   "price": 8000
+  },
+  {
+   "n": 21,
+   "section": "acte",
+   "name": "Ablation de corps étranger superficiel (intra narinaire, intra auriculaire, intra oculaire, laryngée œsophagien)",
+   "price": 8000
+  },
+  {
+   "n": 22,
+   "section": "acte",
+   "name": "Ablation de fils ou pansement avec matériel du patient",
+   "price": 3000
+  },
+  {
+   "n": 23,
+   "section": "acte",
+   "name": "Ablation de lipome et autres tumeurs bénignes",
+   "price": 33000
+  },
+  {
+   "n": 24,
+   "section": "acte",
+   "name": "Ablation de prothèse de cure d’anévrisme",
+   "price": 120750
+  },
+  {
+   "n": 25,
+   "section": "acte",
+   "name": "Ablation de tumeurs bénignes du canal anal",
+   "price": 15000
+  },
+  {
+   "n": 26,
+   "section": "acte",
+   "name": "Ablation de tumeurs bénignes du rectum",
+   "price": 30000
+  },
+  {
+   "n": 27,
+   "section": "acte",
+   "name": "Ablation du bouchon de cérumen",
+   "price": 3000
+  },
+  {
+   "n": 28,
+   "section": "acte",
+   "name": "Ablation d'un ongle",
+   "price": 40000
+  },
+  {
+   "n": 29,
+   "section": "acte",
+   "name": "Ablation d'une tumeur latéro-cervicale",
+   "price": 120000
+  },
+  {
+   "n": 30,
+   "section": "acte",
+   "name": "Ablation kyste de Bartholin",
+   "price": 30475
+  },
+  {
+   "n": 31,
+   "section": "acte",
+   "name": "Ablation/électrocoagulation des tumeurs bénignes",
+   "price": 33000
+  },
+  {
+   "n": 32,
+   "section": "acte",
+   "name": "Ablation/électrocoagulation papillomatoses",
+   "price": 33000
+  },
+  {
+   "n": 33,
+   "section": "acte",
+   "name": "Ablation/laparotomie de tumeur bénigne",
+   "price": 90000
+  },
+  {
+   "n": 34,
+   "section": "acte",
+   "name": "Ablations de fils de suture sur le globe oculaire",
+   "price": 6325
+  },
+  {
+   "n": 35,
+   "section": "acte",
+   "name": "Accouchement assisté à l'aide d'instruments/produits (dystocique)",
+   "price": 60000
+  },
+  {
+   "n": 36,
+   "section": "acte",
+   "name": "Accouchement normal (eutocique)",
+   "price": 50000
+  },
+  {
+   "n": 37,
+   "section": "acte",
+   "name": "AMIU",
+   "price": 25000
+  },
+  {
+   "n": 38,
+   "section": "acte",
+   "name": "Amputation de l’humérus",
+   "price": 105000
+  },
+  {
+   "n": 39,
+   "section": "acte",
+   "name": "Amputation de la main",
+   "price": 80500
+  },
+  {
+   "n": 40,
+   "section": "acte",
+   "name": "Amputation du pied",
+   "price": 105000
+  },
+  {
+   "n": 41,
+   "section": "acte",
+   "name": "Amputation du rectum",
+   "price": 172500
+  },
+  {
+   "n": 42,
+   "section": "acte",
+   "name": "Amputation d'un doigt",
+   "price": 35000
+  },
+  {
+   "n": 43,
+   "section": "acte",
+   "name": "Amputation d'un orteil",
+   "price": 35000
+  },
+  {
+   "n": 44,
+   "section": "acte",
+   "name": "Amputation d'un orteil + tout le métatarsien",
+   "price": 35000
+  },
+  {
+   "n": 45,
+   "section": "acte",
+   "name": "Amputation d'une phalange",
+   "price": 35000
+  },
+  {
+   "n": 46,
+   "section": "acte",
+   "name": "Amputation partielle de la verge",
+   "price": 87000
+  },
+  {
+   "n": 47,
+   "section": "acte",
+   "name": "Amputation totale + évidemment ganglionnaire",
+   "price": 180000
+  },
+  {
+   "n": 48,
+   "section": "acte",
+   "name": "Amputation/cou du pied à la hanche incluse",
+   "price": 90000
+  },
+  {
+   "n": 49,
+   "section": "acte",
+   "name": "Anastomose bilio-digestive directe",
+   "price": 306000
+  },
+  {
+   "n": 50,
+   "section": "acte",
+   "name": "Anastomose bilio-digestive/voie biliaire principale",
+   "price": 414000
+  },
+  {
+   "n": 51,
+   "section": "acte",
+   "name": "Anastomose entre 2 segments du tube digestif",
+   "price": 149500
+  },
+  {
+   "n": 52,
+   "section": "acte",
+   "name": "Anastomose entre deux viscères",
+   "price": 150000
+  },
+  {
+   "n": 53,
+   "section": "acte",
+   "name": "Anastomose sur un canal biliaire hilaire",
+   "price": 273000
+  },
+  {
+   "n": 54,
+   "section": "acte",
+   "name": "Anastomose/intra-hépatique + anastomose viscérale",
+   "price": 377000
+  },
+  {
+   "n": 55,
+   "section": "acte",
+   "name": "Anesthésie sphinctérienne",
+   "price": 6500
+  },
+  {
+   "n": 56,
+   "section": "acte",
+   "name": "Angioplastie 1 stent",
+   "price": 1200000
+  },
+  {
+   "n": 57,
+   "section": "acte",
+   "name": "Anuscopie",
+   "price": 13000
+  },
+  {
+   "n": 58,
+   "section": "acte",
+   "name": "Appendicectomie",
+   "price": 75000
+  },
+  {
+   "n": 59,
+   "section": "acte",
+   "name": "Arthrodèse de 2 articulations",
+   "price": 184000
+  },
+  {
+   "n": 60,
+   "section": "acte",
+   "name": "Arthrodèse de 3 articulations",
+   "price": 184000
+  },
+  {
+   "n": 61,
+   "section": "acte",
+   "name": "Arthrodèse d'un doigt",
+   "price": 110400
+  },
+  {
+   "n": 62,
+   "section": "acte",
+   "name": "Arthrodèse d'une articulation",
+   "price": 184000
+  },
+  {
+   "n": 63,
+   "section": "acte",
+   "name": "Arthrodèse intermétacarpienne",
+   "price": 184000
+  },
+  {
+   "n": 64,
+   "section": "acte",
+   "name": "Arthrolyse de 2 articulations d'1 doigt",
+   "price": 65000
+  },
+  {
+   "n": 65,
+   "section": "acte",
+   "name": "Arthrolyse de 3 articulations ou +",
+   "price": 91000
+  },
+  {
+   "n": 66,
+   "section": "acte",
+   "name": "Arthrolyse d'une articulation d'un doigt",
+   "price": 52000
+  },
+  {
+   "n": 67,
+   "section": "acte",
+   "name": "Arthroplastie de 2 articulations d'1 doigt",
+   "price": 65000
+  },
+  {
+   "n": 68,
+   "section": "acte",
+   "name": "Arthroplastie de 3 articulations ou +",
+   "price": 91000
+  },
+  {
+   "n": 69,
+   "section": "acte",
+   "name": "Arthroplastie d'une articulation d'un doigt",
+   "price": 52000
+  },
+  {
+   "n": 70,
+   "section": "acte",
+   "name": "Arthrotomie",
+   "price": 278200
+  },
+  {
+   "n": 71,
+   "section": "acte",
+   "name": "Aspiration bronchique",
+   "price": 5000
+  },
+  {
+   "n": 72,
+   "section": "acte",
+   "name": "Atrésie intestinale",
+   "price": 225000
+  },
+  {
+   "n": 73,
+   "section": "acte",
+   "name": "Atrésie œsophagienne du nouveau-né",
+   "price": 494000
+  },
+  {
+   "n": 74,
+   "section": "acte",
+   "name": "Attèle plâtrée de jambe",
+   "price": 12000
+  },
+  {
+   "n": 75,
+   "section": "acte",
+   "name": "Attouchement simple",
+   "price": 3000
+  },
+  {
+   "n": 76,
+   "section": "acte",
+   "name": "Audiogramme tonal liminaire",
+   "price": 57500
+  },
+  {
+   "n": 77,
+   "section": "acte",
+   "name": "Audiogramme vocal",
+   "price": 57500
+  },
+  {
+   "n": 78,
+   "section": "acte",
+   "name": "Bartholinite/exérèse d'1 glande de BARTHOLIN",
+   "price": 52000
+  },
+  {
+   "n": 79,
+   "section": "acte",
+   "name": "Bec de lièvre",
+   "price": 117000
+  },
+  {
+   "n": 80,
+   "section": "acte",
+   "name": "Bilan lésionnel dans les traumatismes de l’abdomen",
+   "price": 119600
+  },
+  {
+   "n": 81,
+   "section": "acte",
+   "name": "Bilan orthophonique",
+   "price": 4600
+  },
+  {
+   "n": 82,
+   "section": "acte",
+   "name": "Bilan orthoptique",
+   "price": 8050
+  },
+  {
+   "n": 83,
+   "section": "acte",
+   "name": "Bilan psychomoteur",
+   "price": 4600
+  },
+  {
+   "n": 84,
+   "section": "acte",
+   "name": "Biométrie (malade externe)",
+   "price": 24150
+  },
+  {
+   "n": 85,
+   "section": "acte",
+   "name": "Biométrie (malade interne/hospitalisé) (harmoniser externe/interne) Avis du chef de département",
+   "price": 12075
+  },
+  {
+   "n": 86,
+   "section": "acte",
+   "name": "Biopsie Cutanée",
+   "price": 15000
+  },
+  {
+   "n": 87,
+   "section": "acte",
+   "name": "Biopsie de ganglions rétro-péritonéaux",
+   "price": 119600
+  },
+  {
+   "n": 88,
+   "section": "acte",
+   "name": "Biopsie du col",
+   "price": 27500
+  },
+  {
+   "n": 89,
+   "section": "acte",
+   "name": "Biopsie écho-guidée nodule du sein",
+   "price": 80500
+  },
+  {
+   "n": 90,
+   "section": "acte",
+   "name": "Biopsie ganglionnaire",
+   "price": 46000
+  },
+  {
+   "n": 91,
+   "section": "acte",
+   "name": "Biopsie ganglionnaire (viscérale)",
+   "price": 69000
+  },
+  {
+   "n": 92,
+   "section": "acte",
+   "name": "Biopsie glande salivaire principale",
+   "price": 48300
+  },
+  {
+   "n": 93,
+   "section": "acte",
+   "name": "Biopsie musculaire",
+   "price": 48300
+  },
+  {
+   "n": 94,
+   "section": "acte",
+   "name": "Biopsie osseuse",
+   "price": 80500
+  },
+  {
+   "n": 95,
+   "section": "acte",
+   "name": "Biopsie par voie cutanée anesthésie générale",
+   "price": 48300
+  },
+  {
+   "n": 96,
+   "section": "acte",
+   "name": "Biopsie par voie endo buccale anesthésie générale",
+   "price": 48300
+  },
+  {
+   "n": 97,
+   "section": "acte",
+   "name": "Biopsie Pleurale",
+   "price": 52000
+  },
+  {
+   "n": 98,
+   "section": "acte",
+   "name": "Biopsie prostatique",
+   "price": 112700
+  },
+  {
+   "n": 99,
+   "section": "acte",
+   "name": "Biopsie testiculaire",
+   "price": 50000
+  },
+  {
+   "n": 100,
+   "section": "acte",
+   "name": "Biopsie unguéale",
+   "price": 17250
+  },
+  {
+   "n": 101,
+   "section": "acte",
+   "name": "Biopsie-exérèse ganglionnaire",
+   "price": 34500
+  },
+  {
+   "n": 102,
+   "section": "acte",
+   "name": "Bistournage d’un polype accouché par le col",
+   "price": 32200
+  },
+  {
+   "n": 103,
+   "section": "acte",
+   "name": "Blépharoraphie",
+   "price": 13500
+  },
+  {
+   "n": 104,
+   "section": "acte",
+   "name": "Botte plâtrée sans fracture",
+   "price": 17500
+  },
+  {
+   "n": 105,
+   "section": "acte",
+   "name": "Brûlure avec surface inférieure à 20%",
+   "price": 75000
+  },
+  {
+   "n": 106,
+   "section": "acte",
+   "name": "Brûlure de la peau supérieure à 20%",
+   "price": 85000
+  },
+  {
+   "n": 107,
+   "section": "acte",
+   "name": "Bullectomie",
+   "price": 180000
+  },
+  {
+   "n": 108,
+   "section": "acte",
+   "name": "Castration + ablation/relais lymphoganglion/testiculaire",
+   "price": 240000
+  },
+  {
+   "n": 109,
+   "section": "acte",
+   "name": "Castration chirurgicale",
+   "price": 86250
+  },
+  {
+   "n": 110,
+   "section": "acte",
+   "name": "Cathétérisme pour rétention d'urine",
+   "price": 10000
+  },
+  {
+   "n": 111,
+   "section": "acte",
+   "name": "Cautérisation des cornets",
+   "price": 57500
+  },
+  {
+   "n": 112,
+   "section": "acte",
+   "name": "Cerclage du col",
+   "price": 42550
+  },
+  {
+   "n": 113,
+   "section": "acte",
+   "name": "Césarienne",
+   "price": 57500
+  },
+  {
+   "n": 114,
+   "section": "acte",
+   "name": "Chalazion",
+   "price": 25000
+  },
+  {
+   "n": 115,
+   "section": "acte",
+   "name": "Chambre d’inhalation / séance",
+   "price": 2300
+  },
+  {
+   "n": 116,
+   "section": "acte",
+   "name": "Champ visuel de Goldman",
+   "price": 8050
+  },
+  {
+   "n": 117,
+   "section": "acte",
+   "name": "Champs visuel automatique",
+   "price": 35650
+  },
+  {
+   "n": 118,
+   "section": "acte",
+   "name": "Changement d’un boitier de PM",
+   "price": 231150
+  },
+  {
+   "n": 119,
+   "section": "acte",
+   "name": "Changement d'une sonde à demeure d'une cystostomie",
+   "price": 7000
+  },
+  {
+   "n": 120,
+   "section": "acte",
+   "name": "Chéloïdectomie",
+   "price": 26910
+  },
+  {
+   "n": 121,
+   "section": "acte",
+   "name": "Chimiothérapie avec cure en Intra-thécal",
+   "price": 11500
+  },
+  {
+   "n": 122,
+   "section": "acte",
+   "name": "Chimiothérapie par voie veineuse",
+   "price": 24150
+  },
+  {
+   "n": 123,
+   "section": "acte",
+   "name": "Chimiothérapie par voie veineuse avec kit voie veineuse + solutés",
+   "price": 50600
+  },
+  {
+   "n": 124,
+   "section": "acte",
+   "name": "Chimiothérapie par voie veineuse via chambre implantable",
+   "price": 32200
+  },
+  {
+   "n": 125,
+   "section": "acte",
+   "name": "Chimiothérapie par voie veineuse via chambre implantable avec kit voie veineuse + solutés",
+   "price": 80500
+  },
+  {
+   "n": 126,
+   "section": "acte",
+   "name": "Chimiothérapie/séance",
+   "price": 12650
+  },
+  {
+   "n": 127,
+   "section": "acte",
+   "name": "Chirurgie de malformation utérine",
+   "price": 80500
+  },
+  {
+   "n": 128,
+   "section": "acte",
+   "name": "Chirurgie de malformation vulvaire",
+   "price": 78200
+  },
+  {
+   "n": 129,
+   "section": "acte",
+   "name": "Chirurgie isolée du canal déférent",
+   "price": 180000
+  },
+  {
+   "n": 130,
+   "section": "acte",
+   "name": "Chirurgie œsophage-abdominale : hernie hiatale : achalasie, reflux-gastro-œsophagien (RGO) vagotomie",
+   "price": 241500
+  },
+  {
+   "n": 131,
+   "section": "acte",
+   "name": "Chirurgie réparatrice d'une articulation",
+   "price": 60000
+  },
+  {
+   "n": 132,
+   "section": "acte",
+   "name": "Chirurgie trans-duodénale de la papille",
+   "price": 130000
+  },
+  {
+   "n": 133,
+   "section": "acte",
+   "name": "Chirurgie trans-duodénale de l'ampoule/VATER",
+   "price": 130000
+  },
+  {
+   "n": 134,
+   "section": "acte",
+   "name": "Choc électrique externe programmé",
+   "price": 46000
+  },
+  {
+   "n": 135,
+   "section": "acte",
+   "name": "Cholécystectomie",
+   "price": 241500
+  },
+  {
+   "n": 136,
+   "section": "acte",
+   "name": "Cholécystotomie",
+   "price": 276000
+  },
+  {
+   "n": 137,
+   "section": "acte",
+   "name": "Cholédocotomie avec ou sans cholécystectomie",
+   "price": 276000
+  },
+  {
+   "n": 138,
+   "section": "acte",
+   "name": "Circoncision sur phymosis serré",
+   "price": 69000
+  },
+  {
+   "n": 139,
+   "section": "acte",
+   "name": "Coelioscopie de diagnostic",
+   "price": 240000
+  },
+  {
+   "n": 140,
+   "section": "acte",
+   "name": "Colectomie totale",
+   "price": 303600
+  },
+  {
+   "n": 141,
+   "section": "acte",
+   "name": "Collection rétropéritonéale",
+   "price": 220800
+  },
+  {
+   "n": 142,
+   "section": "acte",
+   "name": "Coloscopie",
+   "price": 69000
+  },
+  {
+   "n": 143,
+   "section": "acte",
+   "name": "Colostomie temporaire ou définitive",
+   "price": 181125
+  },
+  {
+   "n": 144,
+   "section": "acte",
+   "name": "Colpo hystérectomie + lymphadénectomie (CHL)",
+   "price": 600000
+  },
+  {
+   "n": 145,
+   "section": "acte",
+   "name": "Colpohystérectomie totale pour cancer génital",
+   "price": 193200
+  },
+  {
+   "n": 146,
+   "section": "acte",
+   "name": "Colposcopie/Médecin",
+   "price": 27600
+  },
+  {
+   "n": 147,
+   "section": "acte",
+   "name": "Colposcopie/sage-femme",
+   "price": 27600
+  },
+  {
+   "n": 148,
+   "section": "acte",
+   "name": "Colpotomie",
+   "price": 90000
+  },
+  {
+   "n": 149,
+   "section": "acte",
+   "name": "Colpotomie postérieure",
+   "price": 32200
+  },
+  {
+   "n": 150,
+   "section": "acte",
+   "name": "Confection de fistule",
+   "price": 230000
+  },
+  {
+   "n": 151,
+   "section": "acte",
+   "name": "Conisation",
+   "price": 60500
+  },
+  {
+   "n": 152,
+   "section": "acte",
+   "name": "Conisation du col de l’utérus",
+   "price": 10350
+  },
+  {
+   "n": 153,
+   "section": "acte",
+   "name": "Contrôle d’un Peace Maker (PM)",
+   "price": 24150
+  },
+  {
+   "n": 154,
+   "section": "acte",
+   "name": "Coronarographie",
+   "price": 800000
+  },
+  {
+   "n": 155,
+   "section": "acte",
+   "name": "Correction de dépression traumatique ou congénitale de la face :par greffe osseuse, par lambeaux ou par matériaux inertes",
+   "price": 241500
+  },
+  {
+   "n": 156,
+   "section": "acte",
+   "name": "Cranioplastie",
+   "price": 368000
+  },
+  {
+   "n": 157,
+   "section": "acte",
+   "name": "Création de FAV Phlébotomie",
+   "price": 346150
+  },
+  {
+   "n": 158,
+   "section": "acte",
+   "name": "Création de FAV simple",
+   "price": 241500
+  },
+  {
+   "n": 159,
+   "section": "acte",
+   "name": "Cryothérapie à l’azote liquide moins de 5 lésions",
+   "price": 12650
+  },
+  {
+   "n": 160,
+   "section": "acte",
+   "name": "Cryothérapie à l’azote liquide plus de 5 lésions",
+   "price": 23000
+  },
+  {
+   "n": 161,
+   "section": "acte",
+   "name": "Curage axillaire pour cancer du sein",
+   "price": 120750
+  },
+  {
+   "n": 162,
+   "section": "acte",
+   "name": "Curage digital",
+   "price": 23000
+  },
+  {
+   "n": 163,
+   "section": "acte",
+   "name": "Curage ganglionnaire",
+   "price": 120750
+  },
+  {
+   "n": 164,
+   "section": "acte",
+   "name": "Curage ganglionnaire bilatéral",
+   "price": 281750
+  },
+  {
+   "n": 165,
+   "section": "acte",
+   "name": "Curage ganglionnaire cervical bilatéral en un temps",
+   "price": 322000
+  },
+  {
+   "n": 166,
+   "section": "acte",
+   "name": "Curage ganglionnaire cervical unilatéral",
+   "price": 172500
+  },
+  {
+   "n": 167,
+   "section": "acte",
+   "name": "Curage ganglionnaire unilatéral",
+   "price": 242650
+  },
+  {
+   "n": 168,
+   "section": "acte",
+   "name": "Curage inguinale pour cancer",
+   "price": 42550
+  },
+  {
+   "n": 169,
+   "section": "acte",
+   "name": "Curage lombo aortique",
+   "price": 96600
+  },
+  {
+   "n": 170,
+   "section": "acte",
+   "name": "Cure chirurgicale d'un diverticule urétral",
+   "price": 41400
+  },
+  {
+   "n": 171,
+   "section": "acte",
+   "name": "Cure d’épispadias",
+   "price": 6900
+  },
+  {
+   "n": 172,
+   "section": "acte",
+   "name": "Cure d’éventration avec prothèse",
+   "price": 241500
+  },
+  {
+   "n": 173,
+   "section": "acte",
+   "name": "Cure d’hématocolpos",
+   "price": 40250
+  },
+  {
+   "n": 174,
+   "section": "acte",
+   "name": "Cure d’hydrocèle",
+   "price": 150000
+  },
+  {
+   "n": 175,
+   "section": "acte",
+   "name": "Cure d’hypospadias",
+   "price": 230000
+  },
+  {
+   "n": 176,
+   "section": "acte",
+   "name": "Cure d’incontinence urinaire par voie basse",
+   "price": 6900
+  },
+  {
+   "n": 177,
+   "section": "acte",
+   "name": "Cure d’incontinence urinaire par voie haute",
+   "price": 300000
+  },
+  {
+   "n": 178,
+   "section": "acte",
+   "name": "Cure d’une hernie diaphragmatique par voie thoracique",
+   "price": 120750
+  },
+  {
+   "n": 179,
+   "section": "acte",
+   "name": "Cure d’une varicocèle",
+   "price": 180000
+  },
+  {
+   "n": 180,
+   "section": "acte",
+   "name": "Cure de cystocèle",
+   "price": 80500
+  },
+  {
+   "n": 181,
+   "section": "acte",
+   "name": "Cure de fistule périnéale+ dérivation",
+   "price": 221000
+  },
+  {
+   "n": 182,
+   "section": "acte",
+   "name": "Cure de fistule recto vaginale",
+   "price": 80500
+  },
+  {
+   "n": 183,
+   "section": "acte",
+   "name": "Cure de fistule vésico-vaginale (FVV)",
+   "price": 241500
+  },
+  {
+   "n": 184,
+   "section": "acte",
+   "name": "Cure de fistules vésico-cutanées",
+   "price": 69000
+  },
+  {
+   "n": 185,
+   "section": "acte",
+   "name": "Cure de fistules vésico-rectale",
+   "price": 80500
+  },
+  {
+   "n": 186,
+   "section": "acte",
+   "name": "Cure de fistules vésico-utérines",
+   "price": 120750
+  },
+  {
+   "n": 187,
+   "section": "acte",
+   "name": "Cure de goître (Hémithyroïdectomie)",
+   "price": 300000
+  },
+  {
+   "n": 188,
+   "section": "acte",
+   "name": "Cure de hernie avec prothèse",
+   "price": 241500
+  },
+  {
+   "n": 189,
+   "section": "acte",
+   "name": "Cure de Hernie étranglée",
+   "price": 165600
+  },
+  {
+   "n": 190,
+   "section": "acte",
+   "name": "Cure de kyste de cordon spermatique",
+   "price": 184000
+  },
+  {
+   "n": 191,
+   "section": "acte",
+   "name": "Cure de Priapisme (Shunt Caverno-Spongieux)",
+   "price": 138000
+  },
+  {
+   "n": 192,
+   "section": "acte",
+   "name": "Cure de prolapsus",
+   "price": 120750
+  },
+  {
+   "n": 193,
+   "section": "acte",
+   "name": "Cure de prolapsus triple intervention de MANCHESTER",
+   "price": 120750
+  },
+  {
+   "n": 194,
+   "section": "acte",
+   "name": "Cure de prolapsus utérin",
+   "price": 220800
+  },
+  {
+   "n": 195,
+   "section": "acte",
+   "name": "Cure de synéchie",
+   "price": 60950
+  },
+  {
+   "n": 196,
+   "section": "acte",
+   "name": "Cure des annexes - ligature tubaire",
+   "price": 220800
+  },
+  {
+   "n": 197,
+   "section": "acte",
+   "name": "Cure d'hématocolpos",
+   "price": 40250
+  },
+  {
+   "n": 198,
+   "section": "acte",
+   "name": "Cure d'hydrocèle bilatérale",
+   "price": 230000
+  },
+  {
+   "n": 199,
+   "section": "acte",
+   "name": "Cure d'imperforation hymenéale",
+   "price": 50000
+  },
+  {
+   "n": 200,
+   "section": "acte",
+   "name": "Cure d'un ulcère gastro-duodénal perforée (simple)",
+   "price": 300000
+  },
+  {
+   "n": 201,
+   "section": "acte",
+   "name": "Cure d'une fistule cutanée de l'urètre",
+   "price": 240000
+  },
+  {
+   "n": 202,
+   "section": "acte",
+   "name": "Cure d'une torsion du testicule",
+   "price": 64400
+  },
+  {
+   "n": 203,
+   "section": "acte",
+   "name": "Cure fistule obstétricale",
+   "price": 120750
+  },
+  {
+   "n": 204,
+   "section": "acte",
+   "name": "Cure hématometrie",
+   "price": 80500
+  },
+  {
+   "n": 205,
+   "section": "acte",
+   "name": "Cure hématométrie",
+   "price": 80500
+  },
+  {
+   "n": 206,
+   "section": "acte",
+   "name": "Cure Hypospadias",
+   "price": 184000
+  },
+  {
+   "n": 207,
+   "section": "acte",
+   "name": "Cure opératoire de l'ectopie testiculaire",
+   "price": 69000
+  },
+  {
+   "n": 208,
+   "section": "acte",
+   "name": "Cure opératoire d'un kyste du cordon",
+   "price": 80000
+  },
+  {
+   "n": 209,
+   "section": "acte",
+   "name": "Cure radicale d'un ongle incarné",
+   "price": 25000
+  },
+  {
+   "n": 210,
+   "section": "acte",
+   "name": "Cure simple de hernie",
+   "price": 184000
+  },
+  {
+   "n": 211,
+   "section": "acte",
+   "name": "Curetage",
+   "price": 10350
+  },
+  {
+   "n": 212,
+   "section": "acte",
+   "name": "Curetage de molluscum contagiosum",
+   "price": 11500
+  },
+  {
+   "n": 213,
+   "section": "acte",
+   "name": "Cystectomie partielle",
+   "price": 184000
+  },
+  {
+   "n": 214,
+   "section": "acte",
+   "name": "Cystectomie totale + entéro-néocystoplastie",
+   "price": 585000
+  },
+  {
+   "n": 215,
+   "section": "acte",
+   "name": "Cystectomie totale + réimplantation d’uretère",
+   "price": 366000
+  },
+  {
+   "n": 216,
+   "section": "acte",
+   "name": "Cystectomie totale+ abouchement des uretère/peau",
+   "price": 138000
+  },
+  {
+   "n": 217,
+   "section": "acte",
+   "name": "Cystolithotomie",
+   "price": 184000
+  },
+  {
+   "n": 218,
+   "section": "acte",
+   "name": "Cystolithotomie totale avec dérivation",
+   "price": 483000
+  },
+  {
+   "n": 219,
+   "section": "acte",
+   "name": "Cystoplastie",
+   "price": 362250
+  },
+  {
+   "n": 220,
+   "section": "acte",
+   "name": "Cystoscopie chez la femme",
+   "price": 40000
+  },
+  {
+   "n": 221,
+   "section": "acte",
+   "name": "Cystostomie",
+   "price": 75000
+  },
+  {
+   "n": 222,
+   "section": "acte",
+   "name": "Cystotomie sus pubienne, lithotritie",
+   "price": 180000
+  },
+  {
+   "n": 223,
+   "section": "acte",
+   "name": "Cytologie de masse",
+   "price": 1150
+  },
+  {
+   "n": 224,
+   "section": "acte",
+   "name": "Débridement de cicatrices ou brides vicieuses avec suture",
+   "price": 48300
+  },
+  {
+   "n": 225,
+   "section": "acte",
+   "name": "Débridement scrotal (gangrène de Fournier)",
+   "price": 241500
+  },
+  {
+   "n": 226,
+   "section": "acte",
+   "name": "Décapage de la jambe",
+   "price": 25000
+  },
+  {
+   "n": 227,
+   "section": "acte",
+   "name": "Déclenchement de R.O.M.",
+   "price": 46000
+  },
+  {
+   "n": 228,
+   "section": "acte",
+   "name": "Décortication pulmonaire",
+   "price": 241500
+  },
+  {
+   "n": 229,
+   "section": "acte",
+   "name": "Délivrance artificielle +révision utérine",
+   "price": 8000
+  },
+  {
+   "n": 230,
+   "section": "acte",
+   "name": "Dérivation pour hydrocéphalie (interne)",
+   "price": 92000
+  },
+  {
+   "n": 231,
+   "section": "acte",
+   "name": "Dermabrasion",
+   "price": 39100
+  },
+  {
+   "n": 232,
+   "section": "acte",
+   "name": "Dermoscopie",
+   "price": 11500
+  },
+  {
+   "n": 233,
+   "section": "acte",
+   "name": "Désarticulation d'1 orteil+tout le métatarsien",
+   "price": 110400
+  },
+  {
+   "n": 234,
+   "section": "acte",
+   "name": "Désarticulation de la hanche",
+   "price": 345000
+  },
+  {
+   "n": 235,
+   "section": "acte",
+   "name": "Désarticulation de la main à l'épaule incluse",
+   "price": 207000
+  },
+  {
+   "n": 236,
+   "section": "acte",
+   "name": "Désarticulation d'un doigt",
+   "price": 30000
+  },
+  {
+   "n": 237,
+   "section": "acte",
+   "name": "Désarticulation d'un orteil",
+   "price": 30000
+  },
+  {
+   "n": 238,
+   "section": "acte",
+   "name": "Désarticulation d'une phalange",
+   "price": 30000
+  },
+  {
+   "n": 239,
+   "section": "acte",
+   "name": "Désarticulation/cou du pied jusqu’au genou",
+   "price": 207000
+  },
+  {
+   "n": 240,
+   "section": "acte",
+   "name": "Désobstruction de fistule",
+   "price": 57500
+  },
+  {
+   "n": 241,
+   "section": "acte",
+   "name": "Désobstruction des voies respiratoires",
+   "price": 69000
+  },
+  {
+   "n": 242,
+   "section": "acte",
+   "name": "Déviation du cloison",
+   "price": 57500
+  },
+  {
+   "n": 243,
+   "section": "acte",
+   "name": "Dialyse aiguë/séance",
+   "price": 5750
+  },
+  {
+   "n": 244,
+   "section": "acte",
+   "name": "Dilatation anale/séance",
+   "price": 20000
+  },
+  {
+   "n": 245,
+   "section": "acte",
+   "name": "Dilatation aux béniquéts",
+   "price": 72450
+  },
+  {
+   "n": 246,
+   "section": "acte",
+   "name": "Dilatation de l'œsophage",
+   "price": 120000
+  },
+  {
+   "n": 247,
+   "section": "acte",
+   "name": "Dilatation laryngée",
+   "price": 23000
+  },
+  {
+   "n": 248,
+   "section": "acte",
+   "name": "Dilatation urétrale/séance",
+   "price": 20000
+  },
+  {
+   "n": 249,
+   "section": "acte",
+   "name": "Discision ou excision de cataracte",
+   "price": 48300
+  },
+  {
+   "n": 250,
+   "section": "acte",
+   "name": "Disjonction crânio-faciale (blocage maxillo mandibulaire)",
+   "price": 241500
+  },
+  {
+   "n": 251,
+   "section": "acte",
+   "name": "Disjonction intermaxillaire (contention)",
+   "price": 185150
+  },
+  {
+   "n": 252,
+   "section": "acte",
+   "name": "Dispositif anti-reflux vésico urétéral",
+   "price": 182000
+  },
+  {
+   "n": 253,
+   "section": "acte",
+   "name": "Distonique mega-collique",
+   "price": 200000
+  },
+  {
+   "n": 254,
+   "section": "acte",
+   "name": "Diverticule cervical : résection",
+   "price": 144000
+  },
+  {
+   "n": 255,
+   "section": "acte",
+   "name": "Diverticulectomie",
+   "price": 5750
+  },
+  {
+   "n": 256,
+   "section": "acte",
+   "name": "Divulsion du col (incision)du col",
+   "price": 120750
+  },
+  {
+   "n": 257,
+   "section": "acte",
+   "name": "Drainage chirurgical d'un abcès du foie",
+   "price": 96600
+  },
+  {
+   "n": 258,
+   "section": "acte",
+   "name": "Drainage d’une cellulite circonscrite",
+   "price": 24150
+  },
+  {
+   "n": 259,
+   "section": "acte",
+   "name": "Drainage d’une cellulite diffuse",
+   "price": 48300
+  },
+  {
+   "n": 260,
+   "section": "acte",
+   "name": "Drainage d’une collection suppurée de la face",
+   "price": 24150
+  },
+  {
+   "n": 261,
+   "section": "acte",
+   "name": "Drainage d'un hémothorax + aspiration continue",
+   "price": 120000
+  },
+  {
+   "n": 262,
+   "section": "acte",
+   "name": "Drainage d'une pleurésie",
+   "price": 92000
+  },
+  {
+   "n": 263,
+   "section": "acte",
+   "name": "Drainage échoguidée d'abcès du foie",
+   "price": 57000
+  },
+  {
+   "n": 264,
+   "section": "acte",
+   "name": "Drainage péricardique",
+   "price": 96600
+  },
+  {
+   "n": 265,
+   "section": "acte",
+   "name": "Drainage simple d’un épanchement (gazeux ou liquidien)",
+   "price": 48300
+  },
+  {
+   "n": 266,
+   "section": "acte",
+   "name": "Driling ovarien par laparotomie",
+   "price": 64400
+  },
+  {
+   "n": 267,
+   "section": "acte",
+   "name": "Driling ovarien sous coelio",
+   "price": 96600
+  },
+  {
+   "n": 268,
+   "section": "acte",
+   "name": "Electrocardiogramme (ECG)",
+   "price": 10000
+  },
+  {
+   "n": 269,
+   "section": "acte",
+   "name": "ECG d’effort (épreuve d’effort)",
+   "price": 50000
+  },
+  {
+   "n": 270,
+   "section": "acte",
+   "name": "Electrocoagulation /papillomes génitaux multiple",
+   "price": 11500
+  },
+  {
+   "n": 271,
+   "section": "acte",
+   "name": "Electrocoagulation de condylomes",
+   "price": 37950
+  },
+  {
+   "n": 272,
+   "section": "acte",
+   "name": "Electrocoagulation des verrues multiples (supérieures à 10 lésions)",
+   "price": 25000
+  },
+  {
+   "n": 273,
+   "section": "acte",
+   "name": "Electrocoagulation des verrues simples (inferieures à 10 lésions)",
+   "price": 22500
+  },
+  {
+   "n": 274,
+   "section": "acte",
+   "name": "Electrocoagulation/papillomes génitaux uniques",
+   "price": 14950
+  },
+  {
+   "n": 275,
+   "section": "acte",
+   "name": "Electroencéphalographie (EEG) continue ambulatoire sur au moins 8 dérivations, pendant au moins 24 heures [Holter EEG]",
+   "price": 80500
+  },
+  {
+   "n": 276,
+   "section": "acte",
+   "name": "Electroencéphalographie (EEG) de longue durée de 1 à 4 heures sur au moins 8 dérivations, avec enregistrement vidéo",
+   "price": 56350
+  },
+  {
+   "n": 277,
+   "section": "acte",
+   "name": "Electroencéphalographie (EEG) de longue durée de plus de 4 heures sur au moins 8 dérivations, avec enregistrement vidéo",
+   "price": 88550
+  },
+  {
+   "n": 278,
+   "section": "acte",
+   "name": "Electroencéphalographie (EEG) sur au moins 8 dérivations avec enregistrement d'une durée minimale de 20 minutes, au lit du malade",
+   "price": 40250
+  },
+  {
+   "n": 279,
+   "section": "acte",
+   "name": "Electroencéphalographie sur au moins 8 dérivations, avec enregistrement d'une durée minimale de 20 minutes (EEG)",
+   "price": 32200
+  },
+  {
+   "n": 280,
+   "section": "acte",
+   "name": "Electromyographie au lit du malade",
+   "price": 38640
+  },
+  {
+   "n": 281,
+   "section": "acte",
+   "name": "Electromyographie de 1 ou 2 muscles striés au repos et à l'effort avec stimulodétection, par électrode aiguille",
+   "price": 48300
+  },
+  {
+   "n": 282,
+   "section": "acte",
+   "name": "Electromyographie de 1 ou 2 muscles striés au repos et à l'effort sans stimulodétection, par électrode aiguille",
+   "price": 28980
+  },
+  {
+   "n": 283,
+   "section": "acte",
+   "name": "Electromyographie de 3 à 6 muscles striés au repos et à l'effort avec stimulodétection, par électrode aiguille",
+   "price": 48300
+  },
+  {
+   "n": 284,
+   "section": "acte",
+   "name": "Electromyographie de 3 à 6 muscles striés au repos et à l'effort par électrode aiguille, avec mesure des vitesses de conduction motrice et de l'amplitude des réponses musculaires de 2 à 4 nerfs sans étude de la conduction proximale par électrode de surface, et mesure des vitesses de la conduction sensitive et de l'amplitude du potentiel sensitif de 2 à 4 nerfs",
+   "price": 67620
+  },
+  {
+   "n": 285,
+   "section": "acte",
+   "name": "Electromyographie de 3 à 6 muscles striés au repos et à l'effort sans stimulodétection, par électrode aiguille",
+   "price": 32200
+  },
+  {
+   "n": 286,
+   "section": "acte",
+   "name": "Electromyographie de 7 muscles striés ou plus au repos et à l'effort par électrode aiguille",
+   "price": 35420
+  },
+  {
+   "n": 287,
+   "section": "acte",
+   "name": "Electromyographie de 7 muscles striés ou plus au repos et à l'effort par électrode aiguille, avec mesure des vitesses de conduction motrice et de l'amplitude des réponses musculaires de 5 nerfs ou plus avec étude de la conduction proximale par électrode de surface, et mesure des vitesses de la conduction sensitive et de l'amplitude du potentiel sensitif de 5 nerfs",
+   "price": 80500
+  },
+  {
+   "n": 288,
+   "section": "acte",
+   "name": "Electrophorèse des protéines (Protidogramme)",
+   "price": 14950
+  },
+  {
+   "n": 289,
+   "section": "acte",
+   "name": "Electrophysiologie",
+   "price": 460460
+  },
+  {
+   "n": 290,
+   "section": "acte",
+   "name": "Elevage en couveuse/Jour",
+   "price": 6900
+  },
+  {
+   "n": 291,
+   "section": "acte",
+   "name": "Embrochage",
+   "price": 96600
+  },
+  {
+   "n": 292,
+   "section": "acte",
+   "name": "Embryotomie",
+   "price": 78000
+  },
+  {
+   "n": 293,
+   "section": "acte",
+   "name": "Empyème sous dural (drainage)",
+   "price": 9200
+  },
+  {
+   "n": 294,
+   "section": "acte",
+   "name": "Endoscopie digestive basse avec extraction de corps étranger",
+   "price": 80500
+  },
+  {
+   "n": 295,
+   "section": "acte",
+   "name": "Entérocystoplastie/urétéro entérocystoplastie",
+   "price": 600000
+  },
+  {
+   "n": 296,
+   "section": "acte",
+   "name": "Epididymectomie unilatérale",
+   "price": 55200
+  },
+  {
+   "n": 297,
+   "section": "acte",
+   "name": "Episiotomie",
+   "price": 9775
+  },
+  {
+   "n": 298,
+   "section": "acte",
+   "name": "Epispadias",
+   "price": 180000
+  },
+  {
+   "n": 299,
+   "section": "acte",
+   "name": "Epreuve d’effort (Harmoniser avec la scintigraphie)",
+   "price": 59570
+  },
+  {
+   "n": 300,
+   "section": "acte",
+   "name": "Epreuves caloriques calibrées",
+   "price": 28366
+  },
+  {
+   "n": 301,
+   "section": "acte",
+   "name": "Evacuation d'un hématome extra-dural",
+   "price": 600000
+  },
+  {
+   "n": 302,
+   "section": "acte",
+   "name": "Evacuation thrombus vaginal ou vulvaire",
+   "price": 32200
+  },
+  {
+   "n": 303,
+   "section": "acte",
+   "name": "Eventration",
+   "price": 286000
+  },
+  {
+   "n": 304,
+   "section": "acte",
+   "name": "Evidement pétromastoïdien",
+   "price": 57500
+  },
+  {
+   "n": 305,
+   "section": "acte",
+   "name": "Eviscération",
+   "price": 48300
+  },
+  {
+   "n": 306,
+   "section": "acte",
+   "name": "Examen de la diplopie",
+   "price": 8050
+  },
+  {
+   "n": 307,
+   "section": "acte",
+   "name": "Examen de la périphérie rétinienne",
+   "price": 8050
+  },
+  {
+   "n": 308,
+   "section": "acte",
+   "name": "Examen sous anesthésie générale (fond d’œil, pression intraoculaire)",
+   "price": 12650
+  },
+  {
+   "n": 309,
+   "section": "acte",
+   "name": "Examen sous valve",
+   "price": 32200
+  },
+  {
+   "n": 310,
+   "section": "acte",
+   "name": "Exentération",
+   "price": 69000
+  },
+  {
+   "n": 311,
+   "section": "acte",
+   "name": "Exérèse (épluchage) de papillomatose laryngée",
+   "price": 155250
+  },
+  {
+   "n": 312,
+   "section": "acte",
+   "name": "Exérèse avec lambeau de rotation",
+   "price": 46000
+  },
+  {
+   "n": 313,
+   "section": "acte",
+   "name": "Exérèse avec lambeau de transposition",
+   "price": 46000
+  },
+  {
+   "n": 314,
+   "section": "acte",
+   "name": "Exérèse d’epilus",
+   "price": 17250
+  },
+  {
+   "n": 315,
+   "section": "acte",
+   "name": "Exérese d’un kyste synovial",
+   "price": 24150
+  },
+  {
+   "n": 316,
+   "section": "acte",
+   "name": "Exérèse d’une tumeur bénigne du conduit auditif externe (CAE)",
+   "price": 57500
+  },
+  {
+   "n": 317,
+   "section": "acte",
+   "name": "Exérèse d’une tumeur du diaphragme",
+   "price": 181125
+  },
+  {
+   "n": 318,
+   "section": "acte",
+   "name": "Exérèse d’une tumeur maligne suivie de réparation",
+   "price": 322000
+  },
+  {
+   "n": 319,
+   "section": "acte",
+   "name": "Exérèse d’une tumeur pleurale",
+   "price": 181125
+  },
+  {
+   "n": 320,
+   "section": "acte",
+   "name": "Exérèse de lipome inferieur à 5cm",
+   "price": 33000
+  },
+  {
+   "n": 321,
+   "section": "acte",
+   "name": "Exérèse de lipome supérieur à 5cm",
+   "price": 273000
+  },
+  {
+   "n": 322,
+   "section": "acte",
+   "name": "Exérèse de tumeur cutanée ou sous cutanée",
+   "price": 120750
+  },
+  {
+   "n": 323,
+   "section": "acte",
+   "name": "Exérèse diverticule vésicale +résection/col",
+   "price": 273000
+  },
+  {
+   "n": 324,
+   "section": "acte",
+   "name": "Exérèse d'une tumeur de la vulve+ curage",
+   "price": 69000
+  },
+  {
+   "n": 325,
+   "section": "acte",
+   "name": "Exérèse d'une tumeur ombilicale",
+   "price": 115000
+  },
+  {
+   "n": 326,
+   "section": "acte",
+   "name": "Exploration Fonctionnelle Respiratoire",
+   "price": 34500
+  },
+  {
+   "n": 327,
+   "section": "acte",
+   "name": "Exsanguino-transfusion",
+   "price": 12650
+  },
+  {
+   "n": 328,
+   "section": "acte",
+   "name": "Extraction canine",
+   "price": 12650
+  },
+  {
+   "n": 329,
+   "section": "acte",
+   "name": "Extraction corps étrangers des fosses nasales",
+   "price": 8050
+  },
+  {
+   "n": 330,
+   "section": "acte",
+   "name": "Extraction corps étrangers(stomato)",
+   "price": 6900
+  },
+  {
+   "n": 331,
+   "section": "acte",
+   "name": "Extraction d’un corps étranger de l’œsophage",
+   "price": 155250
+  },
+  {
+   "n": 332,
+   "section": "acte",
+   "name": "Extraction d’un corps étranger des voies respiratoires inférieures",
+   "price": 172500
+  },
+  {
+   "n": 333,
+   "section": "acte",
+   "name": "Extraction d’une canine incluse",
+   "price": 185150
+  },
+  {
+   "n": 334,
+   "section": "acte",
+   "name": "Extraction d’une dent en désinclusion (couronne est sous muqueuse palatine ou linguale)",
+   "price": 185150
+  },
+  {
+   "n": 335,
+   "section": "acte",
+   "name": "Extraction d’une dent incluse ou enclavée",
+   "price": 185150
+  },
+  {
+   "n": 336,
+   "section": "acte",
+   "name": "Extraction d’une odontoïde ou d’une dent surnuméraire incluse ou enclavée",
+   "price": 185150
+  },
+  {
+   "n": 337,
+   "section": "acte",
+   "name": "Extraction de corps étranger cornéo-conjonctival",
+   "price": 12650
+  },
+  {
+   "n": 338,
+   "section": "acte",
+   "name": "Extraction de corps étranger sous AG",
+   "price": 55200
+  },
+  {
+   "n": 339,
+   "section": "acte",
+   "name": "Extraction de corps étranger superficiel cornéen ou conjonctival",
+   "price": 3450
+  },
+  {
+   "n": 340,
+   "section": "acte",
+   "name": "Extraction dent surnuméraire",
+   "price": 16100
+  },
+  {
+   "n": 341,
+   "section": "acte",
+   "name": "Extraction dentaire en cas d’anesthésie générale : au-delà de deux dents",
+   "price": 105000
+  },
+  {
+   "n": 342,
+   "section": "acte",
+   "name": "Extraction dentaire en cas d’anesthésie générale : une à deux dents",
+   "price": 80500
+  },
+  {
+   "n": 343,
+   "section": "acte",
+   "name": "Extraction du cristallin artificiel",
+   "price": 48300
+  },
+  {
+   "n": 344,
+   "section": "acte",
+   "name": "Extraction incisif",
+   "price": 12650
+  },
+  {
+   "n": 345,
+   "section": "acte",
+   "name": "Extraction molaire",
+   "price": 16100
+  },
+  {
+   "n": 346,
+   "section": "acte",
+   "name": "Extraction prémolaire",
+   "price": 16100
+  },
+  {
+   "n": 347,
+   "section": "acte",
+   "name": "Extraction sagesse enclavé",
+   "price": 48300
+  },
+  {
+   "n": 348,
+   "section": "acte",
+   "name": "Extraction, extra capsulaire du cristallin par aspiration/irrigation",
+   "price": 48300
+  },
+  {
+   "n": 349,
+   "section": "acte",
+   "name": "Extrophie vésicale : ablation/reconstruction/vésicale",
+   "price": 324300
+  },
+  {
+   "n": 350,
+   "section": "acte",
+   "name": "Fente labiale avec division vélo-palatine",
+   "price": 258750
+  },
+  {
+   "n": 351,
+   "section": "acte",
+   "name": "Fente labiale total sans division palatine",
+   "price": 207000
+  },
+  {
+   "n": 352,
+   "section": "acte",
+   "name": "Fente labiale unilatérale",
+   "price": 207000
+  },
+  {
+   "n": 353,
+   "section": "acte",
+   "name": "Fermeture d’une communication bucco nasale ou bucco sinusienne",
+   "price": 185150
+  },
+  {
+   "n": 354,
+   "section": "acte",
+   "name": "Fermeture de FAV",
+   "price": 120750
+  },
+  {
+   "n": 355,
+   "section": "acte",
+   "name": "Fermeture de fistule voir chirurgie générale",
+   "price": 115000
+  },
+  {
+   "n": 356,
+   "section": "acte",
+   "name": "Fibroscopie bronchique",
+   "price": 58650
+  },
+  {
+   "n": 357,
+   "section": "acte",
+   "name": "Fistule à trajet ramifié extra-sphinctérienne",
+   "price": 168000
+  },
+  {
+   "n": 358,
+   "section": "acte",
+   "name": "Fistule anale",
+   "price": 120000
+  },
+  {
+   "n": 359,
+   "section": "acte",
+   "name": "Fistule ostéo-bronchite",
+   "price": 241500
+  },
+  {
+   "n": 360,
+   "section": "acte",
+   "name": "Fistule prétragienne",
+   "price": 6900
+  },
+  {
+   "n": 361,
+   "section": "acte",
+   "name": "Fistule recto-vaginale",
+   "price": 221000
+  },
+  {
+   "n": 362,
+   "section": "acte",
+   "name": "Fistule salivaire cutanée",
+   "price": 185150
+  },
+  {
+   "n": 363,
+   "section": "acte",
+   "name": "Fond d’œil",
+   "price": 6500
+  },
+  {
+   "n": 364,
+   "section": "acte",
+   "name": "Forfait oxygenation/jour",
+   "price": 10000
+  },
+  {
+   "n": 365,
+   "section": "acte",
+   "name": "Fracture de Guérin",
+   "price": 300000
+  },
+  {
+   "n": 366,
+   "section": "acte",
+   "name": "Fracture fermée simple /bras",
+   "price": 41400
+  },
+  {
+   "n": 367,
+   "section": "acte",
+   "name": "Fracture fermée simple /cheville",
+   "price": 41400
+  },
+  {
+   "n": 368,
+   "section": "acte",
+   "name": "Fracture fermée simple /cuisse",
+   "price": 41400
+  },
+  {
+   "n": 369,
+   "section": "acte",
+   "name": "Fracture fermée simple/avant-bras",
+   "price": 36800
+  },
+  {
+   "n": 370,
+   "section": "acte",
+   "name": "Fracture fermée simple/clavicule",
+   "price": 41400
+  },
+  {
+   "n": 371,
+   "section": "acte",
+   "name": "Fracture fermée simple/cou",
+   "price": 36800
+  },
+  {
+   "n": 372,
+   "section": "acte",
+   "name": "Fracture fermée simple/coude",
+   "price": 36800
+  },
+  {
+   "n": 373,
+   "section": "acte",
+   "name": "Fracture fermée simple/épaule",
+   "price": 41400
+  },
+  {
+   "n": 374,
+   "section": "acte",
+   "name": "Fracture fermée simple/genou",
+   "price": 41400
+  },
+  {
+   "n": 375,
+   "section": "acte",
+   "name": "Fracture fermée simple/jambe",
+   "price": 41400
+  },
+  {
+   "n": 376,
+   "section": "acte",
+   "name": "Fracture fermée simple/main",
+   "price": 36800
+  },
+  {
+   "n": 377,
+   "section": "acte",
+   "name": "Fracture fermée simple/péroné",
+   "price": 36800
+  },
+  {
+   "n": 378,
+   "section": "acte",
+   "name": "Fracture fermée simple/pied",
+   "price": 36800
+  },
+  {
+   "n": 379,
+   "section": "acte",
+   "name": "Fracture fermée simple/poignet",
+   "price": 36800
+  },
+  {
+   "n": 380,
+   "section": "acte",
+   "name": "Fracture fermée simple/rachis",
+   "price": 41400
+  },
+  {
+   "n": 381,
+   "section": "acte",
+   "name": "Fracture fermée simple/tibia",
+   "price": 41400
+  },
+  {
+   "n": 382,
+   "section": "acte",
+   "name": "Frein de langue (30 mois à 5 ans)",
+   "price": 5000
+  },
+  {
+   "n": 383,
+   "section": "acte",
+   "name": "Frein de langue (nouveau-né)",
+   "price": 500
+  },
+  {
+   "n": 384,
+   "section": "acte",
+   "name": "Frein de langue (plus de 5 ans)",
+   "price": 8000
+  },
+  {
+   "n": 385,
+   "section": "acte",
+   "name": "Gant plâtré sans fracture",
+   "price": 23000
+  },
+  {
+   "n": 386,
+   "section": "acte",
+   "name": "Gastrectomie totale",
+   "price": 362250
+  },
+  {
+   "n": 387,
+   "section": "acte",
+   "name": "Gastrectomie/complications-ulcère gastro-duo",
+   "price": 360000
+  },
+  {
+   "n": 388,
+   "section": "acte",
+   "name": "Gastrostomie",
+   "price": 180000
+  },
+  {
+   "n": 389,
+   "section": "acte",
+   "name": "Glossectomie partielle correctrice",
+   "price": 185150
+  },
+  {
+   "n": 390,
+   "section": "acte",
+   "name": "Glycémie capillaire",
+   "price": 2300
+  },
+  {
+   "n": 391,
+   "section": "acte",
+   "name": "Greffe cutané",
+   "price": 72450
+  },
+  {
+   "n": 392,
+   "section": "acte",
+   "name": "Grêffe de la peau supérieure à 20%",
+   "price": 142600
+  },
+  {
+   "n": 393,
+   "section": "acte",
+   "name": "Greffe de peau",
+   "price": 142600
+  },
+  {
+   "n": 394,
+   "section": "acte",
+   "name": "Greffe de peau en pastille moins de 5 cm",
+   "price": 24150
+  },
+  {
+   "n": 395,
+   "section": "acte",
+   "name": "Greffe de peau en pastille plus de 5 cm",
+   "price": 32200
+  },
+  {
+   "n": 396,
+   "section": "acte",
+   "name": "Greffe de peau totale",
+   "price": 36800
+  },
+  {
+   "n": 397,
+   "section": "acte",
+   "name": "Grossesse extra-utérine /Salpingectomie",
+   "price": 184000
+  },
+  {
+   "n": 398,
+   "section": "acte",
+   "name": "Gynécomastie",
+   "price": 184000
+  },
+  {
+   "n": 399,
+   "section": "acte",
+   "name": "Haubanage rotule",
+   "price": 96600
+  },
+  {
+   "n": 400,
+   "section": "acte",
+   "name": "Hématome sous dural chronique",
+   "price": 115000
+  },
+  {
+   "n": 401,
+   "section": "acte",
+   "name": "Hémi-colectomie élargie",
+   "price": 184000
+  },
+  {
+   "n": 402,
+   "section": "acte",
+   "name": "Hemimandibulectomie avec désarticulation",
+   "price": 345000
+  },
+  {
+   "n": 403,
+   "section": "acte",
+   "name": "Hémorroïde par ligature élastique (la séance)",
+   "price": 30000
+  },
+  {
+   "n": 404,
+   "section": "acte",
+   "name": "Hémorroïdectomie Hémorroïdes (milligan-morgan)",
+   "price": 150000
+  },
+  {
+   "n": 405,
+   "section": "acte",
+   "name": "Hemostase",
+   "price": 23000
+  },
+  {
+   "n": 406,
+   "section": "acte",
+   "name": "Hépatectomie avec ou sans cholécystectomie",
+   "price": 362250
+  },
+  {
+   "n": 407,
+   "section": "acte",
+   "name": "Hernie non étranglée",
+   "price": 152100
+  },
+  {
+   "n": 408,
+   "section": "acte",
+   "name": "Hernie de la ligne blanche",
+   "price": 150000
+  },
+  {
+   "n": 409,
+   "section": "acte",
+   "name": "Hernie discale",
+   "price": 115000
+  },
+  {
+   "n": 410,
+   "section": "acte",
+   "name": "Hernie hiatale",
+   "price": 450000
+  },
+  {
+   "n": 411,
+   "section": "acte",
+   "name": "Hernie inguinale bilatérale",
+   "price": 240000
+  },
+  {
+   "n": 412,
+   "section": "acte",
+   "name": "Hernie inguinale droite/ gauche",
+   "price": 150000
+  },
+  {
+   "n": 413,
+   "section": "acte",
+   "name": "Hernie inguino-scrotale",
+   "price": 150000
+  },
+  {
+   "n": 414,
+   "section": "acte",
+   "name": "Hernie ombilicale",
+   "price": 150000
+  },
+  {
+   "n": 415,
+   "section": "acte",
+   "name": "Hernie simple+éventration de -10 cm de diamètre",
+   "price": 172500
+  },
+  {
+   "n": 416,
+   "section": "acte",
+   "name": "Hernie/event étranglé avec résection/prothèse",
+   "price": 260000
+  },
+  {
+   "n": 417,
+   "section": "acte",
+   "name": "Hernie/event. étranglé sans resect./prothèse",
+   "price": 150000
+  },
+  {
+   "n": 418,
+   "section": "acte",
+   "name": "Hernie/éventration étranglée avec résection",
+   "price": 300000
+  },
+  {
+   "n": 419,
+   "section": "acte",
+   "name": "Hernie/éventration étranglée sans résection",
+   "price": 150000
+  },
+  {
+   "n": 420,
+   "section": "acte",
+   "name": "Hernie+éventration de+10 cm de diamètre",
+   "price": 184000
+  },
+  {
+   "n": 421,
+   "section": "acte",
+   "name": "Holter ECG",
+   "price": 73600
+  },
+  {
+   "n": 422,
+   "section": "acte",
+   "name": "Holter tensionnel (idem MAPA)",
+   "price": 56350
+  },
+  {
+   "n": 423,
+   "section": "acte",
+   "name": "Hystérectomie",
+   "price": 303600
+  },
+  {
+   "n": 424,
+   "section": "acte",
+   "name": "Immobilisation thoraco-brachial",
+   "price": 82800
+  },
+  {
+   "n": 425,
+   "section": "acte",
+   "name": "Imperforation anale(abaissement)",
+   "price": 241500
+  },
+  {
+   "n": 426,
+   "section": "acte",
+   "name": "Incision de panaris",
+   "price": 10000
+  },
+  {
+   "n": 427,
+   "section": "acte",
+   "name": "Incision drainage d'un phlegmon périnéphritique",
+   "price": 120000
+  },
+  {
+   "n": 428,
+   "section": "acte",
+   "name": "Incision d'un abcès",
+   "price": 34500
+  },
+  {
+   "n": 429,
+   "section": "acte",
+   "name": "Incision par électrocoagulation",
+   "price": 41400
+  },
+  {
+   "n": 430,
+   "section": "acte",
+   "name": "Infiltration articulaire",
+   "price": 50000
+  },
+  {
+   "n": 431,
+   "section": "acte",
+   "name": "Infiltration de l'épaule",
+   "price": 57500
+  },
+  {
+   "n": 432,
+   "section": "acte",
+   "name": "Infiltration intra-lésionnelle",
+   "price": 23000
+  },
+  {
+   "n": 433,
+   "section": "acte",
+   "name": "Injection",
+   "price": 500
+  },
+  {
+   "n": 434,
+   "section": "acte",
+   "name": "Invagination intestinale",
+   "price": 184000
+  },
+  {
+   "n": 435,
+   "section": "acte",
+   "name": "Kyste pancréatique",
+   "price": 230000
+  },
+  {
+   "n": 436,
+   "section": "acte",
+   "name": "Kyste synovial",
+   "price": 57500
+  },
+  {
+   "n": 437,
+   "section": "acte",
+   "name": "Kystectomie ovarienne",
+   "price": 184000
+  },
+  {
+   "n": 438,
+   "section": "acte",
+   "name": "laminectomie pour canal lombaire étroit (CLE)",
+   "price": 92000
+  },
+  {
+   "n": 439,
+   "section": "acte",
+   "name": "Laparotomie pour contusion",
+   "price": 289800
+  },
+  {
+   "n": 440,
+   "section": "acte",
+   "name": "Laparotomie pour occlusion intestinale aiguë",
+   "price": 184000
+  },
+  {
+   "n": 441,
+   "section": "acte",
+   "name": "Laparotomie pour péritonite",
+   "price": 184000
+  },
+  {
+   "n": 442,
+   "section": "acte",
+   "name": "Laparotomie pour rupture utérine",
+   "price": 69000
+  },
+  {
+   "n": 443,
+   "section": "acte",
+   "name": "Lavage d’oreille",
+   "price": 5750
+  },
+  {
+   "n": 444,
+   "section": "acte",
+   "name": "Lésion des tendons extenseur de 3 doigts ou+",
+   "price": 92000
+  },
+  {
+   "n": 445,
+   "section": "acte",
+   "name": "Lésion des tendons extenseurs de 2 doigts",
+   "price": 92000
+  },
+  {
+   "n": 446,
+   "section": "acte",
+   "name": "Lésion des tendons extenseurs d'un doigt",
+   "price": 69000
+  },
+  {
+   "n": 447,
+   "section": "acte",
+   "name": "Lésion des tendons fléchisseurs d' un doigt",
+   "price": 69000
+  },
+  {
+   "n": 448,
+   "section": "acte",
+   "name": "Lésion des tendons fléchisseurs de 2 doigts",
+   "price": 115000
+  },
+  {
+   "n": 449,
+   "section": "acte",
+   "name": "Lésion des tendons fléchisseurs/3 doigts ou+",
+   "price": 138000
+  },
+  {
+   "n": 450,
+   "section": "acte",
+   "name": "Lésions bénignes de la vulve et l'hymen",
+   "price": 20700
+  },
+  {
+   "n": 451,
+   "section": "acte",
+   "name": "Ligamentoplastie de 3 articulations ou +",
+   "price": 80500
+  },
+  {
+   "n": 452,
+   "section": "acte",
+   "name": "Ligamentoplastie d'une articulation d'un doigt",
+   "price": 55200
+  },
+  {
+   "n": 453,
+   "section": "acte",
+   "name": "Ligamentoplastie rotulien (REPRISE)",
+   "price": 92000
+  },
+  {
+   "n": 454,
+   "section": "acte",
+   "name": "Ligmantoplastie de 2 articulations d'1 doigt",
+   "price": 57500
+  },
+  {
+   "n": 455,
+   "section": "acte",
+   "name": "Lithiase urétérales",
+   "price": 230000
+  },
+  {
+   "n": 456,
+   "section": "acte",
+   "name": "Lobo-isthmectomie",
+   "price": 34500
+  },
+  {
+   "n": 457,
+   "section": "acte",
+   "name": "Lombotomie exploratrice",
+   "price": 172500
+  },
+  {
+   "n": 458,
+   "section": "acte",
+   "name": "Luxation de coude",
+   "price": 57500
+  },
+  {
+   "n": 459,
+   "section": "acte",
+   "name": "Luxation de la mâchoire",
+   "price": 11500
+  },
+  {
+   "n": 460,
+   "section": "acte",
+   "name": "Luxation de l'épaule",
+   "price": 57500
+  },
+  {
+   "n": 461,
+   "section": "acte",
+   "name": "Luxature du poignet",
+   "price": 23000
+  },
+  {
+   "n": 462,
+   "section": "acte",
+   "name": "Luxature du pied",
+   "price": 46000
+  },
+  {
+   "n": 463,
+   "section": "acte",
+   "name": "Mastectomie",
+   "price": 230000
+  },
+  {
+   "n": 464,
+   "section": "acte",
+   "name": "Mastectomie avec curage ganglionnaire",
+   "price": 300000
+  },
+  {
+   "n": 465,
+   "section": "acte",
+   "name": "Mastectomie simple",
+   "price": 120750
+  },
+  {
+   "n": 466,
+   "section": "acte",
+   "name": "Méatotomie",
+   "price": 27600
+  },
+  {
+   "n": 467,
+   "section": "acte",
+   "name": "Méchage nasal",
+   "price": 23000
+  },
+  {
+   "n": 468,
+   "section": "acte",
+   "name": "Médiastinotomie",
+   "price": 241500
+  },
+  {
+   "n": 469,
+   "section": "acte",
+   "name": "Mesure des vitesses de conduction motrice et de l'amplitude des réponses musculaires de 2 à 4 nerfs, avec étude de la conduction proximale sur au moins 2 nerfs",
+   "price": 56350
+  },
+  {
+   "n": 470,
+   "section": "acte",
+   "name": "Mesure des vitesses de conduction motrice et de l'amplitude des réponses musculaires de 2 à 4 nerfs, sans étude de la conduction proximale",
+   "price": 32200
+  },
+  {
+   "n": 471,
+   "section": "acte",
+   "name": "Mesure des vitesses de conduction motrice et de l'amplitude des réponses musculaires de 5 nerfs ou plus, avec étude de la conduction proximale sur au moins 4 nerfs",
+   "price": 56350
+  },
+  {
+   "n": 472,
+   "section": "acte",
+   "name": "Mesure des vitesses de conduction motrice et de l'amplitude des réponses musculaires de 5 nerfs ou plus, sans étude de la conduction proximale",
+   "price": 56350
+  },
+  {
+   "n": 473,
+   "section": "acte",
+   "name": "Mesure des vitesses de la conduction sensitive et de l'amplitude du potentiel sensitif de 2 à 4 nerfs",
+   "price": 56350
+  },
+  {
+   "n": 474,
+   "section": "acte",
+   "name": "Mesure des vitesses de la conduction sensitive et de l'amplitude du potentiel sensitif de 5 nerfs ou plus",
+   "price": 56350
+  },
+  {
+   "n": 475,
+   "section": "acte",
+   "name": "Mesure du réflexe trigéminopalpébral [réflexe de clignement] et/ou du réflexe massétérin",
+   "price": 56350
+  },
+  {
+   "n": 476,
+   "section": "acte",
+   "name": "Mini Laparotomie paraligature des trompes",
+   "price": 230000
+  },
+  {
+   "n": 477,
+   "section": "acte",
+   "name": "Mise à plat (incision) des abcès",
+   "price": 5750
+  },
+  {
+   "n": 478,
+   "section": "acte",
+   "name": "Mise à plat abcès de la glande de Bartholin",
+   "price": 60950
+  },
+  {
+   "n": 479,
+   "section": "acte",
+   "name": "Mise à plat d’un abcès du sein",
+   "price": 26450
+  },
+  {
+   "n": 480,
+   "section": "acte",
+   "name": "Mise à plat décapage",
+   "price": 18400
+  },
+  {
+   "n": 481,
+   "section": "acte",
+   "name": "Mise à plat d'un abcès fistule anale sphinctérien",
+   "price": 41400
+  },
+  {
+   "n": 482,
+   "section": "acte",
+   "name": "Mise à plat d'un abcès sous AG",
+   "price": 34500
+  },
+  {
+   "n": 483,
+   "section": "acte",
+   "name": "Mise en observation (de 4 à 12 h)",
+   "price": 10000
+  },
+  {
+   "n": 484,
+   "section": "acte",
+   "name": "Mise en place d’un cathéter veineux à demeure par ponction de la jugulaire, de la fémorale ou de la sous-clavière",
+   "price": 24150
+  },
+  {
+   "n": 485,
+   "section": "acte",
+   "name": "Mise en place d'une sonde unilatérale/femme",
+   "price": 12000
+  },
+  {
+   "n": 486,
+   "section": "acte",
+   "name": "Mise en scope/Jour",
+   "price": 3450
+  },
+  {
+   "n": 487,
+   "section": "acte",
+   "name": "Myomectomie",
+   "price": 241500
+  },
+  {
+   "n": 488,
+   "section": "acte",
+   "name": "Nasofibroscopie",
+   "price": 57500
+  },
+  {
+   "n": 489,
+   "section": "acte",
+   "name": "Nébulisation/Séance",
+   "price": 10000
+  },
+  {
+   "n": 490,
+   "section": "acte",
+   "name": "Néphrectomie",
+   "price": 345000
+  },
+  {
+   "n": 491,
+   "section": "acte",
+   "name": "Néphrectomie /voie thoraco-phréno-abdominale",
+   "price": 450000
+  },
+  {
+   "n": 492,
+   "section": "acte",
+   "name": "Néphrectomie partielle, secondaire ou élargie",
+   "price": 450000
+  },
+  {
+   "n": 493,
+   "section": "acte",
+   "name": "Néphrolithotomie avec ou sans néphrostomie",
+   "price": 276000
+  },
+  {
+   "n": 494,
+   "section": "acte",
+   "name": "Néphropexie ou biopsie par lombotomie",
+   "price": 207000
+  },
+  {
+   "n": 495,
+   "section": "acte",
+   "name": "Néphro-urétérectomie totale",
+   "price": 450000
+  },
+  {
+   "n": 496,
+   "section": "acte",
+   "name": "Nodulectomie du sein",
+   "price": 120000
+  },
+  {
+   "n": 497,
+   "section": "acte",
+   "name": "Nodules : ablation d'une tumeur bénigne",
+   "price": 80500
+  },
+  {
+   "n": 498,
+   "section": "acte",
+   "name": "Oesophagoplastie",
+   "price": 362250
+  },
+  {
+   "n": 499,
+   "section": "acte",
+   "name": "Oesophagotomie pour mégaoesophage",
+   "price": 450000
+  },
+  {
+   "n": 500,
+   "section": "acte",
+   "name": "Omphalocèle",
+   "price": 300000
+  },
+  {
+   "n": 501,
+   "section": "acte",
+   "name": "Orchidectomie unilatérale",
+   "price": 92000
+  },
+  {
+   "n": 502,
+   "section": "acte",
+   "name": "Ostéite d'un membre inférieur",
+   "price": 92000
+  },
+  {
+   "n": 503,
+   "section": "acte",
+   "name": "Ostéite d'un membre supérieur",
+   "price": 92000
+  },
+  {
+   "n": 504,
+   "section": "acte",
+   "name": "Ostéomyélite chronique d'un membre supérieur",
+   "price": 172500
+  },
+  {
+   "n": 505,
+   "section": "acte",
+   "name": "Ostéomyélite d'un membre inférieur",
+   "price": 276000
+  },
+  {
+   "n": 506,
+   "section": "acte",
+   "name": "Ostéosynthèse de l’extrémité distale humérus",
+   "price": 144900
+  },
+  {
+   "n": 507,
+   "section": "acte",
+   "name": "Ostéosynthèse de la clavicule",
+   "price": 72450
+  },
+  {
+   "n": 508,
+   "section": "acte",
+   "name": "Ostéosynthèse de la diaphyse 2 os avant-bras",
+   "price": 120750
+  },
+  {
+   "n": 509,
+   "section": "acte",
+   "name": "Ostéosynthèse de la diaphyse fémorale",
+   "price": 414000
+  },
+  {
+   "n": 510,
+   "section": "acte",
+   "name": "Ostéosynthèse de la diaphyse humérale",
+   "price": 120750
+  },
+  {
+   "n": 511,
+   "section": "acte",
+   "name": "Ostéosynthèse de la diaphyse tibiale",
+   "price": 128800
+  },
+  {
+   "n": 512,
+   "section": "acte",
+   "name": "Ostéosynthèse de la main",
+   "price": 345000
+  },
+  {
+   "n": 513,
+   "section": "acte",
+   "name": "Ostéosynthèse des fractures mandibulaire, maxillaire, de l’os malaire ou du zygoma",
+   "price": 230000
+  },
+  {
+   "n": 514,
+   "section": "acte",
+   "name": "Ostéosynthèse diaphyse du femur",
+   "price": 165600
+  },
+  {
+   "n": 515,
+   "section": "acte",
+   "name": "Ostéosynthèse du Rachis",
+   "price": 362250
+  },
+  {
+   "n": 516,
+   "section": "acte",
+   "name": "Ostéosynthèse extrémité distale du fémur",
+   "price": 185150
+  },
+  {
+   "n": 517,
+   "section": "acte",
+   "name": "Ostéosynthèse extrémité Distale Radius",
+   "price": 96600
+  },
+  {
+   "n": 518,
+   "section": "acte",
+   "name": "Ostéosynthèse extrémité proximale du fémur",
+   "price": 185000
+  },
+  {
+   "n": 519,
+   "section": "acte",
+   "name": "Ostéosynthèse extrémité proximale du tibia",
+   "price": 185150
+  },
+  {
+   "n": 520,
+   "section": "acte",
+   "name": "Ostéosynthèse extrémité proximale humérus",
+   "price": 120750
+  },
+  {
+   "n": 521,
+   "section": "acte",
+   "name": "Ostéosynthèse malléolaire",
+   "price": 80500
+  },
+  {
+   "n": 522,
+   "section": "acte",
+   "name": "Ostéosynthèse membres supérieurs",
+   "price": 128800
+  },
+  {
+   "n": 523,
+   "section": "acte",
+   "name": "Ostéosynthèse pilon tibial",
+   "price": 120750
+  },
+  {
+   "n": 524,
+   "section": "acte",
+   "name": "Ostéosynthèse sur instabilité verticale",
+   "price": 345000
+  },
+  {
+   "n": 525,
+   "section": "acte",
+   "name": "Ostéosynthèse : Fracture-Luxation de hanche",
+   "price": 273700
+  },
+  {
+   "n": 526,
+   "section": "acte",
+   "name": "Ostéotomie segmentaire pour prognathisme ou retrognathie supérieure",
+   "price": 345000
+  },
+  {
+   "n": 527,
+   "section": "acte",
+   "name": "Ostéotomie totale pour prognathisme ou retrognathie inférieure",
+   "price": 345000
+  },
+  {
+   "n": 528,
+   "section": "acte",
+   "name": "Otoémissions acoustiques",
+   "price": 57500
+  },
+  {
+   "n": 529,
+   "section": "acte",
+   "name": "Ouverture de Blépharopraphie",
+   "price": 5750
+  },
+  {
+   "n": 530,
+   "section": "acte",
+   "name": "Ovariectomie",
+   "price": 230000
+  },
+  {
+   "n": 531,
+   "section": "acte",
+   "name": "Pachymetrie",
+   "price": 5750
+  },
+  {
+   "n": 532,
+   "section": "acte",
+   "name": "Palmure scrotale",
+   "price": 55200
+  },
+  {
+   "n": 533,
+   "section": "acte",
+   "name": "Pancréatectomie partielle",
+   "price": 241500
+  },
+  {
+   "n": 534,
+   "section": "acte",
+   "name": "Pansement (pansement simple /pansement absorbant)",
+   "price": 8050
+  },
+  {
+   "n": 535,
+   "section": "acte",
+   "name": "Paracentèse",
+   "price": 46000
+  },
+  {
+   "n": 536,
+   "section": "acte",
+   "name": "Parage + plâtre",
+   "price": 80500
+  },
+  {
+   "n": 537,
+   "section": "acte",
+   "name": "Parage attelé platré du pied",
+   "price": 23000
+  },
+  {
+   "n": 538,
+   "section": "acte",
+   "name": "Parage d'hématome sous-cutané",
+   "price": 34500
+  },
+  {
+   "n": 539,
+   "section": "acte",
+   "name": "Parage suture",
+   "price": 60950
+  },
+  {
+   "n": 540,
+   "section": "acte",
+   "name": "Parage/suture de plaies complexes des parties molles avec lésions vasculaires, tendineuses ou nerveuses",
+   "price": 43700
+  },
+  {
+   "n": 541,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse /bras",
+   "price": 368000
+  },
+  {
+   "n": 542,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse /cuisse",
+   "price": 368000
+  },
+  {
+   "n": 543,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse /genou",
+   "price": 368000
+  },
+  {
+   "n": 544,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse /jambe",
+   "price": 368000
+  },
+  {
+   "n": 545,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/ 2 os de la jambe",
+   "price": 368000
+  },
+  {
+   "n": 546,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/articul/palette/huméra",
+   "price": 368000
+  },
+  {
+   "n": 547,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/astragale",
+   "price": 368000
+  },
+  {
+   "n": 548,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/avant-pied",
+   "price": 368000
+  },
+  {
+   "n": 549,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/calcanéum bimalléolair",
+   "price": 368000
+  },
+  {
+   "n": 550,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/clavicule",
+   "price": 368000
+  },
+  {
+   "n": 551,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/corse-minerve bicrural",
+   "price": 368000
+  },
+  {
+   "n": 552,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/corset-minerve bijambi",
+   "price": 368000
+  },
+  {
+   "n": 553,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/diaphyse",
+   "price": 368000
+  },
+  {
+   "n": 554,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/diaphyse fémorale",
+   "price": 368000
+  },
+  {
+   "n": 555,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/extrémité supérieure",
+   "price": 368000
+  },
+  {
+   "n": 556,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/fracture rebord cotyloïdi",
+   "price": 368000
+  },
+  {
+   "n": 557,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/fract transcotyloïdien",
+   "price": 368000
+  },
+  {
+   "n": 558,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/fracture parcellaire",
+   "price": 368000
+  },
+  {
+   "n": 559,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/lésion 2 os/avant-bras",
+   "price": 368000
+  },
+  {
+   "n": 560,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/métacarpien",
+   "price": 184000
+  },
+  {
+   "n": 561,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/omoplate",
+   "price": 368000
+  },
+  {
+   "n": 562,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/os de l'avant-bras",
+   "price": 368000
+  },
+  {
+   "n": 563,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/os du carpe",
+   "price": 184000
+  },
+  {
+   "n": 564,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/parcel extra-articulai",
+   "price": 368000
+  },
+  {
+   "n": 565,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/pelvi-pédieux",
+   "price": 368000
+  },
+  {
+   "n": 566,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/phalange",
+   "price": 184000
+  },
+  {
+   "n": 567,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/rotule",
+   "price": 368000
+  },
+  {
+   "n": 568,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/supra condylienne",
+   "price": 368000
+  },
+  {
+   "n": 569,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/tarse antérieur",
+   "price": 184000
+  },
+  {
+   "n": 570,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/Thoraco-brachial",
+   "price": 368000
+  },
+  {
+   "n": 571,
+   "section": "acte",
+   "name": "Parage+ostéo-synthèse/tibia",
+   "price": 368000
+  },
+  {
+   "n": 572,
+   "section": "acte",
+   "name": "Parage+osthéo-synthèse/malléole",
+   "price": 368000
+  },
+  {
+   "n": 573,
+   "section": "acte",
+   "name": "Parage+otéo-synthèse/épiphysaire du fémur",
+   "price": 368000
+  },
+  {
+   "n": 574,
+   "section": "acte",
+   "name": "Parage+traitement /diaphyse ou extrémité supérieure",
+   "price": 368000
+  },
+  {
+   "n": 575,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /avant-bras",
+   "price": 73600
+  },
+  {
+   "n": 576,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /cubitale",
+   "price": 73600
+  },
+  {
+   "n": 577,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /main",
+   "price": 73600
+  },
+  {
+   "n": 578,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /rachis",
+   "price": 92000
+  },
+  {
+   "n": 579,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /rotule",
+   "price": 73600
+  },
+  {
+   "n": 580,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /styloïde radiale",
+   "price": 73600
+  },
+  {
+   "n": 581,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /2 os de la jambe",
+   "price": 73600
+  },
+  {
+   "n": 582,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/astragale",
+   "price": 73600
+  },
+  {
+   "n": 583,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique /autre fracture du bassin",
+   "price": 73600
+  },
+  {
+   "n": 584,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/avant-pied",
+   "price": 73600
+  },
+  {
+   "n": 585,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/calcanéum",
+   "price": 73600
+  },
+  {
+   "n": 586,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fémur",
+   "price": 331200
+  },
+  {
+   "n": 587,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture 2 os avant-bras",
+   "price": 108000
+  },
+  {
+   "n": 588,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture de l'un+luxation autre des deux os de l'avant-bras",
+   "price": 108000
+  },
+  {
+   "n": 589,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture de la clavicule",
+   "price": 73600
+  },
+  {
+   "n": 590,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture de l'omoplate",
+   "price": 73600
+  },
+  {
+   "n": 591,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture diaphyse/humérus",
+   "price": 73600
+  },
+  {
+   "n": 592,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture d’une malléole",
+   "price": 73600
+  },
+  {
+   "n": 593,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture bimalléolaire",
+   "price": 73600
+  },
+  {
+   "n": 594,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/fracture de la hanche",
+   "price": 73600
+  },
+  {
+   "n": 595,
+   "section": "acte",
+   "name": "Parage+traitement orthopédique/tarse antérieur",
+   "price": 36800
+  },
+  {
+   "n": 596,
+   "section": "acte",
+   "name": "Parage-amputation",
+   "price": 96600
+  },
+  {
+   "n": 597,
+   "section": "acte",
+   "name": "Parathyroîdectomie unilatérale",
+   "price": 258750
+  },
+  {
+   "n": 598,
+   "section": "acte",
+   "name": "Parathyroïdectomie unilatérale",
+   "price": 258750
+  },
+  {
+   "n": 599,
+   "section": "acte",
+   "name": "Parotidectomie avec dissection du nerf facial",
+   "price": 281750
+  },
+  {
+   "n": 600,
+   "section": "acte",
+   "name": "Parotidectomie exo faciale",
+   "price": 57500
+  },
+  {
+   "n": 601,
+   "section": "acte",
+   "name": "Parotidectomie sans dissection du nerf facial VOIR ORL",
+   "price": 241500
+  },
+  {
+   "n": 602,
+   "section": "acte",
+   "name": "Parotidectomie totale conservatrice",
+   "price": 431250
+  },
+  {
+   "n": 603,
+   "section": "acte",
+   "name": "Parotidectomie totale non conservatrice avec curage radical",
+   "price": 322000
+  },
+  {
+   "n": 604,
+   "section": "acte",
+   "name": "Parotidectomie totale radicale avec curage",
+   "price": 517500
+  },
+  {
+   "n": 605,
+   "section": "acte",
+   "name": "Patch test",
+   "price": 40250
+  },
+  {
+   "n": 606,
+   "section": "acte",
+   "name": "Perforation cribriforme ovarienne",
+   "price": 120750
+  },
+  {
+   "n": 607,
+   "section": "acte",
+   "name": "Périnéoplastie",
+   "price": 80500
+  },
+  {
+   "n": 608,
+   "section": "acte",
+   "name": "Périnéoraphie",
+   "price": 241500
+  },
+  {
+   "n": 609,
+   "section": "acte",
+   "name": "Peritonites aïgues par perforation",
+   "price": 241500
+  },
+  {
+   "n": 610,
+   "section": "acte",
+   "name": "Pharyngectomie partielle",
+   "price": 258750
+  },
+  {
+   "n": 611,
+   "section": "acte",
+   "name": "Pharyngo-laryngectomie totale",
+   "price": 517500
+  },
+  {
+   "n": 612,
+   "section": "acte",
+   "name": "Phlébotomie",
+   "price": 181125
+  },
+  {
+   "n": 613,
+   "section": "acte",
+   "name": "Phlegmon de la main",
+   "price": 14375
+  },
+  {
+   "n": 614,
+   "section": "acte",
+   "name": "Phlegmon d'un ou +sieurs gaines digito-carpiennes",
+   "price": 69000
+  },
+  {
+   "n": 615,
+   "section": "acte",
+   "name": "Phlegmon d'une ou plusieurs gaines digitales",
+   "price": 69000
+  },
+  {
+   "n": 616,
+   "section": "acte",
+   "name": "Photothérapie",
+   "price": 5750
+  },
+  {
+   "n": 617,
+   "section": "acte",
+   "name": "Phrénoplastie",
+   "price": 120750
+  },
+  {
+   "n": 618,
+   "section": "acte",
+   "name": "Piston transplatinaire",
+   "price": 57500
+  },
+  {
+   "n": 619,
+   "section": "acte",
+   "name": "PL à visée diagnostic ou thérapeutique",
+   "price": 34500
+  },
+  {
+   "n": 620,
+   "section": "acte",
+   "name": "Plaie de la langue non transfixiante",
+   "price": 24150
+  },
+  {
+   "n": 621,
+   "section": "acte",
+   "name": "Plaie de la langue transfixiante",
+   "price": 34500
+  },
+  {
+   "n": 622,
+   "section": "acte",
+   "name": "Plaies contuse et plaies avec perte de substance",
+   "price": 80500
+  },
+  {
+   "n": 623,
+   "section": "acte",
+   "name": "Plaies et lésions septiques de l’ATM",
+   "price": 185150
+  },
+  {
+   "n": 624,
+   "section": "acte",
+   "name": "Plaies labiales avec perte de substance",
+   "price": 80500
+  },
+  {
+   "n": 625,
+   "section": "acte",
+   "name": "Plaies vestibulaire ou décollement vestibulaire",
+   "price": 24150
+  },
+  {
+   "n": 626,
+   "section": "acte",
+   "name": "Plastie abdominale",
+   "price": 96600
+  },
+  {
+   "n": 627,
+   "section": "acte",
+   "name": "Plastie de la boîte crânienne (avec corps étranger)",
+   "price": 92000
+  },
+  {
+   "n": 628,
+   "section": "acte",
+   "name": "Plastie de la verge",
+   "price": 241500
+  },
+  {
+   "n": 629,
+   "section": "acte",
+   "name": "Plastie musculo-cutanée (paralysie faciale)",
+   "price": 241500
+  },
+  {
+   "n": 630,
+   "section": "acte",
+   "name": "Plastie narinaire simple",
+   "price": 57500
+  },
+  {
+   "n": 631,
+   "section": "acte",
+   "name": "Plastie tendineuse de membre sup (main)",
+   "price": 147200
+  },
+  {
+   "n": 632,
+   "section": "acte",
+   "name": "Pleurectomie",
+   "price": 184000
+  },
+  {
+   "n": 633,
+   "section": "acte",
+   "name": "Pleuroscopie",
+   "price": 230000
+  },
+  {
+   "n": 634,
+   "section": "acte",
+   "name": "Pneumonectomie",
+   "price": 362250
+  },
+  {
+   "n": 635,
+   "section": "acte",
+   "name": "Polygraphie ventilatoire",
+   "price": 70150
+  },
+  {
+   "n": 636,
+   "section": "acte",
+   "name": "Polygraphie ventilatoire du sommeil (PVG) / Somnographie ventilatoire du sommeil",
+   "price": 50000
+  },
+  {
+   "n": 637,
+   "section": "acte",
+   "name": "Polypectomie colique",
+   "price": 115000
+  },
+  {
+   "n": 638,
+   "section": "acte",
+   "name": "Polypectomie gastrique",
+   "price": 80500
+  },
+  {
+   "n": 639,
+   "section": "acte",
+   "name": "Polypectomie nasale",
+   "price": 57500
+  },
+  {
+   "n": 640,
+   "section": "acte",
+   "name": "Polysomnographie (PSG)",
+   "price": 116150
+  },
+  {
+   "n": 641,
+   "section": "acte",
+   "name": "Ponction articulaire des membres inférieurs",
+   "price": 13800
+  },
+  {
+   "n": 642,
+   "section": "acte",
+   "name": "Ponction -biopsie hépatique",
+   "price": 24150
+  },
+  {
+   "n": 643,
+   "section": "acte",
+   "name": "Ponction biopsie rénale",
+   "price": 35650
+  },
+  {
+   "n": 644,
+   "section": "acte",
+   "name": "Ponction évacuatrice : abcès/collection/épanchement",
+   "price": 50000
+  },
+  {
+   "n": 645,
+   "section": "acte",
+   "name": "Ponction péricardique",
+   "price": 24150
+  },
+  {
+   "n": 646,
+   "section": "acte",
+   "name": "Ponction pleurale évacuatrice",
+   "price": 28750
+  },
+  {
+   "n": 647,
+   "section": "acte",
+   "name": "Ponction pleurale exploratrice",
+   "price": 11500
+  },
+  {
+   "n": 648,
+   "section": "acte",
+   "name": "Ponction ventriculaire (avec ou sans drainage)",
+   "price": 23000
+  },
+  {
+   "n": 649,
+   "section": "acte",
+   "name": "Ponction vésicale",
+   "price": 4600
+  },
+  {
+   "n": 650,
+   "section": "acte",
+   "name": "Ponction-lavage du sinus maxillaire",
+   "price": 57500
+  },
+  {
+   "n": 651,
+   "section": "acte",
+   "name": "Pose d’hémi-prothèse de hanche",
+   "price": 184000
+  },
+  {
+   "n": 652,
+   "section": "acte",
+   "name": "Pose d’un cathéter endocavitaire pour entrainement électro systolique",
+   "price": 116150
+  },
+  {
+   "n": 653,
+   "section": "acte",
+   "name": "Pose d’un drain transtympanique",
+   "price": 57500
+  },
+  {
+   "n": 654,
+   "section": "acte",
+   "name": "Pose d’une sonde vésicale à demeure",
+   "price": 6900
+  },
+  {
+   "n": 655,
+   "section": "acte",
+   "name": "Pose de cathéter tunnelisé",
+   "price": 69000
+  },
+  {
+   "n": 656,
+   "section": "acte",
+   "name": "Pose de chambre implantable",
+   "price": 80500
+  },
+  {
+   "n": 657,
+   "section": "acte",
+   "name": "Pose de cystocathéter",
+   "price": 60950
+  },
+  {
+   "n": 658,
+   "section": "acte",
+   "name": "Pose de drain pleural",
+   "price": 92000
+  },
+  {
+   "n": 659,
+   "section": "acte",
+   "name": "Pose de drain thoracique",
+   "price": 92000
+  },
+  {
+   "n": 660,
+   "section": "acte",
+   "name": "Pose de plâtre",
+   "price": 10000
+  },
+  {
+   "n": 661,
+   "section": "acte",
+   "name": "Pose de pression artérielle invasive (PAI)",
+   "price": 6900
+  },
+  {
+   "n": 662,
+   "section": "acte",
+   "name": "Pose de prothèse totale de hanche",
+   "price": 273700
+  },
+  {
+   "n": 663,
+   "section": "acte",
+   "name": "Pose de sonde naso-gastrique",
+   "price": 5750
+  },
+  {
+   "n": 664,
+   "section": "acte",
+   "name": "Pose de sonde naso-gastrique pour gavage ou vidange gastrique",
+   "price": 3450
+  },
+  {
+   "n": 665,
+   "section": "acte",
+   "name": "Pose de sonde trachéale",
+   "price": 32200
+  },
+  {
+   "n": 666,
+   "section": "acte",
+   "name": "Pose de sonde trachéale+ ventilation mécanique, ventilation non invasive (VNI)",
+   "price": 57500
+  },
+  {
+   "n": 667,
+   "section": "acte",
+   "name": "Pose de sonde urinaire",
+   "price": 5750
+  },
+  {
+   "n": 668,
+   "section": "acte",
+   "name": "Pose de sonde vésicale à demeure",
+   "price": 2875
+  },
+  {
+   "n": 669,
+   "section": "acte",
+   "name": "Pose de stimulateur temporaire",
+   "price": 93150
+  },
+  {
+   "n": 670,
+   "section": "acte",
+   "name": "Pose de voie centrale (KTVO, jugulaire, voie osseuse)",
+   "price": 16100
+  },
+  {
+   "n": 671,
+   "section": "acte",
+   "name": "Prélèvement de sang natif au doigt",
+   "price": 3450
+  },
+  {
+   "n": 672,
+   "section": "acte",
+   "name": "Prélèvement vaginal + antibiogramme",
+   "price": 10350
+  },
+  {
+   "n": 673,
+   "section": "acte",
+   "name": "Prélèvements avec protocole complexe Biopsies de prostate (3 à 5 biopsies individualisées)",
+   "price": 60500
+  },
+  {
+   "n": 674,
+   "section": "acte",
+   "name": "Prélèvements avec protocole complexe de conisation du col utérin",
+   "price": 60500
+  },
+  {
+   "n": 675,
+   "section": "acte",
+   "name": "Prélèvements avec protocole complexe de prostatectomie simple ou radicale, avec ou sans vésicules séminales et curages ganglionnaires",
+   "price": 60500
+  },
+  {
+   "n": 676,
+   "section": "acte",
+   "name": "Prélèvements avec protocole complexe de résection endoscopique de prostate",
+   "price": 60500
+  },
+  {
+   "n": 677,
+   "section": "acte",
+   "name": "Prélèvements avec protocole complexe d'examen anatomopathologique complet du fœtus",
+   "price": 60500
+  },
+  {
+   "n": 678,
+   "section": "acte",
+   "name": "Prélèvements avec protocole complexe d'examen du placenta complet avec cordon et membrane",
+   "price": 60500
+  },
+  {
+   "n": 679,
+   "section": "acte",
+   "name": "Prélèvements avec protocole complexe d'exérèse mammaire pour lésions infracliniques",
+   "price": 60500
+  },
+  {
+   "n": 680,
+   "section": "acte",
+   "name": "Prick test Harmoniser avec ORL",
+   "price": 34500
+  },
+  {
+   "n": 681,
+   "section": "acte",
+   "name": "Prick tests cutanés",
+   "price": 34500
+  },
+  {
+   "n": 682,
+   "section": "acte",
+   "name": "Prise en charge de groupe",
+   "price": 4600
+  },
+  {
+   "n": 683,
+   "section": "acte",
+   "name": "Prolapsus urétral",
+   "price": 92000
+  },
+  {
+   "n": 684,
+   "section": "acte",
+   "name": "Pseudarthrose de la mandibule, malaire ou des maxillaires",
+   "price": 86250
+  },
+  {
+   "n": 685,
+   "section": "acte",
+   "name": "Ptérygion avec autogreffe",
+   "price": 110400
+  },
+  {
+   "n": 686,
+   "section": "acte",
+   "name": "Ptérygion avec greffe",
+   "price": 48300
+  },
+  {
+   "n": 687,
+   "section": "acte",
+   "name": "Ptérygion sans greffe",
+   "price": 24150
+  },
+  {
+   "n": 688,
+   "section": "acte",
+   "name": "Ptosis",
+   "price": 48300
+  },
+  {
+   "n": 689,
+   "section": "acte",
+   "name": "Pulpectomie (Uro)",
+   "price": 120750
+  },
+  {
+   "n": 690,
+   "section": "acte",
+   "name": "Pyélolithomie",
+   "price": 241500
+  },
+  {
+   "n": 691,
+   "section": "acte",
+   "name": "Pyéloplastie",
+   "price": 241500
+  },
+  {
+   "n": 692,
+   "section": "acte",
+   "name": "Rachis cervical traumatique voie antérieure",
+   "price": 8625
+  },
+  {
+   "n": 693,
+   "section": "acte",
+   "name": "Réalisation de la gazométrie artérielle en réanimation",
+   "price": 27600
+  },
+  {
+   "n": 694,
+   "section": "acte",
+   "name": "Réanimation pédiatrique (aspiration, pose de sondes et gavage, nursing, ventilation au masque) / jour",
+   "price": 4600
+  },
+  {
+   "n": 695,
+   "section": "acte",
+   "name": "Reconstitution de l’urètre (ensemble traitement)",
+   "price": 138000
+  },
+  {
+   "n": 696,
+   "section": "acte",
+   "name": "Reconstitution+ dispositif anti-reflux+ostéoto",
+   "price": 438000
+  },
+  {
+   "n": 697,
+   "section": "acte",
+   "name": "Reconstruction du sphincter/plastie musculaire",
+   "price": 455400
+  },
+  {
+   "n": 698,
+   "section": "acte",
+   "name": "Rectocèle",
+   "price": 120750
+  },
+  {
+   "n": 699,
+   "section": "acte",
+   "name": "Réduction d'1 luxation des tendons péroniers",
+   "price": 36800
+  },
+  {
+   "n": 700,
+   "section": "acte",
+   "name": "Reduction platrée circulaire du coude",
+   "price": 36800
+  },
+  {
+   "n": 701,
+   "section": "acte",
+   "name": "Reduction plâtrée de la cheville",
+   "price": 36800
+  },
+  {
+   "n": 702,
+   "section": "acte",
+   "name": "Reduction plâtrée membre inferieur",
+   "price": 75000
+  },
+  {
+   "n": 703,
+   "section": "acte",
+   "name": "Réduction plâtrée membre supérieur",
+   "price": 75000
+  },
+  {
+   "n": 704,
+   "section": "acte",
+   "name": "Reduction sanglante du paraphimosis (cf phimosis)",
+   "price": 23000
+  },
+  {
+   "n": 705,
+   "section": "acte",
+   "name": "Reduction+contention récente sanglante/bassin",
+   "price": 220800
+  },
+  {
+   "n": 706,
+   "section": "acte",
+   "name": "Réduction+contention/ancienne sanglante /genou",
+   "price": 220800
+  },
+  {
+   "n": 707,
+   "section": "acte",
+   "name": "Réduction+contention/ancienne sanglante/coude",
+   "price": 220800
+  },
+  {
+   "n": 708,
+   "section": "acte",
+   "name": "Réduction+contention/ancienne sanglante/épaule",
+   "price": 207000
+  },
+  {
+   "n": 709,
+   "section": "acte",
+   "name": "Réduction+contention/ancienne sanglante/hanche",
+   "price": 220800
+  },
+  {
+   "n": 710,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglant du rachis",
+   "price": 207000
+  },
+  {
+   "n": 711,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de cou de pied",
+   "price": 36800
+  },
+  {
+   "n": 712,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de coude",
+   "price": 36800
+  },
+  {
+   "n": 713,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de genou",
+   "price": 36800
+  },
+  {
+   "n": 714,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de hanche",
+   "price": 55200
+  },
+  {
+   "n": 715,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de main",
+   "price": 36800
+  },
+  {
+   "n": 716,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de mandibule",
+   "price": 36800
+  },
+  {
+   "n": 717,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de pied",
+   "price": 36800
+  },
+  {
+   "n": 718,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de poignet",
+   "price": 36800
+  },
+  {
+   "n": 719,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de pubis",
+   "price": 36800
+  },
+  {
+   "n": 720,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante de sacro-iliaq",
+   "price": 36800
+  },
+  {
+   "n": 721,
+   "section": "acte",
+   "name": "Reduction+contention/non sanglante d'épaule",
+   "price": 36800
+  },
+  {
+   "n": 722,
+   "section": "acte",
+   "name": "Reduction+contention/récente sanglante des doigts",
+   "price": 36800
+  },
+  {
+   "n": 723,
+   "section": "acte",
+   "name": "Réduction+contention/récente sanglante/cou du pied",
+   "price": 220800
+  },
+  {
+   "n": 724,
+   "section": "acte",
+   "name": "Réduction+contention/récente sanglante/pied",
+   "price": 220800
+  },
+  {
+   "n": 725,
+   "section": "acte",
+   "name": "Réduction+contention/récente sanglte de clavicul",
+   "price": 220800
+  },
+  {
+   "n": 726,
+   "section": "acte",
+   "name": "Réduction+contention/récente sanglte de hanche",
+   "price": 220800
+  },
+  {
+   "n": 727,
+   "section": "acte",
+   "name": "Réduction+contention/récente sanglte de poignet",
+   "price": 220800
+  },
+  {
+   "n": 728,
+   "section": "acte",
+   "name": "Reduction+contention/récente sanglte de pouce",
+   "price": 220800
+  },
+  {
+   "n": 729,
+   "section": "acte",
+   "name": "Reduction+contention/récente sanglte des orteils",
+   "price": 220800
+  },
+  {
+   "n": 730,
+   "section": "acte",
+   "name": "Réduction+contention/récente sanglte/coude",
+   "price": 220800
+  },
+  {
+   "n": 731,
+   "section": "acte",
+   "name": "Réduction+contention/récente sanglte/disjonction pubienne",
+   "price": 220800
+  },
+  {
+   "n": 732,
+   "section": "acte",
+   "name": "Réfection du périnée",
+   "price": 34500
+  },
+  {
+   "n": 733,
+   "section": "acte",
+   "name": "Réfractométrie automatique sous skiacol",
+   "price": 9500
+  },
+  {
+   "n": 734,
+   "section": "acte",
+   "name": "Réparation du périnée après accouchement",
+   "price": 17250
+  },
+  {
+   "n": 735,
+   "section": "acte",
+   "name": "Réparation d'une rupture du tendon d'Achille",
+   "price": 45000
+  },
+  {
+   "n": 736,
+   "section": "acte",
+   "name": "Réparation d'une rupture du tendon rotulien",
+   "price": 45000
+  },
+  {
+   "n": 737,
+   "section": "acte",
+   "name": "Répétition de plâtre/avant-bras",
+   "price": 10000
+  },
+  {
+   "n": 738,
+   "section": "acte",
+   "name": "Répétition de plâtre/cou",
+   "price": 10000
+  },
+  {
+   "n": 739,
+   "section": "acte",
+   "name": "Répétition de plâtre/main",
+   "price": 10000
+  },
+  {
+   "n": 740,
+   "section": "acte",
+   "name": "Répétition de plâtre/poignet",
+   "price": 10000
+  },
+  {
+   "n": 741,
+   "section": "acte",
+   "name": "Repositionnement d'un boitier de PM",
+   "price": 126500
+  },
+  {
+   "n": 742,
+   "section": "acte",
+   "name": "Repositionnement d'une sonde de PM",
+   "price": 46000
+  },
+  {
+   "n": 743,
+   "section": "acte",
+   "name": "Repositionnement d'une sonde pour entraînement électrosystilique",
+   "price": 230000
+  },
+  {
+   "n": 744,
+   "section": "acte",
+   "name": "Reprise de la paroi",
+   "price": 90000
+  },
+  {
+   "n": 745,
+   "section": "acte",
+   "name": "Résection de 2 têtes des métatarsiens",
+   "price": 41400
+  },
+  {
+   "n": 746,
+   "section": "acte",
+   "name": "Résection de 3 têtes ou + des métatarsiens",
+   "price": 172500
+  },
+  {
+   "n": 747,
+   "section": "acte",
+   "name": "Résection du rectum par voie abdominale",
+   "price": 172500
+  },
+  {
+   "n": 748,
+   "section": "acte",
+   "name": "Résection du rectum par voie périnéale",
+   "price": 172500
+  },
+  {
+   "n": 749,
+   "section": "acte",
+   "name": "Résection du rectum par voie sacrée",
+   "price": 172500
+  },
+  {
+   "n": 750,
+   "section": "acte",
+   "name": "Résection du rectum par voies associées",
+   "price": 230000
+  },
+  {
+   "n": 751,
+   "section": "acte",
+   "name": "Résection d'une tête des métatarsiens",
+   "price": 27600
+  },
+  {
+   "n": 752,
+   "section": "acte",
+   "name": "Résection endoscopie de Tumeur de Vessie (RTUV)",
+   "price": 345000
+  },
+  {
+   "n": 753,
+   "section": "acte",
+   "name": "Résection isolée du col à vessie ouverte",
+   "price": 300000
+  },
+  {
+   "n": 754,
+   "section": "acte",
+   "name": "Résection segmentaire du grêle",
+   "price": 184000
+  },
+  {
+   "n": 755,
+   "section": "acte",
+   "name": "Résection Trans-Urétrale Prostatique (RTUP)",
+   "price": 345000
+  },
+  {
+   "n": 756,
+   "section": "acte",
+   "name": "Rétablissement de la continuité digestive",
+   "price": 724500
+  },
+  {
+   "n": 757,
+   "section": "acte",
+   "name": "Rétinophotos",
+   "price": 34615
+  },
+  {
+   "n": 758,
+   "section": "acte",
+   "name": "Retouche Fente labiale, de division palatine, division vélo- palatine",
+   "price": 80500
+  },
+  {
+   "n": 759,
+   "section": "acte",
+   "name": "Rhinoplastie avec greffe osseuse et lambeaux cutanés",
+   "price": 264500
+  },
+  {
+   "n": 760,
+   "section": "acte",
+   "name": "Rhinoplastie post-traumatique avec traitement de la cloison",
+   "price": 258750
+  },
+  {
+   "n": 761,
+   "section": "acte",
+   "name": "Rhinoseptoplastie",
+   "price": 57500
+  },
+  {
+   "n": 762,
+   "section": "acte",
+   "name": "Salpingoplastie",
+   "price": 184000
+  },
+  {
+   "n": 763,
+   "section": "acte",
+   "name": "Scrototomie exploratrice",
+   "price": 120750
+  },
+  {
+   "n": 764,
+   "section": "acte",
+   "name": "Séance A ARGON",
+   "price": 80500
+  },
+  {
+   "n": 765,
+   "section": "acte",
+   "name": "Séance d'aérosolthérapie",
+   "price": 28750
+  },
+  {
+   "n": 766,
+   "section": "acte",
+   "name": "Séance de kinésithérapie respiratoire",
+   "price": 13800
+  },
+  {
+   "n": 767,
+   "section": "acte",
+   "name": "Séance de laser YAG",
+   "price": 48300
+  },
+  {
+   "n": 768,
+   "section": "acte",
+   "name": "Séance de lavage des sinus",
+   "price": 57500
+  },
+  {
+   "n": 769,
+   "section": "acte",
+   "name": "Séance de rééducation fonctionnelle",
+   "price": 13800
+  },
+  {
+   "n": 770,
+   "section": "acte",
+   "name": "Séance et pose de prothèse",
+   "price": 44850
+  },
+  {
+   "n": 771,
+   "section": "acte",
+   "name": "Séances de psychothérapie",
+   "price": 5000
+  },
+  {
+   "n": 772,
+   "section": "acte",
+   "name": "Section à ciel ouvert/valvule congénitale",
+   "price": 262200
+  },
+  {
+   "n": 773,
+   "section": "acte",
+   "name": "Section de brides (adhésiolyse)",
+   "price": 120750
+  },
+  {
+   "n": 774,
+   "section": "acte",
+   "name": "Séquestre biopsie",
+   "price": 80500
+  },
+  {
+   "n": 775,
+   "section": "acte",
+   "name": "Séquestrectomie",
+   "price": 207000
+  },
+  {
+   "n": 776,
+   "section": "acte",
+   "name": "Séquestrectomie + Ostéosynthèse",
+   "price": 185150
+  },
+  {
+   "n": 777,
+   "section": "acte",
+   "name": "Soins infirmiers (nursing)",
+   "price": 5000
+  },
+  {
+   "n": 778,
+   "section": "acte",
+   "name": "Sondage Uretro-Vésical (SUV)",
+   "price": 5750
+  },
+  {
+   "n": 779,
+   "section": "acte",
+   "name": "Sondage Urinaire et vésical",
+   "price": 5750
+  },
+  {
+   "n": 780,
+   "section": "acte",
+   "name": "Sphinctéroplastie avec anoplastie muqueuse",
+   "price": 248400
+  },
+  {
+   "n": 781,
+   "section": "acte",
+   "name": "Spirométrie /EFR",
+   "price": 34500
+  },
+  {
+   "n": 782,
+   "section": "acte",
+   "name": "Splénectomie",
+   "price": 184000
+  },
+  {
+   "n": 783,
+   "section": "acte",
+   "name": "Sténose hypertrophique du pylore",
+   "price": 240000
+  },
+  {
+   "n": 784,
+   "section": "acte",
+   "name": "Strapping",
+   "price": 23000
+  },
+  {
+   "n": 785,
+   "section": "acte",
+   "name": "Stripping",
+   "price": 184000
+  },
+  {
+   "n": 786,
+   "section": "acte",
+   "name": "Surrénalectomie",
+   "price": 172500
+  },
+  {
+   "n": 787,
+   "section": "acte",
+   "name": "Suture d’une plaie de bord libre de la paupière",
+   "price": 12650
+  },
+  {
+   "n": 788,
+   "section": "acte",
+   "name": "Suture d’une plaie de la conjonctive",
+   "price": 12650
+  },
+  {
+   "n": 789,
+   "section": "acte",
+   "name": "Suture de déchirure du col",
+   "price": 25000
+  },
+  {
+   "n": 790,
+   "section": "acte",
+   "name": "Suture de l’arrachement palpébral",
+   "price": 24150
+  },
+  {
+   "n": 791,
+   "section": "acte",
+   "name": "Suture déchirure du Douglas",
+   "price": 20700
+  },
+  {
+   "n": 792,
+   "section": "acte",
+   "name": "Suture des cloisons nasales",
+   "price": 17250
+  },
+  {
+   "n": 793,
+   "section": "acte",
+   "name": "Suture d'un ligament du genou",
+   "price": 78000
+  },
+  {
+   "n": 794,
+   "section": "acte",
+   "name": "Suture d'un muscle du bras",
+   "price": 36000
+  },
+  {
+   "n": 795,
+   "section": "acte",
+   "name": "Suture en 1 plan (cutané)",
+   "price": 8050
+  },
+  {
+   "n": 796,
+   "section": "acte",
+   "name": "Suture en 2 plans (cutané et musculaire)",
+   "price": 12650
+  },
+  {
+   "n": 797,
+   "section": "acte",
+   "name": "Suture en 3 plans (cutané, musculaire et muqueux)",
+   "price": 24150
+  },
+  {
+   "n": 798,
+   "section": "acte",
+   "name": "Suture plaie profonde et étendue",
+   "price": 20000
+  },
+  {
+   "n": 799,
+   "section": "acte",
+   "name": "Suture plaie superficielle simple",
+   "price": 6500
+  },
+  {
+   "n": 800,
+   "section": "acte",
+   "name": "Suture vaginale",
+   "price": 92000
+  },
+  {
+   "n": 801,
+   "section": "acte",
+   "name": "Suture, épluchage d'une plaie peu étendue",
+   "price": 7000
+  },
+  {
+   "n": 802,
+   "section": "acte",
+   "name": "Synéchie nasale",
+   "price": 230000
+  },
+  {
+   "n": 803,
+   "section": "acte",
+   "name": "Taille avec exérèse d'une tumeur vésicale pédi",
+   "price": 276000
+  },
+  {
+   "n": 804,
+   "section": "acte",
+   "name": "Taille/exérèse d'une tumeur vésicale électrochoc",
+   "price": 276000
+  },
+  {
+   "n": 805,
+   "section": "acte",
+   "name": "Tamponnement antérieur/ postérieur",
+   "price": 6900
+  },
+  {
+   "n": 806,
+   "section": "acte",
+   "name": "Tamponnement nasal",
+   "price": 5750
+  },
+  {
+   "n": 807,
+   "section": "acte",
+   "name": "Tamponnement postérieur AG",
+   "price": 11500
+  },
+  {
+   "n": 808,
+   "section": "acte",
+   "name": "Taux d’hémoglobine",
+   "price": 2300
+  },
+  {
+   "n": 809,
+   "section": "acte",
+   "name": "Ténolyse des tendons extenseurs/1 doigt",
+   "price": 172500
+  },
+  {
+   "n": 810,
+   "section": "acte",
+   "name": "Ténolyse des tendons extenseurs/2 doigts",
+   "price": 207000
+  },
+  {
+   "n": 811,
+   "section": "acte",
+   "name": "Ténolyse des tendons extenseurs/3 doigts ou+",
+   "price": 317400
+  },
+  {
+   "n": 812,
+   "section": "acte",
+   "name": "Ténolyse des tendons extenseurs/doigt à ressort",
+   "price": 41400
+  },
+  {
+   "n": 813,
+   "section": "acte",
+   "name": "Ténolyse des tendons fléchisseurs/1 doigt",
+   "price": 248400
+  },
+  {
+   "n": 814,
+   "section": "acte",
+   "name": "Ténolyse des tendons fléchisseurs/2 doigts",
+   "price": 303600
+  },
+  {
+   "n": 815,
+   "section": "acte",
+   "name": "Ténolyse des tendons fléchisseurs/3 doigts +",
+   "price": 372600
+  },
+  {
+   "n": 816,
+   "section": "acte",
+   "name": "Ténolyse/tendons extenseurs/suture/ligaments",
+   "price": 27600
+  },
+  {
+   "n": 817,
+   "section": "acte",
+   "name": "Test de Amsler",
+   "price": 8050
+  },
+  {
+   "n": 818,
+   "section": "acte",
+   "name": "Test de Hess Lancaster",
+   "price": 16100
+  },
+  {
+   "n": 819,
+   "section": "acte",
+   "name": "Thoracotomie",
+   "price": 132250
+  },
+  {
+   "n": 820,
+   "section": "acte",
+   "name": "Thrombectomie",
+   "price": 184000
+  },
+  {
+   "n": 821,
+   "section": "acte",
+   "name": "Thyroidectomie",
+   "price": 241500
+  },
+  {
+   "n": 822,
+   "section": "acte",
+   "name": "Thyroïdectomie totale",
+   "price": 300000
+  },
+  {
+   "n": 823,
+   "section": "acte",
+   "name": "Thyroïdectomie totale avec curage",
+   "price": 414000
+  },
+  {
+   "n": 824,
+   "section": "acte",
+   "name": "Torsion de Kyste de l'ovaire sur grossesse",
+   "price": 230000
+  },
+  {
+   "n": 825,
+   "section": "acte",
+   "name": "Trabéculectomie pour cataracte",
+   "price": 72450
+  },
+  {
+   "n": 826,
+   "section": "acte",
+   "name": "Trachéotomie",
+   "price": 155250
+  },
+  {
+   "n": 827,
+   "section": "acte",
+   "name": "Traitement sanglant complet/astragale",
+   "price": 179400
+  },
+  {
+   "n": 828,
+   "section": "acte",
+   "name": "Traitement chirurgical d’une tumeur maligne de glande salivaire (parotide exclue)",
+   "price": 57500
+  },
+  {
+   "n": 829,
+   "section": "acte",
+   "name": "Traitement chirurgical du priapisme",
+   "price": 27600
+  },
+  {
+   "n": 830,
+   "section": "acte",
+   "name": "Traitement chirurgical d'un orteil en marteau",
+   "price": 27600
+  },
+  {
+   "n": 831,
+   "section": "acte",
+   "name": "Traitement de la maladie de DUPUYTREN",
+   "price": 138000
+  },
+  {
+   "n": 832,
+   "section": "acte",
+   "name": "Traitement de prolapsus/voie haute et basse",
+   "price": 269100
+  },
+  {
+   "n": 833,
+   "section": "acte",
+   "name": "Traitement des lésions complexes du périnée",
+   "price": 78200
+  },
+  {
+   "n": 834,
+   "section": "acte",
+   "name": "Traitement du kyste du mésentère",
+   "price": 184000
+  },
+  {
+   "n": 835,
+   "section": "acte",
+   "name": "Traitement du mégacôlon par resection+abaissement",
+   "price": 450000
+  },
+  {
+   "n": 836,
+   "section": "acte",
+   "name": "Traitement d'un diverticule de MECKEL",
+   "price": 34500
+  },
+  {
+   "n": 837,
+   "section": "acte",
+   "name": "Traitement d'un kyste hydatique du foie",
+   "price": 57500
+  },
+  {
+   "n": 838,
+   "section": "acte",
+   "name": "Traitement d'un phlegmon plantaire",
+   "price": 20000
+  },
+  {
+   "n": 839,
+   "section": "acte",
+   "name": "Traitement fracture articulaire/palette humérale",
+   "price": 368000
+  },
+  {
+   "n": 840,
+   "section": "acte",
+   "name": "Traitement opératoire de l'éventration lombaire",
+   "price": 262200
+  },
+  {
+   "n": 841,
+   "section": "acte",
+   "name": "Traitement opératoire/luxation récidivante/épaule",
+   "price": 220800
+  },
+  {
+   "n": 842,
+   "section": "acte",
+   "name": "Traitement opératoire/luxation récidivante/rotule",
+   "price": 220800
+  },
+  {
+   "n": 843,
+   "section": "acte",
+   "name": "Traitement opératoire/luxation récidive/autre art",
+   "price": 220800
+  },
+  {
+   "n": 844,
+   "section": "acte",
+   "name": "Traitement ortho fermée + réduction /bimalléolaire",
+   "price": 36800
+  },
+  {
+   "n": 845,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/main",
+   "price": 36800
+  },
+  {
+   "n": 846,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée réduction /avt- pied",
+   "price": 36800
+  },
+  {
+   "n": 847,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée simple/bassin",
+   "price": 41400
+  },
+  {
+   "n": 848,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/rotule",
+   "price": 55200
+  },
+  {
+   "n": 849,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction 2 os jambe",
+   "price": 55200
+  },
+  {
+   "n": 850,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/avt-bras",
+   "price": 55200
+  },
+  {
+   "n": 851,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/bassin",
+   "price": 27600
+  },
+  {
+   "n": 852,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/bras",
+   "price": 55200
+  },
+  {
+   "n": 853,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/clavicule",
+   "price": 27600
+  },
+  {
+   "n": 854,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/cubitale",
+   "price": 27600
+  },
+  {
+   "n": 855,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/fémur",
+   "price": 165600
+  },
+  {
+   "n": 856,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/hanche",
+   "price": 55200
+  },
+  {
+   "n": 857,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/humérus",
+   "price": 55200
+  },
+  {
+   "n": 858,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/malléole",
+   "price": 27600
+  },
+  {
+   "n": 859,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/omoplate",
+   "price": 13800
+  },
+  {
+   "n": 860,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/rachis",
+   "price": 138000
+  },
+  {
+   "n": 861,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture fermée+réduction/styloîde",
+   "price": 27600
+  },
+  {
+   "n": 862,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture/fermée+réduction/astragal",
+   "price": 55200
+  },
+  {
+   "n": 863,
+   "section": "acte",
+   "name": "Traitement orthopédique fracture/fermée+réduction/diaphyse",
+   "price": 55200
+  },
+  {
+   "n": 864,
+   "section": "acte",
+   "name": "Traitement orthopédique Pose d'atelle",
+   "price": 27600
+  },
+  {
+   "n": 865,
+   "section": "acte",
+   "name": "Traitement sanglant complet diaphyse supérieure",
+   "price": 262200
+  },
+  {
+   "n": 866,
+   "section": "acte",
+   "name": "Traitement sanglant complet du phalange",
+   "price": 110400
+  },
+  {
+   "n": 867,
+   "section": "acte",
+   "name": "Traitement sanglant complet/2 os de la jambe",
+   "price": 276000
+  },
+  {
+   "n": 868,
+   "section": "acte",
+   "name": "Traitement sanglant complet/avant-pied",
+   "price": 186300
+  },
+  {
+   "n": 869,
+   "section": "acte",
+   "name": "Traitement sanglant complet/calcanéum bimalléolaire",
+   "price": 186300
+  },
+  {
+   "n": 870,
+   "section": "acte",
+   "name": "Traitement sanglant complet/clavicule",
+   "price": 55200
+  },
+  {
+   "n": 871,
+   "section": "acte",
+   "name": "Traitement sanglant complet/fracture parcellaire",
+   "price": 193200
+  },
+  {
+   "n": 872,
+   "section": "acte",
+   "name": "Traitement sanglant complet/lésion 2 os avant-bras",
+   "price": 179400
+  },
+  {
+   "n": 873,
+   "section": "acte",
+   "name": "Traitement sanglant complet/malléole",
+   "price": 186300
+  },
+  {
+   "n": 874,
+   "section": "acte",
+   "name": "Traitement sanglant complet/omoplate",
+   "price": 172500
+  },
+  {
+   "n": 875,
+   "section": "acte",
+   "name": "Traitement sanglant complet/os avant-bras",
+   "price": 179400
+  },
+  {
+   "n": 876,
+   "section": "acte",
+   "name": "Traitement sanglant complet/os du carpe",
+   "price": 179400
+  },
+  {
+   "n": 877,
+   "section": "acte",
+   "name": "Traitement sanglant complet/rebord cotyloïdien",
+   "price": 300000
+  },
+  {
+   "n": 878,
+   "section": "acte",
+   "name": "Traitement sanglant complet/rotule",
+   "price": 193200
+  },
+  {
+   "n": 879,
+   "section": "acte",
+   "name": "Traitement sanglant complet/tarse antérieur",
+   "price": 186300
+  },
+  {
+   "n": 880,
+   "section": "acte",
+   "name": "Traitement sanglant complet/tibia",
+   "price": 276000
+  },
+  {
+   "n": 881,
+   "section": "acte",
+   "name": "Traitement sanglant complet/trans-cotyloïdienne",
+   "price": 368000
+  },
+  {
+   "n": 882,
+   "section": "acte",
+   "name": "Traitement sanglant/métacarpien",
+   "price": 41400
+  },
+  {
+   "n": 883,
+   "section": "acte",
+   "name": "Traitement/voie basse traumatismes de l'anus+AG",
+   "price": 147200
+  },
+  {
+   "n": 884,
+   "section": "acte",
+   "name": "Traitement chirurgical du syndrome de VOLKMANN",
+   "price": 138000
+  },
+  {
+   "n": 885,
+   "section": "acte",
+   "name": "Traitement chirurgical d'une lésion de la rate",
+   "price": 115000
+  },
+  {
+   "n": 886,
+   "section": "acte",
+   "name": "Traitement complet fracture parcellaire extraarticulaire",
+   "price": 55200
+  },
+  {
+   "n": 887,
+   "section": "acte",
+   "name": "Traitment orthopedique fracture de l'un et luxation de l'autre (jambe ou avant bras)",
+   "price": 55200
+  },
+  {
+   "n": 888,
+   "section": "acte",
+   "name": "Transfusion sanguine",
+   "price": 5000
+  },
+  {
+   "n": 889,
+   "section": "acte",
+   "name": "Tympanogramme avec étude de reflexe stapédiens",
+   "price": 34500
+  },
+  {
+   "n": 890,
+   "section": "acte",
+   "name": "Urétérectomie secondaire totale",
+   "price": 331200
+  },
+  {
+   "n": 891,
+   "section": "acte",
+   "name": "Urétéro-cysti-néostomie+- plastie anti-reflux",
+   "price": 450000
+  },
+  {
+   "n": 892,
+   "section": "acte",
+   "name": "Urétérostomie cutanée",
+   "price": 276000
+  },
+  {
+   "n": 893,
+   "section": "acte",
+   "name": "Urétérostomie cutanée trans-intestinale",
+   "price": 676200
+  },
+  {
+   "n": 894,
+   "section": "acte",
+   "name": "Urétérotomie lombaire",
+   "price": 276000
+  },
+  {
+   "n": 895,
+   "section": "acte",
+   "name": "Urétrorraphie termino-terminale",
+   "price": 331200
+  },
+  {
+   "n": 896,
+   "section": "acte",
+   "name": "Urétrotomie externe",
+   "price": 207000
+  },
+  {
+   "n": 897,
+   "section": "acte",
+   "name": "Urétrotomie externe+mise à plat/rétrécissement",
+   "price": 262200
+  },
+  {
+   "n": 898,
+   "section": "acte",
+   "name": "Urétrotomie interne",
+   "price": 27600
+  },
+  {
+   "n": 899,
+   "section": "acte",
+   "name": "Urtétrocystoscopie chez la femme",
+   "price": 13800
+  },
+  {
+   "n": 900,
+   "section": "acte",
+   "name": "Vagotomie +geste de dérivation pyloroplastie",
+   "price": 241500
+  },
+  {
+   "n": 901,
+   "section": "acte",
+   "name": "Vagotomie supra-sélective",
+   "price": 241500
+  },
+  {
+   "n": 902,
+   "section": "acte",
+   "name": "Vagotomie tronculaire",
+   "price": 241500
+  },
+  {
+   "n": 903,
+   "section": "acte",
+   "name": "Vision des couleurs",
+   "price": 8050
+  },
+  {
+   "n": 904,
+   "section": "acte",
+   "name": "Volet osseux sur hématome extra dural sans ouverture de la dure mère",
+   "price": 80500
+  },
+  {
+   "n": 905,
+   "section": "acte",
+   "name": "Volet osseux sur plaie cranio cérébrale avec réparation de la dure mère",
+   "price": 120750
+  },
+  {
+   "n": 906,
+   "section": "acte",
+   "name": "Vulvectomie",
+   "price": 80500
+  },
+  {
+   "n": 907,
+   "section": "acte",
+   "name": "Vulvectomie pour cancer de la vulve",
+   "price": 96600
+  },
+  {
+   "n": 908,
+   "section": "acte",
+   "name": "Vulvoplastie",
+   "price": 78200
+  },
+  {
+   "n": 909,
+   "section": "acte",
+   "name": "Wedge",
+   "price": 184000
+  },
+  {
+   "n": 910,
+   "section": "acte",
+   "name": "Kinésithérapie respiratoire",
+   "price": 11500
+  },
+  {
+   "n": 911,
+   "section": "acte",
+   "name": "Pansement avec acte complémentaire de détersion et ravivement des bords/séance",
+   "price": 11500
+  },
+  {
+   "n": 912,
+   "section": "acte",
+   "name": "Ponction d’ascite",
+   "price": 2300
+  },
+  {
+   "n": 913,
+   "section": "acte",
+   "name": "Ponction lombaire",
+   "price": 2300
+  },
+  {
+   "n": 914,
+   "section": "acte",
+   "name": "Ponction pelvienne écho-guidée",
+   "price": 80500
+  },
+  {
+   "n": 915,
+   "section": "acte",
+   "name": "Ponction pleurale (Prélèvement)",
+   "price": 2300
+  },
+  {
+   "n": 916,
+   "section": "acte",
+   "name": "Pose de voie veineuse",
+   "price": 2000
+  },
+  {
+   "n": 917,
+   "section": "acte",
+   "name": "Prise en charge individuelle en orthophonie",
+   "price": 4600
+  },
+  {
+   "n": 918,
+   "section": "acte",
+   "name": "Réadaptation cardio-vasculaire /séance",
+   "price": 11500
+  },
+  {
+   "n": 919,
+   "section": "acte",
+   "name": "Réadaptation des grosses articulations des membres",
+   "price": 13800
+  },
+  {
+   "n": 920,
+   "section": "acte",
+   "name": "Rééducation des petites articulations",
+   "price": 6900
+  },
+  {
+   "n": 921,
+   "section": "acte",
+   "name": "Rééducation faciale",
+   "price": 9200
+  },
+  {
+   "n": 922,
+   "section": "acte",
+   "name": "Rééducation neurologique, traumatologique",
+   "price": 13800
+  },
+  {
+   "n": 923,
+   "section": "acte",
+   "name": "Rhumatologique, traumatologique",
+   "price": 2300
+  },
+  {
+   "n": 924,
+   "section": "acte",
+   "name": "Soins externes d’une dermatose bulleuse/semaine",
+   "price": 9200
+  },
+  {
+   "n": 925,
+   "section": "acte",
+   "name": "Soins externes d’une dermatose squameuse/semaine",
+   "price": 9200
+  },
+  {
+   "n": 926,
+   "section": "biologie",
+   "name": "ECB + ATB ET/OU ATF (Urine, nasal,vaginal, uretral, pleural, auriculaire, crachats, pus et liquide d’ascite)",
+   "price": 12000
+  },
+  {
+   "n": 927,
+   "section": "biologie",
+   "name": "Ac anti - HAV IGM",
+   "price": 11000
+  },
+  {
+   "n": 928,
+   "section": "biologie",
+   "name": "Ac anti ADN natif",
+   "price": 30000
+  },
+  {
+   "n": 929,
+   "section": "biologie",
+   "name": "Ac anti ilots de langerhans",
+   "price": 30000
+  },
+  {
+   "n": 930,
+   "section": "biologie",
+   "name": "Ac anti récepteur de TSH",
+   "price": 30000
+  },
+  {
+   "n": 931,
+   "section": "biologie",
+   "name": "Ac anti thyroglobuline",
+   "price": 41250
+  },
+  {
+   "n": 932,
+   "section": "biologie",
+   "name": "Ac anti-thyroperoxydase",
+   "price": 41250
+  },
+  {
+   "n": 933,
+   "section": "biologie",
+   "name": "Ac HBC",
+   "price": 10000
+  },
+  {
+   "n": 934,
+   "section": "biologie",
+   "name": "Ac Héliocobacter",
+   "price": 10000
+  },
+  {
+   "n": 935,
+   "section": "biologie",
+   "name": "Ac totaux de l'hépatite A",
+   "price": 10000
+  },
+  {
+   "n": 936,
+   "section": "biologie",
+   "name": "ACE (Antigène Carcino-Embryonnaire)",
+   "price": 13000
+  },
+  {
+   "n": 937,
+   "section": "biologie",
+   "name": "AcHBe",
+   "price": 11000
+  },
+  {
+   "n": 938,
+   "section": "biologie",
+   "name": "AcHBs",
+   "price": 20000
+  },
+  {
+   "n": 939,
+   "section": "biologie",
+   "name": "AcHCV",
+   "price": 11000
+  },
+  {
+   "n": 940,
+   "section": "biologie",
+   "name": "Acide Hyaluronique",
+   "price": 20000
+  },
+  {
+   "n": 941,
+   "section": "biologie",
+   "name": "Acide urique/Uricémie",
+   "price": 1400
+  },
+  {
+   "n": 942,
+   "section": "biologie",
+   "name": "Adénogramme",
+   "price": 7000
+  },
+  {
+   "n": 943,
+   "section": "biologie",
+   "name": "Adenovirus",
+   "price": 11500
+  },
+  {
+   "n": 944,
+   "section": "biologie",
+   "name": "ADH- Hormone antidiurétique",
+   "price": 43000
+  },
+  {
+   "n": 945,
+   "section": "biologie",
+   "name": "Ag Hbe ultra",
+   "price": 10000
+  },
+  {
+   "n": 946,
+   "section": "biologie",
+   "name": "Ag HBs Ultra",
+   "price": 7000
+  },
+  {
+   "n": 947,
+   "section": "biologie",
+   "name": "Ag Hélycobacter",
+   "price": 10000
+  },
+  {
+   "n": 948,
+   "section": "biologie",
+   "name": "Albumine sucre + nitrate",
+   "price": 1600
+  },
+  {
+   "n": 949,
+   "section": "biologie",
+   "name": "Albuminurie",
+   "price": 35000
+  },
+  {
+   "n": 950,
+   "section": "biologie",
+   "name": "Aldosterone",
+   "price": 35000
+  },
+  {
+   "n": 951,
+   "section": "biologie",
+   "name": "Alpha Foetoproteine (AFP)",
+   "price": 13000
+  },
+  {
+   "n": 952,
+   "section": "biologie",
+   "name": "Alpha hydroxy progestérone",
+   "price": 24000
+  },
+  {
+   "n": 953,
+   "section": "biologie",
+   "name": "AMH- Hormone anti- mullérinne",
+   "price": 49000
+  },
+  {
+   "n": 954,
+   "section": "biologie",
+   "name": "Amylasemie",
+   "price": 4000
+  },
+  {
+   "n": 955,
+   "section": "biologie",
+   "name": "Amylasurie",
+   "price": 4000
+  },
+  {
+   "n": 956,
+   "section": "biologie",
+   "name": "Analyse anatomo-pathologique",
+   "price": 34500
+  },
+  {
+   "n": 957,
+   "section": "biologie",
+   "name": "Anti HBc IgM",
+   "price": 11000
+  },
+  {
+   "n": 958,
+   "section": "biologie",
+   "name": "Anti HBc total",
+   "price": 4000
+  },
+  {
+   "n": 959,
+   "section": "biologie",
+   "name": "Anti Hbe Ultra",
+   "price": 11000
+  },
+  {
+   "n": 960,
+   "section": "biologie",
+   "name": "Anticorps HBc IgM",
+   "price": 11000
+  },
+  {
+   "n": 961,
+   "section": "biologie",
+   "name": "Anticorps Hbe",
+   "price": 11000
+  },
+  {
+   "n": 962,
+   "section": "biologie",
+   "name": "Antigène Erythrocytaires : Duffy",
+   "price": 9000
+  },
+  {
+   "n": 963,
+   "section": "biologie",
+   "name": "Antigène Erythrocytaires : Kell",
+   "price": 9000
+  },
+  {
+   "n": 964,
+   "section": "biologie",
+   "name": "Antigène Erythrocytaires : Lewis",
+   "price": 13000
+  },
+  {
+   "n": 965,
+   "section": "biologie",
+   "name": "Antigène HBe (Ag HBe)",
+   "price": 9000
+  },
+  {
+   "n": 966,
+   "section": "biologie",
+   "name": "Antigène HBs (AgHBs)",
+   "price": 4000
+  },
+  {
+   "n": 967,
+   "section": "biologie",
+   "name": "Apolipotrotéine A",
+   "price": 4000
+  },
+  {
+   "n": 968,
+   "section": "biologie",
+   "name": "Apolipotrotéine B",
+   "price": 4000
+  },
+  {
+   "n": 969,
+   "section": "biologie",
+   "name": "ASLO",
+   "price": 5000
+  },
+  {
+   "n": 970,
+   "section": "biologie",
+   "name": "Auto Ac anti récepteurs de TSH",
+   "price": 5000
+  },
+  {
+   "n": 971,
+   "section": "biologie",
+   "name": "Autres antigènes Erythrocytaires",
+   "price": 2500
+  },
+  {
+   "n": 972,
+   "section": "biologie",
+   "name": "Azotémie (Urée)",
+   "price": 1400
+  },
+  {
+   "n": 973,
+   "section": "biologie",
+   "name": "Beta 2 microglobuline",
+   "price": 17000
+  },
+  {
+   "n": 974,
+   "section": "biologie",
+   "name": "Beta HCG plasmatique",
+   "price": 8000
+  },
+  {
+   "n": 975,
+   "section": "biologie",
+   "name": "BHCG Quantitative",
+   "price": 8000
+  },
+  {
+   "n": 976,
+   "section": "biologie",
+   "name": "Bicarbonates ou réserve Alcaline (RA) (HXO-3)",
+   "price": 2500
+  },
+  {
+   "n": 977,
+   "section": "biologie",
+   "name": "Bilirubine conjuguée",
+   "price": 3250
+  },
+  {
+   "n": 978,
+   "section": "biologie",
+   "name": "Bilirubine libre",
+   "price": 3250
+  },
+  {
+   "n": 979,
+   "section": "biologie",
+   "name": "Bilirubine Totale",
+   "price": 18000
+  },
+  {
+   "n": 980,
+   "section": "biologie",
+   "name": "Bilirubine totale et conjuguée",
+   "price": 3250
+  },
+  {
+   "n": 981,
+   "section": "biologie",
+   "name": "C.R.P. (Protéine C Réactive)",
+   "price": 7425
+  },
+  {
+   "n": 982,
+   "section": "biologie",
+   "name": "Calcémie / Calcium sanguin",
+   "price": 1500
+  },
+  {
+   "n": 983,
+   "section": "biologie",
+   "name": "Calcium Urinaire",
+   "price": 3450
+  },
+  {
+   "n": 984,
+   "section": "biologie",
+   "name": "Capacité totale de saturation en fer de la transferrine (CTST)",
+   "price": 3450
+  },
+  {
+   "n": 985,
+   "section": "biologie",
+   "name": "Céruléoplasmine",
+   "price": 18000
+  },
+  {
+   "n": 986,
+   "section": "biologie",
+   "name": "Cétones / Corps cétoniques dans le sang (cétonémie)",
+   "price": 1500
+  },
+  {
+   "n": 987,
+   "section": "biologie",
+   "name": "Cétonurie",
+   "price": 1150
+  },
+  {
+   "n": 988,
+   "section": "biologie",
+   "name": "Cétonurie",
+   "price": 1150
+  },
+  {
+   "n": 989,
+   "section": "biologie",
+   "name": "Chlamydia (sang)",
+   "price": 15125
+  },
+  {
+   "n": 990,
+   "section": "biologie",
+   "name": "Chlamydiae /Ag chlamydia trachomatis",
+   "price": 13000
+  },
+  {
+   "n": 991,
+   "section": "biologie",
+   "name": "Chlorémie",
+   "price": 1500
+  },
+  {
+   "n": 992,
+   "section": "biologie",
+   "name": "Cholestérol HDL",
+   "price": 3500
+  },
+  {
+   "n": 993,
+   "section": "biologie",
+   "name": "Cholestérol Total",
+   "price": 3000
+  },
+  {
+   "n": 994,
+   "section": "biologie",
+   "name": "CK-MB",
+   "price": 10500
+  },
+  {
+   "n": 995,
+   "section": "biologie",
+   "name": "Clearance de la Créatinémie",
+   "price": 6000
+  },
+  {
+   "n": 996,
+   "section": "biologie",
+   "name": "CMV IgG",
+   "price": 7000
+  },
+  {
+   "n": 997,
+   "section": "biologie",
+   "name": "CMV IgM",
+   "price": 10000
+  },
+  {
+   "n": 998,
+   "section": "biologie",
+   "name": "Compte d’Addis",
+   "price": 10500
+  },
+  {
+   "n": 999,
+   "section": "biologie",
+   "name": "Contenu utérin",
+   "price": 11500
+  },
+  {
+   "n": 1000,
+   "section": "biologie",
+   "name": "Contrôle Ac anti VHC",
+   "price": 9200
+  },
+  {
+   "n": 1001,
+   "section": "biologie",
+   "name": "Coombs direct",
+   "price": 12000
+  },
+  {
+   "n": 1002,
+   "section": "biologie",
+   "name": "Coproculture + Antibiogramme",
+   "price": 11500
+  },
+  {
+   "n": 1003,
+   "section": "biologie",
+   "name": "Cortisolémie",
+   "price": 27600
+  },
+  {
+   "n": 1004,
+   "section": "biologie",
+   "name": "Créatine Kinase (KC)",
+   "price": 10350
+  },
+  {
+   "n": 1005,
+   "section": "biologie",
+   "name": "Créatininémie",
+   "price": 2500
+  },
+  {
+   "n": 1006,
+   "section": "biologie",
+   "name": "Culot urinaire",
+   "price": 4600
+  },
+  {
+   "n": 1007,
+   "section": "biologie",
+   "name": "Culture (Liquide d'ascite, Pleural ou hépatique)",
+   "price": 12000
+  },
+  {
+   "n": 1008,
+   "section": "biologie",
+   "name": "Culture de Prélèvement de Gorge + ATB",
+   "price": 12000
+  },
+  {
+   "n": 1009,
+   "section": "biologie",
+   "name": "Cytologie (Liquides d'ascite, Pleural ou hépatique)",
+   "price": 12000
+  },
+  {
+   "n": 1010,
+   "section": "biologie",
+   "name": "Cytoponction",
+   "price": 15000
+  },
+  {
+   "n": 1011,
+   "section": "biologie",
+   "name": "D Dimère Quantitative",
+   "price": 13800
+  },
+  {
+   "n": 1012,
+   "section": "biologie",
+   "name": "Dengue (NS1)",
+   "price": 11500
+  },
+  {
+   "n": 1013,
+   "section": "biologie",
+   "name": "Dengue anticorps (IgM/IgG)",
+   "price": 11500
+  },
+  {
+   "n": 1014,
+   "section": "biologie",
+   "name": "DHEA-déhydroépiandrostérone",
+   "price": 25000
+  },
+  {
+   "n": 1015,
+   "section": "biologie",
+   "name": "DHT-dihydrotestostérone",
+   "price": 27000
+  },
+  {
+   "n": 1016,
+   "section": "biologie",
+   "name": "Dosage des PSA Totales ou Libres",
+   "price": 18000
+  },
+  {
+   "n": 1017,
+   "section": "biologie",
+   "name": "Dosage spécifique de Facteurs de coagulation",
+   "price": 6000
+  },
+  {
+   "n": 1018,
+   "section": "biologie",
+   "name": "ECA-Angioconvertase",
+   "price": 53000
+  },
+  {
+   "n": 1019,
+   "section": "biologie",
+   "name": "Electrophorèse de l’hémoglobine",
+   "price": 7000
+  },
+  {
+   "n": 1020,
+   "section": "biologie",
+   "name": "Electrophorèse de l’hémoglobine",
+   "price": 10000
+  },
+  {
+   "n": 1021,
+   "section": "biologie",
+   "name": "Electrophorèse de l’hémoglobine avec pourcentage des drépanocytes",
+   "price": 15000
+  },
+  {
+   "n": 1022,
+   "section": "biologie",
+   "name": "Electrophorèse des protéines",
+   "price": 14000
+  },
+  {
+   "n": 1023,
+   "section": "biologie",
+   "name": "Electrophorèse des protéines sériques",
+   "price": 11000
+  },
+  {
+   "n": 1024,
+   "section": "biologie",
+   "name": "Erythropoiétine",
+   "price": 30000
+  },
+  {
+   "n": 1025,
+   "section": "biologie",
+   "name": "Estradiol",
+   "price": 27600
+  },
+  {
+   "n": 1026,
+   "section": "biologie",
+   "name": "Estrone",
+   "price": 37000
+  },
+  {
+   "n": 1027,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique amygdalienne (une cotation par côté)",
+   "price": 27600
+  },
+  {
+   "n": 1028,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique bronchique (une cotation par côté)",
+   "price": 27600
+  },
+  {
+   "n": 1029,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique cutanée",
+   "price": 27600
+  },
+  {
+   "n": 1030,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique de l'endomètre (est exclu l'examen des dispositifs intra-utérins)",
+   "price": 27600
+  },
+  {
+   "n": 1031,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique d'intestin grêle (duodénum, jéjunum, iléon)",
+   "price": 27600
+  },
+  {
+   "n": 1032,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique du col utérin",
+   "price": 27600
+  },
+  {
+   "n": 1033,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique étagée bronchiques sur plusieurs troncs : l'arbre bronchique droit et l'arbre bronchique gauche (font chacun l'objet d'une cotation séparée)",
+   "price": 35750
+  },
+  {
+   "n": 1034,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique étagée du col utérin multiples et repérées",
+   "price": 35750
+  },
+  {
+   "n": 1035,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique étagée duodénales à plusieurs niveaux",
+   "price": 35750
+  },
+  {
+   "n": 1036,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique étagée gastriques à plusieurs niveaux",
+   "price": 35750
+  },
+  {
+   "n": 1037,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique étagée laryngées à plusieurs niveaux",
+   "price": 35750
+  },
+  {
+   "n": 1038,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique étagée œsophagiennes à plusieurs niveaux",
+   "price": 35750
+  },
+  {
+   "n": 1039,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique étagée recto-coliques-étagées",
+   "price": 35750
+  },
+  {
+   "n": 1040,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique gastrique",
+   "price": 27600
+  },
+  {
+   "n": 1041,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique hépatique",
+   "price": 27600
+  },
+  {
+   "n": 1042,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique laryngée",
+   "price": 27600
+  },
+  {
+   "n": 1043,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique osseuse",
+   "price": 27600
+  },
+  {
+   "n": 1044,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique prostatique",
+   "price": 27600
+  },
+  {
+   "n": 1045,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique recto colique",
+   "price": 27600
+  },
+  {
+   "n": 1046,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique rénale",
+   "price": 27600
+  },
+  {
+   "n": 1047,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique testiculaire (une cotation par côté)",
+   "price": 27600
+  },
+  {
+   "n": 1048,
+   "section": "biologie",
+   "name": "Examen Anatomopathologique d’un prélèvement biopsique vésicale",
+   "price": 27600
+  },
+  {
+   "n": 1049,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’un prélèvement provenant d’une résection endoscopique ou d’un curetage de l'endomètre",
+   "price": 33000
+  },
+  {
+   "n": 1050,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’un prélèvement provenant d’une résection endoscopique ou d’un curetage de résection vésicale",
+   "price": 33000
+  },
+  {
+   "n": 1051,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’un prélèvement provenant d’une résection endoscopique ou d’un curetage endo-utérin",
+   "price": 33000
+  },
+  {
+   "n": 1052,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de cystoprostatectomie et curages ganglionnaires",
+   "price": 60500
+  },
+  {
+   "n": 1053,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de laryngectomie et chaînes ganglionnaires satellites",
+   "price": 60500
+  },
+  {
+   "n": 1054,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de mammectomie et curages ganglionnaires (une cotation par côté)",
+   "price": 60500
+  },
+  {
+   "n": 1055,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de néphro-urétérectomie",
+   "price": 60500
+  },
+  {
+   "n": 1056,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'orchiépididymectomie (une cotation par côté)",
+   "price": 60500
+  },
+  {
+   "n": 1057,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'orchiépididymectomie avec curages ganglionnaires (une cotation par côté)",
+   "price": 60500
+  },
+  {
+   "n": 1058,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'ablation de polypes digestifs étagés et individualisés",
+   "price": 60500
+  },
+  {
+   "n": 1059,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'annexectomie utérine (ovaire + trompe)",
+   "price": 60500
+  },
+  {
+   "n": 1060,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de colectomie et de chaînes ganglionnaires satellites",
+   "price": 60500
+  },
+  {
+   "n": 1061,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de duodéno-pancréatectomie",
+   "price": 60500
+  },
+  {
+   "n": 1062,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de gastrectomie et de chaînes ganglionnaires satellites",
+   "price": 60500
+  },
+  {
+   "n": 1063,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de néphro-urétérectomie, surrénalectomie et des ganglions satellites",
+   "price": 60500
+  },
+  {
+   "n": 1064,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de pancréatectomie caudale et splénectomie",
+   "price": 60500
+  },
+  {
+   "n": 1065,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de pneumonectomie et lobectomie pulmonaire multiple",
+   "price": 60500
+  },
+  {
+   "n": 1066,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole de tumorectomies cutanées multiples (deux ou plusieurs naevi), quel qu'en soit le nombre et la ou les localisations",
+   "price": 60500
+  },
+  {
+   "n": 1067,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'exérèse simultanée de plusieurs viscères intéressés par le même processus pathologique (exemple: gastrectomie + colectomie partielle +pancréatectomie) ;",
+   "price": 60500
+  },
+  {
+   "n": 1068,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'hystérectomie totale avec les annexes",
+   "price": 60500
+  },
+  {
+   "n": 1069,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'hystérectomie totale élargie aux paramètres et chaînes ganglionnaires satellites",
+   "price": 60500
+  },
+  {
+   "n": 1070,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'un bilan d'extension des lymphomes (Hodgkin, lymphomes non hodgkiniens)",
+   "price": 60500
+  },
+  {
+   "n": 1071,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire complexe ou de prélèvements nécessitant l'application d'un protocole d'une thyroïdectomie totale et chaînes ganglionnaires satellites",
+   "price": 60500
+  },
+  {
+   "n": 1072,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ablation de végétations adénoïdes",
+   "price": 33000
+  },
+  {
+   "n": 1073,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ablation d'hémorroïdes",
+   "price": 33000
+  },
+  {
+   "n": 1074,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ablation d'un kyste synovial",
+   "price": 33000
+  },
+  {
+   "n": 1075,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ablation d'un polype digestif unique (complet ou fragmenté)",
+   "price": 33000
+  },
+  {
+   "n": 1076,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ablation d'un polype unique du col utérin (complet ou fragmenté)",
+   "price": 33000
+  },
+  {
+   "n": 1077,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ablation d'un polype vésical unique",
+   "price": 33000
+  },
+  {
+   "n": 1078,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ablation d'une lésion cutanée unique (nævus, pendulum, épithélioma baso- cellulaire...)",
+   "price": 33000
+  },
+  {
+   "n": 1079,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'amygdalectomie (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1080,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'appendicectomie",
+   "price": 33000
+  },
+  {
+   "n": 1081,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de cholécystectomie (y compris le ganglion du collet)",
+   "price": 33000
+  },
+  {
+   "n": 1082,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de gastrectomie simple (totale ou partielle)",
+   "price": 33000
+  },
+  {
+   "n": 1083,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de lobectomie pulmonaire simple (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1084,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de néphrectomie simple (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1085,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de parotidectomie",
+   "price": 33000
+  },
+  {
+   "n": 1086,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de pulpectomie testiculaire bilatérale (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1087,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de salpingectomie (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1088,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de splénectomie",
+   "price": 33000
+  },
+  {
+   "n": 1089,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de sympathectomie",
+   "price": 33000
+  },
+  {
+   "n": 1090,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de synoviectomie",
+   "price": 33000
+  },
+  {
+   "n": 1091,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de thyroïdectomie totale ou partielle",
+   "price": 33000
+  },
+  {
+   "n": 1092,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de tumorectomie simple (adénome du sein...) (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1093,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire de vagotomie unilatérale ou bilatérale (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1094,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'épididymectomie (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1095,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'exérèse de la jonction pyélo-urétérale",
+   "price": 33000
+  },
+  {
+   "n": 1096,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'exérèse d'une lésion osseuse",
+   "price": 33000
+  },
+  {
+   "n": 1097,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'hystérectomie totale ou subtotale sans les annexes",
+   "price": 33000
+  },
+  {
+   "n": 1098,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'ovariectomie (une cotation par côté)",
+   "price": 33000
+  },
+  {
+   "n": 1099,
+   "section": "biologie",
+   "name": "Examen anatomopathologique d’une pièce opératoire d'un ganglion ou d'une chaîne ganglionnaire (une chaîne ganglionnaire est assimilée à un organe)",
+   "price": 33000
+  },
+  {
+   "n": 1100,
+   "section": "biologie",
+   "name": "Examen cytopathologique gynécologique provenant d'un ou plusieurs prélèvements effectués à des niveaux différents",
+   "price": 15125
+  },
+  {
+   "n": 1101,
+   "section": "biologie",
+   "name": "Examen cytopathologique sur liquides, épanchements, écoulements, lavages, expectorations, aspirations, brossages, appositions, grattages",
+   "price": 27500
+  },
+  {
+   "n": 1102,
+   "section": "biologie",
+   "name": "Examen cytopathologique sur ponction ganglionnaire ou tumorale, ponction d'organe pour les organes pairs, une cotation par côté.",
+   "price": 33000
+  },
+  {
+   "n": 1103,
+   "section": "biologie",
+   "name": "Examen immunocytochimique de l'étalement d'un produit de ponction d'un organe ou d'un produit d'aspiration ou de liquide de ponction, d'émission ou de lavage (quel que soit le nombre d'anticorps employés)",
+   "price": 55000
+  },
+  {
+   "n": 1104,
+   "section": "biologie",
+   "name": "Examen immunohistochimique sur coupes à congélation, quel que soit le nombre d'anticorps employés",
+   "price": 82500
+  },
+  {
+   "n": 1105,
+   "section": "biologie",
+   "name": "Examen immunohistochimique sur coupes en paraffine,",
+   "price": 55000
+  },
+  {
+   "n": 1106,
+   "section": "biologie",
+   "name": "Examen Parasitologique des selles (EPS)",
+   "price": 3450
+  },
+  {
+   "n": 1107,
+   "section": "biologie",
+   "name": "Facteur rhumatoïde (ou Arthritest) ou FR",
+   "price": 8500
+  },
+  {
+   "n": 1108,
+   "section": "biologie",
+   "name": "Fer sérique",
+   "price": 10000
+  },
+  {
+   "n": 1109,
+   "section": "biologie",
+   "name": "Ferritine",
+   "price": 24000
+  },
+  {
+   "n": 1110,
+   "section": "biologie",
+   "name": "Fibrinogène",
+   "price": 5520
+  },
+  {
+   "n": 1111,
+   "section": "biologie",
+   "name": "Folate sérique / érythrocytaire",
+   "price": 25000
+  },
+  {
+   "n": 1112,
+   "section": "biologie",
+   "name": "Frottis cervico-vaginal (FCV)",
+   "price": 15000
+  },
+  {
+   "n": 1113,
+   "section": "biologie",
+   "name": "Frottis sanguin ou médullaire",
+   "price": 15000
+  },
+  {
+   "n": 1114,
+   "section": "biologie",
+   "name": "FSH Quantitative",
+   "price": 13000
+  },
+  {
+   "n": 1115,
+   "section": "biologie",
+   "name": "G6PD",
+   "price": 23000
+  },
+  {
+   "n": 1116,
+   "section": "biologie",
+   "name": "Gamma Gt",
+   "price": 3500
+  },
+  {
+   "n": 1117,
+   "section": "biologie",
+   "name": "Gaz de sang (PO2, PCO2, PH)",
+   "price": 13800
+  },
+  {
+   "n": 1118,
+   "section": "biologie",
+   "name": "GE/DP",
+   "price": 3500
+  },
+  {
+   "n": 1119,
+   "section": "biologie",
+   "name": "GH-Hormone de croissance",
+   "price": 62100
+  },
+  {
+   "n": 1120,
+   "section": "biologie",
+   "name": "Glycémie Veineuse",
+   "price": 1500
+  },
+  {
+   "n": 1121,
+   "section": "biologie",
+   "name": "Glycosurie",
+   "price": 2300
+  },
+  {
+   "n": 1122,
+   "section": "biologie",
+   "name": "GS/Rh",
+   "price": 2760
+  },
+  {
+   "n": 1123,
+   "section": "biologie",
+   "name": "HAV Ig M Ultra",
+   "price": 15000
+  },
+  {
+   "n": 1124,
+   "section": "biologie",
+   "name": "HCV",
+   "price": 4000
+  },
+  {
+   "n": 1125,
+   "section": "biologie",
+   "name": "HCV Ultra",
+   "price": 11000
+  },
+  {
+   "n": 1126,
+   "section": "biologie",
+   "name": "HDL cholesterol",
+   "price": 7000
+  },
+  {
+   "n": 1127,
+   "section": "biologie",
+   "name": "Hélicobacter (selles)",
+   "price": 10000
+  },
+  {
+   "n": 1128,
+   "section": "biologie",
+   "name": "Hémoculture + ATB ET/OU ATF",
+   "price": 11000
+  },
+  {
+   "n": 1129,
+   "section": "biologie",
+   "name": "Hémoglobine glyquée (Hb A1c)",
+   "price": 10000
+  },
+  {
+   "n": 1130,
+   "section": "biologie",
+   "name": "Hemogramme complet",
+   "price": 4000
+  },
+  {
+   "n": 1131,
+   "section": "biologie",
+   "name": "Hépatite B: charge virale",
+   "price": 50000
+  },
+  {
+   "n": 1132,
+   "section": "biologie",
+   "name": "Hépatite C: Charge virale",
+   "price": 55200
+  },
+  {
+   "n": 1133,
+   "section": "biologie",
+   "name": "Hépatite C: Génotypage",
+   "price": 95000
+  },
+  {
+   "n": 1134,
+   "section": "biologie",
+   "name": "HLA B27 1 ou 2",
+   "price": 78200
+  },
+  {
+   "n": 1135,
+   "section": "biologie",
+   "name": "Hormone thyréotrope",
+   "price": 23000
+  },
+  {
+   "n": 1136,
+   "section": "biologie",
+   "name": "Hyperglycémie provoquée par la voie orale",
+   "price": 25300
+  },
+  {
+   "n": 1137,
+   "section": "biologie",
+   "name": "IGE",
+   "price": 45000
+  },
+  {
+   "n": 1138,
+   "section": "biologie",
+   "name": "IgE Total",
+   "price": 17500
+  },
+  {
+   "n": 1139,
+   "section": "biologie",
+   "name": "Inhibine B",
+   "price": 23000
+  },
+  {
+   "n": 1140,
+   "section": "biologie",
+   "name": "Ionogramme sanguin",
+   "price": 12250
+  },
+  {
+   "n": 1141,
+   "section": "biologie",
+   "name": "Ionogramme urinaire",
+   "price": 17250
+  },
+  {
+   "n": 1142,
+   "section": "biologie",
+   "name": "Kaliémie/Potassium",
+   "price": 4830
+  },
+  {
+   "n": 1143,
+   "section": "biologie",
+   "name": "KOP",
+   "price": 3000
+  },
+  {
+   "n": 1144,
+   "section": "biologie",
+   "name": "LCR + AGS",
+   "price": 10000
+  },
+  {
+   "n": 1145,
+   "section": "biologie",
+   "name": "LCR + ATB",
+   "price": 10000
+  },
+  {
+   "n": 1146,
+   "section": "biologie",
+   "name": "LCR + ATB sans AGS",
+   "price": 10000
+  },
+  {
+   "n": 1147,
+   "section": "biologie",
+   "name": "LCR Etude Chimique",
+   "price": 3500
+  },
+  {
+   "n": 1148,
+   "section": "biologie",
+   "name": "LCR Etude complète",
+   "price": 12000
+  },
+  {
+   "n": 1149,
+   "section": "biologie",
+   "name": "LCR+anti-solude",
+   "price": 10000
+  },
+  {
+   "n": 1150,
+   "section": "biologie",
+   "name": "LDH",
+   "price": 7000
+  },
+  {
+   "n": 1151,
+   "section": "biologie",
+   "name": "LDL Cholesterol",
+   "price": 7000
+  },
+  {
+   "n": 1152,
+   "section": "biologie",
+   "name": "LH Quantitative",
+   "price": 13000
+  },
+  {
+   "n": 1153,
+   "section": "biologie",
+   "name": "LH urinaire",
+   "price": 13000
+  },
+  {
+   "n": 1154,
+   "section": "biologie",
+   "name": "Lipasémie",
+   "price": 6900
+  },
+  {
+   "n": 1155,
+   "section": "biologie",
+   "name": "Lipides Totaux",
+   "price": 4600
+  },
+  {
+   "n": 1156,
+   "section": "biologie",
+   "name": "Lithium",
+   "price": 4000
+  },
+  {
+   "n": 1157,
+   "section": "biologie",
+   "name": "Magnésémie",
+   "price": 2450
+  },
+  {
+   "n": 1158,
+   "section": "biologie",
+   "name": "Magnésium globulaire",
+   "price": 3500
+  },
+  {
+   "n": 1159,
+   "section": "biologie",
+   "name": "Marqueur cardiaque (Myo,CK-MB,cTnI)",
+   "price": 17250
+  },
+  {
+   "n": 1160,
+   "section": "biologie",
+   "name": "MAU (Microalbuminurie) Quantitative",
+   "price": 17250
+  },
+  {
+   "n": 1161,
+   "section": "biologie",
+   "name": "Microalbumine",
+   "price": 4000
+  },
+  {
+   "n": 1162,
+   "section": "biologie",
+   "name": "Mycoplasma (urogénitaux) TDR",
+   "price": 9200
+  },
+  {
+   "n": 1163,
+   "section": "biologie",
+   "name": "Mycoplasma Sérologie",
+   "price": 48000
+  },
+  {
+   "n": 1164,
+   "section": "biologie",
+   "name": "Myélogramme",
+   "price": 24150
+  },
+  {
+   "n": 1165,
+   "section": "biologie",
+   "name": "Myoglobine",
+   "price": 27600
+  },
+  {
+   "n": 1166,
+   "section": "biologie",
+   "name": "NFS",
+   "price": 7000
+  },
+  {
+   "n": 1167,
+   "section": "biologie",
+   "name": "NFS + Réticulocytes",
+   "price": 8500
+  },
+  {
+   "n": 1168,
+   "section": "biologie",
+   "name": "Nitrate ou Nitrite",
+   "price": 3450
+  },
+  {
+   "n": 1169,
+   "section": "biologie",
+   "name": "P.H. urinaire",
+   "price": 1000
+  },
+  {
+   "n": 1170,
+   "section": "biologie",
+   "name": "Patch allergologique",
+   "price": 40250
+  },
+  {
+   "n": 1171,
+   "section": "biologie",
+   "name": "PH urinaire",
+   "price": 2300
+  },
+  {
+   "n": 1172,
+   "section": "biologie",
+   "name": "Phénotype Rhésus : antigène D, C, E et Cw",
+   "price": 7360
+  },
+  {
+   "n": 1173,
+   "section": "biologie",
+   "name": "Phosphatase Alcaline",
+   "price": 3450
+  },
+  {
+   "n": 1174,
+   "section": "biologie",
+   "name": "Phosphatase alcaline (PAL)",
+   "price": 3500
+  },
+  {
+   "n": 1175,
+   "section": "biologie",
+   "name": "Phosphatases Acides totales",
+   "price": 4600
+  },
+  {
+   "n": 1176,
+   "section": "biologie",
+   "name": "Phosphate",
+   "price": 3450
+  },
+  {
+   "n": 1177,
+   "section": "biologie",
+   "name": "Phosphore sang",
+   "price": 2000
+  },
+  {
+   "n": 1178,
+   "section": "biologie",
+   "name": "Plomb dans le sang",
+   "price": 18000
+  },
+  {
+   "n": 1179,
+   "section": "biologie",
+   "name": "Pratique d'examen extemporané sur un ou plusieurs organes et contrôle histopathologie ultérieure, par inclusion et coupe des prélèvements examinés extemporanément",
+   "price": 82500
+  },
+  {
+   "n": 1180,
+   "section": "biologie",
+   "name": "PRICK Test allergologique",
+   "price": 15000
+  },
+  {
+   "n": 1181,
+   "section": "biologie",
+   "name": "Procalcitonine (PCT)",
+   "price": 17250
+  },
+  {
+   "n": 1182,
+   "section": "biologie",
+   "name": "Profil protéique",
+   "price": 30000
+  },
+  {
+   "n": 1183,
+   "section": "biologie",
+   "name": "Progestérone",
+   "price": 27600
+  },
+  {
+   "n": 1184,
+   "section": "biologie",
+   "name": "Prolactinémie",
+   "price": 24150
+  },
+  {
+   "n": 1185,
+   "section": "biologie",
+   "name": "Protéines totales",
+   "price": 2000
+  },
+  {
+   "n": 1186,
+   "section": "biologie",
+   "name": "Protéinurie de 24h",
+   "price": 3000
+  },
+  {
+   "n": 1187,
+   "section": "biologie",
+   "name": "Protidogramme",
+   "price": 13800
+  },
+  {
+   "n": 1188,
+   "section": "biologie",
+   "name": "PTH-Parathormone intacte",
+   "price": 27600
+  },
+  {
+   "n": 1189,
+   "section": "biologie",
+   "name": "Pyoculture + antibiogramme",
+   "price": 11500
+  },
+  {
+   "n": 1190,
+   "section": "biologie",
+   "name": "RAI-Rech Agg irrégulières",
+   "price": 18000
+  },
+  {
+   "n": 1191,
+   "section": "biologie",
+   "name": "Recherche Agglutine irrégulière Anti-Rhésus depis",
+   "price": 11500
+  },
+  {
+   "n": 1192,
+   "section": "biologie",
+   "name": "Recherche Agglutine irrégulière anti-rhésus tirage",
+   "price": 11500
+  },
+  {
+   "n": 1193,
+   "section": "biologie",
+   "name": "Recherche anticorps Immus du syst: Abo dépistage",
+   "price": 17250
+  },
+  {
+   "n": 1194,
+   "section": "biologie",
+   "name": "Recherche anticorps Immus du syst: Abo tirage",
+   "price": 17250
+  },
+  {
+   "n": 1195,
+   "section": "biologie",
+   "name": "Recherche de Cryptocoque",
+   "price": 2000
+  },
+  {
+   "n": 1196,
+   "section": "biologie",
+   "name": "Recherche de microfilaire",
+   "price": 4500
+  },
+  {
+   "n": 1197,
+   "section": "biologie",
+   "name": "Recherche des hématies Fœtales",
+   "price": 4600
+  },
+  {
+   "n": 1198,
+   "section": "biologie",
+   "name": "Recherche d'œufs bilharzie (urines terminales)",
+   "price": 3450
+  },
+  {
+   "n": 1199,
+   "section": "biologie",
+   "name": "Rotavirus",
+   "price": 11500
+  },
+  {
+   "n": 1200,
+   "section": "biologie",
+   "name": "Rubéole contrôle",
+   "price": 11500
+  },
+  {
+   "n": 1201,
+   "section": "biologie",
+   "name": "Scotch test",
+   "price": 10350
+  },
+  {
+   "n": 1202,
+   "section": "biologie",
+   "name": "Sels et pigments Biliaires",
+   "price": 2300
+  },
+  {
+   "n": 1203,
+   "section": "biologie",
+   "name": "Sérodiagnostic de Widal (SDW)",
+   "price": 9200
+  },
+  {
+   "n": 1204,
+   "section": "biologie",
+   "name": "Sérologie complète de la dengue (NS1, Ig M, Ig G)",
+   "price": 10000
+  },
+  {
+   "n": 1205,
+   "section": "biologie",
+   "name": "Sérologie de la rubéole",
+   "price": 31050
+  },
+  {
+   "n": 1206,
+   "section": "biologie",
+   "name": "Sérologie de la toxoplasmose",
+   "price": 31050
+  },
+  {
+   "n": 1207,
+   "section": "biologie",
+   "name": "Sérologie de la toxoplasmose (Contrôle)",
+   "price": 12000
+  },
+  {
+   "n": 1208,
+   "section": "biologie",
+   "name": "Sérotonine",
+   "price": 35000
+  },
+  {
+   "n": 1209,
+   "section": "biologie",
+   "name": "Sérotypage d’une espèce bactérienne",
+   "price": 15000
+  },
+  {
+   "n": 1210,
+   "section": "biologie",
+   "name": "Sodium / Natremie",
+   "price": 3450
+  },
+  {
+   "n": 1211,
+   "section": "biologie",
+   "name": "Sodium Urinaire",
+   "price": 3450
+  },
+  {
+   "n": 1212,
+   "section": "biologie",
+   "name": "Splenogramme",
+   "price": 11500
+  },
+  {
+   "n": 1213,
+   "section": "biologie",
+   "name": "T3 Libre / Free T3 (FT3)",
+   "price": 24150
+  },
+  {
+   "n": 1214,
+   "section": "biologie",
+   "name": "T3, T4, TSH (Bilan thyroïdien)",
+   "price": 24150
+  },
+  {
+   "n": 1215,
+   "section": "biologie",
+   "name": "T4 Libre / Free T4 (FT4)",
+   "price": 24150
+  },
+  {
+   "n": 1216,
+   "section": "biologie",
+   "name": "Taux de FSH",
+   "price": 24150
+  },
+  {
+   "n": 1217,
+   "section": "biologie",
+   "name": "Taux de LH",
+   "price": 25875
+  },
+  {
+   "n": 1218,
+   "section": "biologie",
+   "name": "Taux de Prothrombine (TP) ou TQ(QUICK)",
+   "price": 5520
+  },
+  {
+   "n": 1219,
+   "section": "biologie",
+   "name": "Temps de Céphaline Activée (TCA) ou TCK",
+   "price": 5500
+  },
+  {
+   "n": 1220,
+   "section": "biologie",
+   "name": "Temps de Coagulation (TC)",
+   "price": 2800
+  },
+  {
+   "n": 1221,
+   "section": "biologie",
+   "name": "Temps de Howell",
+   "price": 2000
+  },
+  {
+   "n": 1222,
+   "section": "biologie",
+   "name": "Temps de Lyse du caillot sanguin et plasmatique",
+   "price": 1500
+  },
+  {
+   "n": 1223,
+   "section": "biologie",
+   "name": "Temps de Saignement (TS)",
+   "price": 2800
+  },
+  {
+   "n": 1224,
+   "section": "biologie",
+   "name": "Temps de Thrombine",
+   "price": 5500
+  },
+  {
+   "n": 1225,
+   "section": "biologie",
+   "name": "Test de Coombs indirect",
+   "price": 12000
+  },
+  {
+   "n": 1226,
+   "section": "biologie",
+   "name": "Testostérone",
+   "price": 24000
+  },
+  {
+   "n": 1227,
+   "section": "biologie",
+   "name": "Thyroglobuline",
+   "price": 18000
+  },
+  {
+   "n": 1228,
+   "section": "biologie",
+   "name": "TIG sériques",
+   "price": 4000
+  },
+  {
+   "n": 1229,
+   "section": "biologie",
+   "name": "TRANSAMINASES HEPATIQUES OU ALAT/ASAT",
+   "price": 2250
+  },
+  {
+   "n": 1230,
+   "section": "biologie",
+   "name": "Triglycérides",
+   "price": 3450
+  },
+  {
+   "n": 1231,
+   "section": "biologie",
+   "name": "Troponine I",
+   "price": 17250
+  },
+  {
+   "n": 1232,
+   "section": "biologie",
+   "name": "TSH Ultra",
+   "price": 16100
+  },
+  {
+   "n": 1233,
+   "section": "biologie",
+   "name": "Typage de la nature de la protéinurie (sélective ou pas)",
+   "price": 30000
+  },
+  {
+   "n": 1234,
+   "section": "biologie",
+   "name": "Uricurie/Acide urique urinaire",
+   "price": 3500
+  },
+  {
+   "n": 1235,
+   "section": "biologie",
+   "name": "Uroculture + Antibiogramme",
+   "price": 11500
+  },
+  {
+   "n": 1236,
+   "section": "biologie",
+   "name": "VDRL/TPHA (Sérologie syphillitique)",
+   "price": 3000
+  },
+  {
+   "n": 1237,
+   "section": "biologie",
+   "name": "Vitamine B12 serique/Cobalamine",
+   "price": 27600
+  },
+  {
+   "n": 1238,
+   "section": "biologie",
+   "name": "Vitamine D- Calcitriol",
+   "price": 29000
+  },
+  {
+   "n": 1239,
+   "section": "biologie",
+   "name": "Vitesse de sédimentation",
+   "price": 2760
+  },
+  {
+   "n": 1240,
+   "section": "biologie",
+   "name": "Volume globulaire moyen",
+   "price": 4500
+  },
+  {
+   "n": 1241,
+   "section": "biologie",
+   "name": "Xylose (test au D-Xylose)",
+   "price": 21000
+  },
+  {
+   "n": 1242,
+   "section": "biologie",
+   "name": "ZINC",
+   "price": 18000
+  },
+  {
+   "n": 1243,
+   "section": "imagerie",
+   "name": "A.S.P débout et couché",
+   "price": 15000
+  },
+  {
+   "n": 1244,
+   "section": "imagerie",
+   "name": "A.S.P. (couché ou debout) F",
+   "price": 10000
+  },
+  {
+   "n": 1245,
+   "section": "imagerie",
+   "name": "A.S.P. (couché ou debout) F/P",
+   "price": 15000
+  },
+  {
+   "n": 1246,
+   "section": "imagerie",
+   "name": "Blondeau + Face haute",
+   "price": 10000
+  },
+  {
+   "n": 1247,
+   "section": "imagerie",
+   "name": "Cystoscopie chez l'homme et chez l'enfant",
+   "price": 55000
+  },
+  {
+   "n": 1248,
+   "section": "imagerie",
+   "name": "Défilé cervical",
+   "price": 10000
+  },
+  {
+   "n": 1249,
+   "section": "imagerie",
+   "name": "Défilé femoro-patellaire",
+   "price": 10000
+  },
+  {
+   "n": 1250,
+   "section": "imagerie",
+   "name": "Défilé mandibulaire",
+   "price": 10000
+  },
+  {
+   "n": 1251,
+   "section": "imagerie",
+   "name": "E C G Holter (24h) / holter tensionnel (MAPA)",
+   "price": 28000
+  },
+  {
+   "n": 1252,
+   "section": "imagerie",
+   "name": "Endoscopie bronchique",
+   "price": 30000
+  },
+  {
+   "n": 1253,
+   "section": "imagerie",
+   "name": "Fibroscopie digestive haute",
+   "price": 22500
+  },
+  {
+   "n": 1254,
+   "section": "imagerie",
+   "name": "Genou axial",
+   "price": 10000
+  },
+  {
+   "n": 1255,
+   "section": "imagerie",
+   "name": "Gril Costal Face",
+   "price": 10000
+  },
+  {
+   "n": 1256,
+   "section": "imagerie",
+   "name": "Gril Costal Face + Oblique",
+   "price": 10000
+  },
+  {
+   "n": 1257,
+   "section": "imagerie",
+   "name": "Hystérosalpingographie",
+   "price": 25000
+  },
+  {
+   "n": 1258,
+   "section": "imagerie",
+   "name": "Maxillaire défile",
+   "price": 10000
+  },
+  {
+   "n": 1259,
+   "section": "imagerie",
+   "name": "Panoramique dentaire",
+   "price": 10000
+  },
+  {
+   "n": 1260,
+   "section": "imagerie",
+   "name": "Parties molles",
+   "price": 10000
+  },
+  {
+   "n": 1261,
+   "section": "imagerie",
+   "name": "Radiographie de l’articulation sacro-iliaque",
+   "price": 10000
+  },
+  {
+   "n": 1262,
+   "section": "imagerie",
+   "name": "Radiographie de l’articulation Sterno-claviculaire",
+   "price": 10000
+  },
+  {
+   "n": 1263,
+   "section": "imagerie",
+   "name": "Radiographie de l’articulation Temporo-maxillaire (A.T.M.)",
+   "price": 10000
+  },
+  {
+   "n": 1264,
+   "section": "imagerie",
+   "name": "Radiographie de l’Atlas-axis F (bouche ouverte)",
+   "price": 10000
+  },
+  {
+   "n": 1265,
+   "section": "imagerie",
+   "name": "Radiographie de l’Atlas-axis F/P",
+   "price": 10000
+  },
+  {
+   "n": 1266,
+   "section": "imagerie",
+   "name": "Radiographie de l’avant-bras F",
+   "price": 10000
+  },
+  {
+   "n": 1267,
+   "section": "imagerie",
+   "name": "Radiographie de l’avant-bras F/P",
+   "price": 10000
+  },
+  {
+   "n": 1268,
+   "section": "imagerie",
+   "name": "Radiographie de l’Epaule F",
+   "price": 10000
+  },
+  {
+   "n": 1269,
+   "section": "imagerie",
+   "name": "Radiographie de l’épaule F/P",
+   "price": 10000
+  },
+  {
+   "n": 1270,
+   "section": "imagerie",
+   "name": "Radiographie de l’Omoplate F",
+   "price": 10000
+  },
+  {
+   "n": 1271,
+   "section": "imagerie",
+   "name": "Radiographie de l’Omoplate F/P",
+   "price": 10000
+  },
+  {
+   "n": 1272,
+   "section": "imagerie",
+   "name": "Radiographie de l’Orteil F",
+   "price": 10000
+  },
+  {
+   "n": 1273,
+   "section": "imagerie",
+   "name": "Radiographie de l’Orteil F/P",
+   "price": 10000
+  },
+  {
+   "n": 1274,
+   "section": "imagerie",
+   "name": "Radiographie de l’os propre du nez",
+   "price": 10000
+  },
+  {
+   "n": 1275,
+   "section": "imagerie",
+   "name": "Radiographie de la Cheville F",
+   "price": 10000
+  },
+  {
+   "n": 1276,
+   "section": "imagerie",
+   "name": "Radiographie de la Cheville F/P",
+   "price": 10000
+  },
+  {
+   "n": 1277,
+   "section": "imagerie",
+   "name": "Radiographie de la Clavicule F",
+   "price": 10000
+  },
+  {
+   "n": 1278,
+   "section": "imagerie",
+   "name": "Radiographie de la Face",
+   "price": 10000
+  },
+  {
+   "n": 1279,
+   "section": "imagerie",
+   "name": "Radiographie de la hanche F",
+   "price": 10000
+  },
+  {
+   "n": 1280,
+   "section": "imagerie",
+   "name": "Radiographie de la Jambe F",
+   "price": 10000
+  },
+  {
+   "n": 1281,
+   "section": "imagerie",
+   "name": "Radiographie de la Jambe F/P",
+   "price": 10000
+  },
+  {
+   "n": 1282,
+   "section": "imagerie",
+   "name": "Radiographie de la Main F",
+   "price": 10000
+  },
+  {
+   "n": 1283,
+   "section": "imagerie",
+   "name": "Radiographie de la main f + ¾",
+   "price": 10000
+  },
+  {
+   "n": 1284,
+   "section": "imagerie",
+   "name": "Radiographie du Bassin (3/4 alaire ou 3/4 obturateur)",
+   "price": 10000
+  },
+  {
+   "n": 1285,
+   "section": "imagerie",
+   "name": "Radiographie du bassin f",
+   "price": 10000
+  },
+  {
+   "n": 1286,
+   "section": "imagerie",
+   "name": "Radiographie du Bassin F/Oblique",
+   "price": 10000
+  },
+  {
+   "n": 1287,
+   "section": "imagerie",
+   "name": "Radiographie du Bassin F-3/4 (2 incidences)",
+   "price": 10000
+  },
+  {
+   "n": 1288,
+   "section": "imagerie",
+   "name": "Radiographie du Bassin F-3/4 (3 incidences)",
+   "price": 12500
+  },
+  {
+   "n": 1289,
+   "section": "imagerie",
+   "name": "Radiographie du Bras F",
+   "price": 10000
+  },
+  {
+   "n": 1290,
+   "section": "imagerie",
+   "name": "Radiographie du Bras F/P",
+   "price": 10000
+  },
+  {
+   "n": 1291,
+   "section": "imagerie",
+   "name": "Radiographie du Calcanéum F/P",
+   "price": 10000
+  },
+  {
+   "n": 1292,
+   "section": "imagerie",
+   "name": "Radiographie du Cavum",
+   "price": 10000
+  },
+  {
+   "n": 1293,
+   "section": "imagerie",
+   "name": "Radiographie du Coude F",
+   "price": 10000
+  },
+  {
+   "n": 1294,
+   "section": "imagerie",
+   "name": "Radiographie du Coude F/P",
+   "price": 10000
+  },
+  {
+   "n": 1295,
+   "section": "imagerie",
+   "name": "Radiographie du crâne (Blondeau)",
+   "price": 10000
+  },
+  {
+   "n": 1296,
+   "section": "imagerie",
+   "name": "Radiographie du crâne chaussée iii /cotes",
+   "price": 10000
+  },
+  {
+   "n": 1297,
+   "section": "imagerie",
+   "name": "Radiographie du Crâne F ou P",
+   "price": 10000
+  },
+  {
+   "n": 1298,
+   "section": "imagerie",
+   "name": "Radiographie du Crâne F/2P",
+   "price": 12500
+  },
+  {
+   "n": 1299,
+   "section": "imagerie",
+   "name": "Radiographie du Crâne F/P",
+   "price": 10000
+  },
+  {
+   "n": 1300,
+   "section": "imagerie",
+   "name": "Radiographie du crâne schuller /1 coté",
+   "price": 10000
+  },
+  {
+   "n": 1301,
+   "section": "imagerie",
+   "name": "Radiographie du crâne schuller /2 cotés",
+   "price": 10000
+  },
+  {
+   "n": 1302,
+   "section": "imagerie",
+   "name": "Radiographie du crâne stenvers 1 coté",
+   "price": 10000
+  },
+  {
+   "n": 1303,
+   "section": "imagerie",
+   "name": "Radiographie du crâne stenvers 2 cotés",
+   "price": 20000
+  },
+  {
+   "n": 1304,
+   "section": "imagerie",
+   "name": "Radiographie du crâne worms",
+   "price": 10000
+  },
+  {
+   "n": 1305,
+   "section": "imagerie",
+   "name": "Radiographie du Doigt F/P",
+   "price": 10000
+  },
+  {
+   "n": 1306,
+   "section": "imagerie",
+   "name": "Radiographie du Fémur F",
+   "price": 10000
+  },
+  {
+   "n": 1307,
+   "section": "imagerie",
+   "name": "Radiographie du Fémur F/P",
+   "price": 10000
+  },
+  {
+   "n": 1308,
+   "section": "imagerie",
+   "name": "Radiographie du Genou F",
+   "price": 10000
+  },
+  {
+   "n": 1309,
+   "section": "imagerie",
+   "name": "Radiographie du Genou F/P",
+   "price": 10000
+  },
+  {
+   "n": 1310,
+   "section": "imagerie",
+   "name": "Radiographie du Pied F",
+   "price": 10000
+  },
+  {
+   "n": 1311,
+   "section": "imagerie",
+   "name": "Radiographie du Pied F/P",
+   "price": 10000
+  },
+  {
+   "n": 1312,
+   "section": "imagerie",
+   "name": "Radiographie du Poignet F",
+   "price": 10000
+  },
+  {
+   "n": 1313,
+   "section": "imagerie",
+   "name": "Radiographie du Poignet F/P",
+   "price": 10000
+  },
+  {
+   "n": 1314,
+   "section": "imagerie",
+   "name": "Radiographie du Poumon F/P",
+   "price": 10000
+  },
+  {
+   "n": 1315,
+   "section": "imagerie",
+   "name": "Radiographie du rachis cervical (flexion dynamique)",
+   "price": 10000
+  },
+  {
+   "n": 1316,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Cervical F",
+   "price": 10000
+  },
+  {
+   "n": 1317,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Cervical F/ P-3/4",
+   "price": 20000
+  },
+  {
+   "n": 1318,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Cervical F/P",
+   "price": 10000
+  },
+  {
+   "n": 1319,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Dorsal F",
+   "price": 10000
+  },
+  {
+   "n": 1320,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Dorsal F/P",
+   "price": 10000
+  },
+  {
+   "n": 1321,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis dorso-lombaire F",
+   "price": 10000
+  },
+  {
+   "n": 1322,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis dorso-lombaire oblique droit",
+   "price": 10000
+  },
+  {
+   "n": 1323,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis dorso-lombaire oblique gauche",
+   "price": 10000
+  },
+  {
+   "n": 1324,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Lombaire F",
+   "price": 10000
+  },
+  {
+   "n": 1325,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Lombaire F/P",
+   "price": 10000
+  },
+  {
+   "n": 1326,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Lombaire F/P-3/4 (1 incidence)",
+   "price": 20000
+  },
+  {
+   "n": 1327,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis Lombaire F/P-3/4 (2 incidences)",
+   "price": 20000
+  },
+  {
+   "n": 1328,
+   "section": "imagerie",
+   "name": "Radiographie du Rachis lombo-sacré F/P",
+   "price": 10000
+  },
+  {
+   "n": 1329,
+   "section": "imagerie",
+   "name": "Radiographie du Sacrum ou Coccyx F",
+   "price": 10000
+  },
+  {
+   "n": 1330,
+   "section": "imagerie",
+   "name": "Radiographie du Sacrum ou Coccyx F/P",
+   "price": 10000
+  },
+  {
+   "n": 1331,
+   "section": "imagerie",
+   "name": "Radiographie du Sternum F ou Profil",
+   "price": 10000
+  },
+  {
+   "n": 1332,
+   "section": "imagerie",
+   "name": "Radiographie du Sternum F/P",
+   "price": 10000
+  },
+  {
+   "n": 1333,
+   "section": "imagerie",
+   "name": "Radiographie du Thorax F",
+   "price": 10000
+  },
+  {
+   "n": 1334,
+   "section": "imagerie",
+   "name": "Radiographie du Thorax F/P",
+   "price": 10000
+  },
+  {
+   "n": 1335,
+   "section": "imagerie",
+   "name": "Radiographie hanche F/P",
+   "price": 10000
+  },
+  {
+   "n": 1336,
+   "section": "imagerie",
+   "name": "Radiographie pulmonaire F",
+   "price": 10000
+  },
+  {
+   "n": 1337,
+   "section": "imagerie",
+   "name": "Radiographie pulmonaire F/p",
+   "price": 10000
+  },
+  {
+   "n": 1338,
+   "section": "imagerie",
+   "name": "Radiographie pulmonaire P",
+   "price": 10000
+  },
+  {
+   "n": 1339,
+   "section": "imagerie",
+   "name": "Saccoradiculographie",
+   "price": 10000
+  },
+  {
+   "n": 1340,
+   "section": "imagerie",
+   "name": "Scintigraphie myocardique (effort +repos)",
+   "price": 120000
+  },
+  {
+   "n": 1341,
+   "section": "imagerie",
+   "name": "Scintigraphie myocardique (effort simple ou repos simple)",
+   "price": 80000
+  },
+  {
+   "n": 1342,
+   "section": "imagerie",
+   "name": "Scintigraphie myocardique (persantine)",
+   "price": 120000
+  },
+  {
+   "n": 1343,
+   "section": "imagerie",
+   "name": "Scintigraphie osseuse corps entier",
+   "price": 80000
+  },
+  {
+   "n": 1344,
+   "section": "imagerie",
+   "name": "Scintigraphie osseuse trois temps",
+   "price": 80000
+  },
+  {
+   "n": 1345,
+   "section": "imagerie",
+   "name": "Scintigraphie pulmonaire (perfusion)",
+   "price": 60000
+  },
+  {
+   "n": 1346,
+   "section": "imagerie",
+   "name": "Scintigraphie rénale DMSA",
+   "price": 60000
+  },
+  {
+   "n": 1347,
+   "section": "imagerie",
+   "name": "Scintigraphie Thyroïde",
+   "price": 40000
+  },
+  {
+   "n": 1348,
+   "section": "imagerie",
+   "name": "Télécoeur",
+   "price": 10000
+  },
+  {
+   "n": 1349,
+   "section": "imagerie",
+   "name": "Transit du grêle",
+   "price": 25000
+  },
+  {
+   "n": 1350,
+   "section": "imagerie",
+   "name": "Transit oeso-gastroduodénal",
+   "price": 25000
+  },
+  {
+   "n": 1351,
+   "section": "imagerie",
+   "name": "Transit oeso-gastroduodénal double contraste",
+   "price": 25000
+  },
+  {
+   "n": 1352,
+   "section": "imagerie",
+   "name": "Transit œsophagien",
+   "price": 25000
+  },
+  {
+   "n": 1353,
+   "section": "imagerie",
+   "name": "UCR (Uretéro-Cystographie-rétrograde)",
+   "price": 25000
+  },
+  {
+   "n": 1354,
+   "section": "imagerie",
+   "name": "UIV + clichés mictionnels",
+   "price": 25000
+  },
+  {
+   "n": 1355,
+   "section": "imagerie",
+   "name": "UIV+produits",
+   "price": 25000
+  },
+  {
+   "n": 1356,
+   "section": "imagerie",
+   "name": "Urétrocystographie rétrograde (UCR)",
+   "price": 25000
+  },
+  {
+   "n": 1357,
+   "section": "imagerie",
+   "name": "Urographie intraveineuse (UIV)",
+   "price": 25000
+  },
+  {
+   "n": 1358,
+   "section": "imagerie",
+   "name": "Echographie Abdominale",
+   "price": 10000
+  },
+  {
+   "n": 1359,
+   "section": "imagerie",
+   "name": "Echographie abdomino-pelvienne",
+   "price": 15000
+  },
+  {
+   "n": 1360,
+   "section": "imagerie",
+   "name": "Echographie articulaire",
+   "price": 15000
+  },
+  {
+   "n": 1361,
+   "section": "imagerie",
+   "name": "Echographie cardiaque",
+   "price": 25000
+  },
+  {
+   "n": 1362,
+   "section": "imagerie",
+   "name": "Echographie cervicale/ thyroïdienne",
+   "price": 15000
+  },
+  {
+   "n": 1363,
+   "section": "imagerie",
+   "name": "Echographie de la main",
+   "price": 17500
+  },
+  {
+   "n": 1364,
+   "section": "imagerie",
+   "name": "Echographie de l'arbre urinaire",
+   "price": 15000
+  },
+  {
+   "n": 1365,
+   "section": "imagerie",
+   "name": "Echographie d'effort ou de stress ou à la dobutamine",
+   "price": 50000
+  },
+  {
+   "n": 1366,
+   "section": "imagerie",
+   "name": "Echographie des bourses /simple",
+   "price": 15000
+  },
+  {
+   "n": 1367,
+   "section": "imagerie",
+   "name": "Echographie des parties molles",
+   "price": 25000
+  },
+  {
+   "n": 1368,
+   "section": "imagerie",
+   "name": "Echographie doppler des bourses",
+   "price": 25000
+  },
+  {
+   "n": 1369,
+   "section": "imagerie",
+   "name": "Echographie doppler des vaisseaux du cou",
+   "price": 25000
+  },
+  {
+   "n": 1370,
+   "section": "imagerie",
+   "name": "Echographie doppler obstétricale",
+   "price": 25000
+  },
+  {
+   "n": 1371,
+   "section": "imagerie",
+   "name": "Echographie doppler pelvien",
+   "price": 20000
+  },
+  {
+   "n": 1372,
+   "section": "imagerie",
+   "name": "Echographie doppler rénale",
+   "price": 25000
+  },
+  {
+   "n": 1373,
+   "section": "imagerie",
+   "name": "Echographie doppler vasculaire artérielle",
+   "price": 25000
+  },
+  {
+   "n": 1374,
+   "section": "imagerie",
+   "name": "Echographie doppler vasculaire de la cheville",
+   "price": 25000
+  },
+  {
+   "n": 1375,
+   "section": "imagerie",
+   "name": "Echographie doppler vasculaire de membres inférieurs",
+   "price": 25000
+  },
+  {
+   "n": 1376,
+   "section": "imagerie",
+   "name": "Echographie doppler vasculaire veineuse",
+   "price": 25000
+  },
+  {
+   "n": 1377,
+   "section": "imagerie",
+   "name": "Echographie du contenu utérin",
+   "price": 15000
+  },
+  {
+   "n": 1378,
+   "section": "imagerie",
+   "name": "Echographie du thorax",
+   "price": 15000
+  },
+  {
+   "n": 1379,
+   "section": "imagerie",
+   "name": "Echographie endo-cavitaire",
+   "price": 15000
+  },
+  {
+   "n": 1380,
+   "section": "imagerie",
+   "name": "Echographie foie et biliaire",
+   "price": 15000
+  },
+  {
+   "n": 1381,
+   "section": "imagerie",
+   "name": "Echographie frontale",
+   "price": 15000
+  },
+  {
+   "n": 1382,
+   "section": "imagerie",
+   "name": "Echographie hépatique",
+   "price": 10000
+  },
+  {
+   "n": 1383,
+   "section": "imagerie",
+   "name": "Echographie mammaire",
+   "price": 15000
+  },
+  {
+   "n": 1384,
+   "section": "imagerie",
+   "name": "Echographie membre pelvien (parties molles)",
+   "price": 15000
+  },
+  {
+   "n": 1385,
+   "section": "imagerie",
+   "name": "Echographie membre thoracique (parties molles)",
+   "price": 15000
+  },
+  {
+   "n": 1386,
+   "section": "imagerie",
+   "name": "Echographie obstétricale",
+   "price": 15000
+  },
+  {
+   "n": 1387,
+   "section": "imagerie",
+   "name": "Echographie oculaire",
+   "price": 15000
+  },
+  {
+   "n": 1388,
+   "section": "imagerie",
+   "name": "Echographie parotidienne",
+   "price": 15000
+  },
+  {
+   "n": 1389,
+   "section": "imagerie",
+   "name": "Echographie pelvienne (ou écho gynécologique)",
+   "price": 10000
+  },
+  {
+   "n": 1390,
+   "section": "imagerie",
+   "name": "Echographie pelvienne + testicules",
+   "price": 15000
+  },
+  {
+   "n": 1391,
+   "section": "imagerie",
+   "name": "Echographie périnéale",
+   "price": 15000
+  },
+  {
+   "n": 1392,
+   "section": "imagerie",
+   "name": "Echographie prostatique",
+   "price": 10000
+  },
+  {
+   "n": 1393,
+   "section": "imagerie",
+   "name": "Echographie Rénale",
+   "price": 10000
+  },
+  {
+   "n": 1394,
+   "section": "imagerie",
+   "name": "Echographie sternale",
+   "price": 15000
+  },
+  {
+   "n": 1395,
+   "section": "imagerie",
+   "name": "Echographie Transfontanellaire",
+   "price": 15000
+  },
+  {
+   "n": 1396,
+   "section": "imagerie",
+   "name": "Echographie Transoesophagienne (ETO)",
+   "price": 50000
+  },
+  {
+   "n": 1397,
+   "section": "imagerie",
+   "name": "Echographie Vasculaire",
+   "price": 20000
+  },
+  {
+   "n": 1398,
+   "section": "imagerie",
+   "name": "Echographie vésico-prostatique",
+   "price": 15000
+  },
+  {
+   "n": 1399,
+   "section": "imagerie",
+   "name": "Sacnner abdomen",
+   "price": 40000
+  },
+  {
+   "n": 1400,
+   "section": "imagerie",
+   "name": "Scanner abdominal et pelvien",
+   "price": 40000
+  },
+  {
+   "n": 1401,
+   "section": "imagerie",
+   "name": "Angio scanner aorte thoracique/abdomino-pelvienne",
+   "price": 57500
+  },
+  {
+   "n": 1402,
+   "section": "imagerie",
+   "name": "Angio scanner artères rénales",
+   "price": 57500
+  },
+  {
+   "n": 1403,
+   "section": "imagerie",
+   "name": "Angio scanner cérébral",
+   "price": 57500
+  },
+  {
+   "n": 1404,
+   "section": "imagerie",
+   "name": "Angio scanner crane-thorax- abdomino-pelvienne",
+   "price": 100000
+  },
+  {
+   "n": 1405,
+   "section": "imagerie",
+   "name": "Angio scanner membres inferieurs",
+   "price": 57500
+  },
+  {
+   "n": 1406,
+   "section": "imagerie",
+   "name": "Angio scanner membres supérieurs",
+   "price": 57500
+  },
+  {
+   "n": 1407,
+   "section": "imagerie",
+   "name": "Angio scanner thorax-pulmonaire",
+   "price": 50000
+  },
+  {
+   "n": 1408,
+   "section": "imagerie",
+   "name": "Angio scanner tronc supra-aortique",
+   "price": 57500
+  },
+  {
+   "n": 1409,
+   "section": "imagerie",
+   "name": "Angio scanner tronc supra-aortique + cérébral",
+   "price": 57500
+  },
+  {
+   "n": 1410,
+   "section": "imagerie",
+   "name": "Angio-thorax",
+   "price": 40000
+  },
+  {
+   "n": 1411,
+   "section": "imagerie",
+   "name": "Bodyscanner",
+   "price": 125000
+  },
+  {
+   "n": 1412,
+   "section": "imagerie",
+   "name": "Scanner du cavum",
+   "price": 40000
+  },
+  {
+   "n": 1413,
+   "section": "imagerie",
+   "name": "Scanner cérébral",
+   "price": 40000
+  },
+  {
+   "n": 1414,
+   "section": "imagerie",
+   "name": "Scanner cérébral et cervical",
+   "price": 57500
+  },
+  {
+   "n": 1415,
+   "section": "imagerie",
+   "name": "Coloscanner",
+   "price": 40000
+  },
+  {
+   "n": 1416,
+   "section": "imagerie",
+   "name": "Scanner cou",
+   "price": 40000
+  },
+  {
+   "n": 1417,
+   "section": "imagerie",
+   "name": "Scanner du crane/cervical",
+   "price": 40000
+  },
+  {
+   "n": 1418,
+   "section": "imagerie",
+   "name": "Dentascan",
+   "price": 40000
+  },
+  {
+   "n": 1419,
+   "section": "imagerie",
+   "name": "Entéroscanner",
+   "price": 40000
+  },
+  {
+   "n": 1420,
+   "section": "imagerie",
+   "name": "Scanner orbites",
+   "price": 40000
+  },
+  {
+   "n": 1421,
+   "section": "imagerie",
+   "name": "Rachis cervical",
+   "price": 40000
+  },
+  {
+   "n": 1422,
+   "section": "imagerie",
+   "name": "Rachis cervico-dorso-lombaire",
+   "price": 40000
+  },
+  {
+   "n": 1423,
+   "section": "imagerie",
+   "name": "Rachis dorsal",
+   "price": 40000
+  },
+  {
+   "n": 1424,
+   "section": "imagerie",
+   "name": "Rachis dorso-lombaire",
+   "price": 40000
+  },
+  {
+   "n": 1425,
+   "section": "imagerie",
+   "name": "Rachis lombaire",
+   "price": 40000
+  },
+  {
+   "n": 1426,
+   "section": "imagerie",
+   "name": "Rachis myéloscanner",
+   "price": 40000
+  },
+  {
+   "n": 1427,
+   "section": "imagerie",
+   "name": "Rachis sacrum / coccyx",
+   "price": 40000
+  },
+  {
+   "n": 1428,
+   "section": "imagerie",
+   "name": "Scanner bassin",
+   "price": 40000
+  },
+  {
+   "n": 1429,
+   "section": "imagerie",
+   "name": "Scanner ceinture scapulaire (épaule clavicule)",
+   "price": 40000
+  },
+  {
+   "n": 1430,
+   "section": "imagerie",
+   "name": "Scanner cheville",
+   "price": 50000
+  },
+  {
+   "n": 1431,
+   "section": "imagerie",
+   "name": "Scanner coude",
+   "price": 50000
+  },
+  {
+   "n": 1432,
+   "section": "imagerie",
+   "name": "Scanner épaule",
+   "price": 50000
+  },
+  {
+   "n": 1433,
+   "section": "imagerie",
+   "name": "Scanner genou",
+   "price": 50000
+  },
+  {
+   "n": 1434,
+   "section": "imagerie",
+   "name": "Scanner hanche",
+   "price": 40000
+  },
+  {
+   "n": 1435,
+   "section": "imagerie",
+   "name": "Scanner parotide",
+   "price": 40000
+  },
+  {
+   "n": 1436,
+   "section": "imagerie",
+   "name": "Scanner pelvis",
+   "price": 40000
+  },
+  {
+   "n": 1437,
+   "section": "imagerie",
+   "name": "Scanner poignet",
+   "price": 50000
+  },
+  {
+   "n": 1438,
+   "section": "imagerie",
+   "name": "Scanner selle turcique",
+   "price": 40000
+  },
+  {
+   "n": 1439,
+   "section": "imagerie",
+   "name": "Scanner thoraco-abdominopelvien",
+   "price": 57500
+  },
+  {
+   "n": 1440,
+   "section": "imagerie",
+   "name": "Scanner thorax osseux (sternum/ cotes)",
+   "price": 40000
+  },
+  {
+   "n": 1441,
+   "section": "imagerie",
+   "name": "Uroscanner",
+   "price": 50000
+  },
+  {
+   "n": 1442,
+   "section": "imagerie",
+   "name": "IRM abdomen",
+   "price": 92000
+  },
+  {
+   "n": 1443,
+   "section": "imagerie",
+   "name": "IRM angio-thorax",
+   "price": 92000
+  },
+  {
+   "n": 1444,
+   "section": "imagerie",
+   "name": "BodyIRM",
+   "price": 300000
+  },
+  {
+   "n": 1445,
+   "section": "imagerie",
+   "name": "IRM aorte thoracique/abdo",
+   "price": 92000
+  },
+  {
+   "n": 1446,
+   "section": "imagerie",
+   "name": "IRM artères rénales",
+   "price": 92000
+  },
+  {
+   "n": 1447,
+   "section": "imagerie",
+   "name": "IRM cérébral",
+   "price": 92000
+  },
+  {
+   "n": 1448,
+   "section": "imagerie",
+   "name": "IRM cervical",
+   "price": 92000
+  },
+  {
+   "n": 1449,
+   "section": "imagerie",
+   "name": "IRM cou ORL",
+   "price": 92000
+  },
+  {
+   "n": 1450,
+   "section": "imagerie",
+   "name": "IRM crane/cervical",
+   "price": 92000
+  },
+  {
+   "n": 1451,
+   "section": "imagerie",
+   "name": "IRM crane-thorax-abdo-pelvienne",
+   "price": 250000
+  },
+  {
+   "n": 1452,
+   "section": "imagerie",
+   "name": "IRM entero IRM",
+   "price": 92000
+  },
+  {
+   "n": 1453,
+   "section": "imagerie",
+   "name": "IRM fœtale",
+   "price": 92000
+  },
+  {
+   "n": 1454,
+   "section": "imagerie",
+   "name": "IRM membres pelviens",
+   "price": 92000
+  },
+  {
+   "n": 1455,
+   "section": "imagerie",
+   "name": "IRM membres thoraciques",
+   "price": 92000
+  },
+  {
+   "n": 1456,
+   "section": "imagerie",
+   "name": "IRM orbites",
+   "price": 92000
+  },
+  {
+   "n": 1457,
+   "section": "imagerie",
+   "name": "IRM oreilles / rochers/atm/sinus",
+   "price": 92000
+  },
+  {
+   "n": 1458,
+   "section": "imagerie",
+   "name": "IRM parotide",
+   "price": 92000
+  },
+  {
+   "n": 1459,
+   "section": "imagerie",
+   "name": "IRM pelvis",
+   "price": 92000
+  },
+  {
+   "n": 1460,
+   "section": "imagerie",
+   "name": "IRM sacrum / coccyx",
+   "price": 92000
+  },
+  {
+   "n": 1461,
+   "section": "imagerie",
+   "name": "IRM selle turcique/hypophyse",
+   "price": 92000
+  },
+  {
+   "n": 1462,
+   "section": "imagerie",
+   "name": "IRM sinus orl****",
+   "price": 92000
+  },
+  {
+   "n": 1463,
+   "section": "imagerie",
+   "name": "IRM sternum/ cotes)",
+   "price": 92000
+  },
+  {
+   "n": 1464,
+   "section": "imagerie",
+   "name": "IRM thorax",
+   "price": 92000
+  },
+  {
+   "n": 1465,
+   "section": "imagerie",
+   "name": "IRM thorax osseux",
+   "price": 92000
+  },
+  {
+   "n": 1466,
+   "section": "imagerie",
+   "name": "IRM tronc supraaortique",
+   "price": 92000
+  },
+  {
+   "n": 1467,
+   "section": "imagerie",
+   "name": "IRM bassin",
+   "price": 92000
+  },
+  {
+   "n": 1468,
+   "section": "imagerie",
+   "name": "IRM ceinture scapulaire (épaule clavicule)",
+   "price": 92000
+  },
+  {
+   "n": 1469,
+   "section": "imagerie",
+   "name": "IRM cheville",
+   "price": 92000
+  },
+  {
+   "n": 1470,
+   "section": "imagerie",
+   "name": "IRM coude",
+   "price": 92000
+  },
+  {
+   "n": 1471,
+   "section": "imagerie",
+   "name": "IRM dorsal",
+   "price": 92000
+  },
+  {
+   "n": 1472,
+   "section": "imagerie",
+   "name": "IRM épaule",
+   "price": 92000
+  },
+  {
+   "n": 1473,
+   "section": "imagerie",
+   "name": "IRM lombaire",
+   "price": 92000
+  },
+  {
+   "n": 1474,
+   "section": "imagerie",
+   "name": "IRM myélo IRM",
+   "price": 92000
+  },
+  {
+   "n": 1475,
+   "section": "imagerie",
+   "name": "IRM poignet",
+   "price": 92000
+  },
+  {
+   "n": 1476,
+   "section": "imagerie",
+   "name": "IRM segment membre inferieur (genou /cheville)",
+   "price": 92000
+  },
+  {
+   "n": 1477,
+   "section": "imagerie",
+   "name": "IRM segment membre supérieur (bras/coude/poignet)",
+   "price": 92000
+  },
+  {
+   "n": 1478,
+   "section": "imagerie",
+   "name": "Ponction échoguidée de la thyroïde",
+   "price": 50000
+  },
+  {
+   "n": 1479,
+   "section": "imagerie",
+   "name": "Ponction échoguidée des parties molles",
+   "price": 50000
+  },
+  {
+   "n": 1480,
+   "section": "imagerie",
+   "name": "Ponction échoguidée d'une masse abdomino-pelvienne",
+   "price": 50000
+  },
+  {
+   "n": 1481,
+   "section": "imagerie",
+   "name": "Ponction échoguidée ganglionnaire",
+   "price": 50000
+  },
+  {
+   "n": 1482,
+   "section": "imagerie",
+   "name": "Ponction échoguidée hépatique",
+   "price": 50000
+  },
+  {
+   "n": 1483,
+   "section": "imagerie",
+   "name": "Ponction échoguidée mammaire",
+   "price": 50000
+  },
+  {
+   "n": 1484,
+   "section": "imagerie",
+   "name": "Ponction échoguidée rénale",
+   "price": 50000
+  },
+  {
+   "n": 1485,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée des organes intra-abdomino-pelvienne",
+   "price": 80000
+  },
+  {
+   "n": 1486,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée des parties molles",
+   "price": 80000
+  },
+  {
+   "n": 1487,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée et infiltration articulaire",
+   "price": 80000
+  },
+  {
+   "n": 1488,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée et infiltration rachidienne",
+   "price": 80000
+  },
+  {
+   "n": 1489,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée évacuatrice : abcès /collection",
+   "price": 80000
+  },
+  {
+   "n": 1490,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée ganglionnaire ou d'adénopathie profond",
+   "price": 80000
+  },
+  {
+   "n": 1491,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée osseuse",
+   "price": 80000
+  },
+  {
+   "n": 1492,
+   "section": "imagerie",
+   "name": "Ponction scanner guidée thoracique (nodule/masse)",
+   "price": 80000
+  }
+ ]
+}
