@@ -20,7 +20,7 @@
             <div class="card mb-5">
                 <div class="card-body">
                     <div class="text-muted mb-5">{{ __('messages.tariff_import.hint') }}</div>
-                    <form method="POST" action="{{ route('price-lists.import.preview') }}" enctype="multipart/form-data" class="row g-5 align-items-end"
+                    <form method="POST" action="{{ route('price-lists.import.preview') }}" enctype="multipart/form-data" class="row g-5 align-items-start"
                           onsubmit="this.querySelector('[type=submit]').disabled = true;">
                         @csrf
                         <div class="col-md-3">
@@ -32,22 +32,22 @@
                             </select>
                             <div class="form-text">{{ __('messages.tariff_import.list_hint') }}</div>
                         </div>
-                        <div class="col-md-5">
+                        <div class="col-md-6">
                             <label class="form-label required">{{ __('messages.tariff_import.source') }}</label>
                             <select name="source" id="importSource" class="form-select" required>
                                 @foreach ($referentials as $key => $referential)
-                                    <option value="{{ $key }}" @selected(old('source', $chosenSource ?? '') === $key)>{{ $referential['name'] }} ({{ count($referential['acts']) }})</option>
+                                    <option value="{{ $key }}" @selected(old('source', $chosenSource ?? '') === $key)>{{ $referential['name'] }}</option>
                                 @endforeach
                                 <option value="file" @selected(old('source', $chosenSource ?? '') === 'file')>{{ __('messages.tariff_import.from_file') }}</option>
                             </select>
+                            <div class="mt-3" id="importFile">
+                                <input type="file" name="file" accept=".csv,.txt" class="form-control" aria-label="{{ __('messages.tariff_import.file') }}">
+                                <div class="form-text">{{ __('messages.tariff_import.file_hint') }}</div>
+                            </div>
                         </div>
-                        <div class="col-md-2" id="importFile">
-                            <label class="form-label">{{ __('messages.tariff_import.file') }}</label>
-                            <input type="file" name="file" accept=".csv,.txt" class="form-control">
-                            <div class="form-text">{{ __('messages.tariff_import.file_hint') }}</div>
-                        </div>
-                        <div class="col-md-2">
-                            <button type="submit" class="btn btn-primary w-100">{{ __('messages.tariff_import.compare') }}</button>
+                        <div class="col-md-3">
+                            <label class="form-label d-none d-md-block">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center" style="height: calc(1.5em + 1.55rem + 2px)"><i class="fas fa-search me-2"></i>{{ __('messages.tariff_import.compare') }}</button>
                         </div>
                     </form>
                 </div>
