@@ -14,6 +14,8 @@ class TariffMatcherTest extends TestCase
         // accents, small words and plurals do not count
         $this->assertSame(1.0, TariffMatcher::score(TariffMatcher::words('Créatininémie'), TariffMatcher::words('Creatininemie')));
         $this->assertSame(1.0, TariffMatcher::score(TariffMatcher::words('Lésion des tendons extenseurs'), TariffMatcher::words('Lésion tendon extenseur')));
+        // "avec" and "sans" are different acts
+        $this->assertLessThan(0.7, TariffMatcher::score(TariffMatcher::words('Hernie étranglée avec résection'), TariffMatcher::words('Hernie étranglée sans résection')));
         // a different number is another act
         $this->assertLessThan(0.7, TariffMatcher::score(TariffMatcher::words('Ténolyse des tendons/2 doigts'), TariffMatcher::words('Ténolyse des tendons/3 doigts')));
     }
