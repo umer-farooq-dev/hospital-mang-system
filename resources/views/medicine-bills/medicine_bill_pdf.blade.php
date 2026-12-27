@@ -231,6 +231,10 @@
                                         {{ \Carbon\Carbon::parse($medicineBill->bill_date)->format('d/m/Y H:i') }}
                                     </td>
                                 </tr>
+                                <tr class="lh-2">
+                                    <td><label class="pb-2 fs-5 font-weight-bold me-1">{{ __('messages.pharmacy_price.label') }}:</label></td>
+                                    <td class="text-end fs-5 text-gray-800">{{ $medicineBill->price_mode_label }}</td>
+                                </tr>
                             </table>
                         </td>
                     </tr>

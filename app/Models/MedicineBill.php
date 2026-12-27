@@ -72,6 +72,7 @@ class MedicineBill extends Model
     protected $table = 'medicine_bills';
 
     protected $fillable = [
+        'price_mode',
         'bill_number',
         'patient_id',
         'doctor_id',
@@ -206,10 +207,31 @@ class MedicineBill extends Model
         return $listId ? PriceList::find($listId) : null;
     }
 
-    /** Unit price of a product for this patient: its price in the payer's list; a product no insurer covers keeps its normal price. */
-    public static function unitPrice(Medicine $medicine, ?int $patientId, $date = null): float
+    /** "au comptant" (cash price, the patient pays everything) or "en prise en charge" (the payer's price and share). */
+    const PRICE_CASH = 'cash';
+
+    const PRICE_COVERED = 'covered';
+
+    /** "Au comptant" / "Prise en charge" as it was priced (older bills: from their policy). */
+    public function getPriceModeLabelAttribute(): string
+    {
+        $mode = $this->price_mode ?: ($this->patient_insurance_id ? self::PRICE_COVERED : self::PRICE_CASH);
+
+        return __('messages.pharmacy_price.'.$mode);
+    }
+
+    /** Default mode of a patient: covered when a valid policy brings its own grid, else cash. */
+    public static function defaultPriceMode(?int $patientId, $date = null): string
     {
         $list = self::priceListFor($patientId, $date);
+
+        return $list && ! $list->is_default ? self::PRICE_COVERED : self::PRICE_CASH;
+    }
+
+    /** Unit price of a product for this patient: its price in the payer's list; a product no insurer covers keeps its normal price. */
+    public static function unitPrice(Medicine $medicine, ?int $patientId, $date = null, ?string $mode = null): float
+    {
+        $list = $mode === self::PRICE_CASH ? null : self::priceListFor($patientId, $date);
         if (! $list || $list->is_default || ItemPrice::notCovered($medicine)) {
             return round((float) $medicine->selling_price, 2);
         }
@@ -232,7 +254,9 @@ class MedicineBill extends Model
         if ($this->ipd_patient_department_id || ((int) $this->payment_status === self::FULLPAID && $this->patient_amount !== null)) {
             return;
         }
-        $policy = PatientInsurance::with('insurance')->where('patient_id', $this->patient_id)->validOn($this->bill_date ?? now())->orderBy('id')->first();
+        // sold "au comptant": the patient pays everything, whatever his insurance
+        $policy = $this->price_mode === self::PRICE_CASH ? null
+            : PatientInsurance::with('insurance')->where('patient_id', $this->patient_id)->validOn($this->bill_date ?? now())->orderBy('id')->first();
         $departmentId = $this->doctor_id ? Doctor::whereKey($this->doctor_id)->value('doctor_department_id') : null;
         $category = (int) \App\Utils\Stock::setting('pharmacy_charge_category', 0);
         // products no insurer covers are paid in full by the patient; the payer's share is worked out on the rest

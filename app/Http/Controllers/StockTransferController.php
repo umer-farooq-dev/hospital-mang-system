@@ -132,4 +132,19 @@ class StockTransferController extends AppBaseController
 
         return redirect()->route('stock-transfers.show', $transfer->id);
     }
+
+    /** Quantity of products available in a store (the "quantité dispo" of the request form). */
+    public function available(Request $request)
+    {
+        $storeId = $request->integer('store_id');
+        $ids = array_filter(array_map('intval', (array) $request->input('medicines', [])));
+        $quantities = [];
+        if ($storeId && $ids) {
+            foreach (Medicine::whereIn('id', array_slice($ids, 0, 100))->get() as $medicine) {
+                $quantities[$medicine->id] = \App\Utils\Stock::onHand($medicine, $storeId);
+            }
+        }
+
+        return response()->json($quantities);
+    }
 }

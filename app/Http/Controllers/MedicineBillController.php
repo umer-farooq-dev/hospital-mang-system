@@ -363,4 +363,13 @@ class MedicineBillController extends AppBaseController
 
         return redirect(route('medicine-bills.index'));
     }
+
+    /** The bill's default pricing for a patient: "prise en charge" when he has a valid policy with its own grid. */
+    public function priceMode(\Illuminate\Http\Request $request)
+    {
+        $patientId = $request->integer('patient_id') ?: null;
+        $list = MedicineBill::priceListFor($patientId);
+
+        return $this->sendResponse(['mode' => MedicineBill::defaultPriceMode($patientId), 'list' => $list && ! $list->is_default ? $list->label : null], '');
+    }
 }

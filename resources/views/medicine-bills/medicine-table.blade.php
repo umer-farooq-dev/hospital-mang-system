@@ -14,6 +14,15 @@
             <span class="required"></span>
             {{ Form::select('store_id', \App\Models\Store::options(), $medicineBill->store_id ?? \App\Utils\Stock::defaultStoreId(), ['class' => 'form-select', 'required']) }}
         </div>
+        {{-- au comptant or en prise en charge: set from the patient's insurance, can be changed before saving --}}
+        <div class="form-group col-md-3 mb-5">
+            {{ Form::label('price_mode', __('messages.pharmacy_price.label') . ':', ['class' => 'form-label']) }}
+            {{ Form::select('price_mode', [\App\Models\MedicineBill::PRICE_CASH => __('messages.pharmacy_price.cash'), \App\Models\MedicineBill::PRICE_COVERED => __('messages.pharmacy_price.covered')],
+                $medicineBill->price_mode ?? (isset($medicineBill) ? \App\Models\MedicineBill::defaultPriceMode($medicineBill->patient_id, $medicineBill->bill_date) : \App\Models\MedicineBill::PRICE_CASH),
+                ['class' => 'form-select', 'id' => 'medicineBillPriceMode', 'data-url' => route('medicine-bills.price-mode'), 'data-fixed' => isset($medicineBill) ? 1 : 0,
+                 'data-hint-covered' => __('messages.pharmacy_price.hint_covered'), 'data-hint-cash' => __('messages.pharmacy_price.hint_cash')]) }}
+            <div class="form-text" id="medicineBillPriceHint"></div>
+        </div>
         @if (isset($medicineBill))
             <div class="col-lg-3 col-md-4 col-sm-12 mb-5">
                 {{ Form::label('bill_date', __('messages.bill.bill_date') . ':', ['class' => 'form-label']) }}

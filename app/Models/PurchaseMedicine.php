@@ -21,12 +21,17 @@ class PurchaseMedicine extends Model
             'tenant_id',
             'store_id',
             'supplier_id',
+            'invoice_number',
+            'invoice_date',
+            'order_number',
+            'order_date',
+            'delivery_date',
             'purchase_order_id',
             'validated_at',
             'validated_by',
         ];
 
-    protected $casts = ['validated_at' => 'datetime'];
+    protected $casts = ['validated_at' => 'datetime', 'invoice_date' => 'date', 'order_date' => 'date', 'delivery_date' => 'date'];
 
     /** The stock clerk's receipts wait for the pharmacist when the setting asks it; the pharmacist's own are validated. */
     public static function needsValidation(): bool

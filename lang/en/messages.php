@@ -4141,6 +4141,7 @@ return [
         'deleted' => 'Kit deleted.',
     ],
     'stock_transfer' => [
+        'available_from' => 'Available (supplying store)',
         'order_title' => 'INTERNAL ORDER / ISSUE',
         'observations' => 'Observations',
         'not_available' => 'Not available',
@@ -4463,6 +4464,20 @@ return [
         'above_title' => 'Above the maximum level',
         'above_hint' => 'These products exceed the maximum set in Levels: do not order them, check their expiry date.',
         'excess' => 'Excess',
+    ],
+    'purchase_doc' => [
+        'invoice_number' => 'Supplier invoice No.',
+        'invoice_date' => 'Invoice date',
+        'order_number' => 'Order No.',
+        'order_date' => 'Order date',
+        'delivery_date' => 'Delivery date',
+    ],
+    'pharmacy_price' => [
+        'label' => 'Price',
+        'cash' => 'Cash',
+        'covered' => 'Covered (insurance)',
+        'hint_covered' => 'Insured patient: price of the grid :list. Choose "Cash" if he pays everything himself.',
+        'hint_cash' => 'No valid insurance: cash price.',
     ],
     'tariff_import' => [
         'title' => 'Import a price grid',

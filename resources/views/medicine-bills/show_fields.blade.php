@@ -75,6 +75,10 @@
             </div>
         </div>
         <div class="col-sm-3">
+            <div class="pb-2 fs-5 text-gray-600">{{ __('messages.pharmacy_price.label') . ':' }}</div>
+            <div class="fs-5 text-gray-800">{{ $medicineBill->price_mode_label }}</div>
+        </div>
+        <div class="col-sm-3">
             <div class="pb-2 fs-5 text-gray-600">{{ __('messages.bill.policy_no') . ':' }}</div>
             <div class="fs-5 text-gray-800">
                 {{ !empty($medicineBill->patientAdmission->policy_no) ? $medicineBill->patientAdmission->policy_no : __('messages.common.n/a') }}

@@ -8,6 +8,27 @@
         {{ Form::label('supplier_id', __('messages.stock.supplier') . ':', ['class' => 'form-label']) }}
         {{ Form::select('supplier_id', \App\Models\Supplier::options(), null, ['class' => 'form-select', 'placeholder' => __('messages.common.choose')]) }}
     </div>
+    <div class="form-group col-md-4 mb-5">
+        {{ Form::label('delivery_date', __('messages.purchase_doc.delivery_date') . ':', ['class' => 'form-label']) }}
+        {{ Form::date('delivery_date', now()->toDateString(), ['id' => 'purchaseDeliveryDate', 'class' => 'form-control']) }}
+    </div>
+    {{-- the supplier's papers: invoice and order (as on the delivery note) --}}
+    <div class="form-group col-md-3 mb-5">
+        {{ Form::label('invoice_number', __('messages.purchase_doc.invoice_number') . ':', ['class' => 'form-label']) }}
+        {{ Form::text('invoice_number', null, ['id' => 'purchaseInvoiceNumber', 'class' => 'form-control', 'maxlength' => 60]) }}
+    </div>
+    <div class="form-group col-md-3 mb-5">
+        {{ Form::label('invoice_date', __('messages.purchase_doc.invoice_date') . ':', ['class' => 'form-label']) }}
+        {{ Form::date('invoice_date', null, ['id' => 'purchaseInvoiceDate', 'class' => 'form-control']) }}
+    </div>
+    <div class="form-group col-md-3 mb-5">
+        {{ Form::label('order_number', __('messages.purchase_doc.order_number') . ':', ['class' => 'form-label']) }}
+        {{ Form::text('order_number', null, ['id' => 'purchaseOrderNumber', 'class' => 'form-control', 'maxlength' => 60]) }}
+    </div>
+    <div class="form-group col-md-3 mb-5">
+        {{ Form::label('order_date', __('messages.purchase_doc.order_date') . ':', ['class' => 'form-label']) }}
+        {{ Form::date('order_date', null, ['id' => 'purchaseOrderDate', 'class' => 'form-control']) }}
+    </div>
     <div class="col-sm-12">
         <div class="table-responsive-sm medicinePurchaseCreateTable">
             <div class="overflow-auto">

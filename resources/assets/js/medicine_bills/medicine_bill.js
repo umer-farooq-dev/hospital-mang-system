@@ -87,7 +87,7 @@ listenChange(".medicinePurchaseId", function () {
         type: "get",
         url: route("get-medicine", medicineId),
         // the patient's payer list gives the price (insured patients)
-        data: { patient_id: $("#prescriptionPatientId").val() || "" },
+        data: { patient_id: $("#prescriptionPatientId").val() || "", price_mode: $("#medicineBillPriceMode").val() || "" },
         success: function (result) {
             // the product gives its category (générique, spécialité...): no need to choose it first
             currentRow.find(".medicineBillCategoriesId").val(result.data.category_id).trigger("change.select2");
@@ -553,4 +553,30 @@ listenClick(".delete-medicine-bill-item", function () {
     $("#netAmount").val(updateNetAmount.toFixed(2));
 
     $(this).parents("tr").remove();
+});
+
+// "Au comptant" or "Prise en charge": set from the patient's insurance on a new bill, can be changed;
+// every product line is priced again with the chosen price.
+function repriceMedicineBillLines() {
+    $(".medicinePurchaseId").each(function () {
+        if ($(this).val()) {
+            $(this).trigger("change");
+        }
+    });
+}
+listenChange("#prescriptionPatientId", function () {
+    const mode = $("#medicineBillPriceMode");
+    if (!mode.length || String(mode.data("fixed")) === "1") {
+        return;
+    }
+    $.get(mode.data("url"), { patient_id: $(this).val() || "" }).done(function (result) {
+        mode.val(result.data.mode);
+        $("#medicineBillPriceHint").text(result.data.list
+            ? String(mode.data("hint-covered")).replace(":list", result.data.list)
+            : mode.data("hint-cash"));
+        repriceMedicineBillLines();
+    });
+});
+listenChange("#medicineBillPriceMode", function () {
+    repriceMedicineBillLines();
 });

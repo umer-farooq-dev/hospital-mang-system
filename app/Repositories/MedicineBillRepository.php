@@ -65,6 +65,7 @@ class MedicineBillRepository extends BaseRepository
                     'payment_note' => $input['payment_note'],
                     'model_type' => \App\Models\MedicineBill::class,
                     'store_id' => $input['store_id'] ?? null,
+                    'price_mode' => in_array($input['price_mode'] ?? null, [MedicineBill::PRICE_CASH, MedicineBill::PRICE_COVERED], true) ? $input['price_mode'] : null,
                 ]);
 
                 $medicineBill->update([
@@ -187,6 +188,7 @@ class MedicineBillRepository extends BaseRepository
                 'note' => $input['note'],
                 'bill_date' => $input['bill_date'],
                 'store_id' => $input['store_id'] ?? $medicineBill->store_id,
+                'price_mode' => in_array($input['price_mode'] ?? null, [MedicineBill::PRICE_CASH, MedicineBill::PRICE_COVERED], true) ? $input['price_mode'] : $medicineBill->price_mode,
             ]);
 
             if ($input['category_id']) {

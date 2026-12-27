@@ -76,6 +76,14 @@
                             <div class="row">
                                 <div class="col-xxl-9">
                                     <div class="row">
+                                        @foreach (['invoice_number', 'invoice_date', 'order_number', 'order_date', 'delivery_date'] as $docField)
+                                            @if ($medicinePurchase->{$docField})
+                                                <div class="col-lg-4 d-flex flex-column">
+                                                    <label class="fw-bold text-muted py-3">{{ __('messages.purchase_doc.'.$docField) }}</label>
+                                                    <span class="fw-bold fs-6 text-gray-800">{{ $medicinePurchase->{$docField} instanceof \Carbon\Carbon ? $medicinePurchase->{$docField}->format('d/m/Y') : $medicinePurchase->{$docField} }}</span>
+                                                </div>
+                                            @endif
+                                        @endforeach
                                         <div class="col-lg-4 d-flex flex-column">
                                             <label
                                                 class="fw-bold text-muted py-3">{{ __('messages.purchase_medicine.purchase_number') }}</label>
