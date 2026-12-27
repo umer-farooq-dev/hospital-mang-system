@@ -105,7 +105,7 @@ class AccountantRepository extends BaseRepository
                 }
             }
 
-            \App\Utils\AccessRole::apply($accountant->user->fresh(), $input['access_role'] ?? null);
+            \App\Utils\AccessRole::apply($accountant->user->fresh(), $input['access_role'] ?? null, $input);
 
             return true;
         } catch (Exception $e) {

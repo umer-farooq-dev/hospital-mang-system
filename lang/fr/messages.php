@@ -4536,7 +4536,13 @@ return [
     ],
     'access_role' => [
         'label' => 'Rôle d\'accès au logiciel',
-        'hint' => 'Décide des menus et des droits de la personne. Les rôles Admission ou Chef admission se choisissent ici.',
+        'hint' => 'Décide des menus et des droits de la personne. Pour changer de métier (ex. infirmier → médecin) ou donner le rôle Admission ou Chef admission, choisissez-le ici.',
+        'become_doctor' => 'La personne devient médecin : indiquez son service et sa spécialité. Elle apparaîtra dans la liste des médecins (Bureau d\'accueil, consultations).',
+        'doctor_department' => 'Service du médecin',
+        'specialist' => 'Spécialité',
+        'specialist_example' => 'Ex. : Médecin Généraliste',
+        'opd_charge' => 'Tarif de consultation',
+        'doctor_has_history' => 'Ce médecin a déjà des consultations, hospitalisations ou rendez-vous : il garde sa fiche de médecin. Pour lui donner un autre métier, créez-lui un nouveau compte.',
     ],
     'ordonnance' => [
         'title' => 'Ordonnance médicale',
