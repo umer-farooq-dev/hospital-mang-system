@@ -19,11 +19,12 @@
             <label for="accessRole" class="form-label">{{ __('messages.access_role.label') }}:</label>
             <select name="access_role" id="accessRole" class="form-select">
                 @foreach (\App\Utils\AccessRole::options($user) as $roleOption)
-                    <option value="{{ $roleOption->id }}" @selected((int) $user->department_id === (int) $roleOption->id)>{{ $roleOption->display_name }}</option>
+                    <option value="{{ $roleOption->id }}" data-role="{{ $roleOption->name }}" @selected((int) $user->department_id === (int) $roleOption->id)>{{ $roleOption->display_name }}</option>
                 @endforeach
             </select>
             <div class="form-text">{{ __('messages.access_role.hint') }}</div>
         </div>
+        @include('users.doctor_fields', ['roleUser' => $user])
     @endif
     @if (!$isEdit)
         <div class="col-lg-6 mb-5">

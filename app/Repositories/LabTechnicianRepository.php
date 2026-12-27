@@ -106,7 +106,7 @@ class LabTechnicianRepository extends BaseRepository
                 }
             }
 
-            \App\Utils\AccessRole::apply($labTechnician->user->fresh(), $input['access_role'] ?? null);
+            \App\Utils\AccessRole::apply($labTechnician->user->fresh(), $input['access_role'] ?? null, $input);
 
             return true;
         } catch (Exception $e) {

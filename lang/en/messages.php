@@ -4525,6 +4525,12 @@ return [
         'note' => 'Advance balance given back at discharge',
     ],
     'access_role' => [
+        'become_doctor' => 'The person becomes a doctor: give the service and speciality. He will appear in the doctors list (reception desk, consultations).',
+        'doctor_department' => 'Doctor service',
+        'specialist' => 'Speciality',
+        'specialist_example' => 'E.g. General practitioner',
+        'opd_charge' => 'Consultation fee',
+        'doctor_has_history' => 'This doctor already has visits, stays or appointments: he keeps his doctor record. To give him another job, create a new account.',
         'label' => 'Software access role',
         'hint' => 'Decides the menus and rights of the person. Roles like Admission or Chef admission are chosen here.',
     ],
