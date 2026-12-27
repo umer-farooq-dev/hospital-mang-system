@@ -456,6 +456,9 @@ return [
         Controllers\ReceptionDeskController::class.'@getSearch' => ['reception_desk', 'list'],
         // The tariff grid is part of the price lists screen.
         Controllers\PriceListController::class.'@tariff' => ['price_lists', 'list'],
+        Controllers\PriceListController::class.'@importForm' => ['price_lists', 'edit'],
+        Controllers\PriceListController::class.'@importPreview' => ['price_lists', 'edit'],
+        Controllers\PriceListController::class.'@importApply' => ['price_lists', 'edit'],
         // Working the register is the cashier's job: opening, collecting and closing go together; prints are reading.
         Controllers\CashierController::class.'@openSession' => ['cashier', 'create'],
         Controllers\CashierController::class.'@collect' => ['cashier', 'create'],

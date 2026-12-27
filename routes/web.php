@@ -1067,6 +1067,9 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('consultation-rates', [PriceListController::class, 'updateRates'])->name('price-lists.rates.update');
         Route::get('tariffs', [PriceListController::class, 'tariff'])->name('price-lists.tariff');
         Route::post('tariffs', [PriceListController::class, 'updateTariff'])->name('price-lists.tariff.update');
+        Route::get('tariffs/import', [PriceListController::class, 'importForm'])->name('price-lists.import');
+        Route::post('tariffs/import/preview', [PriceListController::class, 'importPreview'])->name('price-lists.import.preview');
+        Route::post('tariffs/import', [PriceListController::class, 'importApply'])->name('price-lists.import.apply');
         Route::resource('accounts', AccountController::class)->parameters(['accounts' => 'account']);
         Route::get('accounts', [AccountController::class, 'index'])
             ->name('accounts.index')
