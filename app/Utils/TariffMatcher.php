@@ -14,7 +14,7 @@ class TariffMatcher
     /** Kinds of acts an outside grid can price (medicines have their own prices). */
     const TYPES = ['charge', 'pathology_test', 'radiology_test'];
 
-    const STOP_WORDS = ['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'et', 'en', 'a', 'au', 'aux', 'par', 'pour', 'avec', 'un', 'une', 'sur', 'ou', 'dans'];
+    const STOP_WORDS = ['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'et', 'en', 'a', 'au', 'aux', 'par', 'pour', 'un', 'une', 'sur', 'ou', 'dans'];
 
     /** @return string[] */
     public static function words(string $name): array
@@ -37,6 +37,10 @@ class TariffMatcher
         $numbersA = array_filter($a, 'ctype_digit');
         $numbersB = array_filter($b, 'ctype_digit');
         if ($numbersA != $numbersB && ($numbersA || $numbersB)) {
+            $score *= 0.6;
+        }
+        // "sans résection" is not "avec résection"
+        if (in_array('san', $a, true) !== in_array('san', $b, true)) {
             $score *= 0.6;
         }
 
