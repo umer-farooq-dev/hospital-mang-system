@@ -21,6 +21,11 @@ class CreatePurchaseMedicineRequest extends FormRequest
             'lot_no' => ['required', 'array'],
             'store_id' => ['required', \Illuminate\Validation\Rule::in(array_keys(\App\Models\Store::options()))],
             'supplier_id' => ['nullable', 'integer', 'exists:suppliers,id'],
+            'invoice_number' => ['nullable', 'string', 'max:60'],
+            'invoice_date' => ['nullable', 'date'],
+            'order_number' => ['nullable', 'string', 'max:60'],
+            'order_date' => ['nullable', 'date'],
+            'delivery_date' => ['nullable', 'date'],
             'lot_no.*' => ['required', 'regex:/^[A-Za-z0-9_#\-]+$/'],
         ];
     }

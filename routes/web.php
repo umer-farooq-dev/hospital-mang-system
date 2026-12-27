@@ -763,6 +763,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('export-medicine-purchase', [PurchaseMedicineController::class, 'purchaseMedicineExport'])->name('purchase-medicine.excel');
         Route::get('get-medicine/{medicine}', [PurchaseMedicineController::class, 'getMedicine'])->name('get-medicine');
         Route::get('used-medicine', [PurchaseMedicineController::class, 'usedMedicine'])->name('used-medicine.index');
+        Route::get('medicine-bills/price-mode', [MedicineBillController::class, 'priceMode'])->name('medicine-bills.price-mode');
         Route::resource('medicine-bills', MedicineBillController::class);
 
         // medicine bill stripe payment
@@ -815,6 +816,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('stock-transfers', [\App\Http\Controllers\StockTransferController::class, 'index'])->name('stock-transfers.index')->middleware('modules');
         Route::get('stock-ddg', [\App\Http\Controllers\DepartmentStoreController::class, 'index'])->name('stock-ddg.index')->middleware('xlsx');
         Route::get('stock-transfers/create', [\App\Http\Controllers\StockTransferController::class, 'create'])->name('stock-transfers.create');
+        Route::get('stock-transfers/available', [\App\Http\Controllers\StockTransferController::class, 'available'])->name('stock-transfers.available');
         Route::post('stock-transfers', [\App\Http\Controllers\StockTransferController::class, 'store'])->name('stock-transfers.store');
         Route::get('stock-transfers/{stockTransfer}', [\App\Http\Controllers\StockTransferController::class, 'show'])->name('stock-transfers.show');
         Route::post('stock-transfers/{stockTransfer}/approve', [\App\Http\Controllers\StockTransferController::class, 'approveTransfer'])->name('stock-transfers.approve');

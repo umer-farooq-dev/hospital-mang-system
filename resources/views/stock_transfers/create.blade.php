@@ -95,6 +95,7 @@
                     <thead>
                         <tr class="text-muted fs-7 text-uppercase">
                             <th>{{ __('messages.medicine.medicine') }} <span class="text-muted text-lowercase">({{ __('messages.stock_transfer.total_in_stock') }})</span></th>
+                            <th class="w-150px text-end">{{ __('messages.stock_transfer.available_from') }}</th>
                             <th class="w-150px">{{ __('messages.stock.quantity') }}</th>
                         </tr>
                     </thead>
@@ -102,6 +103,7 @@
                         @for ($i = 0; $i < $rows; $i++)
                             <tr class="transfer-line {{ $i >= 3 && ! old('medicine.' . $i) ? 'd-none' : '' }}">
                                 <td>{{ Form::select('medicine[]', $i < 3 || old('medicine.' . $i) ? $medicines : [], old('medicine.' . $i), ['class' => 'form-select', 'placeholder' => __('messages.medicine_bills.select_medicine')]) }}</td>
+                                <td class="text-end fw-bold transfer-available">—</td>
                                 <td>{{ Form::number('quantity[]', old('quantity.' . $i), ['class' => 'form-control', 'min' => 0]) }}</td>
                             </tr>
                         @endfor
@@ -115,4 +117,33 @@
             </div>
         </div>
     </div>
+    <script>
+        // "quantité dispo": what the supplying store holds of each chosen product
+        document.addEventListener('DOMContentLoaded', function () {
+            const from = document.querySelector('select[name="from_store_id"]');
+            const url = @json(route('stock-transfers.available'));
+            let timer = null;
+            const refresh = () => {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    const rows = [...document.querySelectorAll('.transfer-line')];
+                    const ids = rows.map((r) => r.querySelector('select').value).filter(Boolean);
+                    if (!from.value || !ids.length) {
+                        rows.forEach((r) => r.querySelector('.transfer-available').textContent = '—');
+                        return;
+                    }
+                    $.get(url, { store_id: from.value, medicines: ids }).done((qty) => {
+                        rows.forEach((r) => {
+                            const id = r.querySelector('select').value;
+                            const cell = r.querySelector('.transfer-available');
+                            cell.textContent = id ? (qty[id] ?? 0) : '—';
+                            cell.classList.toggle('text-danger', !!id && (qty[id] ?? 0) <= 0);
+                        });
+                    });
+                }, 200);
+            };
+            $(document).on('change', 'select[name="medicine[]"], select[name="from_store_id"]', refresh);
+            refresh();
+        });
+    </script>
 @endsection
