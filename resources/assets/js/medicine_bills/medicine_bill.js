@@ -256,7 +256,6 @@ listenSubmit("#createMedicinebillFormId", function (e) {
     e.preventDefault();
     let netAmount = "#netAmount";
     var validate = true;
-    let y = $("#medicineUniqueId").val() - 1;
     $(".saveBtnMedicneBill").prop("disabled", true);
     let saveBtnDisOff = $(".saveBtnMedicneBill").prop("disabled", false);
 
@@ -276,64 +275,23 @@ listenSubmit("#createMedicinebillFormId", function (e) {
         return false;
     }
 
-    for (let i = 1; i <= y; i++) {
-
-        let taxId = "tax" + i;
-        if (typeof $(taxId).val() != "undefined") {
-            if ($(taxId).val() == null || $(taxId).val() == "") {
-                tx = 0;
-            }
-        }
-
-        let medicineCategory = "#medicineBillCategoriesId" + i;
-        if ($(medicineCategory).val() == null || $(medicineCategory).val() == "") {
-            displayErrorMessage(Lang.get("js.select_medicine_category"));
-            validate = false;
-            savebtnDisOff;
-            return false;
-        }
-
-        let medicine = "#medicine" + i;
-        if ($(medicine).val() == null || $(medicine).val() == "") {
-            displayErrorMessage(Lang.get("js.select_medicine"));
-            validate = false;
-            savebtnDisOff;
-            return false;
-        }
-
-        let expiryDate = "#expiry_date" + i;
-        if (typeof $(expiryDate).val() != "undefined") {
-            if ($(expiryDate).val() == null || $(expiryDate).val() == "") {
-                displayErrorMessage(Lang.get("js.expiry_date_required"));
-                validate = false;
-                saveBtnDisOff;
-                return false;
-            }
-        }
-
-        let medicineSalePrice = "#medicine_sale_price" + i;
-        if ($(medicineSalePrice).val() == null || $(medicineSalePrice).val() == "") {
-            displayErrorMessage(Lang.get("js.enter_sale_price"));
-            validate = false;
-            savebtnDisOff;
-            return false;
-        }
-
-        let medicineQuantity = "#quantity" + i;
-        if ($(medicineQuantity).val() == null || $(medicineQuantity).val() == "" || $(medicineQuantity).val() == 0) {
-            displayErrorMessage(Lang.get("js.quantity_greater_than_0"));
-            validate = false;
-            savebtnDisOff;
-            return false;
-        }
-
-        let medicineAmount = "#amount" + i;
-        if ($(medicineAmount).val() == null || $(medicineAmount).val() == "" || $(medicineAmount).val() == 0) {
-            displayErrorMessage(Lang.get("js.amount_not_zero"));
-            validate = false;
-            savebtnDisOff;
-            return false;
-        }
+    // check the rows on screen (deleted rows leave gaps in the numbering); the category comes from the product
+    let rowError = null;
+    $(".medicine-bill-container > tr").each(function () {
+        let row = $(this);
+        let empty = (field) => field.length && (field.val() == null || field.val() === "");
+        let zero = (field) => empty(field) || parseFloat(field.val()) === 0;
+        if (empty(row.find(".purchaseMedicineId"))) rowError = "js.select_medicine";
+        else if (empty(row.find(".medicineBillExpiryDate"))) rowError = "js.expiry_date_required";
+        else if (empty(row.find(".medicineBill-sale-price"))) rowError = "js.enter_sale_price";
+        else if (zero(row.find(".medicineBill-quantity"))) rowError = "js.quantity_greater_than_0";
+        else if (zero(row.find(".medicine-bill-amount"))) rowError = "js.amount_not_zero";
+        return rowError === null;
+    });
+    if (rowError) {
+        displayErrorMessage(Lang.get(rowError));
+        $(".saveBtnMedicneBill").prop("disabled", false);
+        return false;
     }
 
     if ($("#total").val() < $("#discountAmount").val()) {
