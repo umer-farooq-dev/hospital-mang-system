@@ -197,7 +197,8 @@ class ClaimTest extends TestCase
             'not the uninsured visit, the December visit, the unpaid pharmacy bill or the admission exam (on the admission bill)');
 
         $this->assertSame(['ipd_bill'], ClaimInvoice::eligible(1, $from, $to, 'stay')->pluck('source_type')->all(), 'hospital stays only');
-        $this->assertCount(4, ClaimInvoice::eligible(1, $from, $to, 'care'));
+        $this->assertSame(['exam_item', 'medicine_bill'], ClaimInvoice::eligible(1, $from, $to, 'care')->pluck('source_type')->all(), 'care without the consultations');
+        $this->assertSame(['opd_visit', 'opd_visit'], ClaimInvoice::eligible(1, $from, $to, 'consultation')->pluck('source_type')->all(), 'consultations alone');
 
         $invoices = ClaimInvoice::generate(1, $from, $to, 1);
         $this->assertSame(['care', 'stay'], $invoices->pluck('kind')->all(), 'monthly: one batch of care, one of hospital stays, never mixed');
@@ -212,6 +213,18 @@ class ClaimTest extends TestCase
         $care->cancel(1);
         $stay->cancel(1);
         $this->assertCount(5, ClaimInvoice::eligible(1, $from, $to), 'a cancelled invoice frees its acts');
+    }
+
+    public function test_consultations_can_be_invoiced_apart(): void
+    {
+        $this->seedActs();
+        $from = Carbon::parse('2026-11-01');
+        $to = Carbon::parse('2026-11-30');
+        $consultations = ClaimInvoice::generate(1, $from, $to, 1, null, 'consultation');
+        $this->assertSame(['consultation'], $consultations->pluck('kind')->all());
+        $this->assertEquals(4800 + 4800, $consultations->first()->total_claimed);
+        $this->assertSame(['care', 'stay'], ClaimInvoice::generate(1, $from, $to, 1)->pluck('kind')->all(), 'the rest still invoiced after');
+        $this->assertTrue(ClaimInvoice::eligible(1, $from, $to)->isEmpty());
     }
 
     public function test_billing_options_split_the_invoices_and_numbers_restart_each_month(): void
@@ -324,7 +337,7 @@ class ClaimTest extends TestCase
         $this->seedActs();
         $visitId = DB::table('opd_patient_departments')->where('voucher_number', 'B-1')->value('id');
         $billId = DB::table('medicine_bills')->where('payer_amount', '>', 0)->value('id');
-        $lines = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1, null, 'care',
+        $lines = ClaimInvoice::generate(1, Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), 1, null, null,
             ['opd_visit:'.$visitId => ' B-9 ', 'medicine_bill:'.$billId => 'PH-1'])->flatMap->lines;
 
         $this->assertSame('B-9', $lines->firstWhere('source_type', 'opd_visit')->voucher_number);

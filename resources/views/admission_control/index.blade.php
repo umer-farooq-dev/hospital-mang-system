@@ -20,19 +20,27 @@
                         <input type="date" name="from" class="form-control" value="{{ $filters['from']->toDateString() }}"></div>
                     <div class="col-md-2"><label class="form-label">{{ __('messages.reception_report.to') }}</label>
                         <input type="date" name="to" class="form-control" value="{{ $filters['to']->toDateString() }}"></div>
-                    <div class="col-md-3"><label class="form-label">{{ __('messages.admission_control.type') }}</label>
+                    <div class="col-md-2"><label class="form-label">{{ __('messages.admission_control.payer') }}</label>
+                        <select name="insurance" class="form-select">
+                            <option value="">{{ __('messages.filter.All') }}</option>
+                            <option value="direct" {{ $filters['insurance'] === 'direct' ? 'selected' : '' }}>{{ __('messages.admission_control.self_pay') }}</option>
+                            @foreach ($insurances as $id => $name)
+                                <option value="{{ $id }}" {{ $filters['insurance'] === $id ? 'selected' : '' }}>{{ $name }}</option>
+                            @endforeach
+                        </select></div>
+                    <div class="col-md-2"><label class="form-label">{{ __('messages.admission_control.type') }}</label>
                         <select name="type" class="form-select">
                             <option value="">{{ __('messages.filter.All') }}</option>
                             @foreach (\App\Utils\AdmissionControl::TYPES as $type)
                                 <option value="{{ $type }}" {{ $filters['type'] === $type ? 'selected' : '' }}>{{ __('messages.admission_control.types.' . $type) }}</option>
                             @endforeach
                         </select></div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <label class="form-check form-check-custom mt-8">
                             <input type="checkbox" name="incomplete" value="1" class="form-check-input" {{ $filters['incomplete'] ? 'checked' : '' }}>
                             <span class="form-check-label">{{ __('messages.admission_control.only_incomplete') }}</span>
                         </label></div>
-                    <div class="col-md-2"><button type="submit" class="btn btn-primary"><i class="fas fa-search me-1"></i>{{ __('messages.common.filter') }}</button></div>
+                    <div class="col-md-2 text-md-end"><button type="submit" class="btn btn-primary"><i class="fas fa-search me-1"></i>{{ __('messages.common.filter') }}</button></div>
                 </form>
 
                 <div class="d-flex flex-wrap gap-6 mb-5 text-muted">

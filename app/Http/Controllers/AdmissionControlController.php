@@ -22,13 +22,18 @@ class AdmissionControlController extends AppBaseController
         };
         $filters = ['from' => $parse($request->input('from')), 'to' => $parse($request->input('to')),
             'type' => in_array($request->input('type'), AdmissionControl::TYPES, true) ? $request->input('type') : null,
-            'incomplete' => $request->boolean('incomplete')];
+            'incomplete' => $request->boolean('incomplete'),
+            // one insurer, or "direct" for patients paying themselves
+            'insurance' => $request->input('insurance') === 'direct' ? 'direct' : ($request->integer('insurance') ?: null)];
         if ($filters['from']->gt($filters['to'])) {
             [$filters['from'], $filters['to']] = [$filters['to'], $filters['from']];
         }
-        $rows = AdmissionControl::rows($filters['from'], $filters['to'], $filters['type'], $filters['incomplete']);
+        $rows = AdmissionControl::rows($filters['from'], $filters['to'], $filters['type'], $filters['incomplete'])
+            ->when($filters['insurance'], fn ($rows, $insurance) => $rows->filter(fn ($row) => $insurance === 'direct'
+                ? ! $row->policy : (int) ($row->policy?->insurance_id) === $insurance)->values());
+        $insurances = \App\Models\Insurance::orderBy('name')->pluck('name', 'id');
 
-        return view('admission_control.index', compact('filters', 'rows'));
+        return view('admission_control.index', compact('filters', 'rows', 'insurances'));
     }
 
     public function update(Request $request, string $type, int $id)
