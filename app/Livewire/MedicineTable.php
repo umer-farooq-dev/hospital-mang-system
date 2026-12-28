@@ -59,7 +59,7 @@ class MedicineTable extends LivewireTableComponent
             if ($column->isField('selling_price') || $column->isField('buying_price')) {
                 return [
                     // 'class' => 'text-end',
-                    'style' => 'padding-right: 7rem !important',
+                    'style' => 'padding-right: 1.5rem !important',
                 ];
             }
 
@@ -95,6 +95,10 @@ class MedicineTable extends LivewireTableComponent
                 ->view('medicines.templates.columns.buying_price')
                 ->searchable()
                 ->sortable(),
+            // what the clinic earns on each unit sold (products for sale only)
+            Column::make(__('messages.medicine.margin'))
+                ->label(fn ($row) => view('medicines.templates.columns.margin', ['row' => $row]))
+                ->hideIf($this->usage === 'operating'),
             Column::make(__('messages.common.action'), 'id')->view('medicines.action'),
             Column::make('created_at')->sortable()->hideIf(1),
         ];
