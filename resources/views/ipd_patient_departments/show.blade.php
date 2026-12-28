@@ -14,10 +14,10 @@
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             <h1 class="mb-0">@yield('title')</h1>
             <div class="text-end mt-4 mt-md-0">
-                @role('Admin|Doctor|Receptionist')
+                @canroute('ipd.patient.edit')
                     <a href="{{ route('ipd.patient.edit',['ipdPatientDepartment' => $ipdPatientDepartment->id]) }}"
                     class="btn btn-primary {{getCurrentLoginUserLanguageName() == 'ar' ? 'ms-2' : 'me-2'}}">{{ __('messages.common.edit') }}</a>
-                @endrole
+                @endcanroute
                 @module('Nursing Chart', \App\Models\Module::cacheFor(now()->addDays())->toBase()->get())
                 @canroute('ipd.nursing.show')
                     <a href="{{ route('ipd.nursing.show', $ipdPatientDepartment->id) }}"
