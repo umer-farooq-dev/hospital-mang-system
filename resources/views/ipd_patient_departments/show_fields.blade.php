@@ -35,7 +35,7 @@
                     {{ __('messages.ipd_charges') }}
                 </button>
             </li>
-            @role('Admin|Doctor|Receptionist|Nurse')
+            @canroute('ipd.prescription.index')
                 <li class="nav-item position-relative me-7 mb-3" role="presentation">
                     <button class="nav-link p-0 ipdPrescriptions" id="patients-tab" data-bs-toggle="tab"
                         data-bs-target="#ipdPrescriptions" type="button" role="tab" aria-controls="patients"
@@ -43,7 +43,7 @@
                         {{ __('messages.ipd_prescription') }}
                     </button>
                 </li>
-            @endrole
+            @endcanroute
             <li class="nav-item position-relative me-7 mb-3" role="presentation">
                 <button class="nav-link p-0" id="patients-tab" data-bs-toggle="tab" data-bs-target="#ipdTimelines"
                     type="button" role="tab" aria-controls="patients" aria-selected="false">
