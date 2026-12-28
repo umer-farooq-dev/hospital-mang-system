@@ -45,6 +45,16 @@ class SettingRepository extends BaseRepository
             $setting = $setting->refresh();
             $setting->update(['value' => $setting->logo_url]);
         }
+        // logo printed at the left of report letterheads (e.g. the foundation's), or none
+        $foundation = Setting::firstOrCreate(['key' => 'foundation_logo'], ['value' => '']);
+        if (isset($input['foundation_logo']) && ! empty($input['foundation_logo'])) {
+            $foundation->clearMediaCollection(Setting::PATH);
+            $foundation->addMedia($input['foundation_logo'])->toMediaCollection(Setting::PATH, config('app.media_disc'));
+            $foundation->refresh()->update(['value' => $foundation->logo_url]);
+        } elseif (! empty($input['foundation_logo_remove'])) {
+            $foundation->clearMediaCollection(Setting::PATH);
+            $foundation->update(['value' => '']);
+        }
         if (isset($input['favicon']) && ! empty($input['favicon'])) {
 
             $setting = Setting::where('key', '=', 'favicon')->first();
@@ -78,6 +88,7 @@ class SettingRepository extends BaseRepository
             'hospital_address', 'current_currency', 'facebook_url', 'twitter_url', 'instagram_url', 'linkedIn_url', 'about_us', 'country_code', 'country_name','default_lang',
             'open_ai_enable','open_ai_key','model_name','custom_sr_no_enable','custom_serial_prefix',
             'currency_decimals', 'currency_decimal_separator', 'currency_thousands_separator', 'currency_symbol_position',
+            'letterhead_title',
         ]);
 
         foreach ($settingInputArray as $key => $value) {

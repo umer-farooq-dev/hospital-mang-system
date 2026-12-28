@@ -26,6 +26,11 @@
                         <span class="required"></span>
                         {{ Form::select('charge_type', $chargeTypes, null, ['class' => 'form-select', 'required', 'id' => 'editChargeCategoryTypeId', 'placeholder' => __('messages.common.choose') . ' ' . __('messages.charge_category.charge_type')]) }}
                     </div>
+                    <div class="form-group col-sm-12 mt-5">
+                        {{ Form::label('doctor_department_id', __('messages.service_summary.category_service') . ':', ['class' => 'form-label']) }}
+                        {{ Form::select('doctor_department_id', $reportServices, null, ['class' => 'form-select', 'id' => 'editChargeCategoryService', 'placeholder' => __('messages.service_summary.category_own')]) }}
+                        <div class="form-text">{{ __('messages.service_summary.category_service_hint') }}</div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer pt-0">

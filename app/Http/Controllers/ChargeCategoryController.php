@@ -24,7 +24,9 @@ class ChargeCategoryController extends AppBaseController
         $chargeTypes = MasterListItem::options('charge_type');
         asort($chargeTypes);
 
-        return view('charge_categories.index', compact('chargeTypes'));
+        $reportServices = \App\Models\DoctorDepartment::orderBy('title')->pluck('title', 'id');
+
+        return view('charge_categories.index', compact('chargeTypes', 'reportServices'));
     }
 
     public function store(CreateChargeCategoryRequest $request)

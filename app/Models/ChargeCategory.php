@@ -38,6 +38,7 @@ class ChargeCategory extends Model
         'name',
         'description',
         'charge_type',
+        'doctor_department_id', // service it counts in on the "Quantité des prestations" report
     ];
 
     protected $casts = [
@@ -51,5 +52,6 @@ class ChargeCategory extends Model
         'name' => 'required|unique:charge_categories,name',
         'description' => 'nullable|string',
         'charge_type' => 'required',
+        'doctor_department_id' => 'nullable|integer|exists:doctor_departments,id',
     ];
 }
