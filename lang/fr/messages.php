@@ -4633,7 +4633,7 @@ return [
         'entered_by' => 'Saisi par :name',
         'voucher_edit_hint' => "Un N° de bon manque ou est faux ? Corrigez-le ici avant de créer les factures : il est aussi enregistré sur la consultation, l'examen ou l'hospitalisation.",
         'kind' => 'Type',
-        'kinds' => ['care' => 'Soins', 'stay' => 'Hospitalisations'],
+        'kinds' => ['consultation' => 'Consultations', 'care' => 'Soins', 'stay' => 'Hospitalisations'],
         'all_kinds' => 'Tous les types',
         'recap' => 'Récapitulatif',
         'recap_title' => 'Récapitulatif des factures',

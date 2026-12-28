@@ -94,8 +94,22 @@ class ClaimInvoice extends Model
             '{mm}' => $date->format('m'), '{yy}' => $date->format('y'), '{yyyy}' => $date->format('Y')]);
     }
 
-    // care = consultations, exams and pharmacy; stay = hospital stays (never on the same invoice)
-    const KINDS = ['care', 'stay'];
+    // care = consultations, exams and pharmacy; stay = hospital stays (never on the same invoice);
+    // consultation = consultations alone, when the user invoices them apart
+    const KINDS = ['consultation', 'care', 'stay'];
+
+    /** A line asked for by the type chosen: consultations alone, care without them, or hospital stays. */
+    public static function matchesKind(array $line, ?string $kind): bool
+    {
+        $lineKind = self::lineKind($line);
+
+        return match ($kind) {
+            null => true,
+            'consultation' => $lineKind === 'care' && $line['source_type'] === 'opd_visit',
+            'care' => $lineKind === 'care' && $line['source_type'] !== 'opd_visit',
+            default => $lineKind === $kind,
+        };
+    }
 
     public static function kindOf(string $sourceType): string
     {
@@ -212,7 +226,7 @@ class ClaimInvoice extends Model
             $line['payer_amount'] = round($line['payer_amount'] - ($paidBefore[$line['source_type'].':'.$line['source_id']] ?? 0), 2);
 
             return $line;
-        })->filter(fn ($line) => $line['payer_amount'] > 0 && (! $kind || self::lineKind($line) === $kind))->sortBy('service_date')->values();
+        })->filter(fn ($line) => $line['payer_amount'] > 0 && self::matchesKind($line, $kind))->sortBy('service_date')->values();
     }
 
     /** Make the claim invoices of a period for one insurer; returns them (none when nothing is due). */
@@ -236,15 +250,16 @@ class ClaimInvoice extends Model
                 return $line;
             });
             // care and hospital stays always on separate invoices, each with its billing option
-            $groups = $lines->groupBy(fn ($line) => self::lineKind($line))->sortKeys()->flatMap(fn (Collection $part) => match ($option) {
+            $kindOf = fn ($line) => $kind === 'consultation' ? 'consultation' : self::lineKind($line);
+            $groups = $lines->groupBy($kindOf)->sortKeys()->flatMap(fn (Collection $part) => match ($option) {
                 'per_visit' => $part->map(fn ($line) => collect([$line])),
                 'per_admission' => $part->groupBy('group')->values(),
                 default => collect([$part->values()]),
             });
             $today = now();
 
-            return $groups->map(function (Collection $group) use ($insurance, $option, $from, $to, $today, $userId, $note) {
-                $groupKind = self::lineKind($group->first());
+            return $groups->map(function (Collection $group) use ($insurance, $option, $from, $to, $today, $userId, $note, $kindOf) {
+                $groupKind = $kindOf($group->first());
                 $invoice = self::create(['number' => self::newNumber($today, $groupKind), 'insurance_id' => $insurance->id, 'billing_option' => $option, 'kind' => $groupKind,
                     'period_from' => $from->toDateString(), 'period_to' => $to->toDateString(), 'issued_on' => $today->toDateString(),
                     'due_on' => $insurance->credit_days ? $today->copy()->addDays($insurance->credit_days)->toDateString() : null,
