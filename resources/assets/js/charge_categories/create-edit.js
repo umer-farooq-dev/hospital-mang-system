@@ -70,6 +70,7 @@ function renderChargeCategoryData(id) {
                     $('#editChargeCategoryName').val(result.data.name);
                     $('#editChargeCategoryTypeId').val(result.data.charge_type).trigger('change.select2');
                     $('#editChargeCategoryDescription').val(result.data.description);
+                    $('#editChargeCategoryService').val(result.data.doctor_department_id || '');
                     $('#edit_charge_categories_modal').modal('show');
                     ajaxCallCompleted();
                 }

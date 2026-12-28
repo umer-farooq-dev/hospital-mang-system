@@ -491,6 +491,8 @@ return [
         Controllers\ImagingCountController::class.'@index' => ['patient_flow', 'list'],
         Controllers\DepartmentStoreController::class.'@index' => ['stock_transfers', 'list'],
         Controllers\MonthlySummaryController::class.'@index' => ['patient_flow', 'list'],
+        Controllers\ServiceSummaryController::class.'@index' => ['patient_flow', 'list'],
+        Controllers\ServiceSummaryController::class.'@print' => ['patient_flow', 'list'],
 
         // Staff answer a complaint; only the patient edits it.
         Controllers\ComplaintController::class.'@responseEdit' => ['complaint_responses', 'edit'],

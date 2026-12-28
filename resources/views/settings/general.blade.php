@@ -221,6 +221,34 @@
             </div>
         </div>
 
+        {{-- letterhead of printed reports: a title above the clinic name and a second logo on the left --}}
+        <hr>
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                <h5>{{ __('messages.letterhead.title') }}</h5>
+                <div class="form-text">{{ __('messages.letterhead.hint') }}</div>
+            </div>
+            <div class="col-md-6 mb-5">
+                {{ Form::label('letterhead_title', __('messages.letterhead.top_title') . ':', ['class' => 'form-label']) }}
+                {{ Form::text('letterhead_title', $settings['letterhead_title'] ?? '', ['class' => 'form-control', 'maxlength' => 120, 'placeholder' => __('messages.letterhead.top_title_example')]) }}
+            </div>
+            <div class="col-md-6 mb-5">
+                {{ Form::label('foundation_logo', __('messages.letterhead.left_logo') . ':', ['class' => 'form-label']) }}
+                <div class="d-flex align-items-center gap-4">
+                    @if (!empty($settings['foundation_logo']))
+                        <img src="{{ $settings['foundation_logo'] }}" alt="" style="height:56px; max-width:120px; object-fit:contain" class="border rounded p-1">
+                    @endif
+                    <input type="file" name="foundation_logo" id="foundationLogo" class="form-control" accept=".png, .jpg, .jpeg">
+                </div>
+                @if (!empty($settings['foundation_logo']))
+                    <label class="form-check form-check-custom mt-2">
+                        <input type="checkbox" name="foundation_logo_remove" value="1" class="form-check-input">
+                        <span class="form-check-label">{{ __('messages.letterhead.remove_logo') }}</span>
+                    </label>
+                @endif
+            </div>
+        </div>
+
         <hr>
         <div class="row">
             <div class="col-md-12 mb-3">

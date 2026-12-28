@@ -122,6 +122,8 @@ class Setting extends Model implements HasMedia
         'company_name' => 'required|string',
         'app_logo' => 'nullable|mimes:jpg,jpeg,png',
         'favicon' => 'nullable|mimes:jpg,jpeg,png',
+        'foundation_logo' => 'nullable|mimes:jpg,jpeg,png',
+        'letterhead_title' => 'nullable|string|max:120',
         'hospital_email' => 'required|email:rfc,dns',
     ];
 

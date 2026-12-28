@@ -18,6 +18,9 @@
     @canroute('monthly-summary.index')
     <a href="{{ route('monthly-summary.index') }}" class="btn {{ Request::is('monthly-summary*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-calendar-alt me-1"></i>{{ __('messages.monthly_summary.title') }}</a>
     @endcanroute
+    @canroute('service-summary.index')
+    <a href="{{ route('service-summary.index') }}" class="btn {{ Request::is('service-summary*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-list-ol me-1"></i>{{ __('messages.service_summary.title') }}</a>
+    @endcanroute
     @canroute('cashier-control.index')
     <a href="{{ route('cashier-control.index') }}" class="btn {{ Request::is('cashier-control*') ? 'btn-primary' : 'btn-outline-primary' }}"><i class="fas fa-user-shield me-1"></i>{{ __('messages.cashier_control.title') }}</a>
     @endcanroute

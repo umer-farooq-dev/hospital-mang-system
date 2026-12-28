@@ -507,6 +507,8 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('patient-flow/print', [PatientFlowController::class, 'print'])->name('patient-flow.print');
         Route::get('imaging-count', [\App\Http\Controllers\ImagingCountController::class, 'index'])->name('imaging-count.index');
         Route::get('monthly-summary', [\App\Http\Controllers\MonthlySummaryController::class, 'index'])->name('monthly-summary.index')->middleware('xlsx');
+        Route::get('service-summary', [\App\Http\Controllers\ServiceSummaryController::class, 'index'])->name('service-summary.index')->middleware('xlsx');
+        Route::get('service-summary/print', [\App\Http\Controllers\ServiceSummaryController::class, 'print'])->name('service-summary.print');
     });
     Route::middleware('access:Admin|Accountant')->group(function () {
         Route::post('receipts/{receipt}/void', [ReceiptController::class, 'void'])->name('receipts.void');
