@@ -1104,6 +1104,8 @@ return [
     ],
 
     'medicine' => [
+        'margin' => 'Marge',
+        'margin_hint' => "Prix de vente moins prix d'achat ; entre parenthèses, en % du prix d'achat",
         'usage' => 'Section',
         'usages' => ['sale' => 'Produits de vente', 'operating' => 'Fonctionnement'],
         'usage_hints' => [

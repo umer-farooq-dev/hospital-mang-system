@@ -1102,6 +1102,8 @@ return [
         'net_salary' => 'Net Salary',
     ],
     'medicine' => [
+        'margin' => 'Margin',
+        'margin_hint' => 'Selling price minus purchase price; in brackets, as a % of the purchase price',
         'usage' => 'Section',
         'usages' => ['sale' => 'Products for sale', 'operating' => 'Operating'],
         'usage_hints' => [
