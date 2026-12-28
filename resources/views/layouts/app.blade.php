@@ -159,6 +159,7 @@
         }, 60);
     });
 </script>
+@include('auth.password_eye')
 </body>
 
 </html>
