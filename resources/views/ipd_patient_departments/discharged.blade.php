@@ -72,17 +72,17 @@
                                 @endphp
                                 <tr>
                                     <td class="text-nowrap"><a href="{{ route('ipd.patient.show', $stay->id) }}">{{ $stay->ipd_number }}</a></td>
-                                    <td class="text-nowrap">{{ $stay->patient->patientUser->full_name ?? '' }}<div class="text-muted fs-8">{{ $stay->patient->patient_unique_id ?? '' }}</div></td>
-                                    <td class="text-nowrap">{{ $stay->doctor->doctorUser->full_name ?? '' }}</td>
-                                    <td class="text-nowrap">{{ $stay->bed->name ?? '' }}</td>
+                                    <td style="min-width:140px">{{ $stay->patient->patientUser->full_name ?? '' }}<div class="text-muted fs-8">{{ $stay->patient->patient_unique_id ?? '' }}</div></td>
+                                    <td style="min-width:120px">{{ $stay->doctor->doctorUser->full_name ?? '' }}</td>
+                                    <td>{{ $stay->bed->name ?? '' }}</td>
                                     <td>
                                         @if ($stay->patientInsurance)
-                                            <span class="badge bg-light-primary text-primary">{{ $stay->patientInsurance->insurance->name ?? '' }}</span>
+                                            <span class="badge bg-light-primary text-primary text-wrap text-start">{{ $stay->patientInsurance->insurance->name ?? '' }}</span>
                                         @else
                                             <span class="badge bg-light text-dark">{{ __('messages.admission_control.self_pay') }}</span>
                                         @endif
                                     </td>
-                                    <td class="text-nowrap">{{ $in->format('d/m/Y') }} → {{ $out->format('d/m/Y') }}
+                                    <td class="text-nowrap">{{ $in->format('d/m/Y') }}<br>→ {{ $out->format('d/m/Y') }}
                                         <div class="text-muted fs-8">{{ trans_choice('messages.ipd_discharged.days_count', $days = max(1, (int) $in->copy()->startOfDay()->diffInDays($out->copy()->startOfDay())), ['count' => $days]) }}</div></td>
                                     <td class="text-end text-nowrap">
                                         @if ($stay->bill)
