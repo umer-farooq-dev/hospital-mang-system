@@ -83,6 +83,7 @@ class ExamOrderTest extends TestCase
         $act = ExamOrder::priceTests(['charge:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id]);
         $this->assertSame(['Consultation de gynécologue', 8050.0, 6440.0], [$act[0]['description'], $act[0]['split']['gross'], $act[0]['split']['payer_amount']], 'an act of the tariff is priced like an exam');
 
+
         DB::table('packages')->insert(['id' => 1, 'name' => 'Check-up adulte', 'total_amount' => 20000]);
         $checkup = ExamOrder::priceTests(['package:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id]);
         $this->assertSame(['Check-up adulte', 23000.0, 18400.0], [$checkup[0]['description'], $checkup[0]['split']['gross'], $checkup[0]['split']['payer_amount']], 'a check-up package is priced and split like an exam');
@@ -118,5 +119,19 @@ class ExamOrderTest extends TestCase
 
         $selfPay = ExamOrder::priceTests(['pathology_test:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id + 50]);
         $this->assertSame([3500.0, 3500.0], [$selfPay[0]['split']['gross'], $selfPay[0]['split']['patient_amount']], "another patient's policy is ignored: cash price");
+
+        // an intervention: the doctor's coefficient multiplies the price, the quantity stays 1
+        Schema::table('charge_categories', fn (Blueprint $t) => $t->boolean('doctor_coefficient')->default(false));
+        DB::table('charge_categories')->insert(['id' => 1, 'name' => 'Chirurgie générale', 'doctor_coefficient' => true]);
+        Schema::create('doctor_fee_plans', fn (Blueprint $t) => [$t->id(), $t->unsignedBigInteger('doctor_id'), $t->string('pay_type')->default('share'), $t->decimal('rate', 14, 2)->default(0),
+            $t->decimal('act_coefficient', 6, 2)->default(1), $t->boolean('withholding_exempt')->default(false), $t->timestamps()]);
+        DB::table('doctor_fee_plans')->insert([['doctor_id' => 5, 'act_coefficient' => 3], ['doctor_id' => 6, 'act_coefficient' => 1]]);
+        $surgeon = ExamOrder::priceTests(['charge:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id, 'doctor_id' => 5]);
+        $this->assertSame([24150.0, 1, 3.0], [$surgeon[0]['split']['gross'], $surgeon[0]['quantity'], $surgeon[0]['coefficient']], 'surgeon coefficient 3, quantity 1');
+        $other = ExamOrder::priceTests(['charge:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id, 'doctor_id' => 6]);
+        $this->assertSame(8050.0, $other[0]['split']['gross'], 'coefficient 1: normal price');
+        DB::table('charge_categories')->update(['doctor_coefficient' => false]);
+        $plain = ExamOrder::priceTests(['charge:1'], ['patient_id' => 7, 'patient_insurance_id' => $policy->id, 'doctor_id' => 5]);
+        $this->assertSame(8050.0, $plain[0]['split']['gross'], 'a category that does not follow the coefficient keeps its price');
     }
 }

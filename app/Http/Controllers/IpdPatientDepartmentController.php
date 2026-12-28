@@ -64,6 +64,41 @@ class IpdPatientDepartmentController extends AppBaseController
         return redirect(afterSaveUrl(route('ipd.patient.index')));
     }
 
+    /** Discharged patients ("patients libérés"): stays that left in a period, with their payer, and their care recap. */
+    public function discharged(Request $request)
+    {
+        $parse = function ($value, $default) {
+            try {
+                return $value ? \Illuminate\Support\Carbon::parse($value) : $default;
+            } catch (\Throwable $e) {
+                return $default;
+            }
+        };
+        $filters = ['from' => $parse($request->input('from'), today()->startOfMonth()), 'to' => $parse($request->input('to'), today()),
+            'doctor' => $request->integer('doctor') ?: null,
+            'insurance' => $request->input('insurance') === 'direct' ? 'direct' : ($request->integer('insurance') ?: null),
+            'search' => trim((string) $request->input('search'))];
+        if ($filters['from']->gt($filters['to'])) {
+            [$filters['from'], $filters['to']] = [$filters['to'], $filters['from']];
+        }
+
+        $stays = IpdPatientDepartment::with('patient.patientUser', 'doctor.doctorUser', 'bed', 'bedType', 'patientInsurance.insurance', 'bill')
+            ->where('discharge', 1)
+            ->whereBetween('discharge_date', [$filters['from']->copy()->startOfDay(), $filters['to']->copy()->endOfDay()])
+            ->when($filters['doctor'], fn ($q, $doctor) => $q->where('doctor_id', $doctor))
+            ->when($filters['insurance'] === 'direct', fn ($q) => $q->whereNull('patient_insurance_id'))
+            ->when(is_int($filters['insurance']), fn ($q) => $q->whereHas('patientInsurance', fn ($p) => $p->where('insurance_id', $filters['insurance'])))
+            ->when($filters['search'] !== '', fn ($q) => $q->where(fn ($s) => $s->where('ipd_number', 'like', '%'.$filters['search'].'%')
+                ->orWhereHas('patient', fn ($p) => $p->where('patient_unique_id', 'like', '%'.$filters['search'].'%')
+                    ->orWhereHas('patientUser', fn ($u) => $u->whereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ['%'.$filters['search'].'%'])))))
+            ->orderByDesc('discharge_date')->get();
+
+        $doctors = $this->ipdPatientDepartmentRepository->getAssociatedData()['doctors'];
+        $insurances = \App\Models\Insurance::orderBy('name')->pluck('name', 'id');
+
+        return view('ipd_patient_departments.discharged', compact('stays', 'filters', 'doctors', 'insurances'));
+    }
+
     public function show(IpdPatientDepartment $ipdPatientDepartment)
     {
         $doctors = $this->ipdPatientDepartmentRepository->getDoctorsData();

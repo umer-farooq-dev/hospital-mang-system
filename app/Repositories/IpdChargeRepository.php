@@ -60,13 +60,16 @@ class IpdChargeRepository extends BaseRepository
             if ($act && ! \App\Models\ItemPrice::notCovered($act, $ipd->patientInsurance?->insurance)) {
                 $charge = $list->priceFor($act);
             }
+            // an intervention: the price × the coefficient of the stay's doctor
+            $charge = $charge * \App\Models\DoctorFeePlan::coefficientFor($ipd?->doctor_id, Charge::whereKey($chargeId)->value('charge_category_id'));
         } else {
             if ($onceOnEditRender != null) {
                 $charge = IpdCharge::where('id', $ipdChargeId)->first();
             } else {
                 $charge = Charge::where('id', $chargeId)->first();
                 if ($charge != null) {
-                    $charge->setAttribute('applied_charge', $charge->standard_charge);
+                    $ipd = request()->integer('ipd') ? IpdPatientDepartment::find(request()->integer('ipd')) : null;
+                    $charge->setAttribute('applied_charge', $charge->standard_charge * \App\Models\DoctorFeePlan::coefficientFor($ipd?->doctor_id, $charge->charge_category_id));
                 }
             }
         }

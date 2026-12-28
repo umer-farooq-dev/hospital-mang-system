@@ -142,12 +142,14 @@ class ExamOrder extends Model
             $options = ['date' => $at, 'voucher_number' => $input['voucher_number'] ?? null, 'price_ceiling' => $own ?? ($input['price_ceiling'] ?? null), 'units' => $qty, 'charge_category_id' => $test->charge_category_id,
                 'extra_discount' => $input['extra_discount'] ?? null, 'item_kind' => self::ITEM_KINDS[$type] ?? null, 'pending' => $pending,
                 'not_covered' => ItemPrice::notCovered($test, $policy?->insurance)];
-            $gross = ($list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test)) * $qty;
+            // an intervention is billed at the price × the doctor's coefficient, quantity unchanged
+            $coefficient = $type === 'charge' ? DoctorFeePlan::coefficientFor($input['doctor_id'] ?? null, $test->charge_category_id) : 1.0;
+            $gross = ($list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test)) * $qty * $coefficient;
             $split = PriceSplit::compute($gross, $policy, $departmentId, $options);
             // an exam the insurer does not cover is paid by the patient at the cash (default list) price
             $default = PriceList::defaultList();
             if (in_array('not_covered', $split['warnings'] ?? [], true) && $default && $list && $list->id !== $default->id) {
-                $split = PriceSplit::compute($default->priceFor($test, $at) * $qty, $policy, $departmentId, $options);
+                $split = PriceSplit::compute($default->priceFor($test, $at) * $qty * $coefficient, $policy, $departmentId, $options);
             }
             $pending[self::ITEM_KINDS[$type] ?? 'other'] = ($pending[self::ITEM_KINDS[$type] ?? 'other'] ?? 0) + $split['payer_amount'];
             $lines[] = [
@@ -159,6 +161,7 @@ class ExamOrder extends Model
                 'ceiling' => $own,
                 'quantity' => $qty,
                 'is_act' => $type === 'charge',
+                'coefficient' => $coefficient,
             ];
         }
 
@@ -233,6 +236,7 @@ class ExamOrder extends Model
                 'patient_amount' => $line['split']['patient_amount'],
                 'price_ceiling' => $line['ceiling'] ?? null,
                 'quantity' => $line['quantity'] ?? 1,
+                'coefficient' => $line['coefficient'] ?? 1,
             ]);
         }
 

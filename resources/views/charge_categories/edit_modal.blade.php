@@ -31,6 +31,14 @@
                         {{ Form::select('doctor_department_id', $reportServices, null, ['class' => 'form-select', 'id' => 'editChargeCategoryService', 'placeholder' => __('messages.service_summary.category_own')]) }}
                         <div class="form-text">{{ __('messages.service_summary.category_service_hint') }}</div>
                     </div>
+                    <div class="form-group col-sm-12 mt-5">
+                        <input type="hidden" name="doctor_coefficient" value="0">
+                        <label class="form-check form-check-custom">
+                            <input type="checkbox" class="form-check-input" name="doctor_coefficient" value="1" id="editChargeCategoryCoefficient">
+                            <span class="form-check-label">{{ __('messages.doctor_fees.category_coefficient') }}</span>
+                        </label>
+                        <div class="form-text">{{ __('messages.doctor_fees.category_coefficient_hint') }}</div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer pt-0">

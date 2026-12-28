@@ -15,7 +15,7 @@
         $canEdit = canAccessRoute('doctor-fees.plans.update');
         $off = $canEdit ? [] : ['disabled' => 'disabled'];
         $types = collect(\App\Models\DoctorFeePlan::PAY_TYPES)->mapWithKeys(fn ($t) => [$t => __('messages.doctor_fees.pay_types.' . $t)])->all();
-        $rows = array_merge($withholdings, array_fill(0, 3, ['name' => '', 'percent' => '']));
+        $rows = array_merge($withholdings, array_fill(0, 3, ['name' => '', 'percent' => '', 'on_net' => false]));
     @endphp
     <div class="container-fluid">
         @include('flash::message')
@@ -30,6 +30,7 @@
                             <th>{{ __('messages.doctor_fees.doctor') }}</th>
                             <th class="w-250px">{{ __('messages.doctor_fees.pay_type') }}</th>
                             <th class="w-150px">{{ __('messages.doctor_fees.rate') }}</th>
+                            <th class="w-150px" title="{{ __('messages.doctor_fees.coefficient_hint') }}">{{ __('messages.doctor_fees.coefficient') }} <i class="fas fa-info-circle text-muted"></i></th>
                             <th>{{ __('messages.doctor_fees.exempt') }}</th>
                         </tr>
                     </thead>
@@ -41,6 +42,7 @@
                             <td>{{ $name }}</td>
                             <td>{{ Form::select('plans[' . $id . '][pay_type]', $types, $plan->pay_type ?? 'share', ['class' => 'form-select form-select-sm'] + $off) }}</td>
                             <td>{{ Form::number('plans[' . $id . '][rate]', $plan->rate ?? 0, ['class' => 'form-control form-control-sm', 'min' => 0, 'step' => '0.01'] + $off) }}</td>
+                            <td>{{ Form::number('plans[' . $id . '][act_coefficient]', $plan ? (float) $plan->act_coefficient : 1, ['class' => 'form-control form-control-sm', 'min' => '0.01', 'max' => 100, 'step' => '0.01'] + $off) }}</td>
                             <td><input type="checkbox" class="form-check-input" name="plans[{{ $id }}][withholding_exempt]" value="1" {{ $plan?->withholding_exempt ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}></td>
                         </tr>
                     @endforeach
@@ -55,8 +57,14 @@
                     @foreach ($rows as $i => $row)
                         <div class="col-md-4">{{ Form::text('withholdings[' . $i . '][name]', $row['name'], ['class' => 'form-control', 'maxlength' => 60, 'placeholder' => __('messages.doctor_fees.withholding_name')] + $off) }}</div>
                         <div class="col-md-2">{{ Form::number('withholdings[' . $i . '][percent]', $row['percent'], ['class' => 'form-control', 'min' => 0, 'max' => 100, 'step' => '0.01', 'placeholder' => '%'] + $off) }}</div>
+                        <div class="col-md-6 d-flex align-items-center">
+                            <label class="form-check form-check-custom">
+                                <input type="checkbox" class="form-check-input" name="withholdings[{{ $i }}][on_net]" value="1" {{ ! empty($row['on_net']) ? 'checked' : '' }} {{ $canEdit ? '' : 'disabled' }}>
+                                <span class="form-check-label">{{ __('messages.doctor_fees.on_net') }}</span>
+                            </label>
+                        </div>
                     @endforeach
-                    <div class="col-md-3">
+                    <div class="col-md-3 mt-5">
                         {{ Form::label('doctor_statement_prefix', __('messages.doctor_fees.prefix') . ':', ['class' => 'form-label']) }}
                         {{ Form::text('doctor_statement_prefix', $prefix, ['class' => 'form-control', 'maxlength' => 10, 'required'] + $off) }}
                     </div>

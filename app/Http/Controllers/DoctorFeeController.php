@@ -118,6 +118,7 @@ class DoctorFeeController extends AppBaseController
             'plans' => 'nullable|array',
             'plans.*.pay_type' => ['required', Rule::in(DoctorFeePlan::PAY_TYPES)],
             'plans.*.rate' => 'nullable|numeric|min:0',
+            'plans.*.act_coefficient' => 'nullable|numeric|min:0.01|max:100',
             'withholdings' => 'nullable|array',
             'withholdings.*.name' => 'nullable|string|max:60',
             'withholdings.*.percent' => 'nullable|numeric|min:0|max:100',
@@ -125,12 +126,12 @@ class DoctorFeeController extends AppBaseController
         ]);
         foreach ((array) $request->input('plans', []) as $doctorId => $row) {
             if (Doctor::whereKey($doctorId)->exists()) {
-                DoctorFeePlan::updateOrCreate(['doctor_id' => (int) $doctorId], ['pay_type' => $row['pay_type'], 'rate' => (float) ($row['rate'] ?? 0),
+                DoctorFeePlan::updateOrCreate(['doctor_id' => (int) $doctorId], ['pay_type' => $row['pay_type'], 'rate' => (float) ($row['rate'] ?? 0), 'act_coefficient' => (float) ($row['act_coefficient'] ?? 1) ?: 1,
                     'withholding_exempt' => ! empty($row['withholding_exempt'])]);
             }
         }
         $withholdings = collect((array) $request->input('withholdings', []))
-            ->map(fn ($r) => ['name' => trim((string) ($r['name'] ?? '')), 'percent' => (float) ($r['percent'] ?? 0)])
+            ->map(fn ($r) => ['name' => trim((string) ($r['name'] ?? '')), 'percent' => (float) ($r['percent'] ?? 0), 'on_net' => ! empty($r['on_net'])])
             ->filter(fn ($r) => $r['name'] !== '' && $r['percent'] > 0)->values()->all();
         Setting::updateOrCreate(['key' => 'doctor_withholdings'], ['value' => json_encode($withholdings)]);
         Setting::updateOrCreate(['key' => 'doctor_statement_prefix'], ['value' => $request->input('doctor_statement_prefix')]);

@@ -71,6 +71,7 @@ function renderChargeCategoryData(id) {
                     $('#editChargeCategoryTypeId').val(result.data.charge_type).trigger('change.select2');
                     $('#editChargeCategoryDescription').val(result.data.description);
                     $('#editChargeCategoryService').val(result.data.doctor_department_id || '');
+                    $('#editChargeCategoryCoefficient').prop('checked', !!Number(result.data.doctor_coefficient));
                     $('#edit_charge_categories_modal').modal('show');
                     ajaxCallCompleted();
                 }
