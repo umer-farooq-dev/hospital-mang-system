@@ -94,11 +94,13 @@
                                             <span class="text-muted">{{ __('messages.ipd_discharged.not_billed') }}</span>
                                         @endif
                                     </td>
-                                    <td class="text-end text-nowrap">
+                                    <td class="text-end">
+                                        <div class="d-inline-flex flex-column gap-1">
                                         <a href="{{ route('ipd.patient.show', $stay->id) }}" class="btn btn-icon btn-sm btn-light-primary" title="{{ __('messages.ipd_discharged.stay') }}"><i class="fas fa-eye"></i></a>
                                         @if ($stay->bill)
                                             <a href="{{ url('ipd-bills/' . $stay->id . '/pdf') }}" target="_blank" class="btn btn-icon btn-sm btn-primary" title="{{ __('messages.ipd_discharged.recap') }}"><i class="fas fa-file-invoice"></i></a>
                                         @endif
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
