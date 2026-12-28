@@ -38,6 +38,7 @@ class ChargeCategory extends Model
         'name',
         'description',
         'charge_type',
+        'doctor_coefficient', // its acts are billed at the price × the doctor's coefficient (interventions)
         'doctor_department_id', // service it counts in on the "Quantité des prestations" report
     ];
 
@@ -53,5 +54,6 @@ class ChargeCategory extends Model
         'description' => 'nullable|string',
         'charge_type' => 'required',
         'doctor_department_id' => 'nullable|integer|exists:doctor_departments,id',
+        'doctor_coefficient' => 'nullable|boolean',
     ];
 }

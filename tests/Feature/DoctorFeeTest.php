@@ -131,4 +131,15 @@ class DoctorFeeTest extends TestCase
         $this->assertEquals(125000, collect($hours)->where('kind', 'hours')->sum('amount'));
         $this->assertSame(2, (int) Carbon::parse('2026-11-15')->startOfMonth()->diffInMonths(Carbon::parse('2027-01-10')->startOfMonth()));
     }
+
+    public function test_a_withholding_can_be_taken_on_what_is_left(): void
+    {
+        \App\Models\Setting::where('key', 'doctor_withholdings')->update(['value' => json_encode([['name' => 'BIC', 'percent' => 10], ['name' => 'Patente', 'percent' => 1, 'on_net' => true]])]);
+        $statement = DoctorStatement::open(Doctor::find(1), Carbon::parse('2026-11-01'), Carbon::parse('2026-11-30'), null, 5000, 'Garde', 1);
+
+        // 10 % of 29 400, then 1 % of the 26 460 left
+        $this->assertEquals(29400, $statement->gross);
+        $this->assertEquals(2940 + 264.6, $statement->withholding);
+        $this->assertEquals(29400 - 3204.6, $statement->net);
+    }
 }

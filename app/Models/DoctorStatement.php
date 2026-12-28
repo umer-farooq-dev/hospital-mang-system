@@ -42,12 +42,13 @@ class DoctorStatement extends Model
         return $this->belongsTo(Doctor::class);
     }
 
-    /** @return array<int, array{name: string, percent: float}> */
+    /** @return array<int, array{name: string, percent: float, on_net: bool}> on_net: taken on what is left after the withholdings above it */
     public static function withholdings(): array
     {
         $rows = json_decode((string) Stock::setting('doctor_withholdings', '[]'), true) ?: [];
 
-        return array_values(array_filter(array_map(fn ($r) => ['name' => trim((string) ($r['name'] ?? '')), 'percent' => (float) ($r['percent'] ?? 0)], $rows),
+        return array_values(array_filter(array_map(fn ($r) => ['name' => trim((string) ($r['name'] ?? '')), 'percent' => (float) ($r['percent'] ?? 0),
+            'on_net' => ! empty($r['on_net'])], $rows),
             fn ($r) => $r['name'] !== '' && $r['percent'] > 0));
     }
 
@@ -84,30 +85,31 @@ class DoctorStatement extends Model
 
         // Exams the doctor performed (validated the result or the report).
         $exams = in_array($plan->pay_type, ['share', 'per_exam'], true) && $doctor->user_id
-            ? ExamOrderItem::with('order')->where('validated_by', $doctor->user_id)->whereBetween('validated_at', [$from, $to])->orderBy('validated_at')->get() : collect();
+            ? ExamOrderItem::with('order.patient.patientUser')->where('validated_by', $doctor->user_id)->whereBetween('validated_at', [$from, $to])->orderBy('validated_at')->get() : collect();
+        $who = fn ($item) => $item->description.(($name = $item->order?->patient?->patientUser?->full_name) ? ' · '.$name : '');
         foreach ($exams as $e) {
             if ($plan->pay_type === 'per_exam') {
-                $lines[] = $line('exam', 'exam_item', $e->id, $e->validated_at, $e->description, $e->total, null, $plan->rate);
+                $lines[] = $line('exam', 'exam_item', $e->id, $e->validated_at, $who($e), $e->total, null, $plan->rate);
             } else {
                 $list = $lists[$e->order->price_list_id ?? 0] ?? $default;
                 $test = $e->testable();
                 $percent = $test && $list ? ItemPrice::doctorShare($test, $list) : 0.0;
-                $lines[] = $line('exam', 'exam_item', $e->id, $e->validated_at, $e->description, $e->total, $percent, $e->total * $percent / 100);
+                $lines[] = $line('exam', 'exam_item', $e->id, $e->validated_at, $who($e), $e->total, $percent, $e->total * $percent / 100);
             }
         }
 
         // Acts of the tariff (dental, care...) paid by the patient or billed, for the doctor named on the request; the share is taken on the cash price.
         $acts = in_array($plan->pay_type, ['share', 'per_exam'], true)
-            ? ExamOrderItem::with('order')->where('testable_type', 'charge')
+            ? ExamOrderItem::with('order.patient.patientUser')->where('testable_type', 'charge')
                 ->whereHas('order', fn ($q) => $q->where('doctor_id', $doctor->id)->whereBetween('ordered_at', [$from, $to]))->orderBy('id')->get()->filter->isPaid() : collect();
         foreach ($acts as $a) {
             $act = $a->testable();
             if ($plan->pay_type === 'per_exam') {
-                $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $a->description, $a->total, null, $plan->rate);
+                $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $who($a), $a->total, null, $plan->rate);
             } else {
-                $base = $act ? ItemPrice::basePrice($act) : (float) $a->total;
+                $base = ($act ? ItemPrice::basePrice($act) : (float) $a->total) * ((float) $a->coefficient ?: 1);
                 $percent = $act && $default ? ItemPrice::doctorShare($act, $default) : 0.0;
-                $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $a->description, $base, $percent, $base * $percent / 100);
+                $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $who($a), $base, $percent, $base * $percent / 100);
             }
         }
 
@@ -141,8 +143,12 @@ class DoctorStatement extends Model
 
         $gross = round(array_sum(array_column($lines, 'amount')), 2);
         if (! $plan->withholding_exempt && $gross > 0) {
+            $withheld = 0.0;
             foreach (self::withholdings() as $w) {
-                $lines[] = $line('withholding', null, null, null, $w['name'], $gross, $w['percent'], -round($gross * $w['percent'] / 100, 2));
+                $base = $w['on_net'] ? $gross - $withheld : $gross;
+                $amount = round($base * $w['percent'] / 100, 2);
+                $withheld += $amount;
+                $lines[] = $line('withholding', null, null, null, $w['name'], $base, $w['percent'], -$amount);
             }
         }
 

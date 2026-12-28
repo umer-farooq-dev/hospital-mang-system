@@ -1579,6 +1579,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('ipds', [IpdPatientDepartmentController::class, 'index'])
             ->name('ipd.patient.index')
             ->middleware('modules');
+        Route::get('ipds-discharged', [IpdPatientDepartmentController::class, 'discharged'])->name('ipd.patient.discharged')->middleware('xlsx');
         Route::get('ipds/{ipdPatientDepartment}', [IpdPatientDepartmentController::class, 'show'])->name('ipd.patient.show');
         Route::delete('ipds/{ipdPatientDepartment}', [IpdPatientDepartmentController::class, 'destroy'])->name('ipd.patient.destroy');
         Route::get('patient-cases-list', [IpdPatientDepartmentController::class, 'getPatientCasesList'])->name('patient.cases.list');

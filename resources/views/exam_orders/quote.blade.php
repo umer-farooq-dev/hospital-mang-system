@@ -23,7 +23,11 @@
             <tbody>
                 @foreach ($lines as $line)
                     <tr>
-                        <td>{{ $line['description'] }}</td>
+                        <td>{{ $line['description'] }}
+                            @if (($line['coefficient'] ?? 1) != 1)
+                                <div class="text-muted fs-8">{{ __('messages.doctor_fees.coefficient_applied', ['coefficient' => rtrim(rtrim(number_format($line['coefficient'], 2, ',', ''), '0'), ',')]) }}</div>
+                            @endif
+                        </td>
                         <td class="text-center">
                             @if ($line['is_act'] ?? false)
                                 <input type="number" min="1" step="1" name="quantities[{{ $line['key'] }}]" value="{{ $line['quantity'] ?? 1 }}" class="form-control form-control-sm text-center exam-line-qty">
