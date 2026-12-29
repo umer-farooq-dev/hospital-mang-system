@@ -18,7 +18,7 @@ class ClaimController extends AppBaseController
         $insurances = Insurance::orderBy('name')->pluck('name', 'id')->all();
         $status = in_array($request->input('status'), ClaimInvoice::STATUSES, true) ? $request->input('status') : null;
         $kind = in_array($request->input('kind'), ClaimInvoice::KINDS, true) ? $request->input('kind') : null;
-        $invoices = ClaimInvoice::with('insurance', 'lines')
+        $invoices = ClaimInvoice::with('insurance', 'lines.patient.patientUser', 'author')
             ->when($request->integer('insurance_id'), fn ($q, $id) => $q->where('insurance_id', $id))
             ->when($status, fn ($q) => $q->where('status', $status))
             ->when($kind, fn ($q) => $q->where('kind', $kind))

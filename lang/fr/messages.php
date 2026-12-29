@@ -2661,6 +2661,7 @@ return [
             'stores' => 'Magasins et dépôts',
             'suppliers' => 'Fournisseurs',
             'claims' => 'Facturation tiers payants (factures, balance âgée, relevé)',
+            'insured_bills' => 'Factures des assurés (journée des réceptionnistes)',
             'doctor_fees' => 'Honoraires médecins',
             'referrer_commissions' => 'Commissions des apporteurs',
             'journal_entries' => 'Écritures comptables',
@@ -4676,6 +4677,8 @@ return [
         'patient_short' => 'Patient :',
     ],
     'claims' => [
+        'patients_count' => ':count patient|:count patients',
+        'by' => 'par :name',
         'entered_by' => 'Saisi par :name',
         'voucher_edit_hint' => "Un N° de bon manque ou est faux ? Corrigez-le ici avant de créer les factures : il est aussi enregistré sur la consultation, l'examen ou l'hospitalisation.",
         'kind' => 'Type',
@@ -4833,6 +4836,9 @@ return [
         ],
     ],
     'insured_bills' => [
+        'operator' => 'Réceptionniste',
+        'my_day' => 'Ma journée',
+        'my_day_hint' => "Mes factures assurées d'aujourd'hui, à imprimer pour l'admission",
         'title' => 'Factures des assurés',
         'intro' => 'Chaque consultation, demande d’examens, facture de pharmacie et d’hospitalisation des assurés, par société, avec sa part assureur et son état.',
         'number' => 'N° facture',

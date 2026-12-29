@@ -57,10 +57,19 @@ use Str;
  */
 class OpdPatientDepartment extends Model
 {
+    protected static function booted(): void
+    {
+        // who registered the visit (receptionist's day list)
+        static::creating(function (self $visit) {
+            $visit->created_by ??= auth()->id();
+        });
+    }
+
     public $table = 'opd_patient_departments';
 
     public $fillable = [
         'patient_id',
+        'created_by',
         'opd_number',
         'height',
         'weight',

@@ -500,6 +500,8 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
 
     // Receipts log and cash journal: cashiers read them, supervisors correct receipts.
     Route::middleware('access:Admin|Receptionist|Accountant')->group(function () {
+        // insured patients' bills: receptionists print their day, the admission checks every company
+        Route::get('third-party/insured-bills', [\App\Http\Controllers\InsuredBillController::class, 'index'])->name('insured-bills.index')->middleware('xlsx');
         Route::get('receipts', [ReceiptController::class, 'index'])->name('receipts.index')->middleware('xlsx')->middleware('modules');
         Route::get('cash-journal', [CashJournalController::class, 'index'])->name('cash-journal.index')->middleware('xlsx')->middleware('modules');
         Route::get('cash-journal/print', [CashJournalController::class, 'print'])->name('cash-journal.print');
@@ -853,7 +855,6 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('accounting/export/settings', [\App\Http\Controllers\AccountingExportController::class, 'updateSettings'])->name('accounting.export.settings');
         Route::get('accounting/trial-balance', [\App\Http\Controllers\AccountingReportController::class, 'trialBalance'])->name('accounting.trial-balance')->middleware('xlsx');
         Route::get('third-party/claims', [\App\Http\Controllers\ClaimController::class, 'index'])->name('claims.index')->middleware('xlsx')->middleware('modules');
-        Route::get('third-party/insured-bills', [\App\Http\Controllers\InsuredBillController::class, 'index'])->name('insured-bills.index')->middleware('xlsx');
         Route::get('third-party/claims/create', [\App\Http\Controllers\ClaimController::class, 'create'])->name('claims.create');
         Route::post('third-party/claims', [\App\Http\Controllers\ClaimController::class, 'store'])->name('claims.store');
         Route::post('third-party/claims/settings', [\App\Http\Controllers\ClaimController::class, 'updateSettings'])->name('claims.settings');

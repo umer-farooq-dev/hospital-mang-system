@@ -2651,6 +2651,7 @@ return [
             'stores' => 'Stores',
             'suppliers' => 'Suppliers',
             'claims' => 'Third-party billing (invoices, ageing, statement)',
+            'insured_bills' => "Insured patients' bills (receptionists' day)",
             'doctor_fees' => 'Doctor fees',
             'referrer_commissions' => 'Referrer commissions',
             'journal_entries' => 'Journal entries',
@@ -4666,6 +4667,8 @@ return [
         'patient_short' => 'Patient :',
     ],
     'claims' => [
+        'patients_count' => ':count patient|:count patients',
+        'by' => 'by :name',
         'entered_by' => 'Entered by :name',
         'voucher_edit_hint' => 'A voucher number is missing or wrong? Correct it here before creating the invoices: it is also saved on the visit, exam or hospital stay.',
         'kind' => 'Type',
@@ -4823,6 +4826,9 @@ return [
         ],
     ],
     'insured_bills' => [
+        'operator' => 'Receptionist',
+        'my_day' => 'My day',
+        'my_day_hint' => "My insured bills of today, to print for the admission",
         'title' => 'Insured bills',
         'intro' => 'Each consultation, exam request, pharmacy and stay bill of insured patients, by company, with the insurer share and its state.',
         'number' => 'Bill no.',
