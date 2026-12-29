@@ -168,6 +168,7 @@ class PriceListRepository
             'start_time' => $data['start_time'] ?? null,
             'end_time' => $data['end_time'] ?? null,
             'surcharge_percent' => $data['surcharge_percent'],
+            'charge_category_id' => $data['charge_category_id'] ?? null,
         ];
     }
 

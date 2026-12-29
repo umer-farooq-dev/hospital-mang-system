@@ -86,6 +86,6 @@ class PriceList extends Model
         $own = ItemPrice::for($item, $this->id)?->price;
         $price = $own ?? ItemPrice::basePrice($item) * (1 + $this->adjustment_percent / 100);
 
-        return round($price * (1 + PricePeriod::surchargeAt($at ?? now()) / 100), 2);
+        return round($price * (1 + PricePeriod::surchargeAt($at ?? now(), $item) / 100), 2);
     }
 }

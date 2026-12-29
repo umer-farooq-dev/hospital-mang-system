@@ -276,10 +276,10 @@
                         <table class="table align-middle table-row-dashed">
                             <thead>
                                 <tr class="text-muted fw-bolder fs-7 text-uppercase">
-                                    <th style="min-width: 200px">{{ __('messages.price_list.name') }}</th>
-                                    <th style="width: 320px">{{ __('messages.price_list.days') }}</th>
-                                    <th style="width: 250px">{{ __('messages.consultation_rate.hours') }}</th>
-                                    <th style="width: 130px">{{ __('messages.price_list.surcharge_percent') }}</th>
+                                    <th style="min-width: 190px">{{ __('messages.price_list.name') }} / {{ __('messages.price_list.period_scope') }}</th>
+                                    <th style="width: 300px">{{ __('messages.price_list.days') }}</th>
+                                    <th style="width: 200px">{{ __('messages.consultation_rate.hours') }}</th>
+                                    <th style="width: 120px">{{ __('messages.price_list.surcharge_percent') }}</th>
                                     <th class="text-center">{{ __('messages.common.active') }}</th>
                                     <th class="text-center">{{ __('messages.common.delete') }}</th>
                                 </tr>
@@ -289,7 +289,13 @@
                                     @continue(! $period && ! $canEdit)
                                     @php($field = $period ? 'periods[' . $period->id . ']' : 'new_period')
                                     <tr class="{{ $period ? '' : 'bg-light' }}">
-                                        <td><input type="text" class="form-control" name="{{ $field }}[name]" value="{{ $period?->label }}" maxlength="100" {{ $period ? 'required' : '' }} placeholder="{{ $period ? '' : __('messages.price_list.new_period') }}" {{ $canEdit ? '' : 'disabled' }}></td>
+                                        <td><input type="text" class="form-control" name="{{ $field }}[name]" value="{{ $period?->label }}" maxlength="100" {{ $period ? 'required' : '' }} placeholder="{{ $period ? '' : __('messages.price_list.new_period') }}" {{ $canEdit ? '' : 'disabled' }}>
+                                            <select class="form-select form-select-sm mt-2" title="{{ __('messages.price_list.period_scope') }}" name="{{ $field }}[charge_category_id]" {{ $canEdit ? '' : 'disabled' }}>
+                                                <option value="">{{ __('messages.price_list.period_all_acts') }}</option>
+                                                @foreach ($periodCategories as $categoryId => $categoryName)
+                                                    <option value="{{ $categoryId }}" {{ $period && (int) $period->charge_category_id === (int) $categoryId ? 'selected' : '' }}>{{ $categoryName }}</option>
+                                                @endforeach
+                                            </select></td>
                                         <td>
                                             <div class="d-flex flex-nowrap gap-1">
                                                 @foreach ($dayNames as $d => $dayName)

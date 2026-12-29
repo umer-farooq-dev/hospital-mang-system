@@ -15,7 +15,7 @@ class PricePeriod extends Model
 {
     protected $table = 'price_periods';
 
-    protected $fillable = ['name', 'lang_key', 'days', 'start_time', 'end_time', 'surcharge_percent', 'is_active'];
+    protected $fillable = ['name', 'lang_key', 'days', 'start_time', 'end_time', 'surcharge_percent', 'charge_category_id', 'is_active'];
 
     protected $casts = [
         'surcharge_percent' => 'float',
@@ -31,6 +31,7 @@ class PricePeriod extends Model
             'start_time' => 'nullable|date_format:H:i',
             'end_time' => 'nullable|date_format:H:i',
             'surcharge_percent' => 'required|numeric|min:0|max:1000',
+            'charge_category_id' => 'nullable|integer|exists:charge_categories,id',
         ];
     }
 
@@ -71,10 +72,20 @@ class PricePeriod extends Model
     }
 
     /** Surcharge % at a moment; overlapping periods do not add up, the highest one applies. */
-    public static function surchargeAt($at): float
+    /**
+     * Surcharge % at a moment for an item: a period limited to a tariff category only surcharges the acts
+     * of that category, and an act marked "no surcharge" never takes one.
+     */
+    public static function surchargeAt($at, $item = null): float
     {
         $at = Carbon::parse($at);
+        $act = $item instanceof Charge ? $item : null;
+        if ($act?->no_period_surcharge) {
+            return 0.0;
+        }
 
-        return (float) self::where('is_active', true)->get()->filter->matches($at)->max('surcharge_percent');
+        return (float) self::where('is_active', true)->get()->filter->matches($at)
+            ->filter(fn ($period) => ! $period->charge_category_id || ($act && (int) $act->charge_category_id === (int) $period->charge_category_id))
+            ->max('surcharge_percent');
     }
 }

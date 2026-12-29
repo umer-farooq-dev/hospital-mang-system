@@ -39,7 +39,9 @@ class PriceListController extends AppBaseController
         $chargeOptions = \App\Models\Charge::with('chargeCategory')->orderBy('code')->get()
             ->mapWithKeys(fn ($c) => [$c->id => trim($c->code.($c->chargeCategory ? ' — '.$c->chargeCategory->name : '').' · '.formatMoney($c->standard_charge))]);
 
-        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments', 'doctors', 'dailyIds', 'stayIds', 'chargeOptions'));
+        $periodCategories = \App\Models\ChargeCategory::orderBy('name')->pluck('name', 'id');
+
+        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments', 'doctors', 'dailyIds', 'stayIds', 'chargeOptions', 'periodCategories'));
     }
 
     public function updateRates(Request $request)

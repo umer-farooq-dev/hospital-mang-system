@@ -33,6 +33,12 @@
                         {{ Form::text('standard_charge', null, ['placeholder' => __('messages.charge.standard_charge'),'class' => 'form-control price-input', 'required', 'id' => 'editStdCharge']) }}
                     </div>
                     <div class="form-group col-sm-12 mb-5">
+                        <label class="form-check form-check-custom">
+                            <input type="checkbox" class="form-check-input" name="no_period_surcharge" value="1" id="editNoPeriodSurcharge">
+                            <span class="form-check-label">{{ __('messages.price_list.no_period_surcharge') }}</span>
+                        </label>
+                    </div>
+                    <div class="form-group col-sm-12 mb-5">
                         {{ Form::label('description', __('messages.birth_report.description') . ':', ['class' => 'form-label']) }}
                         {{ Form::textarea('description', null, ['class' => 'form-control', 'rows' => 4, 'id' => 'editChargesDescription', 'placeholder' =>  __('messages.birth_report.description')]) }}
                     </div>
