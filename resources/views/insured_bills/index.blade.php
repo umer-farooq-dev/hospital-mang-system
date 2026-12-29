@@ -96,7 +96,7 @@
                                 <th data-sort="number" role="button" class="text-end">{{ __('messages.insured_bills.total') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="number" role="button" class="text-end" title="{{ __('messages.insured_bills.reduction') }}">{{ __('messages.insured_bills.reduction_short') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="number" role="button" class="text-end" title="{{ __('messages.claims.patient_share') }}">{{ __('messages.insured_bills.patient_share') }} <i class="fas fa-sort fs-9"></i></th>
-                                <th data-sort="number" role="button" class="text-end" title="{{ __('messages.claims.payer_share') }}">{{ __('messages.insured_bills.payer_share') }} <i class="fas fa-sort fs-9"></i></th>
+                                <th data-sort="number" role="button" class="text-end" style="white-space:normal;min-width:70px" title="{{ __('messages.claims.payer_share') }}">{{ __('messages.insured_bills.payer_share') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="text" role="button">{{ __('messages.insured_bills.state') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="text" role="button">{{ __('messages.insured_bills.insurer') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="text" role="button">{{ __('messages.claims.print.company') }} <i class="fas fa-sort fs-9"></i></th>
@@ -110,7 +110,7 @@
                                         <div class="text-muted fs-8" title="{{ $row->act }}">{{ __('messages.insured_bills.types.' . $row->type) }}@if ($row->voucher) · {{ __('messages.claims.voucher') }} {{ $row->voucher }}@endif</div>
                                     </td>
                                     <td data-value="{{ $row->date?->format('YmdHi') }}" class="text-nowrap">{{ $row->date?->format('d/m/Y') }}
-                                        @if ($row->operator)<div class="text-muted fs-8 text-truncate" style="max-width:110px" title="{{ __('messages.insured_bills.operator') }} : {{ $row->operator }}">{{ $row->operator }}</div>@endif</td>
+                                        @if ($row->operator)<div class="text-muted fs-8 text-truncate" style="max-width:85px" title="{{ __('messages.insured_bills.operator') }} : {{ $row->operator }}">{{ $row->operator }}</div>@endif</td>
                                     <td data-value="{{ $sortKey($row->patient_name) }}" style="min-width:120px">{{ $row->patient_name }}<div class="text-muted fs-8">{{ $row->patient_code }}</div></td>
                                     <td data-value="{{ $row->total }}" data-sum="total" class="text-end text-nowrap">{{ $money($row->total) }}</td>
                                     <td data-value="{{ $row->reduction }}" data-sum="reduction" class="text-end text-nowrap">{{ $money($row->reduction) }}</td>
