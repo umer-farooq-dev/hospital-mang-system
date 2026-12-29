@@ -35,7 +35,7 @@
                         <input type="date" name="from" class="form-control" value="{{ $filters['from']->toDateString() }}"></div>
                     <div class="col-md-2"><label class="form-label">{{ __('messages.reception_report.to') }}</label>
                         <input type="date" name="to" class="form-control" value="{{ $filters['to']->toDateString() }}"></div>
-                    <div class="col-md-2"><label class="form-label">{{ __('messages.claims.payer') }}</label>
+                    <div class="col-md-2"><label class="form-label">{{ __('messages.insured_bills.insurer') }}</label>
                         <select name="insurance" class="form-select" data-control="select2">
                             <option value="">{{ __('messages.filter.All') }}</option>
                             @foreach ($insurances as $id => $name)
@@ -56,20 +56,19 @@
                                 <option value="{{ $state }}" {{ $filters['state'] === $state ? 'selected' : '' }}>{{ __('messages.insured_bills.states.' . $state) }}</option>
                             @endforeach
                         </select></div>
-                    <div class="col-md-1"><label class="form-label">{{ __('messages.admission_control.type') }}</label>
-                        <select name="type" class="form-select px-3">
+                    <div class="col-md-2"><label class="form-label">{{ __('messages.admission_control.type') }}</label>
+                        <select name="type" class="form-select">
                             <option value="">{{ __('messages.filter.All') }}</option>
                             @foreach (\App\Utils\InsuredBills::TYPES as $type)
                                 <option value="{{ $type }}" {{ $filters['type'] === $type ? 'selected' : '' }}>{{ __('messages.insured_bills.types.' . $type) }}</option>
                             @endforeach
                         </select></div>
-                    <div class="col-md-1"><button type="submit" class="btn btn-primary w-100 px-2"><i class="fas fa-search"></i></button></div>
+                    <div class="col-md-4 position-relative">
+                        <i class="fas fa-search position-absolute text-muted" style="left:26px;top:50%;transform:translateY(-50%)"></i>
+                        <input type="search" id="insuredBillSearch" onkeydown="if (event.key === 'Enter') event.preventDefault();" class="form-control ps-10" placeholder="{{ __('messages.insured_bills.search') }}" autocomplete="off">
+                    </div>
+                    <div class="col-md-2"><button type="submit" class="btn btn-primary w-100"><i class="fas fa-filter me-1"></i>{{ __('messages.common.filter') }}</button></div>
                 </form>
-
-                <div class="d-print-none position-relative mb-4" style="max-width:380px">
-                    <i class="fas fa-search position-absolute text-muted" style="left:14px;top:50%;transform:translateY(-50%)"></i>
-                    <input type="search" id="insuredBillSearch" class="form-control ps-10" placeholder="{{ __('messages.insured_bills.search') }}" autocomplete="off">
-                </div>
                 <div class="d-none d-print-block mb-3 fw-bold">
                     {{ __('messages.insured_bills.title') }} · {{ $filters['from']->format('d/m/Y') }} – {{ $filters['to']->format('d/m/Y') }}
                     @if ($filters['insurance']) · {{ $insurances[$filters['insurance']] ?? '' }}@endif
@@ -85,12 +84,12 @@
                                 <th data-sort="text" role="button">{{ __('messages.stock.date') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="text" role="button">{{ __('messages.claims.patient') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="number" role="button" class="text-end">{{ __('messages.insured_bills.total') }} <i class="fas fa-sort fs-9"></i></th>
-                                <th data-sort="number" role="button" class="text-end">{{ __('messages.insured_bills.reduction') }} <i class="fas fa-sort fs-9"></i></th>
+                                <th data-sort="number" role="button" class="text-end" title="{{ __('messages.insured_bills.reduction') }}">{{ __('messages.insured_bills.reduction_short') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="number" role="button" class="text-end" title="{{ __('messages.claims.patient_share') }}">{{ __('messages.insured_bills.patient_share') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="number" role="button" class="text-end" title="{{ __('messages.claims.payer_share') }}">{{ __('messages.insured_bills.payer_share') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="text" role="button">{{ __('messages.insured_bills.state') }} <i class="fas fa-sort fs-9"></i></th>
+                                <th data-sort="text" role="button">{{ __('messages.insured_bills.insurer') }} <i class="fas fa-sort fs-9"></i></th>
                                 <th data-sort="text" role="button">{{ __('messages.claims.print.company') }} <i class="fas fa-sort fs-9"></i></th>
-                                <th data-sort="text" role="button">{{ __('messages.claims.print.policy') }} <i class="fas fa-sort fs-9"></i></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -112,8 +111,9 @@
                                             <div class="fs-8 text-nowrap">@canroute('claims.show')<a href="{{ route('claims.show', $invoice->id) }}">{{ $invoice->number }}</a>@else{{ $invoice->number }}@endcanroute</div>
                                         @endforeach
                                     </td>
-                                    <td data-value="{{ $sortKey($row->company ?? 'zzz') }}" style="min-width:120px">{{ $row->company ?? '—' }}<div class="text-muted fs-8">{{ $row->insurer }}</div></td>
-                                    <td data-value="{{ $sortKey($row->policy_number) }}">{{ $row->policy_number ?: '—' }}</td>
+                                    <td data-value="{{ $sortKey($row->insurer) }}" style="min-width:110px">{{ $row->insurer }}</td>
+                                    <td data-value="{{ $sortKey($row->company ?? 'zzz') }}" style="min-width:120px">{{ $row->company ?? '—' }}
+                                        @if ($row->policy_number)<div class="text-muted fs-8">{{ __('messages.claims.print.policy') }} {{ $row->policy_number }}</div>@endif</td>
                                 </tr>
                             @empty
                                 <tr class="no-rows"><td colspan="10" class="text-center text-muted py-8">{{ __('messages.insured_bills.none') }}</td></tr>

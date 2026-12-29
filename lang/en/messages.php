@@ -4832,6 +4832,8 @@ return [
         'search' => 'Search (patient, company, voucher, policy…)',
         'lines' => 'bill(s)',
         'amounts_in' => 'Amounts in FCFA',
+        'insurer' => 'Insurance',
+        'reduction_short' => 'Disc.',
         'none' => 'No insured bill in this period.',
         'print_list' => 'Print list',
         'consolidate' => 'Consolidate',
