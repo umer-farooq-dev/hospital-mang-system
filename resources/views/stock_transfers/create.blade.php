@@ -13,13 +13,23 @@
 @section('content')
     <script>
         // the product list is written in the first lines only; a line gets it when it is opened (keeps the page light)
+        // every product line gets a search box (select2) once it has its list
         window.fillProductOptions = function (select) {
-            if (select && select.options.length <= 1) {
+            if (! select) {
+                return;
+            }
+            if (select.options.length <= 1) {
                 const source = select.form.querySelector('select[name="medicine[]"]');
                 select.innerHTML = source.innerHTML;
                 select.value = '';
             }
+            if (! $(select).hasClass('select2-hidden-accessible')) {
+                $(select).select2({ width: '100%', placeholder: select.options[0] ? select.options[0].text : '' });
+            }
         };
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.transfer-line:not(.d-none) select[name="medicine[]"]').forEach(window.fillProductOptions);
+        });
     </script>
 
     @php

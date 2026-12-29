@@ -2,10 +2,10 @@
     <div class="row">
         <div class="col-12 mb-4">
             <div class="row">
-                @if ($modules['Invoices'] == true)
+                @if (canAccessRoute('cash-journal.index'))
                     {{-- Invoices Widget --}}
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
-                        <a class="text-decoration-none" href="{{ route('invoices.index') }}">
+                        <a class="text-decoration-none" href="{{ route('cash-journal.index') }}">
                             <div
                                 class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
                                 <div
@@ -16,17 +16,17 @@
                                     <h2 class="fs-1-xxl fw-bolder text-primary">
                                         {{ formatMoney($invoiceAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
-                                        {{ __('messages.dashboard.total_invoices') }}
+                                        {{ __('messages.dashboard.cash_today') }}
                                     </h3>
                                 </div>
                             </div>
                         </a>
                     </div>
                 @endif
-                @if ($modules['Bills'])
+                @if (canAccessRoute('receipts.index'))
                     {{-- Bills Widget --}}
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
-                        <a href="{{ route('bills.index') }}" class="text-decoration-none">
+                        <a href="{{ route('receipts.index') }}" class="text-decoration-none">
                             <div
                                 class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
                                 <div
@@ -37,16 +37,16 @@
                                     <h2 class="fs-1-xxl fw-bolder text-primary">
                                         {{ formatMoney($billAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
-                                        {{ __('messages.dashboard.total_bills') }}</h3>
+                                        {{ __('messages.dashboard.cash_month') }}</h3>
                                 </div>
                             </div>
                         </a>
                     </div>
                 @endif
-                @if ($modules['Payments'] == true)
+                @if (canAccessRoute('insured-bills.index'))
                     {{-- Payments Widget --}}
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
-                        <a href="{{ route('payments.index') }}" class="text-decoration-none">
+                        <a href="{{ route('insured-bills.index') }}" class="text-decoration-none">
                             <div
                                 class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
                                 <div
@@ -57,7 +57,7 @@
                                     <h2 class="fs-1-xxl fw-bolder text-primary">
                                         {{ formatMoney($paymentAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
-                                        {{ __('messages.dashboard.total_payments') }}</h3>
+                                        {{ __('messages.dashboard.insurers_month') }}</h3>
                                 </div>
                             </div>
                         </a>
@@ -77,7 +77,7 @@
                                     <h2 class="fs-1-xxl fw-bolder text-primary">
                                         {{ formatMoney($advancePaymentAmount) }}</h2>
                                     <h3 class="mb-0 fs-5 fw-bold text-dark">
-                                        {{ __('messages.dashboard.total_advance_payments') }}</h3>
+                                        {{ __('messages.dashboard.deposits_taken') }}</h3>
                                 </div>
                             </div>
                         </a>

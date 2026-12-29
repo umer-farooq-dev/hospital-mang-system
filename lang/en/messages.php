@@ -1157,6 +1157,10 @@ return [
     ],
 
     'dashboard' => [
+        'cash_today' => 'Cash taken today',
+        'cash_month' => 'Cash taken this month',
+        'insurers_month' => "Insurers' share this month",
+        'deposits_taken' => 'Deposits taken',
         'good_morning' => 'Good morning',
         'good_afternoon' => 'Good afternoon',
         'good_evening' => 'Good evening',
