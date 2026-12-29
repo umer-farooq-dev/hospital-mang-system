@@ -76,16 +76,16 @@
                         <tbody>
                             @forelse ($invoices as $invoice)
                                 <tr>
-                                    <td><a href="{{ route('claims.show', $invoice->id) }}" class="text-nowrap">{{ $invoice->number }}</a>
+                                    <td style="max-width:170px"><a href="{{ route('claims.show', $invoice->id) }}" class="text-nowrap">{{ $invoice->number }}</a>
                                         @php($patientIds = $invoice->lines->pluck('patient_id')->filter()->unique())
-                                        <div class="text-muted fs-8">
+                                        <div class="text-muted fs-8 text-break">
                                             @if ($patientIds->count() === 1)
                                                 {{ $invoice->lines->firstWhere('patient_id', $patientIds->first())?->patient?->patientUser?->full_name }}
                                             @elseif ($patientIds->count() > 1)
                                                 {{ trans_choice('messages.claims.patients_count', $patientIds->count(), ['count' => $patientIds->count()]) }}
                                             @endif
                                         </div>
-                                        @if ($invoice->author)<div class="text-muted fs-8">{{ __('messages.claims.by', ['name' => $invoice->author->full_name]) }}</div>@endif</td>
+                                        @if ($invoice->author)<div class="text-muted fs-8 text-break">{{ __('messages.claims.by', ['name' => $invoice->author->full_name]) }}</div>@endif</td>
                                     <td>{{ $invoice->insurance->name ?? '' }}</td>
                                     <td>{{ __('messages.claims.kinds.' . ($invoice->kind ?: 'care')) }}</td>
                                     <td>{{ $invoice->period_from->format('d/m/Y') }} – {{ $invoice->period_to->format('d/m/Y') }}</td>
