@@ -4842,6 +4842,8 @@ return [
         'search' => 'Rechercher (patient, société, bon, police…)',
         'lines' => 'facture(s)',
         'amounts_in' => 'Montants en FCFA',
+        'insurer' => 'Assurance',
+        'reduction_short' => 'Réduc.',
         'none' => 'Aucune facture d’assuré sur cette période.',
         'print_list' => 'Imprimer la liste',
         'consolidate' => 'Consolider',
