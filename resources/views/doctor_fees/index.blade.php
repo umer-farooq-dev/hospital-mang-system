@@ -6,8 +6,10 @@
     <div class="container-fluid">
         <div class="d-md-flex align-items-center justify-content-between mb-7">
             <h1 class="mb-0">@yield('title')</h1>
-            @include('layouts.export_button')
-            @canroute('doctor-fees.plans')<a href="{{ route('doctor-fees.plans') }}" class="btn btn-outline-primary">{{ __('messages.doctor_fees.plans') }}</a>@endcanroute
+            <div class="d-flex flex-wrap gap-2 mt-4 mt-md-0">
+                @include('layouts.export_button')
+                @canroute('doctor-fees.plans')<a href="{{ route('doctor-fees.plans') }}" class="btn btn-outline-primary">{{ __('messages.doctor_fees.plans') }}</a>@endcanroute
+            </div>
         </div>
     </div>
 @endsection
@@ -20,7 +22,7 @@
                 <div class="card-body">
                     <h5 class="mb-4">{{ __('messages.doctor_fees.new') }}</h5>
                     {{ Form::open(['route' => 'doctor-fees.store', 'method' => 'post', 'class' => 'row g-3 align-items-end']) }}
-                    <div class="col-md-3"><label class="form-label required">{{ __('messages.doctor_fees.doctor') }}</label>{{ Form::select('doctor_id', $doctors, old('doctor_id'), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose')]) }}</div>
+                    <div class="col-md-3"><label class="form-label required">{{ __('messages.doctor_fees.doctor') }}</label>{{ Form::select('doctor_id', $doctors, old('doctor_id'), ['class' => 'form-select', 'required', 'placeholder' => __('messages.common.choose'), 'data-control' => 'select2']) }}</div>
                     <div class="col-md-2"><label class="form-label required">{{ __('messages.stock_report.from') }}</label><input type="date" name="from" class="form-control" required value="{{ old('from', now()->subMonthNoOverflow()->startOfMonth()->toDateString()) }}"></div>
                     <div class="col-md-2"><label class="form-label required">{{ __('messages.stock_report.to') }}</label><input type="date" name="to" class="form-control" required value="{{ old('to', now()->subMonthNoOverflow()->endOfMonth()->toDateString()) }}"></div>
                     <div class="col-md-1"><label class="form-label">{{ __('messages.doctor_fees.hours') }}</label><input type="number" name="hours" min="0" step="0.25" class="form-control" value="{{ old('hours') }}"></div>
@@ -35,7 +37,7 @@
         <div class="card">
             <div class="card-body">
                 <form method="get" class="row g-3 mb-5">
-                    <div class="col-md-4">{{ Form::select('doctor_id', $doctors, request('doctor_id'), ['class' => 'form-select', 'placeholder' => __('messages.doctor_fees.all_doctors')]) }}</div>
+                    <div class="col-md-4">{{ Form::select('doctor_id', $doctors, request('doctor_id'), ['class' => 'form-select', 'placeholder' => __('messages.doctor_fees.all_doctors'), 'data-control' => 'select2', 'data-allow-clear' => 'true']) }}</div>
                     <div class="col-md-3">
                         <select name="status" class="form-select">
                             <option value="">{{ __('messages.stock_transfer.all_statuses') }}</option>

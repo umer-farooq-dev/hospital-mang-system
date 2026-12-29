@@ -4861,6 +4861,7 @@ return [
         'pay_types' => ['share' => 'Part de chaque acte', 'per_patient' => 'Par patient', 'per_exam' => 'Par examen', 'hourly' => 'Horaire', 'monthly' => 'Forfait mensuel'],
         'rate' => 'Taux',
         'exempt' => 'Sans retenue',
+        'search_doctor' => 'Rechercher un médecin',
         'coefficient' => 'Coef. interventions',
         'coefficient_hint' => "Les actes des catégories « interventions » demandés pour ce médecin sont facturés au prix × ce coefficient (ex. 3 : 75 000 → 225 000), la quantité reste 1. 1 = prix normal.",
         'coefficient_applied' => 'Prix × :coefficient (coefficient du médecin)',

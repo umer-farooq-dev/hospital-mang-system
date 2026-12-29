@@ -24,6 +24,10 @@
         <div class="card mb-7">
             <div class="card-body">
                 <div class="form-text mb-4">{{ __('messages.doctor_fees.plans_hint') }}</div>
+                <div class="position-relative mb-4" style="max-width:360px">
+                    <i class="fas fa-search position-absolute text-muted" style="left:14px;top:50%;transform:translateY(-50%)"></i>
+                    <input type="search" id="planDoctorSearch" class="form-control ps-10" placeholder="{{ __('messages.doctor_fees.search_doctor') }}" autocomplete="off">
+                </div>
                 <table class="table table-row-dashed align-middle">
                     <thead>
                         <tr class="text-muted fs-7 text-uppercase">
@@ -38,7 +42,7 @@
                         @php
                             $plan = $plans[$id] ?? null;
                         @endphp
-                        <tr>
+                        <tr data-doctor="{{ \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii($name)) }}">
                             <td>{{ $name }}</td>
                             <td>{{ Form::select('plans[' . $id . '][pay_type]', $types, $plan->pay_type ?? 'share', ['class' => 'form-select form-select-sm'] + $off) }}</td>
                             <td>{{ Form::number('plans[' . $id . '][rate]', $plan->rate ?? 0, ['class' => 'form-control form-control-sm', 'min' => 0, 'step' => '0.01'] + $off) }}</td>
@@ -76,4 +80,15 @@
         </div>
         {{ Form::close() }}
     </div>
+@endsection
+@section('scripts')
+    <script>
+        document.addEventListener('input', function (event) {
+            if (event.target.id !== 'planDoctorSearch') return;
+            const words = event.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/\s+/).filter(Boolean);
+            document.querySelectorAll('tr[data-doctor]').forEach(row => {
+                row.style.display = words.every(w => row.dataset.doctor.includes(w)) ? '' : 'none';
+            });
+        });
+    </script>
 @endsection

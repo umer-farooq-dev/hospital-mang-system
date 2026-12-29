@@ -18,7 +18,10 @@ class DoctorFeeController extends AppBaseController
 {
     private function doctors(): array
     {
-        return Doctor::with('doctorUser')->get()->mapWithKeys(fn ($d) => [$d->id => $d->doctorUser->full_name ?? '#'.$d->id])->sort()->all();
+        // NOM Prénom, in the order of the surname (as the doctors are known at the clinic)
+        return Doctor::with('doctorUser')->get()
+            ->mapWithKeys(fn ($d) => [$d->id => $d->doctorUser ? trim(mb_strtoupper((string) $d->doctorUser->last_name).' '.$d->doctorUser->first_name) : '#'.$d->id])
+            ->sortBy(fn ($name) => \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii($name)))->all();
     }
 
     public function index(Request $request)

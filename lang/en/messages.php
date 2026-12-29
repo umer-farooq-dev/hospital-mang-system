@@ -4851,6 +4851,7 @@ return [
         'pay_types' => ['share' => 'Share of each act', 'per_patient' => 'Per patient', 'per_exam' => 'Per exam', 'hourly' => 'Hourly', 'monthly' => 'Fixed monthly'],
         'rate' => 'Rate',
         'exempt' => 'No withholding',
+        'search_doctor' => 'Search a doctor',
         'coefficient' => 'Intervention coef.',
         'coefficient_hint' => 'Acts of "intervention" categories ordered for this doctor are billed at price × this coefficient (e.g. 3: 75,000 → 225,000); quantity stays 1. 1 = normal price.',
         'coefficient_applied' => 'Price × :coefficient (doctor coefficient)',
