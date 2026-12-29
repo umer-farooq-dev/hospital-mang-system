@@ -124,6 +124,7 @@ function renderChargeData(id) {
                 $("#editCode").val(result.data.code);
                 $("#editChargesDescription").val(result.data.description);
                 $("#editStdCharge").val(addCommas(result.data.standard_charge));
+                $("#editNoPeriodSurcharge").prop("checked", !!Number(result.data.no_period_surcharge));
                 setTimeout(function () {
                     $("#editChargeCategoryId")
                         .val(result.data.charge_category_id)

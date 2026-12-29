@@ -107,7 +107,9 @@ class DoctorStatement extends Model
             if ($plan->pay_type === 'per_exam') {
                 $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $who($a), $a->total, null, $plan->rate);
             } else {
-                $base = ($act ? ItemPrice::basePrice($act) : (float) $a->total) * ((float) $a->coefficient ?: 1);
+                // the doctor shares the price as billed: × the surgeon's coefficient and the period surcharge (week-end) of that day
+                $base = ($act ? ItemPrice::basePrice($act) : (float) $a->total) * ((float) $a->coefficient ?: 1)
+                    * (1 + ($act ? PricePeriod::surchargeAt($a->order->ordered_at, $act) : 0) / 100);
                 $percent = $act && $default ? ItemPrice::doctorShare($act, $default) : 0.0;
                 $lines[] = $line('act', 'exam_item', $a->id, $a->order->ordered_at, $who($a), $base, $percent, $base * $percent / 100);
             }

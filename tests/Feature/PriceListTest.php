@@ -40,6 +40,7 @@ class PriceListTest extends TestCase
             $table->time('start_time')->nullable();
             $table->time('end_time')->nullable();
             $table->decimal('surcharge_percent', 6, 2)->default(0);
+            $table->unsignedBigInteger('charge_category_id')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
@@ -64,6 +65,7 @@ class PriceListTest extends TestCase
             $table->unsignedBigInteger('charge_category_id')->default(1);
             $table->string('code');
             $table->double('standard_charge');
+            $table->boolean('no_period_surcharge')->default(false);
             $table->timestamps();
         });
 
@@ -117,6 +119,19 @@ class PriceListTest extends TestCase
         $this->assertSame(25.0, PricePeriod::surchargeAt('2026-11-25 06:59'));
         $this->assertSame(0.0, PricePeriod::surchargeAt('2026-11-25 07:00'));
         $this->assertSame(50.0, PricePeriod::surchargeAt('2026-11-21 23:30'), 'Saturday night: weekend 50% beats night 25%');
+    }
+
+    public function test_a_period_can_be_limited_to_one_category_and_an_act_can_be_exempt(): void
+    {
+        $saturday = '2026-11-21 10:00';
+        PricePeriod::query()->update(['charge_category_id' => 26]);
+        $certificate = Charge::create(['code' => 'Certificat de consolidation', 'standard_charge' => 50000, 'charge_type' => 1, 'charge_category_id' => 26]);
+        $morgue = Charge::create(['code' => 'Morgue', 'standard_charge' => 10000, 'charge_type' => 1, 'charge_category_id' => 26, 'no_period_surcharge' => true]);
+
+        $this->assertSame(75000.0, $this->list('Cash')->priceFor($certificate, $saturday), 'Service Extra: week-end +50 %');
+        $this->assertSame(10000.0, $this->list('Cash')->priceFor($morgue, $saturday), 'exempt act');
+        $this->assertSame(4000.0, $this->list('Cash')->priceFor($this->consultation, $saturday), 'other categories keep their price');
+        $this->assertSame(0.0, PricePeriod::surchargeAt($saturday), 'no item: a limited period does not apply');
     }
 
     public function test_tariff_grid_saves_prices_and_shares_and_keeps_hidden_lists(): void

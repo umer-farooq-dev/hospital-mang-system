@@ -45,6 +45,7 @@ class Charge extends Model
         'standard_charge',
         'description',
         'currency_symbol',
+        'no_period_surcharge', // never takes a period surcharge (week-end, night)
     ];
 
     protected $casts = [

@@ -36,6 +36,7 @@ class ChargeController extends AppBaseController
     public function store(CreateChargeRequest $request)
     {
         $input = $request->all();
+        $input['no_period_surcharge'] = $request->boolean('no_period_surcharge');
         $input['standard_charge'] = removeCommaFromNumbers($input['standard_charge']);
         $charge = $this->chargeRepository->create($input);
 
@@ -58,6 +59,7 @@ class ChargeController extends AppBaseController
     public function update(Charge $charge, UpdateChargeRequest $request)
     {
         $input = $request->all();
+        $input['no_period_surcharge'] = $request->boolean('no_period_surcharge');
         $input['standard_charge'] = removeCommaFromNumbers($input['standard_charge']);
         $charge = $this->chargeRepository->update($input, $charge->id);
 

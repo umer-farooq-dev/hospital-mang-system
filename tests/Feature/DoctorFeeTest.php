@@ -34,6 +34,8 @@ class DoctorFeeTest extends TestCase
             'receipt_lines' => fn ($t) => [$t->unsignedBigInteger('receipt_id'), $t->string('payable_type'), $t->unsignedBigInteger('payable_id')],
             'exam_order_items' => fn ($t) => [$t->unsignedBigInteger('exam_order_id'), $t->string('testable_type'), $t->unsignedBigInteger('testable_id'), $t->string('description'),
                 $t->decimal('total', 15, 2), $t->decimal('patient_amount', 15, 2)->default(0), $t->unsignedBigInteger('validated_by')->nullable(), $t->dateTime('validated_at')->nullable(), $t->timestamps()],
+            'price_periods' => fn ($t) => [$t->string('name'), $t->string('lang_key')->nullable(), $t->string('days')->nullable(), $t->time('start_time')->nullable(),
+                $t->time('end_time')->nullable(), $t->decimal('surcharge_percent', 6, 2)->default(0), $t->unsignedBigInteger('charge_category_id')->nullable(), $t->boolean('is_active')->default(true), $t->timestamps()],
             'operations' => fn ($t) => [$t->string('name')],
             'ipd_operation' => fn ($t) => [$t->unsignedBigInteger('operation_id')->nullable(), $t->date('operation_date'), $t->unsignedBigInteger('doctor_id'),
                 $t->unsignedBigInteger('assistant_doctor_id')->nullable(), $t->unsignedBigInteger('anaesthetist_doctor_id')->nullable(), $t->unsignedInteger('status')->nullable(),
