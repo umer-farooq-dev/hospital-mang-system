@@ -5,7 +5,6 @@ namespace App\Livewire;
 use App\Models\Accountant;
 use App\Models\AdvancedPayment;
 use App\Models\Bed;
-use App\Models\Bill;
 use App\Models\Doctor;
 use App\Models\Enquiry;
 use App\Models\LabTechnician;
@@ -13,11 +12,13 @@ use App\Models\Module;
 use App\Models\NoticeBoard;
 use App\Models\Nurse;
 use App\Models\Patient;
-use App\Models\Payment;
 use App\Models\Pharmacist;
 use App\Models\Receptionist;
+use App\Models\Receipt;
+use App\Models\Refund;
 use App\Models\Setting;
 use App\Models\User;
+use App\Utils\InsuredBills;
 use Livewire\Component;
 use Livewire\Attributes\Lazy;
 
@@ -44,9 +45,12 @@ class Dashboard extends Component
 
     public function mount()
     {
-        $this->invoiceAmount = totalAmount();
-        $this->billAmount = Bill::sum('amount');
-        $this->paymentAmount = Payment::sum('amount');
+        // money cards: what the cash desk really took (receipts less refunds) and the insurers' share
+        $cashTaken = fn ($from) => Receipt::whereNull('voided_at')->where('created_at', '>=', $from)->sum('amount')
+            - Refund::where('created_at', '>=', $from)->sum('amount');
+        $this->invoiceAmount = $cashTaken(today());
+        $this->billAmount = $cashTaken(now()->startOfMonth());
+        $this->paymentAmount = InsuredBills::rows(now()->startOfMonth(), now()->endOfDay())->sum('payer_amount');
         $this->advancePaymentAmount = AdvancedPayment::sum('amount');
         $this->doctors = Doctor::count();
         $this->patients = Patient::count();

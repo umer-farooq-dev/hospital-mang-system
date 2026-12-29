@@ -1163,6 +1163,10 @@ return [
     ],
 
     'dashboard' => [
+        'cash_today' => "Encaissé aujourd'hui",
+        'cash_month' => 'Encaissé ce mois',
+        'insurers_month' => 'Part assurances ce mois',
+        'deposits_taken' => 'Cautions encaissées',
         'good_morning' => 'Bonjour',
         'good_afternoon' => 'Bon après-midi',
         'good_evening' => 'Bonsoir',
