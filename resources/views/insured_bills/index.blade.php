@@ -9,7 +9,9 @@
                 <h1 class="mb-2">@yield('title')</h1>
                 <div class="text-muted">{{ __('messages.insured_bills.intro') }}</div>
             </div>
-            <div class="d-flex flex-wrap gap-2 mt-4 mt-md-0">
+            <div class="d-flex flex-wrap flex-xl-nowrap flex-shrink-0 gap-2 mt-4 mt-md-0 ms-md-4">
+                <a href="{{ route('insured-bills.index', ['from' => today()->toDateString(), 'to' => today()->toDateString(), 'operator' => getLoggedInUserId()]) }}"
+                   class="btn btn-outline-primary" title="{{ __('messages.insured_bills.my_day_hint') }}"><i class="fas fa-calendar-day me-1"></i>{{ __('messages.insured_bills.my_day') }}</a>
                 <button type="button" class="btn btn-outline-primary" onclick="window.print()"><i class="fas fa-print me-1"></i>{{ __('messages.insured_bills.print_list') }}</button>
                 @include('layouts.export_button')
                 @if ($filters['insurance'] && canAccessRoute('claims.create'))
@@ -67,12 +69,20 @@
                         <i class="fas fa-search position-absolute text-muted" style="left:26px;top:50%;transform:translateY(-50%)"></i>
                         <input type="search" id="insuredBillSearch" onkeydown="if (event.key === 'Enter') event.preventDefault();" class="form-control ps-10" placeholder="{{ __('messages.insured_bills.search') }}" autocomplete="off">
                     </div>
+                    <div class="col-md-2"><label class="form-label">{{ __('messages.insured_bills.operator') }}</label>
+                        <select name="operator" class="form-select" data-control="select2">
+                            <option value="">{{ __('messages.filter.All') }}</option>
+                            @foreach ($operators as $id => $name)
+                                <option value="{{ $id }}" {{ $filters['operator'] === $id ? 'selected' : '' }}>{{ $name }}</option>
+                            @endforeach
+                        </select></div>
                     <div class="col-md-2"><button type="submit" class="btn btn-primary w-100"><i class="fas fa-filter me-1"></i>{{ __('messages.common.filter') }}</button></div>
                 </form>
                 <div class="d-none d-print-block mb-3 fw-bold">
                     {{ __('messages.insured_bills.title') }} · {{ $filters['from']->format('d/m/Y') }} – {{ $filters['to']->format('d/m/Y') }}
                     @if ($filters['insurance']) · {{ $insurances[$filters['insurance']] ?? '' }}@endif
                     @if ($filters['company'] !== '') · {{ $filters['company'] }}@endif
+                    @if ($filters['operator']) · {{ __('messages.insured_bills.operator') }} : {{ $operators[$filters['operator']] ?? '' }}@endif
                 </div>
 
                 <div class="text-muted fs-8 text-end mb-1">{{ __('messages.insured_bills.amounts_in') }}</div>
@@ -99,7 +109,8 @@
                                         <span class="text-nowrap">@if ($row->link)<a href="{{ $row->link }}">{{ $row->ref }}</a>@else{{ $row->ref }}@endif</span>
                                         <div class="text-muted fs-8" title="{{ $row->act }}">{{ __('messages.insured_bills.types.' . $row->type) }}@if ($row->voucher) · {{ __('messages.claims.voucher') }} {{ $row->voucher }}@endif</div>
                                     </td>
-                                    <td data-value="{{ $row->date?->format('YmdHi') }}" class="text-nowrap">{{ $row->date?->format('d/m/Y') }}</td>
+                                    <td data-value="{{ $row->date?->format('YmdHi') }}" class="text-nowrap">{{ $row->date?->format('d/m/Y') }}
+                                        @if ($row->operator)<div class="text-muted fs-8 text-truncate" style="max-width:110px" title="{{ __('messages.insured_bills.operator') }} : {{ $row->operator }}">{{ $row->operator }}</div>@endif</td>
                                     <td data-value="{{ $sortKey($row->patient_name) }}" style="min-width:120px">{{ $row->patient_name }}<div class="text-muted fs-8">{{ $row->patient_code }}</div></td>
                                     <td data-value="{{ $row->total }}" data-sum="total" class="text-end text-nowrap">{{ $money($row->total) }}</td>
                                     <td data-value="{{ $row->reduction }}" data-sum="reduction" class="text-end text-nowrap">{{ $money($row->reduction) }}</td>

@@ -8,6 +8,8 @@ use App\Models\ExamOrder;
 use App\Models\IpdBill;
 use App\Models\MedicineBill;
 use App\Models\OpdPatientDepartment;
+use App\Models\ReceiptLine;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -36,7 +38,7 @@ class InsuredBills
                 ->where('payer_amount', '>', 0)->whereBetween('appointment_date', [$from, $to])->get() as $v) {
                 $rows->push(self::row('opd_visit', $v->opd_number, $v->appointment_date, $v, $v->voucher_number,
                     trim(__('messages.cashier.consultation').' · '.($v->doctor->doctorUser->full_name ?? ''), ' ·'),
-                    (float) $v->standard_charge, 0, (float) ($v->patient_amount ?? 0), (float) $v->payer_amount, [['opd_visit', [$v->id]]], route('opd.patient.show', $v->id)));
+                    (float) $v->standard_charge, 0, (float) ($v->patient_amount ?? 0), (float) $v->payer_amount, [['opd_visit', [$v->id]]], route('opd.patient.show', $v->id), $v->created_by));
             }
         }
         if (! $type || $type === 'exam_order') {
@@ -45,14 +47,14 @@ class InsuredBills
             foreach ($orders->filter(fn ($o) => $o->items->sum('payer_amount') > 0) as $o) {
                 $rows->push(self::row('exam_order', 'DE-'.$o->id, $o->ordered_at, $o, $o->voucher_number, $o->items->pluck('description')->implode(', '),
                     (float) $o->items->sum('total'), (float) $o->items->sum('discount_amount'), (float) $o->items->sum('patient_amount'), (float) $o->items->sum('payer_amount'),
-                    [['exam_item', $o->items->pluck('id')->all()]], null));
+                    [['exam_item', $o->items->pluck('id')->all()]], null, $o->user_id));
             }
         }
         if (! $type || $type === 'medicine_bill') {
             foreach (MedicineBill::with('patient.patientUser', 'patientInsurance.insurance')->where($insured)->whereNull('ipd_patient_department_id')
                 ->where('payer_amount', '>', 0)->whereBetween('bill_date', [$from, $to])->get() as $b) {
                 $rows->push(self::row('medicine_bill', $b->bill_number, $b->bill_date, $b, null, __('messages.ipd_bill_extra.pharmacy'),
-                    (float) $b->net_amount, 0, $b->patientShare(), (float) $b->payer_amount, [['medicine_bill', [$b->id]]], null));
+                    (float) $b->net_amount, 0, $b->patientShare(), (float) $b->payer_amount, [['medicine_bill', [$b->id]]], null, $b->dispensed_by));
             }
         }
         if (! $type || $type === 'ipd_bill') {
@@ -69,12 +71,13 @@ class InsuredBills
         }
 
         self::attachClaims($rows);
+        self::attachOperators($rows);
 
         return $rows->sortBy(fn ($r) => [Str::lower(Str::ascii($r->company ?? 'zzz')), Str::lower(Str::ascii($r->patient_name)), $r->date?->timestamp])->values();
     }
 
     private static function row(string $type, ?string $ref, $date, $record, ?string $voucher, string $act, float $total, float $reduction,
-        float $patientShare, float $payer, array $sources, ?string $link): object
+        float $patientShare, float $payer, array $sources, ?string $link, $creatorId = null): object
     {
         $policy = $record->patientInsurance;
 
@@ -82,7 +85,32 @@ class InsuredBills
             'patient_name' => $record->patient->patientUser->full_name ?? '', 'patient_code' => $record->patient->patient_unique_id ?? '',
             'voucher' => $voucher, 'act' => $act, 'total' => $total, 'reduction' => $reduction, 'patient_amount' => $patientShare, 'payer_amount' => $payer,
             'insurance_id' => $policy?->insurance_id, 'insurer' => $policy?->insurance?->name, 'company' => trim((string) $policy?->group_name) ?: null,
-            'policy_number' => $policy?->policy_number, 'sources' => $sources, 'link' => $link, 'state' => 'open', 'invoices' => collect()];
+            'policy_number' => $policy?->policy_number, 'sources' => $sources, 'link' => $link, 'state' => 'open', 'invoices' => collect(),
+            'operator_id' => $creatorId ? (int) $creatorId : null, 'operator' => null];
+    }
+
+    /** Who handled each row: the cashier of its (valid) receipt, else who registered it. */
+    private static function attachOperators(Collection $rows): void
+    {
+        $sources = $rows->flatMap(fn ($r) => $r->sources)->groupBy(0);
+        $cashiers = collect();
+        if ($sources->isNotEmpty()) {
+            $cashiers = ReceiptLine::query()->join('receipts', 'receipts.id', '=', 'receipt_lines.receipt_id')->whereNull('receipts.voided_at')
+                ->where(function ($q) use ($sources) {
+                    foreach ($sources as $sourceType => $groups) {
+                        $q->orWhere(fn ($w) => $w->where('payable_type', $sourceType)->whereIn('payable_id', $groups->flatMap(fn ($g) => $g[1])->all()));
+                    }
+                })->orderBy('receipts.id')->get(['receipt_lines.payable_type', 'receipt_lines.payable_id', 'receipts.user_id'])
+                ->mapWithKeys(fn ($l) => [$l->payable_type.':'.$l->payable_id => (int) $l->user_id]);
+        }
+        foreach ($rows as $row) {
+            $cashier = collect($row->sources)->flatMap(fn ($s) => array_map(fn ($id) => $cashiers[$s[0].':'.$id] ?? null, $s[1]))->filter()->first();
+            $row->operator_id = $cashier ?: $row->operator_id;
+        }
+        $names = User::whereIn('id', $rows->pluck('operator_id')->filter()->unique())->get()->mapWithKeys(fn ($u) => [$u->id => $u->full_name]);
+        foreach ($rows as $row) {
+            $row->operator = $row->operator_id ? ($names[$row->operator_id] ?? null) : null;
+        }
     }
 
     /** Insurer invoices (not cancelled) holding each row's lines: state open / invoiced / paid. */
