@@ -2,6 +2,7 @@
 @php
     $thirdPartyRoute = collect([
         ['Claims', 'claims.index'],
+        ['Claims', 'insured-bills.index'],
         ['Claims', 'claims.ageing'],
         ['Claims', 'claims.statement'],
         ['Doctor Fees', 'doctor-fees.index'],

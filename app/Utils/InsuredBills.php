@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Utils;
+
+use App\Models\ClaimInvoice;
+use App\Models\ClaimLine;
+use App\Models\ExamOrder;
+use App\Models\IpdBill;
+use App\Models\MedicineBill;
+use App\Models\OpdPatientDepartment;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
+
+/**
+ * The insured patients' bills of a period ("Table FACTURE" of the old software): each consultation, exam request,
+ * pharmacy bill and stay bill with an insurer share, its company, policy, voucher, amounts and whether it is
+ * already on an insurer invoice (and paid).
+ */
+class InsuredBills
+{
+    const TYPES = ['opd_visit', 'exam_order', 'medicine_bill', 'ipd_bill'];
+
+    const STATES = ['open', 'invoiced', 'paid'];
+
+    /** @return Collection<int, object> */
+    public static function rows(Carbon $from, Carbon $to, ?string $type = null): Collection
+    {
+        $from = $from->copy()->startOfDay();
+        $to = $to->copy()->endOfDay();
+        $rows = collect();
+        $insured = fn ($q) => $q->whereNotNull('patient_insurance_id');
+
+        if (! $type || $type === 'opd_visit') {
+            foreach (OpdPatientDepartment::with('patient.patientUser', 'patientInsurance.insurance', 'doctor.doctorUser')->where($insured)
+                ->where('payer_amount', '>', 0)->whereBetween('appointment_date', [$from, $to])->get() as $v) {
+                $rows->push(self::row('opd_visit', $v->opd_number, $v->appointment_date, $v, $v->voucher_number,
+                    trim(__('messages.cashier.consultation').' · '.($v->doctor->doctorUser->full_name ?? ''), ' ·'),
+                    (float) $v->standard_charge, 0, (float) ($v->patient_amount ?? 0), (float) $v->payer_amount, [['opd_visit', [$v->id]]], route('opd.patient.show', $v->id)));
+            }
+        }
+        if (! $type || $type === 'exam_order') {
+            $orders = ExamOrder::with('patient.patientUser', 'patientInsurance.insurance', 'items')->where($insured)
+                ->where(fn ($q) => $q->whereNull('ipd_patient_department_id')->orWhere('supplementary', true))->whereBetween('ordered_at', [$from, $to])->get();
+            foreach ($orders->filter(fn ($o) => $o->items->sum('payer_amount') > 0) as $o) {
+                $rows->push(self::row('exam_order', 'DE-'.$o->id, $o->ordered_at, $o, $o->voucher_number, $o->items->pluck('description')->implode(', '),
+                    (float) $o->items->sum('total'), (float) $o->items->sum('discount_amount'), (float) $o->items->sum('patient_amount'), (float) $o->items->sum('payer_amount'),
+                    [['exam_item', $o->items->pluck('id')->all()]], null));
+            }
+        }
+        if (! $type || $type === 'medicine_bill') {
+            foreach (MedicineBill::with('patient.patientUser', 'patientInsurance.insurance')->where($insured)->whereNull('ipd_patient_department_id')
+                ->where('payer_amount', '>', 0)->whereBetween('bill_date', [$from, $to])->get() as $b) {
+                $rows->push(self::row('medicine_bill', $b->bill_number, $b->bill_date, $b, null, __('messages.ipd_bill_extra.pharmacy'),
+                    (float) $b->net_amount, 0, $b->patientShare(), (float) $b->payer_amount, [['medicine_bill', [$b->id]]], null));
+            }
+        }
+        if (! $type || $type === 'ipd_bill') {
+            $bills = IpdBill::with('ipdPatient.patient.patientUser', 'ipdPatient.patientInsurance.insurance')->where('payer_amount', '>', 0)
+                ->whereBetween('created_at', [$from, $to])->whereHas('ipdPatient', $insured)->get();
+            foreach ($bills as $bill) {
+                $ipd = $bill->ipdPatient;
+                $total = (float) $bill->gross_total + (float) $bill->other_charges;
+                $rows->push(self::row('ipd_bill', $ipd->ipd_number, $ipd->discharge_date ?? $bill->created_at, $ipd, $ipd->voucher_number,
+                    __('messages.claims.admission'), $total, (float) $bill->reduction_amount,
+                    round(max(0, $total - (float) $bill->reduction_amount - (float) $bill->payer_amount), 2), (float) $bill->payer_amount,
+                    [['ipd_bill', [$bill->id]]], route('ipd.patient.show', $ipd->id)));
+            }
+        }
+
+        self::attachClaims($rows);
+
+        return $rows->sortBy(fn ($r) => [Str::lower(Str::ascii($r->company ?? 'zzz')), Str::lower(Str::ascii($r->patient_name)), $r->date?->timestamp])->values();
+    }
+
+    private static function row(string $type, ?string $ref, $date, $record, ?string $voucher, string $act, float $total, float $reduction,
+        float $patientShare, float $payer, array $sources, ?string $link): object
+    {
+        $policy = $record->patientInsurance;
+
+        return (object) ['type' => $type, 'ref' => $ref, 'date' => $date ? Carbon::parse($date) : null,
+            'patient_name' => $record->patient->patientUser->full_name ?? '', 'patient_code' => $record->patient->patient_unique_id ?? '',
+            'voucher' => $voucher, 'act' => $act, 'total' => $total, 'reduction' => $reduction, 'patient_amount' => $patientShare, 'payer_amount' => $payer,
+            'insurance_id' => $policy?->insurance_id, 'insurer' => $policy?->insurance?->name, 'company' => trim((string) $policy?->group_name) ?: null,
+            'policy_number' => $policy?->policy_number, 'sources' => $sources, 'link' => $link, 'state' => 'open', 'invoices' => collect()];
+    }
+
+    /** Insurer invoices (not cancelled) holding each row's lines: state open / invoiced / paid. */
+    private static function attachClaims(Collection $rows): void
+    {
+        $keys = $rows->flatMap(fn ($r) => collect($r->sources)->flatMap(fn ($s) => array_map(fn ($id) => $s[0].':'.$id, $s[1])));
+        if ($keys->isEmpty()) {
+            return;
+        }
+        $lines = ClaimLine::with('invoice')->whereHas('invoice', fn ($q) => $q->where('status', '!=', ClaimInvoice::CANCELLED))
+            ->where('status', '!=', ClaimLine::RESUBMIT)
+            ->where(function ($q) use ($rows) {
+                foreach ($rows->flatMap(fn ($r) => $r->sources)->groupBy(0) as $sourceType => $groups) {
+                    $q->orWhere(fn ($w) => $w->where('source_type', $sourceType)->whereIn('source_id', $groups->flatMap(fn ($g) => $g[1])->all()));
+                }
+            })->get()->groupBy(fn ($l) => $l->source_type.':'.$l->source_id);
+
+        foreach ($rows as $row) {
+            $mine = collect($row->sources)->flatMap(fn ($s) => collect($s[1])->flatMap(fn ($id) => $lines[$s[0].':'.$id] ?? collect()));
+            if ($mine->isEmpty()) {
+                continue;
+            }
+            $row->invoices = $mine->pluck('invoice')->unique('id')->values();
+            $row->state = $mine->every(fn ($l) => $l->status === ClaimLine::PAID) ? 'paid' : 'invoiced';
+        }
+    }
+}

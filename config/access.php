@@ -354,6 +354,7 @@ return [
         Controllers\StockReportController::class => 'stock_reports',
         Controllers\ClaimController::class => 'claims',
         Controllers\AdmissionControlController::class => 'admission_control',
+        Controllers\InsuredBillController::class => 'claims',
         Controllers\JournalEntryController::class => 'journal_entries',
         Controllers\AccountingSetupController::class => 'accounting_setup',
         Controllers\DataImportController::class => 'data_import',
