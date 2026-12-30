@@ -54,7 +54,8 @@ class ScheduleController extends AppBaseController
     {
         $input = $request->all();
 
-        $schedule = $this->scheduleRepository->store($input);
+        $existing = Schedule::where('doctor_id', $input['doctor_id'])->orderBy('id')->first();
+        $schedule = $existing ? $this->scheduleRepository->update($input, $existing->id) : $this->scheduleRepository->store($input);
 
         Flash::success(__('messages.schedules') . ' ' . __('messages.common.saved_successfully'));
 

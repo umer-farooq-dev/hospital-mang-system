@@ -171,8 +171,15 @@ listenClick(".time-interval", function (event) {
         }
     }
     calendersSelectedTime = $(this).text();
+    $("#calendarManualTime").val($.trim(calendersSelectedTime));
     $(".time-slot").removeClass("time-slot-book");
     $(this).parent().addClass("time-slot-book");
+});
+
+// the time can be typed (no slot needed): it is the one saved
+$(document).on("change input", "#calendarManualTime", function () {
+    calendersSelectedTime = $(this).val();
+    $(".time-slot").removeClass("time-slot-book");
 });
 
 //create appointment

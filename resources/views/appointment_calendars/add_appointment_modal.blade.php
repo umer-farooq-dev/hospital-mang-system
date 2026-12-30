@@ -30,6 +30,12 @@
                         {{ Form::text('opd_date', '', ['id' => 'opdDateAppointment', 'class' => 'form-control', 'required', 'autocomplete' => 'off', 'readonly', 'placeholder' =>  __('messages.appointment.date')]) }}
                     </div>
                     <div class="form-group col-sm-6 mb-5">
+                        <label class="form-label" for="calendarManualTime">{{ __('messages.appointment.manual_time') }}:</label>
+                        <span class="required"></span>
+                        <input type="time" class="form-control" id="calendarManualTime" autocomplete="off">
+                        <div class="form-text">{{ __('messages.appointment.time_or_slot') }}</div>
+                    </div>
+                    <div class="form-group col-sm-6 mb-5">
                         {{ Form::label('status', __('messages.account.status') . ':', ['class' => 'form-label']) }}
                         <div class="col-lg-8 d-flex align-items-center">
                             <div class="form-check form-switch fv-row">

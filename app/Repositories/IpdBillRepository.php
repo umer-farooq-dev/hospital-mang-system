@@ -108,7 +108,7 @@ class IpdBillRepository extends BaseRepository
         // Fees billed once per stay (e.g. prise de voie veineuse); a bill issued before they were set keeps its lines.
         $since = Setting::where('key', 'ipd_stay_charges_since')->value('value');
         $billedBefore = $ipd->bill && $since && $ipd->bill->created_at && $ipd->bill->created_at->lt(\Illuminate\Support\Carbon::parse($since));
-        foreach ($billedBefore ? [] : self::stayCharges() as $charge) {
+        foreach ($billedBefore ? [] : self::stayChargesFor($ipd) as $charge) {
             $notCovered = \App\Models\ItemPrice::notCovered($charge, $ipd->patientInsurance?->insurance);
             $priceList = $notCovered ? ($default ?? $list) : $list;
             $unit = $priceList ? $priceList->priceFor($charge, $admitted) : (float) $charge->standard_charge;
@@ -239,6 +239,31 @@ class IpdBillRepository extends BaseRepository
         $ids = array_filter(explode(',', (string) Setting::where('key', 'ipd_stay_charges')->value('value')));
 
         return $ids ? \App\Models\Charge::whereIn('id', $ids)->orderBy('code')->get() : collect();
+    }
+
+    /** Acts offered on a stay to tick when done (Price lists screen > Acts to tick on the stay), not billed by default. */
+    public static function optionalStayCharges(): \Illuminate\Support\Collection
+    {
+        $ids = array_filter(explode(',', (string) Setting::where('key', 'ipd_stay_optional_charges')->value('value')));
+
+        return $ids ? \App\Models\Charge::whereIn('id', $ids)->orderBy('code')->get() : collect();
+    }
+
+    /** Every act a stay can tick: those billed by default first, then those to tick when done. */
+    public static function stayChoices(): \Illuminate\Support\Collection
+    {
+        return self::stayCharges()->concat(self::optionalStayCharges())->unique('id')->values();
+    }
+
+    /** Once-per-stay acts billed on this stay: its own ticks, or the default ones while nobody changed them. */
+    public static function stayChargesFor(IpdPatientDepartment $ipd): \Illuminate\Support\Collection
+    {
+        if ($ipd->stay_charge_ids === null) {
+            return self::stayCharges();
+        }
+        $ticked = array_map('intval', (array) $ipd->stay_charge_ids);
+
+        return self::stayChoices()->filter(fn ($charge) => in_array($charge->id, $ticked, true))->values();
     }
 
     /** Pharmacy bills on this admission: those it already took, plus the patient's unpaid ones since admission. */

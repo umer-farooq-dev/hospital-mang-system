@@ -130,6 +130,7 @@ class IpdPatientDepartment extends Model
         'discharge_checks',
         'discharge_summary',
         'discharged_by',
+        'stay_charge_ids',
     ];
 
     const SUMMARY_PLACEHOLDERS = ['hospital', 'patient_name', 'patient_id', 'age', 'gender', 'ipd_number', 'admission_date',
@@ -225,6 +226,7 @@ class IpdPatientDepartment extends Model
         'bed_id' => 'integer',
         'discharge' => 'boolean',
         'custom_field' => 'array',
+        'stay_charge_ids' => 'array',
     ];
 
     public function patient(): BelongsTo

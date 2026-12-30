@@ -20,6 +20,7 @@ class CreateScheduleRequest extends FormRequest
      */
     public function rules(): array
     {
-        return Schedule::$rules;
+        // a doctor who already has hours gets them updated (see ScheduleController@store)
+        return ['doctor_id' => 'required|exists:doctors,id'] + Schedule::$rules;
     }
 }

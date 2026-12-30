@@ -457,6 +457,9 @@ return [
         // Post-op notes are written on the operation sheet.
         Controllers\IpdOperationController::class.'@storeFollowup' => ['ipd_operations', 'edit'],
         Controllers\IpdPatientDepartmentController::class.'@discharged' => ['ipd_patients', 'list'],
+        // Ticking the acts done on a stay changes the stay.
+        Controllers\IpdPatientDepartmentController::class.'@stayActs' => ['ipd_patients', 'edit'],
+        Controllers\AppointmentController::class.'@printList' => ['appointments', 'list'],
         // Searching is what the desk is for: anyone who can open it can search.
         Controllers\ReceptionDeskController::class.'@getSearch' => ['reception_desk', 'list'],
         // The tariff grid is part of the price lists screen.

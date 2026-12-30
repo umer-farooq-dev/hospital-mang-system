@@ -64,6 +64,22 @@ class IpdPatientDepartmentController extends AppBaseController
         return redirect(afterSaveUrl(route('ipd.patient.index')));
     }
 
+    /** The once-per-stay acts done on this stay (e.g. IV line, catheter): ticked on the stay, billed once. */
+    public function stayActs(Request $request, IpdPatientDepartment $ipdPatientDepartment)
+    {
+        if ($ipdPatientDepartment->bill_status) {
+            Flash::error(__('messages.ipd_daily.stay_acts_locked'));
+
+            return redirect()->back();
+        }
+        $allowed = \App\Repositories\IpdBillRepository::stayChoices()->pluck('id')->all();
+        $ticked = array_values(array_intersect($allowed, array_map('intval', (array) $request->input('stay_charge_ids', []))));
+        $ipdPatientDepartment->update(['stay_charge_ids' => $ticked]);
+        Flash::success(__('messages.ipd_daily.stay_acts_saved'));
+
+        return redirect()->back();
+    }
+
     /** Discharged patients ("patients libérés"): stays that left in a period, with their payer, and their care recap. */
     public function discharged(Request $request)
     {

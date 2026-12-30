@@ -428,6 +428,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
     });
 
     Route::middleware('access:Admin|Patient|Doctor|Receptionist|Nurse')->group(function () {
+        Route::get('appointments-print', [AppointmentController::class, 'printList'])->name('appointments.print-list');
         Route::resource('appointments', AppointmentController::class);
         Route::get('appointments', [AppointmentController::class, 'index'])
             ->name('appointments.index')
@@ -1542,6 +1543,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::patch('ipds/{ipdPatientDepartment}', [IpdPatientDepartmentController::class, 'update'])->name('ipd.patient.update');
         Route::post('ipds/{ipdPatientDepartment}/change-bed', [IpdPatientDepartmentController::class, 'changeBed'])->name('ipd.patient.bed.change');
         Route::post('ipds/{ipdPatientDepartment}/caution', [IpdPatientDepartmentController::class, 'addCaution'])->name('ipd.patient.caution');
+        Route::post('ipds/{ipdPatientDepartment}/stay-acts', [IpdPatientDepartmentController::class, 'stayActs'])->name('ipd.patient.stay-acts');
         Route::post('ipds/{ipdPatientDepartment}/ceiling', [IpdPatientDepartmentController::class, 'setCeiling'])->name('ipd.patient.ceiling');
 
         // IPD Prescription routes

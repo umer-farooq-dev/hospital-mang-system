@@ -604,6 +604,7 @@
             <livewire:ipd-operation-table ipdOperationId="{{ $ipdPatientDepartment->id }}" />
         </div>
         <div class="tab-pane fade" id="ipdCharges" role="tabpanel" aria-labelledby="cases-tab">
+            @include('ipd_patient_departments.stay_acts')
             @if (!$ipdPatientDepartment->bill_status)
                 <div class="card-title">
                     <a href="javascript:void(0)" class="btn btn-primary {{getCurrentLoginUserLanguageName() == 'ar' ? 'float-start' : 'float-end'}}" data-bs-toggle="modal"
