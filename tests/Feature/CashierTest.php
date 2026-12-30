@@ -72,7 +72,7 @@ class CashierTest extends TestCase
         });
         Schema::create('receipts', function (Blueprint $t) {
             $t->id();
-            $t->unsignedBigInteger('receipt_number');
+            $t->string('receipt_number', 30);
             $t->unsignedBigInteger('cash_session_id');
             $t->unsignedBigInteger('cash_counter_id');
             $t->unsignedBigInteger('user_id');
@@ -343,13 +343,13 @@ class CashierTest extends TestCase
 
         $receipt = $this->cashier->collect($session, $this->user, 7, ['opd_visit:1', 'opd_visit:2'], ['payment_method' => 1, 'amount_received' => 10000]);
 
-        $this->assertSame([117511, 7242.0, 2758.0], [$receipt->receipt_number, $receipt->amount, $receipt->change_given]);
+        $this->assertSame(['REC-'.date('Y').'-117511', 7242.0, 2758.0], [$receipt->receipt_number, $receipt->amount, $receipt->change_given]);
         $this->assertSame([6000.0, 1242.0], $receipt->lines->pluck('amount')->all());
         $this->assertTrue($this->cashier->unpaidItems(7)->isEmpty(), 'nothing left to pay');
 
         DB::table('opd_patient_departments')->where('id', 3)->update(['payer_amount' => 4000, 'patient_amount' => 1000]);
         $next = $this->cashier->collect($session, $this->user, 7, ['opd_visit:3'], ['payment_method' => 2]);
-        $this->assertSame([117512, 1000.0, 0.0], [$next->receipt_number, $next->amount, $next->change_given]);
+        $this->assertSame(['REC-'.date('Y').'-117512', 1000.0, 0.0], [$next->receipt_number, $next->amount, $next->change_given]);
     }
 
     public function test_collect_refuses_nothing_selected_or_too_little_cash(): void
@@ -574,7 +574,7 @@ class CashierTest extends TestCase
 
         $session = $this->cashier->open($this->user, 0);
         $receipt = $this->cashier->recordPayment($this->user, 7, 'ipd_payment', 5, 'Paiement hospitalisation · IPD1', 50000, 1);
-        $this->assertSame([117511, 50000.0, 'ipd_payment'], [$receipt->receipt_number, $receipt->amount, $receipt->lines->first()->payable_type]);
+        $this->assertSame(['REC-'.date('Y').'-117511', 50000.0, 'ipd_payment'], [$receipt->receipt_number, $receipt->amount, $receipt->lines->first()->payable_type]);
         $this->assertSame([1 => 50000.0], $session->fresh()->netByMethod());
         $this->assertTrue($this->cashier->unpaidItems(7)->every(fn ($i) => $i['type'] === 'opd_visit'), 'not an item to collect');
     }

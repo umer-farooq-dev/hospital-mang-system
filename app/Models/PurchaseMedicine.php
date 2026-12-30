@@ -63,6 +63,10 @@ class PurchaseMedicine extends Model
     protected static function booted(): void
     {
         static::creating(function (self $purchase) {
+            // the number shown on the form may have been taken meanwhile
+            if (! $purchase->purchase_no || self::where('purchase_no', $purchase->purchase_no)->exists()) {
+                $purchase->purchase_no = generateUniquePurchaseNumber();
+            }
             if ($purchase->validated_at === null && ! self::needsValidation()) {
                 $purchase->validated_at = now();
                 $purchase->validated_by = auth()->id();

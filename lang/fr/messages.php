@@ -5423,4 +5423,17 @@ return [
         'test_failed' => 'L\'e-mail n\'a pas pu être envoyé : :error',
         'host_invalid' => 'Le serveur est un nom comme mail.exemple.com, pas une adresse e-mail.',
     ],
+    'document_numbers' => [
+        'title' => 'Numérotation des documents',
+        'hint' => "Format : PRÉFIXE-ANNÉE-0001. La numérotation recommence à 1 chaque 1er janvier.",
+        'kinds' => [
+            'receipt' => 'Reçus de caisse',
+            'patient' => 'N° de dossier patient',
+            'opd' => 'Consultations',
+            'ipd' => 'Hospitalisations',
+            'pharmacy_bill' => 'Factures de pharmacie',
+            'purchase' => 'Achats de produits',
+            'deposit' => 'Cautions',
+        ],
+    ],
 ];

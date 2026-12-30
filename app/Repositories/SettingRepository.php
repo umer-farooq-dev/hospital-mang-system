@@ -90,6 +90,14 @@ class SettingRepository extends BaseRepository
             'currency_decimals', 'currency_decimal_separator', 'currency_thousands_separator', 'currency_symbol_position',
             'letterhead_title',
         ]);
+        // document number prefixes (PREFIX-YEAR-0001): letters and digits only
+        foreach (array_keys(\App\Utils\DocumentNumber::KINDS) as $kind) {
+            $key = \App\Utils\DocumentNumber::settingKey($kind);
+            $prefix = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) ($input[$key] ?? '')));
+            if ($prefix !== '') {
+                $settingInputArray[$key] = substr($prefix, 0, 10);
+            }
+        }
 
         foreach ($settingInputArray as $key => $value) {
             $setting = Setting::where('key', '=', $key)->first();

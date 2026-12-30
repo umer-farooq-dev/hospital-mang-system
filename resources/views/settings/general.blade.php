@@ -337,6 +337,20 @@
                     {{ Form::text('custom_serial_prefix', $settings['custom_serial_prefix'] ?? '', ['class' => 'form-control', 'id' => 'serialPrefix', 'placeholder' => __('Custom Serial Prefix')]) }}
                 </div>
             </div>
+            <div class="col-12 mb-3">
+                <h5 class="mt-3 mb-1">{{ __('messages.document_numbers.title') }}</h5>
+                <div class="form-text mb-3">{{ __('messages.document_numbers.hint') }}</div>
+                <div class="row">
+                    @foreach (\App\Utils\DocumentNumber::KINDS as $kind => [$defaultPrefix, $digits])
+                        @php($key = \App\Utils\DocumentNumber::settingKey($kind))
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            {{ Form::label($key, __('messages.document_numbers.kinds.' . $kind) . ':', ['class' => 'form-label']) }}
+                            {{ Form::text($key, $settings[$key] ?? $defaultPrefix, ['class' => 'form-control text-uppercase', 'maxlength' => 10, 'pattern' => '[A-Za-z0-9]+', 'required']) }}
+                            <div class="form-text">{{ strtoupper($settings[$key] ?? $defaultPrefix) }}-{{ now()->year }}-{{ str_pad('1', $digits, '0', STR_PAD_LEFT) }}</div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
         </div>
         <div class="clearfix"></div>
         <!-- Submit Field -->

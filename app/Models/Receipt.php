@@ -19,7 +19,7 @@ class Receipt extends Model
         'void_requested_at', 'void_requested_by', 'void_request_reason'];
 
     protected $casts = [
-        'receipt_number' => 'integer',
+        'receipt_number' => 'string',
         'payment_method' => 'integer',
         'amount' => 'float',
         'amount_received' => 'float',
@@ -90,10 +90,11 @@ class Receipt extends Model
     }
 
     /** Next running number: one more than the last, never below the start number in settings. */
-    public static function nextNumber(): int
+    /** REC-2027-00001: counts again from 1 (or the start number of the settings) every year. */
+    public static function nextNumber(): string
     {
         $start = (int) Setting::where('key', 'receipt_start_number')->value('value');
 
-        return max((int) self::lockForUpdate()->max('receipt_number') + 1, $start, 1);
+        return \App\Utils\DocumentNumber::next('receipt', self::class, 'receipt_number', max($start, 1));
     }
 }

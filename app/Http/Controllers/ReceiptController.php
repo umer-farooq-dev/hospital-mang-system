@@ -30,9 +30,10 @@ class ReceiptController extends AppBaseController
 
     public function index(Request $request)
     {
-        $number = $request->integer('number') ?: null;
+        $number = trim((string) $request->input('number')) ?: null;
         $receipts = Receipt::with('patient.patientUser', 'user', 'counter', 'session', 'refund', 'lines')
-            ->when($number, fn ($q) => $q->where('receipt_number', $number))
+            ->when($number, fn ($q) => $q->where(fn ($w) => $w->where('receipt_number', $number)->orWhere('receipt_number', 'like', '%-'.ltrim($number, '0'))
+                ->orWhere('receipt_number', 'like', '%-'.str_pad(ltrim($number, '0'), 5, '0', STR_PAD_LEFT))))
             ->when(! $number && $request->filled('from'), fn ($q) => $q->whereDate('created_at', '>=', $request->get('from')))
             ->when(! $number && $request->filled('to'), fn ($q) => $q->whereDate('created_at', '<=', $request->get('to')))
             ->when($request->integer('counter'), fn ($q, $c) => $q->where('cash_counter_id', $c))

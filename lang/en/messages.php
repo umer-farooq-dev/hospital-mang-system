@@ -5411,4 +5411,17 @@ return [
         'test_failed' => 'The e-mail could not be sent: :error',
         'host_invalid' => 'The server is a name like mail.example.com, not an e-mail address.',
     ],
+    'document_numbers' => [
+        'title' => 'Document numbering',
+        'hint' => "Format: PREFIX-YEAR-0001. Numbering starts again at 1 every 1st January.",
+        'kinds' => [
+            'receipt' => 'Cash receipts',
+            'patient' => 'Patient file number',
+            'opd' => 'Consultations',
+            'ipd' => 'Hospital stays',
+            'pharmacy_bill' => 'Pharmacy bills',
+            'purchase' => 'Product purchases',
+            'deposit' => 'Deposits',
+        ],
+    ],
 ];
