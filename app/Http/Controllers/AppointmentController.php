@@ -63,7 +63,7 @@ class AppointmentController extends AppBaseController
     {
         $input = $request->all();
 
-        $input['opd_date'] = $input['opd_date'] . $input['time'];
+        $input['opd_date'] = self::dateWithTime($input['opd_date'] ?? '', $input['time'] ?? '');
         $input['is_completed'] = isset($input['status']) ? Appointment::STATUS_COMPLETED : Appointment::STATUS_PENDING;
         $input['payment_type'] = $input['payment_mode'] ?? 1;
 
@@ -164,7 +164,7 @@ class AppointmentController extends AppBaseController
     public function update(Appointment $appointment, UpdateAppointmentRequest $request)
     {
         $input = $request->all();
-        $input['opd_date'] = $input['opd_date'] . $input['time'];
+        $input['opd_date'] = self::dateWithTime($input['opd_date'] ?? '', $input['time'] ?? '');
         $input['is_completed'] = isset($input['status']) ? $input['status'] : Appointment::STATUS_PENDING;
         $input['payment_type'] = $input['payment_mode'] ?? 4;
 
@@ -218,6 +218,37 @@ class AppointmentController extends AppBaseController
         $data = $this->appointmentRepository->getBookingSlot($inputs);
 
         return $this->sendResponse($data, 'Booking slots Retrieved successfully');
+    }
+
+    /** The appointment's date and the time typed or picked from the doctor's slots ("2026-12-31" + "09:30"). */
+    public static function dateWithTime(string $date, string $time): string
+    {
+        $date = trim(substr(trim($date), 0, 10));
+        $time = trim($time);
+
+        return $time === '' ? $date : $date.' '.$time;
+    }
+
+    /** Printable list of the appointments of a period (and a doctor), sorted by date and time. */
+    public function printList(Request $request)
+    {
+        $user = getLoggedInUser();
+        abort_if($user->hasRole('Patient'), 404);
+        $parse = fn ($value, $fallback) => rescue(fn () => \Carbon\Carbon::parse($value ?: $fallback), \Carbon\Carbon::parse($fallback), false);
+        $from = $parse($request->input('from'), today()->toDateString())->startOfDay();
+        $to = $parse($request->input('to'), $from->toDateString())->endOfDay();
+        if ($to->lt($from)) {
+            $to = $from->copy()->endOfDay();
+        }
+        $doctorId = $user->hasRole('Doctor') ? $user->owner_id : (int) $request->input('doctor_id');
+        $appointments = Appointment::with('patient.patientUser', 'doctor.doctorUser')
+            ->whereBetween('opd_date', [$from, $to])
+            ->when($doctorId, fn ($q) => $q->where('doctor_id', $doctorId))
+            ->when(! $request->boolean('with_cancelled'), fn ($q) => $q->where('is_completed', '!=', Appointment::STATUS_CANCELLED))
+            ->orderBy('opd_date')->get();
+        $doctors = \App\Models\Doctor::with('doctorUser')->get()->mapWithKeys(fn ($d) => [$d->id => $d->doctorUser?->full_name ?? ''])->filter()->sort();
+
+        return view('appointments.print_list', compact('appointments', 'from', 'to', 'doctorId', 'doctors'));
     }
 
     public function appointmentExport()

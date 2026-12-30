@@ -36,12 +36,13 @@ class PriceListController extends AppBaseController
         $doctors = \App\Models\Doctor::with('doctorUser')->get()->mapWithKeys(fn ($d) => [$d->id => $d->doctorUser?->full_name ?? ''])->filter()->sort();
         $dailyIds = \App\Repositories\IpdBillRepository::dailyCharges()->pluck('id')->all();
         $stayIds = \App\Repositories\IpdBillRepository::stayCharges()->pluck('id')->all();
+        $optionalStayIds = \App\Repositories\IpdBillRepository::optionalStayCharges()->pluck('id')->all();
         $chargeOptions = \App\Models\Charge::with('chargeCategory')->orderBy('code')->get()
             ->mapWithKeys(fn ($c) => [$c->id => trim($c->code.($c->chargeCategory ? ' — '.$c->chargeCategory->name : '').' · '.formatMoney($c->standard_charge))]);
 
         $periodCategories = \App\Models\ChargeCategory::orderBy('name')->pluck('name', 'id');
 
-        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments', 'doctors', 'dailyIds', 'stayIds', 'chargeOptions', 'periodCategories'));
+        return view('price_lists.index', compact('lists', 'periods', 'rates', 'holidays', 'departments', 'doctors', 'dailyIds', 'stayIds', 'optionalStayIds', 'chargeOptions', 'periodCategories'));
     }
 
     public function updateRates(Request $request)
@@ -65,7 +66,8 @@ class PriceListController extends AppBaseController
     {
         $this->priceListRepository->savePeriods((array) $request->input('periods', []), $request->input('new_period'), $request->input('bed_charge_basis'),
             $request->has('ipd_daily_charges') ? (array) $request->input('ipd_daily_charges') : null,
-            $request->has('ipd_stay_charges') ? (array) $request->input('ipd_stay_charges') : null);
+            $request->has('ipd_stay_charges') ? (array) $request->input('ipd_stay_charges') : null,
+            $request->has('ipd_stay_optional_charges') ? (array) $request->input('ipd_stay_optional_charges') : null);
         Flash::success(__('messages.price_list.periods').' '.__('messages.common.updated_successfully'));
 
         return redirect(route('price-lists.index'));

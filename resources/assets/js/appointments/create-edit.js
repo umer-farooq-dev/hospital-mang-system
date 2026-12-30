@@ -84,7 +84,6 @@ function loadAppointmentCreateEdit() {
                 if (!isEmpty(dateStr)) {
                     $(".doctor-schedule").css("display", "none");
                     $(".error-message").css("display", "none");
-                    $(".manual-time").css("display", "none");
                     $(".manualTime").val("");
                     appointmentSelectedTime = null;
                     appointmentEditTimeSlot = null;
@@ -676,6 +675,7 @@ function loadAppointmentCreateEdit() {
                 }
             }
             appointmentSelectedTime = $(this).text();
+            $(".manualTime").val($.trim(appointmentSelectedTime));
             $(".time-slot").removeClass("time-slot-book");
             $(this).parent().addClass("time-slot-book");
             if ($(".isEdit").val()) {
@@ -685,6 +685,7 @@ function loadAppointmentCreateEdit() {
 
         // No doctor schedule that day: the typed time stands in for a slot
         $(document).on("change input", ".manualTime", function () {
+            $(".time-slot").removeClass("time-slot-book");
             appointmentSelectedTime = $(this).val();
             appointmentEditTimeSlot = $(this).val();
             if ($(".isEdit").val()) {

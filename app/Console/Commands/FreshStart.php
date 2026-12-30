@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Schema;
  */
 class FreshStart extends Command
 {
-    protected $signature = 'clinic:fresh-start {--execute : really clear (a database backup is taken first)} {--skip-backup : when a backup was already taken}';
+    protected $signature = 'clinic:fresh-start {--execute : really clear (a database backup is taken first)} {--skip-backup : when a backup was already taken} {--keep-pharmacy : keep stock, purchases, transfers and inventories (patients\' pharmacy bills are still cleared)}';
 
     protected $description = 'Clear patients and all their activity for the go-live (dry run by default)';
 
@@ -44,6 +44,10 @@ class FreshStart extends Command
         'stock_batches', 'stock_movements', 'stock_transfers', 'stock_transfer_items', 'stock_counts', 'stock_count_lines',
     ];
 
+    /** Stock kept with --keep-pharmacy (none of them holds a patient). */
+    const PHARMACY = ['purchase_medicines', 'purchased_medicines', 'purchase_orders', 'purchase_order_items', 'stock_batches', 'stock_movements',
+        'stock_transfers', 'stock_transfer_items', 'stock_counts', 'stock_count_lines'];
+
     /** Patient-linked columns: a table holding one of them must be in WIPE (or KEEP_LINKED). */
     const PATIENT_COLUMNS = ['patient_id', 'ipd_patient_department_id', 'opd_patient_department_id', 'patient_insurance_id', 'receipt_id', 'exam_order_id', 'medicine_bill_id', 'claim_invoice_id'];
 
@@ -53,10 +57,12 @@ class FreshStart extends Command
     public function handle(): int
     {
         $tables = collect(DB::select('SHOW TABLES'))->map(fn ($row) => array_values((array) $row)[0]);
-        $wipe = collect(self::WIPE)->filter(fn ($t) => $tables->contains($t))->values();
+        $keepPharmacy = (bool) $this->option('keep-pharmacy');
+        $wipe = collect(self::WIPE)->filter(fn ($t) => $tables->contains($t))
+            ->reject(fn ($t) => $keepPharmacy && in_array($t, self::PHARMACY, true))->values();
 
         // safety net: a patient-linked table we do not know would keep orphans or lose data silently
-        $unknown = $tables->diff($wipe)->diff(self::KEEP_LINKED)->filter(function ($t) {
+        $unknown = $tables->diff($wipe)->diff(self::KEEP_LINKED)->diff($keepPharmacy ? self::PHARMACY : [])->filter(function ($t) {
             $columns = collect(self::PATIENT_COLUMNS)->filter(fn ($c) => Schema::hasColumn($t, $c));
 
             return $columns->isNotEmpty() && DB::table($t)->where(fn ($q) => $columns->each(fn ($c) => $q->orWhereNotNull($c)))->exists();
@@ -70,7 +76,10 @@ class FreshStart extends Command
         $patientUsers = $this->patientUserIds();
         $this->table(['Table', 'Rows to clear'], $wipe->map(fn ($t) => [$t, DB::table($t)->count()])->filter(fn ($r) => $r[1] > 0)->values()->all());
         $this->line('Patient user accounts to delete: '.$patientUsers->count());
-        $this->line('Products with stock to set to 0: '.DB::table('medicines')->where(fn ($q) => $q->where('quantity', '!=', 0)->orWhere('available_quantity', '!=', 0))->count());
+        $this->line($keepPharmacy
+            ? 'Pharmacy kept: batches '.DB::table('stock_batches')->count().', purchases '.DB::table('purchase_medicines')->count()
+                .', stock movements '.DB::table('stock_movements')->count().' (of them patient sales: '.DB::table('stock_movements')->where('document_type', 'like', '%edicine%ill%')->count().')'
+            : 'Products with stock to set to 0: '.DB::table('medicines')->where(fn ($q) => $q->where('quantity', '!=', 0)->orWhere('available_quantity', '!=', 0))->count());
         $this->line('Occupied beds to free: '.DB::table('beds')->where('is_available', 0)->count());
         $this->line('Kept: staff '.DB::table('users')->whereNotIn('id', $patientUsers)->count().', doctors '.DB::table('doctors')->count()
             .', products '.DB::table('medicines')->count().', acts '.DB::table('charges')->count().', insurances '.DB::table('insurances')->count()
@@ -104,7 +113,9 @@ class FreshStart extends Command
                 DB::table('addresses')->where('owner_type', $type)->delete();
                 DB::table('media')->where('model_type', $type)->delete();
             }
-            DB::table('medicines')->update(['quantity' => 0, 'available_quantity' => 0]);
+            if (! $keepPharmacy) {
+                DB::table('medicines')->update(['quantity' => 0, 'available_quantity' => 0]);
+            }
             DB::table('beds')->update(['is_available' => 1]);
             DB::table('settings')->where('key', 'receipt_start_number')->update(['value' => '1']);
         } finally {

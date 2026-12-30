@@ -50,8 +50,12 @@ class PriceListRepository
         });
     }
 
-    public function savePeriods(array $rows, ?array $new, ?string $bedBasis = null, ?array $dailyCharges = null, ?array $stayCharges = null): void
+    public function savePeriods(array $rows, ?array $new, ?string $bedBasis = null, ?array $dailyCharges = null, ?array $stayCharges = null, ?array $optionalCharges = null): void
     {
+        if ($optionalCharges !== null) {
+            $ids = \App\Models\Charge::whereIn('id', array_filter(array_map('intval', $optionalCharges)))->pluck('id')->all();
+            \App\Models\Setting::updateOrCreate(['key' => 'ipd_stay_optional_charges'], ['value' => implode(',', $ids)]);
+        }
         if ($stayCharges !== null) {
             $ids = \App\Models\Charge::whereIn('id', array_filter(array_map('intval', $stayCharges)))->pluck('id')->all();
             \App\Models\Setting::updateOrCreate(['key' => 'ipd_stay_charges'], ['value' => implode(',', $ids)]);

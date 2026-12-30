@@ -3,6 +3,12 @@
         <input class="form-control custom-width" id="time_range" /><b class="caret"></b>
     </div>
 
+    @if (! Auth::user()->hasRole('Patient') && canAccessRoute('appointments.print-list'))
+        <div class="d-flex align-items-center py-1 {{ getCurrentLoginUserLanguageName() == 'ar' ? 'ms-3' : 'me-3' }}">
+            <a href="{{ route('appointments.print-list') }}" target="_blank" class="btn btn-outline-primary">
+                <i class="fas fa-print me-1"></i>{{ __('messages.appointment.print_list') }}</a>
+        </div>
+    @endif
     @if (Auth::user()->hasRole('Admin'))
         <div class="d-flex align-items-center py-1">
             <a  href="{{ route('appointments.create') }}"
