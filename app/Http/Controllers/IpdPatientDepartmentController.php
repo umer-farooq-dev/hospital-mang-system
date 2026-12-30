@@ -68,6 +68,9 @@ class IpdPatientDepartmentController extends AppBaseController
     public function stayActs(Request $request, IpdPatientDepartment $ipdPatientDepartment)
     {
         if ($ipdPatientDepartment->bill_status) {
+            if ($request->expectsJson()) {
+                return response()->json(['success' => false, 'message' => __('messages.ipd_daily.stay_acts_locked')], 422);
+            }
             Flash::error(__('messages.ipd_daily.stay_acts_locked'));
 
             return redirect()->back();
@@ -75,6 +78,9 @@ class IpdPatientDepartmentController extends AppBaseController
         $allowed = \App\Repositories\IpdBillRepository::stayChoices()->pluck('id')->all();
         $ticked = array_values(array_intersect($allowed, array_map('intval', (array) $request->input('stay_charge_ids', []))));
         $ipdPatientDepartment->update(['stay_charge_ids' => $ticked]);
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true, 'message' => __('messages.ipd_daily.stay_acts_saved')]);
+        }
         Flash::success(__('messages.ipd_daily.stay_acts_saved'));
 
         return redirect()->back();

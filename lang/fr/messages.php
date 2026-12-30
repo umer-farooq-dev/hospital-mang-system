@@ -3121,7 +3121,7 @@ return [
         'optional_placeholder' => 'Choisir les actes faits seulement chez certains patients (ex. pose de sonde)',
         'optional_hint' => 'Proposés sur chaque séjour (onglet Charges) mais non cochés : l\'équipe les coche quand l\'acte est fait. Facturés une fois.',
         'stay_acts_title' => 'Actes du séjour (une fois)',
-        'stay_acts_hint' => 'Cochez les actes faits pendant ce séjour puis enregistrez : ils sont facturés une fois sur la facture du séjour.',
+        'stay_acts_hint' => 'Cochez ou décochez : c\'est enregistré tout de suite et la facture du séjour est mise à jour (une fois par séjour).',
         'stay_acts_saved' => 'Actes du séjour enregistrés.',
         'stay_acts_locked' => 'La facture du séjour est émise : rouvrez-la pour changer ces actes.',
         'stay_fee' => 'Frais du séjour',
