@@ -184,7 +184,7 @@ class IpdPatientDepartmentController extends AppBaseController
             $caution = \App\Models\AdvancedPayment::create([
                 'patient_id' => $ipdPatientDepartment->patient_id,
                 'ipd_patient_department_id' => $ipdPatientDepartment->id,
-                'receipt_no' => 'CAU-'.$ipdPatientDepartment->ipd_number.'-'.(\App\Models\AdvancedPayment::where('ipd_patient_department_id', $ipdPatientDepartment->id)->count() + 1),
+                'receipt_no' => \App\Utils\DocumentNumber::next('deposit', \App\Models\AdvancedPayment::class, 'receipt_no'),
                 'amount' => $data['amount'],
                 'date' => now()->toDateString(),
                 'currency_symbol' => getCurrentCurrency(),

@@ -64,6 +64,16 @@ use Str;
  */
 class IpdPatientDepartment extends Model
 {
+    protected static function booted(): void
+    {
+        // the number shown on the form may have been taken meanwhile by another desk
+        static::creating(function (self $stay) {
+            if (! $stay->ipd_number || self::where('ipd_number', $stay->ipd_number)->exists()) {
+                $stay->ipd_number = self::generateUniqueIpdNumber();
+            }
+        });
+    }
+
     const STATUS_ARR = [
         '' => 'All',
         0 => 'Active',

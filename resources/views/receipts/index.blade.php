@@ -68,7 +68,7 @@
                     <form method="GET" action="{{ route('receipts.index') }}" class="row g-3 align-items-end mb-6">
                         <div class="col-md-2">
                             <label class="form-label">{{ __('messages.cashier.receipt_no') }}</label>
-                            <input type="number" name="number" class="form-control" value="{{ request('number') }}" min="1">
+                            <input type="text" name="number" class="form-control" value="{{ request('number') }}" maxlength="30">
                         </div>
                         <div class="col-md-2">
                             <label class="form-label">{{ __('messages.reception_report.from') }}</label>

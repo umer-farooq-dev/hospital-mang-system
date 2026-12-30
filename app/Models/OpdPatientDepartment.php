@@ -62,6 +62,10 @@ class OpdPatientDepartment extends Model
         // who registered the visit (receptionist's day list)
         static::creating(function (self $visit) {
             $visit->created_by ??= auth()->id();
+            // the number shown on the form may have been taken meanwhile by another desk
+            if (! $visit->opd_number || self::where('opd_number', $visit->opd_number)->exists()) {
+                $visit->opd_number = self::generateUniqueOpdNumber();
+            }
         });
     }
 

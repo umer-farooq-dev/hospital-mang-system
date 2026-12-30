@@ -1714,6 +1714,13 @@ if (!function_exists('isModuleInstalled')) {
 if (!function_exists('generateCustomSerialNumber')) {
     function generateCustomSerialNumber($modelClass, $fieldName)
     {
+        // patients, consultations, stays, pharmacy bills and purchases: PREFIX-YEAR-0001 (Settings > General)
+        $yearly = [\App\Models\Patient::class => 'patient', \App\Models\OpdPatientDepartment::class => 'opd', \App\Models\IpdPatientDepartment::class => 'ipd',
+            MedicineBill::class => 'pharmacy_bill', PurchaseMedicine::class => 'purchase'];
+        if (isset($yearly[$modelClass])) {
+            return \App\Utils\DocumentNumber::next($yearly[$modelClass], $modelClass, $fieldName);
+        }
+
         $settings = Setting::pluck('value', 'key')->toArray();
 
         $customSrNoEnable = $settings['custom_sr_no_enable'] ?? 0;
