@@ -31,6 +31,7 @@ return [
     'operation_reports' => 'Rapports d\'opération',
     'medicine_categories' => 'Catégories de produits',
     'medicine_brands' => 'Marques de produits pharmaceutiques',
+    'pharmacy_menu' => 'Pharmacie Hospitalière',
     'medicines' => 'Produits pharmaceutiques',
     'cases' => 'Dossiers',
     'case_handlers' => 'Responsables de dossier',
