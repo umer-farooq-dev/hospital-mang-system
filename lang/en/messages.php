@@ -3111,7 +3111,7 @@ return [
         'optional_placeholder' => 'Choose the acts done for some patients only (e.g. catheter)',
         'optional_hint' => 'Offered on every stay (Charges tab) but not ticked: the team ticks them when the act is done. Billed once.',
         'stay_acts_title' => 'Stay acts (once)',
-        'stay_acts_hint' => 'Tick the acts done during this stay and save: they are billed once on the stay bill.',
+        'stay_acts_hint' => 'Tick or untick: it is saved at once and the stay bill is updated (once per stay).',
         'stay_acts_saved' => 'Stay acts saved.',
         'stay_acts_locked' => 'The stay bill is issued: reopen it to change these acts.',
         'stay_fee' => 'Stay fee',
