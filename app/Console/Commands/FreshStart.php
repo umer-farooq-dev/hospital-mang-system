@@ -128,23 +128,20 @@ class FreshStart extends Command
         return $fromPatients->merge($withRole)->filter()->unique()->diff($staff)->values();
     }
 
+    /** The app's own backup (db:backup): it must succeed and leave a complete dump. */
     private function backup(): bool
     {
-        $c = config('database.connections.'.config('database.default'));
-        $dir = storage_path('app/backups');
-        @mkdir($dir, 0700, true);
-        $file = $dir.'/before-fresh-start-'.now()->format('Ymd-His').'.sql.gz';
-        $command = sprintf('mysqldump --single-transaction --routines --no-tablespaces -h %s -P %s -u %s %s | gzip > %s',
-            escapeshellarg($c['host']), escapeshellarg((string) $c['port']), escapeshellarg($c['username']), escapeshellarg($c['database']), escapeshellarg($file));
-        $env = 'MYSQL_PWD='.escapeshellarg((string) $c['password']).' ';
-        exec('set -o pipefail; '.$env.$command.' 2>&1', $output, $code);
-        $size = is_file($file) ? filesize($file) : 0;
-        if ($code !== 0 || $size < 10000) {
-            $this->error('Backup failed ('.trim(implode(' ', $output)).'). Nothing cleared.');
+        $before = glob(BackupDatabase::folder().'/*.sql.gz') ?: [];
+        $code = $this->call('db:backup');
+        $new = array_values(array_diff(glob(BackupDatabase::folder().'/*.sql.gz') ?: [], $before));
+        $file = $new[0] ?? null;
+        $complete = $file && filesize($file) > 10000 && str_contains((string) shell_exec('zcat '.escapeshellarg($file).' | tail -1'), 'Dump completed');
+        if ($code !== 0 || ! $complete) {
+            $this->error('Backup failed or incomplete. Nothing cleared.');
 
             return false;
         }
-        $this->info('Backup: '.$file.' ('.round($size / 1048576, 1).' MB)');
+        $this->info('Backup: '.$file);
 
         return true;
     }
