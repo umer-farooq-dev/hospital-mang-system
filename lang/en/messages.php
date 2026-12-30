@@ -29,6 +29,7 @@ return [
     'operation_reports' => 'Operation Reports',
     'medicine_categories' => 'Medicine Categories',
     'medicine_brands' => 'Medicine Brands',
+    'pharmacy_menu' => 'Hospital Pharmacy',
     'medicines' => 'Medicines',
     'cases' => 'Cases',
     'case_handlers' => 'Case Handlers',
