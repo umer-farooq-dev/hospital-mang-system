@@ -1638,6 +1638,8 @@ return [
     ],
 
     'ipd_patient' => [
+        'no_free_bed' => 'Aucun lit libre dans cette catégorie',
+        'bed_hint' => 'Choisissez la chambre / le lit : la catégorie se met toute seule',
         'package' => 'Forfait',
         'no_package' => 'Aucun forfait',
         'guardian_name' => 'Accompagnant (personne à prévenir)',
@@ -4856,6 +4858,10 @@ return [
         ],
     ],
     'insured_bills' => [
+        'print_invoice' => 'Facture assurance',
+        'print_invoice_hint' => 'Facture de l’assuré (part assureur, ticket modérateur) à agrafer au bon',
+        'invoice' => 'Facture',
+        'no_invoice' => 'Aucune part assureur sur ce reçu : pas de facture d’assuré à imprimer.',
         'operator' => 'Réceptionniste',
         'my_day' => 'Ma journée',
         'my_day_hint' => "Mes factures assurées d'aujourd'hui, à imprimer pour l'admission",

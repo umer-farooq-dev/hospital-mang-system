@@ -1631,6 +1631,8 @@ return [
     ],
 
     'ipd_patient' => [
+        'no_free_bed' => 'No free bed in this category',
+        'bed_hint' => 'Choose the room / bed: the category fills in by itself',
         'package' => 'Package',
         'no_package' => 'No package',
         'guardian_name' => 'Guardian (person to contact)',
@@ -4846,6 +4848,10 @@ return [
         ],
     ],
     'insured_bills' => [
+        'print_invoice' => 'Insurer invoice',
+        'print_invoice_hint' => "Insured patient's invoice (insurer share, co-payment) to staple to the voucher",
+        'invoice' => 'Invoice',
+        'no_invoice' => 'No insurer share on this receipt: no insured invoice to print.',
         'operator' => 'Receptionist',
         'my_day' => 'My day',
         'my_day_hint' => "My insured bills of today, to print for the admission",

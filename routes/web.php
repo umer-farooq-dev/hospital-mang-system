@@ -503,6 +503,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
     Route::middleware('access:Admin|Receptionist|Accountant')->group(function () {
         // insured patients' bills: receptionists print their day, the admission checks every company
         Route::get('third-party/insured-bills', [\App\Http\Controllers\InsuredBillController::class, 'index'])->name('insured-bills.index')->middleware('xlsx');
+        Route::get('third-party/insured-bills/{type}/{id}/invoice', [\App\Http\Controllers\InsuredBillController::class, 'printInvoice'])->name('insured-bills.invoice')->whereNumber('id');
         Route::get('receipts', [ReceiptController::class, 'index'])->name('receipts.index')->middleware('xlsx')->middleware('modules');
         Route::get('cash-journal', [CashJournalController::class, 'index'])->name('cash-journal.index')->middleware('xlsx')->middleware('modules');
         Route::get('cash-journal/print', [CashJournalController::class, 'print'])->name('cash-journal.print');
@@ -555,6 +556,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('cashier/close', [CashierController::class, 'closeSession'])->name('cashier.close');
         Route::post('cashier/transfer', [CashierController::class, 'transfer'])->name('cashier.transfer');
         Route::get('receipts/{receipt}/print', [CashierController::class, 'printReceipt'])->name('receipts.print');
+        Route::get('receipts/{receipt}/insured-invoice', [CashierController::class, 'printInsuredInvoice'])->name('receipts.insured-invoice');
         Route::get('refunds/{refund}/print', [CashierController::class, 'printRefund'])->name('refunds.print');
         Route::get('cash-sessions/{cashSession}/print', [CashierController::class, 'printSession'])->name('cash-sessions.print');
         Route::get('reception-desk', [ReceptionDeskController::class, 'index'])
