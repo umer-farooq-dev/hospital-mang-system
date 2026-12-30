@@ -12,7 +12,7 @@
             <div class="d-flex flex-wrap flex-xl-nowrap flex-shrink-0 gap-2 mt-4 mt-md-0 ms-md-4">
                 <a href="{{ route('insured-bills.index', ['from' => today()->toDateString(), 'to' => today()->toDateString(), 'operator' => getLoggedInUserId()]) }}"
                    class="btn btn-outline-primary" title="{{ __('messages.insured_bills.my_day_hint') }}"><i class="fas fa-calendar-day me-1"></i>{{ __('messages.insured_bills.my_day') }}</a>
-                <button type="button" class="btn btn-outline-primary" onclick="window.print()"><i class="fas fa-print me-1"></i>{{ __('messages.insured_bills.print_list') }}</button>
+                <a href="{{ request()->fullUrlWithQuery(['print' => 1, 'autoprint' => 1]) }}" target="_blank" id="insuredBillPrintList" class="btn btn-outline-primary"><i class="fas fa-print me-1"></i>{{ __('messages.insured_bills.print_list') }}</a>
                 @include('layouts.export_button')
                 @if ($filters['insurance'] && canAccessRoute('claims.create'))
                     <a href="{{ route('claims.create', ['insurance_id' => $filters['insurance'], 'from' => $filters['from']->toDateString(), 'to' => $filters['to']->toDateString()]) }}"
@@ -106,7 +106,8 @@
                             @forelse ($rows as $row)
                                 <tr>
                                     <td data-value="{{ $sortKey($row->ref) }}" style="min-width:120px;max-width:170px">
-                                        <span class="text-nowrap">@if ($row->link)<a href="{{ $row->link }}">{{ $row->ref }}</a>@else{{ $row->ref }}@endif</span>
+                                        <span class="text-nowrap">@if ($row->link)<a href="{{ $row->link }}">{{ $row->ref }}</a>@else{{ $row->ref }}@endif
+                                            @if ($row->print_id)<a href="{{ route('insured-bills.invoice', [$row->type, $row->print_id]) }}" target="_blank" class="ms-1 text-gray-600" title="{{ __('messages.insured_bills.print_invoice_hint') }}"><i class="fas fa-print"></i></a>@endif</span>
                                         <div class="text-muted fs-8" title="{{ $row->act }}">{{ __('messages.insured_bills.types.' . $row->type) }}@if ($row->voucher) · {{ __('messages.claims.voucher') }} {{ $row->voucher }}@endif</div>
                                     </td>
                                     <td data-value="{{ $row->date?->format('YmdHi') }}" class="text-nowrap">{{ $row->date?->format('d/m/Y') }}
@@ -168,6 +169,14 @@
                     cell.textContent = money.format(sum).replace(/\u202f|\u00a0/g, ' ');
                 });
             };
+            // the printed list keeps the words typed in the search box
+            document.addEventListener('click', function (event) {
+                const link = event.target.closest('#insuredBillPrintList');
+                if (!link) return;
+                const url = new URL(link.href);
+                url.searchParams.set('q', document.getElementById('insuredBillSearch')?.value || '');
+                link.href = url.toString();
+            });
             document.addEventListener('input', function (event) {
                 if (event.target.id !== 'insuredBillSearch') return;
                 const words = fold(event.target.value).split(/\s+/).filter(Boolean);

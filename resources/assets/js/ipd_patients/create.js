@@ -188,7 +188,47 @@ listenChange(".ipdPatientId", function () {
     });
 });
 
+// New admission: the bed list holds every free bed by category; the category only narrows it.
+let groupedBedOptions = null;
+function filterGroupedBeds(bedTypeId) {
+    const select = $("#ipdBedId");
+    if (groupedBedOptions === null) {
+        groupedBedOptions = select.children("optgroup").clone();
+    }
+    const current = select.val();
+    select.children("optgroup, option.no-free-bed").remove();
+    groupedBedOptions.each(function () {
+        const group = $(this).clone();
+        if (bedTypeId) {
+            group.children("option").filter(function () {
+                return String($(this).data("type")) !== String(bedTypeId);
+            }).remove();
+        }
+        if (group.children("option").length) {
+            select.append(group);
+        }
+    });
+    if (!select.children("optgroup").length) {
+        select.append($("<option disabled></option>").addClass("no-free-bed").text(select.data("empty")));
+    }
+    select.val(select.find('option[value="' + current + '"]').length ? current : "").trigger("change.select2");
+}
+
+listenChange("#ipdBedId", function () {
+    if (!$(this).data("grouped")) {
+        return;
+    }
+    const type = $(this).find("option:selected").data("type");
+    if (type && String($("#ipdBedTypeId").val()) !== String(type)) {
+        $("#ipdBedTypeId").val(String(type)).trigger("change.select2");
+    }
+});
+
 listenChange(".ipdBedTypeId", function () {
+    if ($("#ipdBedId").data("grouped")) {
+        filterGroupedBeds($(this).val());
+        return;
+    }
     let bedId = null;
     let bedTypeId = null;
     if (

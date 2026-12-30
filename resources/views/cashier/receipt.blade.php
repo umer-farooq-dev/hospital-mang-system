@@ -40,6 +40,7 @@
 <div class="receipt">
     <div class="no-print" style="text-align:right; margin-bottom:6px">
         <button onclick="window.print()">{{ __('messages.cashier.print') }}</button>
+        @if ($policy)<a href="{{ route('receipts.insured-invoice', $receipt->id) }}" target="_blank" style="margin-left:6px">{{ __('messages.insured_bills.print_invoice') }}</a>@endif
     </div>
     <div class="head">
         <img src="{{ getLogoUrl() }}" alt="">

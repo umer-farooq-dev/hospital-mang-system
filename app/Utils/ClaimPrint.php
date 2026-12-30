@@ -18,6 +18,12 @@ use Illuminate\Support\Collection;
  */
 class ClaimPrint
 {
+    /** Settings and admin texts of the printed invoices. */
+    public static function printTexts(): array
+    {
+        return ['settings' => getSettingValue(), 'texts' => \App\Models\Setting::whereIn('key', ['claim_header_legal', 'claim_payment_terms', 'claim_payment_mode', 'claim_footer', 'claim_signatory'])->pluck('value', 'key')];
+    }
+
     /** Amount in French words, e.g. "SIX CENT DIX-NEUF MILLE SIX CENT QUATRE-VINGT-DIX-HUIT FRANCS CFA". */
     public static function inWords(float $amount): string
     {

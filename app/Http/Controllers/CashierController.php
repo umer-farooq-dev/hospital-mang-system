@@ -164,6 +164,12 @@ class CashierController extends AppBaseController
         return view('cashier.receipt', compact('receipt', 'settings', 'followupDays', 'paper', 'doctor', 'footerText', 'policy', 'voucher'));
     }
 
+    /** Insurer invoices of the insured acts a receipt paid, to staple to the patient's voucher. */
+    public function printInsuredInvoice(Receipt $receipt)
+    {
+        return view('insured_bills.invoice', ['invoices' => \App\Utils\InsuredBills::forReceipt($receipt)] + \App\Utils\ClaimPrint::printTexts());
+    }
+
     /** Paper the patient signs when the advance left on his stay is given back. */
     public function printRefund(\App\Models\Refund $refund)
     {

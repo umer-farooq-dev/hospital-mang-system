@@ -40,6 +40,31 @@ class InsuredBillController extends AppBaseController
             ->when($filters['state'], fn ($rows, $state) => $rows->where('state', $state))->values();
         $insurances = Insurance::orderBy('name')->pluck('name', 'id');
 
+        if ($request->boolean('print')) {
+            // the words typed in the list's search box, as the screen shows them
+            $search = trim((string) $request->input('q'));
+            $fold = fn ($text) => mb_strtolower(\Illuminate\Support\Str::ascii((string) $text));
+            $words = array_filter(preg_split('/\s+/', $fold($search)));
+            $rows = $rows->filter(function ($r) use ($words, $fold) {
+                $text = $fold(implode(' ', [$r->ref, $r->patient_name, $r->patient_code, $r->voucher, $r->insurer, $r->company, $r->policy_number, $r->operator,
+                    $r->invoices->pluck('number')->implode(' ')]));
+
+                return collect($words)->every(fn ($w) => str_contains($text, $w));
+            })->values();
+
+            return view('insured_bills.print_list', compact('filters', 'rows', 'insurances', 'operators', 'search'));
+        }
+
         return view('insured_bills.index', compact('filters', 'rows', 'companies', 'insurances', 'operators'));
+    }
+
+    /** One insured bill as the invoice stapled to the patient's voucher (consultation, exams, pharmacy, stay). */
+    public function printInvoice(string $type, int $id)
+    {
+        abort_unless(in_array($type, InsuredBills::TYPES, true), 404);
+        $invoice = InsuredBills::invoice($type, $id);
+        abort_unless($invoice, 404);
+
+        return view('insured_bills.invoice', ['invoices' => collect([$invoice])] + \App\Utils\ClaimPrint::printTexts());
     }
 }

@@ -964,6 +964,7 @@
                     @endcanroute
                 @endmodule
             @endmodule
+            @include('layouts.third_party_menu')
         @endrole
 
         @role('Case Manager')
@@ -1070,6 +1071,7 @@
                     @endcanroute
                 @endif
             @endmodule
+            @include('layouts.third_party_menu')
         @endrole
 
         @role('Receptionist')
@@ -1131,6 +1133,7 @@
                  </a>
              </li>
              @endcanroute
+            @include('layouts.third_party_menu')
             @module('Cashier', $modules)
                 @canroute('cashier.index')
                 <li class="nav-item {{ Request::is('cashier*', 'cash-counters*', 'receipts*', 'cash-sessions*', 'cash-journal*', 'patient-flow*', 'imaging-count*', 'monthly-summary*', 'service-summary*') ? 'active' : '' }}">
@@ -1587,6 +1590,7 @@
                 </li>
                 @endcanroute
             @endmodule
+            @include('layouts.third_party_menu')
         @endrole
 
         @role('Nurse')
@@ -1791,6 +1795,7 @@
                 </a>
             </li>
             @endcanroute
+            @include('layouts.third_party_menu')
         @endrole
 
         @role('Lab Technician')
@@ -1976,6 +1981,7 @@
                 </li>
                 @endcanroute
             @endmodule
+            @include('layouts.third_party_menu')
         @endrole
 
         @role('Accountant')

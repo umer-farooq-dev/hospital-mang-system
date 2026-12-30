@@ -475,6 +475,8 @@ return [
         Controllers\CashierController::class.'@printReceipt' => ['cashier', 'list'],
         Controllers\CashierController::class.'@printSession' => ['cashier', 'list'],
         Controllers\CashierController::class.'@printRefund' => ['cashier', 'list'],
+        Controllers\CashierController::class.'@printInsuredInvoice' => ['cashier', 'list'],
+        Controllers\InsuredBillController::class.'@printInvoice' => ['insured_bills', 'list'],
         // Undoing money is a supervisor's action (delete); correcting the method is an edit.
         Controllers\ReceiptController::class.'@void' => ['receipts', 'delete'],
         Controllers\ReceiptController::class.'@approveVoid' => ['receipts', 'approve'],

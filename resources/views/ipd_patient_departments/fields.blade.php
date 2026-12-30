@@ -80,7 +80,23 @@
             <div class="mb-5">
                 {{ Form::label('bed_id', __('messages.ipd_patient.bed_id') . ':', ['class' => 'form-label']) }}
                 <span class="required"></span>
-                {{ Form::select('bed_id', [null], null, ['class' => 'form-select bedId', 'required', 'id' => 'ipdBedId', 'disabled', 'data-control' => 'select2', 'placeholder' => __('messages.common.choose') . __('messages.bed_assign.bed')]) }}
+                {{-- every free bed, by category (as on the change-of-room window): choosing a bed sets its category --}}
+                @php
+                    $freeBeds = \App\Models\Bed::with('bedType')->where('is_available', 1)->get()
+                        ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->groupBy(fn ($b) => $b->bedType?->title ?? '—')->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
+                @endphp
+                <select name="bed_id" id="ipdBedId" class="form-select bedId" required data-grouped="1" data-empty="{{ __('messages.ipd_patient.no_free_bed') }}"
+                        data-placeholder="{{ __('messages.common.choose') . ' ' . __('messages.bed_assign.bed') }}" tabindex="8">
+                    <option value=""></option>
+                    @foreach ($freeBeds as $type => $beds)
+                        <optgroup label="{{ $type }}">
+                            @foreach ($beds as $bed)
+                                <option value="{{ $bed->id }}" data-type="{{ $bed->bed_type }}" @selected((string) old('bed_id') === (string) $bed->id)>{{ $bed->name }} · {{ formatMoney($bed->charge) }}</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </select>
+                <div class="form-text">{{ __('messages.ipd_patient.bed_hint') }}</div>
             </div>
         </div>
     </div>

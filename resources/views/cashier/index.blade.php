@@ -191,7 +191,13 @@
                                             <div class="fw-bold">N° {{ $receipt->receipt_number }} · {{ formatMoney($receipt->amount) }}</div>
                                             <div class="text-muted fs-7">{{ $receipt->patient->patientUser->full_name ?? '' }} · {{ $receipt->created_at->format('H:i') }}</div>
                                         </div>
-                                        <a href="{{ route('receipts.print', $receipt->id) }}" target="_blank" class="btn btn-sm btn-light" title="{{ __('messages.cashier.print') }}"><i class="fas fa-print"></i></a>
+                                        <div class="d-flex gap-1 ms-auto me-1">
+                                            <a href="{{ route('receipts.print', $receipt->id) }}" target="_blank" class="btn btn-sm btn-light" title="{{ __('messages.cashier.print') }}"><i class="fas fa-print"></i></a>
+                                            @if ($receipt->lines->contains(fn ($l) => in_array($l->payable_type, ['opd_visit', 'exam_item', 'medicine_bill'], true)
+                                                && ($l->payable?->patient_insurance_id ?? $l->payable?->order?->patient_insurance_id)))
+                                                <a href="{{ route('receipts.insured-invoice', $receipt->id) }}" target="_blank" class="btn btn-sm btn-light-primary" title="{{ __('messages.insured_bills.print_invoice_hint') }}"><i class="fas fa-file-invoice"></i></a>
+                                            @endif
+                                        </div>
                                         @include('audit_logs.history_button', ['type' => 'receipt', 'id' => $receipt->id, 'small' => true])
                                     </div>
                                 @empty
