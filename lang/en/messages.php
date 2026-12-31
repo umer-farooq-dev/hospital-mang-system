@@ -5151,7 +5151,7 @@ return [
             'staff' => 'Staff accounts: role nurse, receptionist, accountant, pharmacist or lab_technician, and a login e-mail.',
             'insurers' => 'Insurers and partner companies (a name already in the system is skipped). The payer type is matched to the master list.',
             'suppliers' => 'Suppliers of the pharmacy and the stores (a name already in the system is skipped).',
-            'opening_stock' => 'Stock on hand at go-live, by store and batch (import the medicine list first). The medicine is found by code (CIS or barcode) then by name. The total value is shown: put it on the stock account in the opening balances.',
+            'opening_stock' => 'Stock on hand at go-live, by store and batch. The template already lists every product with the pharmacy store and purchase price: fill only the quantity (and batch / expiry) of the products in stock; a line without quantity is skipped. For several batches of one product, copy its line. The medicine is found by code (CIS or barcode) then by name. The total value is shown: put it on the stock account in the opening balances.',
             'opening_balances' => 'One balanced opening entry: account code, debit or credit. Every line must be right or nothing is posted; to post again, reverse the previous opening entry first.',
         ],
         'kinds' => ['patient_balances' => 'Patient balances', 'payer_balances' => 'Insurer invoices due', 'departments' => 'Departments', 'tariff' => 'Prices', 'surgical_acts' => 'Surgical acts (K)', 'coverage_rules' => 'Coverage rules', 'patients' => 'Patients', 'policies' => 'Insurance policies', 'doctors' => 'Doctors', 'staff' => 'Staff', 'insurers' => 'Insurers',
