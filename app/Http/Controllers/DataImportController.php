@@ -78,7 +78,8 @@ class DataImportController extends AppBaseController
     {
         abort_unless(in_array($kind, DataImport::KINDS, true), 404);
         $separator = app()->getLocale() === 'en' ? ',' : ';';
-        $line = implode($separator, array_map(fn ($t) => '"'.str_replace('"', '""', $t).'"', DataImport::template($kind)));
+        $csv = fn (array $cells) => implode($separator, array_map(fn ($t) => '"'.str_replace('"', '""', (string) $t).'"', $cells));
+        $line = implode("\r\n", array_map($csv, array_merge([DataImport::template($kind)], DataImport::templateRows($kind))));
 
         return response("\xEF\xBB\xBF".$line."\r\n", 200, ['Content-Type' => 'text/csv; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="'.$kind.'.csv"']);

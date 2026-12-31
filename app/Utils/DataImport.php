@@ -200,6 +200,29 @@ class DataImport
         return array_map(fn ($f) => self::label($f), self::fields($kind));
     }
 
+    /**
+     * Lines already filled in the template: for the opening stock, one line per product (name, code, the pharmacy's
+     * store, purchase price), so the pharmacy only types the quantity, batch and expiry of what it holds.
+     *
+     * @return array<int, array<int, string>>
+     */
+    public static function templateRows(string $kind): array
+    {
+        if ($kind !== 'opening_stock') {
+            return [];
+        }
+        $storeId = (int) \App\Utils\Stock::setting('pharmacy_default_store', 0);
+        $store = Store::where('is_active', true)->find($storeId)?->name ?? '';
+
+        return Medicine::orderBy('name')->get(['name', 'cis_code', 'barcode', 'buying_price'])->map(fn ($m) => array_map(fn ($field) => match ($field) {
+            'medicine' => (string) $m->name,
+            'code' => (string) ($m->cis_code ?: $m->barcode),
+            'store' => $store,
+            'unit_cost' => (float) $m->buying_price > 0 ? (string) round((float) $m->buying_price) : '',
+            default => '',
+        }, self::fields($kind)))->all();
+    }
+
     /** Line (1-based) of the column titles: the first of the top 20 lines with at least two known titles. */
     public static function headerRow(array $grid, string $kind): int
     {
@@ -234,6 +257,10 @@ class DataImport
                 } elseif (trim((string) $value) !== '' && ! isset($data[$field])) {
                     $data[$field] = trim((string) $value);
                 }
+            }
+            // the opening stock template lists every product: a line left without quantity (or 0) is not in stock
+            if ($this->kind === 'opening_stock' && in_array($data['quantity'] ?? '0', ['0', '0,0', '0.0'], true)) {
+                continue;
             }
             if ($data) {
                 $mapped[$i + 2] = $data; // line 1 holds the titles
