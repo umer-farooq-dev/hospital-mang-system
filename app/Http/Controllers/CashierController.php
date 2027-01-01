@@ -42,6 +42,9 @@ class CashierController extends AppBaseController
             'paymentMethods' => PaymentMethod::options(),
             'totals' => $session ? $session->netByMethod() : [],
             'transferTargets' => $session ? $this->transferTargets($session) : [],
+            // caution before the admission: any patient can leave one
+            'cautionPatients' => $session ? \App\Models\Patient::with('patientUser')->get()->sortBy(fn ($p) => mb_strtolower($p->patientUser->full_name ?? ''))
+                ->mapWithKeys(fn ($p) => [$p->id => ($p->patientUser->full_name ?? '').' · '.$p->patient_unique_id])->all() : [],
             'recentReceipts' => $session ? $session->receipts()->with('patient.patientUser')->latest('id')->take(10)->get() : collect(),
         ];
 
@@ -100,6 +103,45 @@ class CashierController extends AppBaseController
 
         $receipt = $this->cashierRepository->collect($session, Auth::user(), $input['patient_id'], $input['items'], $input);
         Flash::success(__('messages.cashier.collected', ['number' => $receipt->receipt_number, 'change' => formatMoney($receipt->change_given)]));
+
+        return redirect(route('cashier.index', ['print' => $receipt->id]));
+    }
+
+    /**
+     * Caution left before the admission (or during a stay not billed yet): a receipt now, and the amount is taken
+     * back on the stay's bill (the stay made later picks up the patient's pending cautions).
+     */
+    public function caution(Request $request)
+    {
+        $data = $request->validate([
+            'caution_patient_id' => 'required|integer|exists:patients,id',
+            'caution_amount' => 'required|numeric|min:1',
+            'caution_method' => ['required', 'integer', Rule::in(array_keys(PaymentMethod::options()))],
+        ], [], ['caution_patient_id' => __('messages.cashier.choose_patient'), 'caution_amount' => __('messages.caution.amount'),
+            'caution_method' => __('messages.cashier.payment_method')]);
+        $this->cashierRepository->assertCanCollect(Auth::user());
+        $receipt = \Illuminate\Support\Facades\DB::transaction(function () use ($data) {
+            $patientId = (int) $data['caution_patient_id'];
+            \App\Models\Patient::whereKey($patientId)->lockForUpdate()->first();
+            // a second click while the first one is saving: not saved twice
+            if (\App\Models\AdvancedPayment::where('patient_id', $patientId)->where('amount', $data['caution_amount'])
+                ->where('created_at', '>=', now()->subMinutes(2))->exists()) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['caution_amount' => __('messages.caution.twice_patient', ['amount' => formatMoney($data['caution_amount'])])]);
+            }
+            $stay = \App\Models\IpdPatientDepartment::where('patient_id', $patientId)->where('discharge', 0)->where('bill_status', 0)->latest('id')->first();
+            $caution = \App\Models\AdvancedPayment::create([
+                'patient_id' => $patientId,
+                'ipd_patient_department_id' => $stay?->id,
+                'receipt_no' => \App\Utils\DocumentNumber::next('deposit', \App\Models\AdvancedPayment::class, 'receipt_no'),
+                'amount' => $data['caution_amount'],
+                'date' => now()->toDateString(),
+                'currency_symbol' => getCurrentCurrency(),
+            ]);
+
+            return $this->cashierRepository->recordPayment(Auth::user(), $patientId, 'advance_payment', $caution->id,
+                __('messages.caution.caution').' · '.$caution->receipt_no.($stay ? ' · '.$stay->ipd_number : ''), (float) $caution->amount, (int) $data['caution_method']);
+        });
+        Flash::success(__('messages.caution.saved_cashier', ['amount' => formatMoney($receipt->amount)]));
 
         return redirect(route('cashier.index', ['print' => $receipt->id]));
     }

@@ -3131,6 +3131,11 @@ return [
         'days' => 'day(s)',
     ],
     'caution' => [
+        'before_title' => 'Caution before admission',
+        'before_hint' => 'The patient leaves a caution before being admitted: receipt now; at admission the caution moves to the stay and is deducted from its bill.',
+        'before_save' => 'Collect the caution',
+        'saved_cashier' => 'Caution of :amount collected: it will be deducted from the stay bill.',
+        'twice_patient' => 'A caution of :amount was just recorded for this patient (less than 2 minutes ago). It was not recorded twice.',
         'twice' => 'An advance of :amount was just saved on this stay (less than 2 minutes ago). It was not saved a second time. Check the list of advances.',
         'caution' => 'Deposit',
         'hint' => 'Money left by the patient during the stay. It is taken off the stay\'s bill; the receipt is issued at the cash desk. Several deposits are possible. Money left over at discharge is refunded from Cash desk > Receipts.',

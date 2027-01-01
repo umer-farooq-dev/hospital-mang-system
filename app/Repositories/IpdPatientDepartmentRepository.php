@@ -177,6 +177,8 @@ class IpdPatientDepartmentRepository extends BaseRepository
         $input['custom_field'] = !empty($jsonFields) ? $jsonFields : null;
 
         $ipdPatientDepartment = IpdPatientDepartment::create($input);
+        // cautions left at the cashier before the admission now belong to this stay
+        \App\Repositories\IpdBillRepository::claimAdvances($ipdPatientDepartment->id);
 
         $bedAssignData = [
             'bed_id' => $input['bed_id'],
