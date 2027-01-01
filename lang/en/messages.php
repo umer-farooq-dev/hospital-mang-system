@@ -1400,6 +1400,7 @@ return [
 
     // pathology test keys
     'pathology_test' => [
+        'patient_optional' => 'optional: empty for a catalogue test',
         'pathology_tests' => 'Pathology Test',
         'new_pathology_test' => 'New Pathology Test',
         'edit_pathology_test' => 'Edit Pathology Test',

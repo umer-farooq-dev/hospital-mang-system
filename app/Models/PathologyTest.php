@@ -99,7 +99,8 @@ class PathologyTest extends Model
         'category_id' => 'required',
         'charge_category_id' => 'required',
         'standard_charge' => 'required',
-        'patient_id' => 'required'
+        // a test of the catalogue (asked on exam requests) has no patient; results are entered on the request
+        'patient_id' => 'nullable|exists:patients,id',
     ];
 
     public function pathologycategory(): BelongsTo

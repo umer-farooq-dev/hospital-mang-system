@@ -18,7 +18,9 @@
 {{--           autocomplete="off"> --}}
 {{-- </li> --}}
 {{-- <div class="no-record text-white text-center d-none">No matching records found</li> --}}
-@if (Auth::user()->hasRole('Admin') || hasCustomRole())
+{{-- Staff (all but doctors and patients) see the full menu filtered by the permissions the admin ticks on the Roles screen. --}}
+@php($fullMenu = Auth::user()->hasRole('Admin') || hasCustomRole() || Auth::user()->hasAnyRole(['Receptionist', 'Nurse', 'Pharmacist', 'Lab Technician', 'Accountant', 'Case Manager']))
+@if ($fullMenu)
     {{-- Dashboard --}}
     @canroute('dashboard')
     <li class="nav-item {{ Request::is('dashboard*') ? 'active' : '' }}">
@@ -701,7 +703,7 @@
             </li>
         @endif
     @endif
-    @if (Auth::user()->email_verified_at != null)
+    @if (Auth::user()->email_verified_at != null && ! $fullMenu)
         @role('Doctor')
             {{-- ipds/opds --}}
             <?php

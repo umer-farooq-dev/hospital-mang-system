@@ -2,8 +2,8 @@
     <div class="col-md-3">
         <div class="form-group mb-5">
             {{ Form::label('patient_name', __('messages.case.patient') . ':', ['class' => 'form-label']) }}
-            <span class="required"></span>
-            {{ Form::select('patient_id', $patients, isset($pathologyTest) ? $pathologyTest->patient_id : null, ['class' => 'form-select', 'required', 'id' => 'editPathologyTestPatientId', 'placeholder' => __('messages.document.select_patient'), 'data-control' => 'select2']) }}
+            <span class="text-muted fs-8">({{ __('messages.pathology_test.patient_optional') }})</span>
+            {{ Form::select('patient_id', $patients, isset($pathologyTest) ? $pathologyTest->patient_id : null, ['class' => 'form-select', 'id' => 'editPathologyTestPatientId', 'placeholder' => __('messages.document.select_patient'), 'data-control' => 'select2']) }}
         </div>
     </div>
     <div class="col-md-3">
@@ -70,7 +70,7 @@
             {{ Form::label('standard_charge', __('messages.pathology_test.standard_charge').':',['class' => 'form-label ']) }}
             <span class="required"></span>
             (<b>{{ getCurrencySymbol() }}</b>)
-            {{ Form::text('standard_charge', null, ['placeholder' => __('messages.pathology_test.standard_charge'),'class' => 'form-control price-input pathologyStandardCharge', 'id' => 'editPTestStandardCharge', 'readonly', 'required']) }}
+            {{ Form::text('standard_charge', null, ['placeholder' => __('messages.pathology_test.standard_charge'),'class' => 'form-control price-input pathologyStandardCharge', 'id' => 'editPTestStandardCharge', 'required']) }}
         </div>
     </div>
     <div class="col-sm-12">
@@ -79,9 +79,9 @@
                 <table class="table table-striped">
                     <thead class="thead-dark">
                         <tr class="{{getCurrentLoginUserLanguageName()=='ar' ?'text-end':'text-start'}} text-muted fw-bolder fs-7 text-uppercase gs-0">
-                            <th class="">{{ __('messages.new_change.parameter_name') }}<span class="required"></span>
+                            <th class="">{{ __('messages.new_change.parameter_name') }}
                             </th>
-                            <th class="">{{ __('messages.new_change.patient_result') }}<span class="required"></span>
+                            <th class="">{{ __('messages.new_change.patient_result') }}
                             </th>
                             <th class="">{{ __('messages.new_change.reference_range') }}<span class="required"></span>
                             </th>
@@ -100,10 +100,10 @@
                             @foreach ($pathologyParameterItems as $key => $pathologyParameterItem)
                                 <tr>
                                     <td>
-                                        {{ Form::select('parameter_id[]', $data['pathologyParameters'], isset($pathologyParameterItem->pathologyParameter) ? $pathologyParameterItem->pathologyParameter->id : null, ['class' => 'form-select  select2Selector patholory-parameter-data', 'required', 'placeholder' => __('messages.new_change.select_parameter_name'), 'data-id' => '1', 'data-control' => 'select2']) }}
+                                        {{ Form::select('parameter_id[]', $data['pathologyParameters'], isset($pathologyParameterItem->pathologyParameter) ? $pathologyParameterItem->pathologyParameter->id : null, ['class' => 'form-select  select2Selector patholory-parameter-data', 'placeholder' => __('messages.new_change.select_parameter_name'), 'data-id' => '1', 'data-control' => 'select2']) }}
                                     </td>
                                     <td>
-                                        {{ Form::text('patient_result[]', $pathologyParameterItem->patient_result ?? null, ['placeholder' => __('messages.new_change.patient_result'),'class' => 'form-control ', 'data-id' => 1, 'required']) }}
+                                        {{ Form::text('patient_result[]', $pathologyParameterItem->patient_result ?? null, ['placeholder' => __('messages.new_change.patient_result'),'class' => 'form-control ', 'data-id' => 1]) }}
                                     </td>
                                     <td>
                                         {{ Form::text('reference_range[]', $pathologyParameterItem->pathologyParameter->reference_range ?? null, ['placeholder' => __('messages.new_change.reference_range'),'class' => 'form-control', 'id' => 'rangeId', 'readonly']) }}
@@ -125,10 +125,10 @@
                         @if ($pathologyParameterItems->count() == false)
                             <tr>
                                 <td>
-                                    {{ Form::select('parameter_id[]', $data['pathologyParameters'], null, ['class' => 'form-select  select2Selector patholory-parameter-data', 'required', 'placeholder' => __('messages.new_change.select_parameter_name'), 'data-id' => '1', 'data-control' => 'select2']) }}
+                                    {{ Form::select('parameter_id[]', $data['pathologyParameters'], null, ['class' => 'form-select  select2Selector patholory-parameter-data', 'placeholder' => __('messages.new_change.select_parameter_name'), 'data-id' => '1', 'data-control' => 'select2']) }}
                                 </td>
                                 <td>
-                                    {{ Form::text('patient_result[]', null, ['placeholder' => __('messages.new_change.patient_result'),'class' => 'form-control ', 'data-id' => 1, 'required']) }}
+                                    {{ Form::text('patient_result[]', null, ['placeholder' => __('messages.new_change.patient_result'),'class' => 'form-control ', 'data-id' => 1]) }}
                                 </td>
                                 <td>
                                     {{ Form::text('reference_range[]', null, ['placeholder' => __('messages.new_change.reference_range'),'class' => 'form-control', 'id' => 'rangeId', 'readonly']) }}

@@ -34,6 +34,9 @@ class Module extends Model
 {
     use QueryCacheable;
 
+    /** Switching a module on or off shows in the menus at once (they read the modules from the cache). */
+    protected static $flushCacheOnUpdate = true;
+
     //    public $cacheFor = 3600; // cache time, in seconds
 
     public $table = 'modules';
