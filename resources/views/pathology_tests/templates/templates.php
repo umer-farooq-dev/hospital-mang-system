@@ -1,7 +1,7 @@
 <script id="pathologyParameterTemplate" type="text/x-jsrender">
     <tr>
     <td class="table__item-desc">
-            <select class="form-select patholory-parameter-data select2Selector" name="parameter_id[]" data-id="{{:uniqueId}}" required>
+            <select class="form-select patholory-parameter-data select2Selector" name="parameter_id[]" data-id="{{:uniqueId}}">
             <option value="" disabled selected> __('messages.new_change.select_parameter_name')</option>
             {{for parameters}}
                     <option value="{{:key}}">{{:value}}</option>
@@ -12,10 +12,10 @@
             <input class="form-control" name="patient_result[]" type="text" placeholder="<?php echo  __('messages.new_change.patient_result'); ?>">
         </td>
         <td>
-            <input class="form-control" required="" value='' name="reference_range[]" id="rangeId" type="text" readonly placeholder="<?php echo  __('messages.new_change.reference_range'); ?>">
+            <input class="form-control" value='' name="reference_range[]" id="rangeId" type="text" readonly placeholder="<?php echo  __('messages.new_change.reference_range'); ?>">
         </td>
         <td>
-            <input class="form-control" required="" value='' name="unit_id[]" id="unitId" type="text" readonly placeholder="<?php echo  __('messages.pathology_test.unit'); ?>">
+            <input class="form-control" value='' name="unit_id[]" id="unitId" type="text" readonly placeholder="<?php echo  __('messages.pathology_test.unit'); ?>">
         </td>
         <td class="text-center">
             <a href="javascript:void(0)" title="{{__('messages.common.delete')}}"

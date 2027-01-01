@@ -1408,6 +1408,7 @@ return [
 
     // pathology test keys
     'pathology_test' => [
+        'patient_optional' => 'facultatif : vide pour un examen du catalogue',
         'pathology_tests' => 'Examens de laboratoire',
         'new_pathology_test' => 'Nouvel examen de laboratoire',
         'edit_pathology_test' => 'Modifier l\'examen de laboratoire',

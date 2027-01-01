@@ -52,19 +52,7 @@ class PathologyTestController extends AppBaseController
         $input['method'] = ! empty($input['method']) ? $input['method'] : null;
         $input['report_days'] = ! empty($input['report_days']) ? $input['report_days'] : null;
 
-        if ($input['parameter_id']) {
-            foreach ($input['parameter_id'] as $key => $value) {
-                if ($input['parameter_id'][$key] == null) {
-                    Flash::error(__('messages.new_change.parameter_name_required'));
-                    return redirect()->back();
-                }
-
-                if ($input['patient_result'][$key] == null) {
-                    Flash::error(__('messages.new_change.patient_result_required'));
-                    return redirect()->back();
-                }
-            }
-        }
+        $input = self::parameterRows($input);
 
         $this->pathologyTestRepository->store($input);
 
@@ -100,18 +88,7 @@ class PathologyTestController extends AppBaseController
         $input['method'] = ! empty($input['method']) ? $input['method'] : null;
         $input['report_days'] = ! empty($input['report_days']) ? $input['report_days'] : null;
 
-        if ($input['parameter_id']) {
-            foreach ($input['parameter_id'] as $key => $value) {
-                if ($input['parameter_id'][$key] == null) {
-                    Flash::error(__('messages.new_change.parameter_name_required'));
-                    return redirect()->back();
-                }
-                if ($input['patient_result'][$key] == null) {
-                    Flash::error(__('messages.new_change.patient_result_required'));
-                    return redirect()->back();
-                }
-            }
-        }
+        $input = self::parameterRows($input);
 
         $this->pathologyTestRepository->update($input, $pathologyTest);
         Flash::success(__('messages.pathology_tests') . ' ' . __('messages.common.updated_successfully'));
@@ -185,5 +162,23 @@ class PathologyTestController extends AppBaseController
         $pdf = PDF::loadView('pathology_tests.pathology_test_pdf', compact('data'));
 
         return $pdf->stream('Pathology Test');
+    }
+
+    /** Parameter rows left empty are dropped (a catalogue test may have none); a result is only kept when typed. */
+    private static function parameterRows(array $input): array
+    {
+        $input['patient_id'] = ! empty($input['patient_id']) ? $input['patient_id'] : null;
+        $ids = [];
+        $results = [];
+        foreach ((array) ($input['parameter_id'] ?? []) as $key => $id) {
+            if (! empty($id)) {
+                $ids[] = $id;
+                $results[] = (string) ($input['patient_result'][$key] ?? '');
+            }
+        }
+        $input['parameter_id'] = $ids;
+        $input['patient_result'] = $results;
+
+        return $input;
     }
 }
