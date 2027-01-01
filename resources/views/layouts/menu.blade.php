@@ -702,6 +702,7 @@
                 </a>
             </li>
         @endif
+        @include('layouts.staff_menu_extra')
     @endif
     @if (Auth::user()->email_verified_at != null && ! $fullMenu)
         @role('Doctor')
