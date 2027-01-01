@@ -145,6 +145,7 @@ return [
         'claims' => 'billing',
         'insured_bills' => 'billing',
         'admission_control' => 'billing',
+        'bill_adjustments' => 'ipd',
         'journal_entries' => 'finance',
         'accounting_setup' => 'finance',
         'accounting_reports' => 'finance',
@@ -459,6 +460,7 @@ return [
         Controllers\IpdPatientDepartmentController::class.'@discharged' => ['ipd_patients', 'list'],
         // Ticking the acts done on a stay changes the stay.
         Controllers\IpdPatientDepartmentController::class.'@stayActs' => ['ipd_patients', 'edit'],
+        Controllers\IpdPatientDepartmentController::class.'@billAdjustments' => ['bill_adjustments', 'edit'],
         Controllers\AppointmentController::class.'@printList' => ['appointments', 'list'],
         // Searching is what the desk is for: anyone who can open it can search.
         Controllers\ReceptionDeskController::class.'@getSearch' => ['reception_desk', 'list'],
