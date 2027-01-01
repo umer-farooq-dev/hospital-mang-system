@@ -246,9 +246,11 @@ class PrescriptionRepository extends BaseRepository
     }
 
     /** Products that can be prescribed or sold (the "Fonctionnement" section is for the clinic's own use). */
-    public function getMedicines(bool $saleOnly = true)
+    public function getMedicines(bool $saleOnly = true, bool $activeOnly = true)
     {
-        $data['medicines'] = Medicine::when($saleOnly, fn ($q) => $q->where('usage', 'sale'))->orderBy('name')->pluck('name', 'id')->toArray();
+        // editing an old paper keeps its products even when switched off since
+        $data['medicines'] = Medicine::when($saleOnly, fn ($q) => $q->where('usage', 'sale'))->when($activeOnly, fn ($q) => $q->active())
+            ->orderBy('name')->pluck('name', 'id')->toArray();
 
         return $data;
     }

@@ -58,6 +58,7 @@ class Medicine extends Model
 
     public $fillable = [
         'usage',
+        'is_active',
         'category_id',
         'brand_id',
         'name',
@@ -79,6 +80,7 @@ class Medicine extends Model
     // available_quantity is not fillable: only App\Utils\Stock writes it (total of the batches).
 
     protected $casts = [
+        'is_active' => 'boolean',
         'id' => 'integer',
         'category_id' => 'integer',
         'brand_id' => 'integer',
@@ -286,5 +288,11 @@ class Medicine extends Model
         $summary['unknown'] = array_map('array_values', $summary['unknown']);
 
         return $summary;
+    }
+
+    /** Products still in use: a switched-off product stays on old bills but leaves the pickers and searches. */
+    public function scopeActive($query)
+    {
+        return $query->where('medicines.is_active', true);
     }
 }

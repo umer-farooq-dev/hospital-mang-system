@@ -61,7 +61,7 @@ class StockCountController extends AppBaseController
             'count' => $stockCount,
             'lines' => $lines,
             'canCount' => $stockCount->status === StockCount::DRAFT && isset(Store::options()[$stockCount->store_id]) && canAccessRoute('stock-counts.update'),
-            'medicines' => Medicine::orderBy('name')->pluck('name', 'id')->all(),
+            'medicines' => Medicine::active()->orderBy('name')->pluck('name', 'id')->all(),
             'foundRows' => self::FOUND_ROWS,
         ]);
     }

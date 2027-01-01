@@ -32,7 +32,7 @@ class PurchaseOrderController extends AppBaseController
         return view('purchase_orders.create', [
             'stores' => Store::options(),
             'suppliers' => Supplier::options(),
-            'medicines' => Medicine::orderBy('name')->pluck('name', 'id')->all(),
+            'medicines' => Medicine::active()->orderBy('name')->pluck('name', 'id')->all(),
             'costs' => Medicine::pluck('buying_price', 'id')->all(),
             'lines' => [],
         ]);
@@ -147,7 +147,7 @@ class PurchaseOrderController extends AppBaseController
         $storeId = (int) ($request->input('store_id') ?: Stock::defaultStoreId());
         abort_unless(isset($stores[$storeId]), 403);
         $search = trim((string) $request->input('search'));
-        $medicines = Medicine::when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))->orderBy('name')->paginate(50)->withQueryString();
+        $medicines = Medicine::active()->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))->orderBy('name')->paginate(50)->withQueryString();
         $levels = StockLevel::where('store_id', $storeId)->where('stockable_type', Medicine::class)
             ->whereIn('stockable_id', $medicines->pluck('id'))->get()->keyBy('stockable_id');
         $onHand = StockBatch::where('store_id', $storeId)->where('stockable_type', Medicine::class)->whereIn('stockable_id', $medicines->pluck('id'))

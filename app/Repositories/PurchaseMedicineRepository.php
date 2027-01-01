@@ -44,14 +44,14 @@ class PurchaseMedicineRepository extends BaseRepository
 
     public function getMedicine()
     {
-        $data['medicines'] = Medicine::all()->pluck('name', 'id')->toArray();
+        $data['medicines'] = Medicine::active()->orderBy('name')->pluck('name', 'id')->toArray();
 
         return $data;
     }
 
     public function getMedicineList()
     {
-        $result = Medicine::all()->pluck('name', 'id')->toArray();
+        $result = Medicine::active()->orderBy('name')->pluck('name', 'id')->toArray();
 
         $medicines = [];
         foreach ($result as $key => $item) {

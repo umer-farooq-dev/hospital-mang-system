@@ -67,12 +67,22 @@ class MedicineController extends AppBaseController
     {
         $input = $request->all();
         $input['selling_price'] = filled($input['selling_price'] ?? null) ? $input['selling_price'] : 0;
+        $input['is_active'] = $request->boolean('is_active', true);
         $this->medicineRepository->update($input, $medicine->id);
         \App\Models\ItemPrice::saveListPrices($medicine, (array) $request->input('list_prices', []));
 
         Flash::success(__('messages.medicine.medicine') . ' ' . __('messages.common.updated_successfully'));
 
         return redirect(route('medicines.index'));
+    }
+
+    /** Switch a product off (hidden from the pickers and searches, kept on old papers) or on again. */
+    public function toggleActive(Medicine $medicine)
+    {
+        $medicine->update(['is_active' => ! $medicine->is_active]);
+        Flash::success(__($medicine->is_active ? 'messages.medicine.activated' : 'messages.medicine.deactivated', ['name' => $medicine->name]));
+
+        return redirect()->back();
     }
 
     public function destroy(Medicine $medicine)
@@ -82,6 +92,11 @@ class MedicineController extends AppBaseController
             return $this->sendError(__('messages.flash.medicine_not_found'));
         }
 
+        // a product already bought, sold or in stock keeps its history: it is switched off, never deleted
+        if (PurchasedMedicine::whereMedicineId($medicine->id)->exists() || SaleMedicine::whereMedicineId($medicine->id)->exists()
+            || \App\Models\StockBatch::where('stockable_type', $medicine->getMorphClass())->where('stockable_id', $medicine->id)->exists()) {
+            return $this->sendError(__('messages.medicine.used_deactivate'));
+        }
         $purchaseMedicine = PurchasedMedicine::whereMedicineId($medicine->id)->get();
         $saleMedicine = SaleMedicine::whereMedicineId($medicine->id)->get();
 

@@ -742,6 +742,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('medicines', [MedicineController::class, 'index'])
             ->name('medicines.index')
             ->middleware('modules');
+        Route::post('medicines/{medicine}/toggle-active', [MedicineController::class, 'toggleActive'])->name('medicines.toggle-active');
         Route::get('medicines-show-modal/{medicine}', [MedicineController::class, 'showModal'])->name('medicines.show.modal');
         Route::get('medicines-import', [\App\Http\Controllers\MedicineImportController::class, 'create'])->name('medicines.import');
         Route::post('medicines-import', [\App\Http\Controllers\MedicineImportController::class, 'store'])->name('medicines.import.store');

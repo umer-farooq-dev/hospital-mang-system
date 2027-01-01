@@ -18,7 +18,7 @@ class StockKitController extends AppBaseController
         return view('stock_kits.index', [
             'kits' => StockKit::with('items.medicine')->orderBy('name')->get(),
             'edit' => $request->integer('edit') ? StockKit::with('items')->find($request->integer('edit')) : null,
-            'medicines' => Medicine::orderBy('name')->pluck('name', 'id')->all(),
+            'medicines' => Medicine::active()->orderBy('name')->pluck('name', 'id')->all(),
         ]);
     }
 

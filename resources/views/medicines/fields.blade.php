@@ -13,6 +13,16 @@
     {{ Form::select('category_id', $categories, isset($medicine) ? $medicine->category_id : null, ['class' => 'form-select', 'placeholder' => __('messages.medicine.select_category'), 'id' => 'medicineCategoryId']) }}
 </div>
 
+<!-- In use: a switched-off product leaves the pickers and searches but stays on old papers -->
+<div class="form-group col-md-6 mb-5">
+    {{ Form::label('is_active', __('messages.medicine.active') . ':', ['class' => 'form-label']) }}
+    <div class="form-check form-switch mt-2">
+        <input type="hidden" name="is_active" value="0">
+        <input class="form-check-input" type="checkbox" name="is_active" value="1" id="medicineIsActive" {{ ($medicine->is_active ?? true) ? 'checked' : '' }}>
+        <label class="form-check-label text-muted" for="medicineIsActive">{{ __('messages.medicine.active_hint') }}</label>
+    </div>
+</div>
+
 <!-- Pharmacy section: for sale, or for the clinic's own work -->
 <div class="form-group col-md-6 mb-5">
     {{ Form::label('usage', __('messages.medicine.usage') . ':', ['class' => 'form-label']) }}
