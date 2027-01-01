@@ -1,6 +1,14 @@
 <div class="row">
     <div class="col-12 mb-5">
-        <h5>{{ __('messages.ipd_charges') }}</h5>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">{{ __('messages.ipd_charges') }}</h5>
+            @if (! $ipdPatientDepartment->bill_status && ! getLoggedinPatient() && canAccessRoute('ipd.bill.adjust'))
+                <button type="button" class="btn btn-sm btn-light-warning" data-bs-toggle="modal" data-bs-target="#ipdBillAdjustModal"><i class="fas fa-sliders-h me-1"></i>{{ __('messages.bill_adjust.button') }}</button>
+            @endif
+        </div>
+        @if (! $ipdPatientDepartment->bill_status && ! getLoggedinPatient() && canAccessRoute('ipd.bill.adjust'))
+            @include('ipd_bills.adjust_modal')
+        @endif
         <div class="table-responsive">
             <table
                 class="table table-responsive-sm table-striped align-middle table-row-dashed fs-6 gx-5 gy-5 no-footer w-100">
@@ -17,7 +25,7 @@
                     @foreach ($bill['charges'] as $charge)
                         <tr>
                             <td>{{ $charge->charge_type }}</td>
-                            <td>{{ $charge->chargecategory->name }}</td>
+                            <td>{{ $charge->chargecategory->name }}@if ($charge->getAttribute('adjusted')) <span class="badge badge-light-warning ms-1">{{ __('messages.bill_adjust.adjusted') }}</span>@endif</td>
                             <td>{{ $charge->date->format('d/m/Y') }}</td>
                             <td class="text-end text-nowrap pe-5">
                                 {{ checkNumberFormat($charge->applied_charge, strtoupper(getCurrentCurrency())) }}
@@ -27,7 +35,7 @@
                     @foreach ($bill['exam_items'] ?? [] as $exam)
                         <tr>
                             <td>{{ __('messages.exam_orders.exam') }}</td>
-                            <td>{{ $exam->description }}</td>
+                            <td>{{ $exam->description }}@if ($exam->getAttribute('adjusted')) <span class="badge badge-light-warning ms-1">{{ __('messages.bill_adjust.adjusted') }}</span>@endif</td>
                             <td>{{ $exam->order->ordered_at->format('d/m/Y') }}</td>
                             <td class="text-end text-nowrap pe-5">{{ formatMoney($exam->total) }}</td>
                         </tr>
@@ -35,7 +43,7 @@
                     @foreach ($bill['extra_lines'] ?? [] as $line)
                         <tr>
                             <td>{{ $line['type'] }}</td>
-                            <td>{{ $line['description'] }}</td>
+                            <td>{{ $line['description'] }}@if (! empty($line['adjusted'])) <span class="badge badge-light-warning ms-1">{{ __('messages.bill_adjust.adjusted') }}</span>@endif</td>
                             <td>{{ $line['date']->format('d/m/Y') }}</td>
                             <td class="text-end text-nowrap pe-5">{{ formatMoney($line['amount']) }}</td>
                         </tr>
@@ -131,7 +139,7 @@
                             <tr>
                                 <td>{{ __('messages.bed.bed_charge') . ':' }}
                                     @foreach ($bill['bed_lines'] ?? [] as $line)
-                                        <div class="text-muted fs-7">{{ $line['bed']->name }} · {{ $line['units'] }} {{ __('messages.ipd_bill_extra.bases.' . $line['basis']) }} × {{ formatAmount($line['unit_price']) }}</div>
+                                        <div class="text-muted fs-7">{{ $line['bed']->name }} · {{ $line['units'] }} {{ __('messages.ipd_bill_extra.bases.' . $line['basis']) }} × {{ formatAmount($line['unit_price']) }}@if (! empty($line['adjusted'])) <span class="badge badge-light-warning ms-1">{{ __('messages.bill_adjust.adjusted') }}</span>@endif</div>
                                     @endforeach
                                 </td>
                                 <td class="text-end text-nowrap pe-5 font-weight-bold">

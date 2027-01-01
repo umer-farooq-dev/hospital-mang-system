@@ -254,6 +254,8 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
     });
 
     Route::middleware('access:Admin')->group(function () {
+        // head of admission: adjust the stay bill line by line (permission given on the Roles screen)
+        Route::post('ipds/{ipdPatientDepartment}/bill-adjustments', [IpdPatientDepartmentController::class, 'billAdjustments'])->name('ipd.bill.adjust');
         Route::resource('payment-gateways', PaymentGatewayController::class);
         Route::resource('add-custom-fields', AddCustomFieldsController::class);
     });

@@ -221,6 +221,59 @@ class IpdPatientDepartmentController extends AppBaseController
         return redirect(route('ipd.patient.show', $ipdPatientDepartment->id));
     }
 
+    /**
+     * The head of admission adjusts the stay bill line by line before issuing it (an act the insurer refuses or
+     * prices differently): new amount, left to the patient, removed, and lines added by hand. The whole set is saved.
+     */
+    public function billAdjustments(Request $request, IpdPatientDepartment $ipdPatientDepartment)
+    {
+        $data = $request->validate([
+            'reason' => 'required|string|min:3|max:500',
+            'lines' => 'nullable|array',
+            'lines.*.amount' => 'nullable|numeric|min:0|max:1000000000',
+            'lines.*.not_covered' => 'nullable|boolean',
+            'lines.*.removed' => 'nullable|boolean',
+            'added' => 'nullable|array|max:50',
+            'added.*.description' => 'nullable|string|max:255',
+            'added.*.amount' => 'nullable|numeric|min:0|max:1000000000',
+            'added.*.not_covered' => 'nullable|boolean',
+        ], [], ['reason' => __('messages.bill_adjust.reason')]);
+        if ($ipdPatientDepartment->bill_status) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['reason' => __('messages.bill_adjust.issued')]);
+        }
+        $repo = app(\App\Repositories\IpdBillRepository::class);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($data, $ipdPatientDepartment, $repo) {
+            IpdPatientDepartment::whereKey($ipdPatientDepartment->id)->lockForUpdate()->first();
+            // the lines as computed now, without the previous changes
+            \App\Models\IpdBillAdjustment::where('ipd_patient_department_id', $ipdPatientDepartment->id)->delete();
+            $computed = \App\Repositories\IpdBillRepository::adjustableLines($repo->getBillList($ipdPatientDepartment))->keyBy('key');
+            $base = ['ipd_patient_department_id' => $ipdPatientDepartment->id, 'reason' => $data['reason'], 'user_id' => Auth::id()];
+            foreach ((array) ($data['lines'] ?? []) as $key => $line) {
+                $original = $computed[$key] ?? null;
+                if (! $original) {
+                    continue; // the line is gone since the window was opened
+                }
+                $amount = isset($line['amount']) && $line['amount'] !== '' ? round((float) $line['amount'], 2) : null;
+                $amount = $amount !== null && abs($amount - (float) $original['amount']) < 0.005 ? null : $amount;
+                $removed = ! empty($line['removed']);
+                $notCovered = ! empty($line['not_covered']);
+                if ($removed || $notCovered || $amount !== null) {
+                    \App\Models\IpdBillAdjustment::create($base + ['line_key' => (string) $key, 'removed' => $removed, 'not_covered' => $notCovered,
+                        'amount' => $removed ? null : $amount, 'description' => mb_substr((string) $original['description'], 0, 255)]);
+                }
+            }
+            foreach ((array) ($data['added'] ?? []) as $row) {
+                if (trim((string) ($row['description'] ?? '')) !== '' && (float) ($row['amount'] ?? 0) > 0) {
+                    \App\Models\IpdBillAdjustment::create($base + ['line_key' => null, 'description' => trim($row['description']),
+                        'amount' => round((float) $row['amount'], 2), 'not_covered' => ! empty($row['not_covered'])]);
+                }
+            }
+        });
+        Flash::success(__('messages.bill_adjust.saved'));
+
+        return redirect(route('ipd.patient.show', $ipdPatientDepartment->id));
+    }
+
     /** The insurer's ceiling per act on this stay (back of the card); empty = none. */
     public function setCeiling(Request $request, IpdPatientDepartment $ipdPatientDepartment)
     {

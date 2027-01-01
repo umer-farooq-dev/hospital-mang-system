@@ -86,7 +86,7 @@ class IpdBillRepository extends BaseRepository
         $lines = collect();
         $admitted = \Illuminate\Support\Carbon::parse($ipd->admission_date);
         if ($ipd->package) {
-            $lines->push(['type' => __('messages.ipd_patient.package'), 'description' => $ipd->package->name, 'date' => $admitted, 'kind' => 'hospitalisation',
+            $lines->push(['key' => 'package', 'type' => __('messages.ipd_patient.package'), 'description' => $ipd->package->name, 'date' => $admitted, 'kind' => 'hospitalisation',
                 'amount' => $list ? $list->priceFor($ipd->package, $admitted) : (float) $ipd->package->total_amount]);
         }
         // Daily fees of the stay (e.g. visit, nursing care): as many days as the room is charged.
@@ -100,7 +100,7 @@ class IpdBillRepository extends BaseRepository
             if ($unit <= 0) {
                 continue;
             }
-            $lines->push(['type' => __('messages.ipd_daily.daily_fee'), 'date' => $admitted, 'kind' => 'hospitalisation',
+            $lines->push(['key' => 'daily:'.$charge->id, 'type' => __('messages.ipd_daily.daily_fee'), 'date' => $admitted, 'kind' => 'hospitalisation',
                 'description' => $charge->code.' · '.$days.' '.__('messages.ipd_daily.days').' × '.formatMoney($unit),
                 'amount' => round($days * $unit, 2), 'units' => $days, 'charge_category_id' => $charge->charge_category_id,
                 'not_covered' => $notCovered]);
@@ -115,19 +115,19 @@ class IpdBillRepository extends BaseRepository
             if ($unit <= 0) {
                 continue;
             }
-            $lines->push(['type' => __('messages.ipd_daily.stay_fee'), 'date' => $admitted, 'kind' => 'hospitalisation',
+            $lines->push(['key' => 'stay:'.$charge->id, 'type' => __('messages.ipd_daily.stay_fee'), 'date' => $admitted, 'kind' => 'hospitalisation',
                 'description' => $charge->code, 'amount' => round($unit, 2), 'units' => 1,
                 'charge_category_id' => $charge->charge_category_id, 'not_covered' => $notCovered]);
         }
         // Operations priced by K (not cancelled).
         foreach (\App\Models\IpdOperation::with('operations')->where('ipd_patient_department_id', $ipd->id)->orderBy('operation_date')->get() as $operation) {
             if ($operation->isBillable() && $operation->total_fee > 0) {
-                $lines->push(['type' => __('messages.ot.operation'), 'description' => ($operation->operations->name ?? '') . ' (' . $operation->ref_no . ')',
+                $lines->push(['key' => 'op:'.$operation->id, 'type' => __('messages.ot.operation'), 'description' => ($operation->operations->name ?? '') . ' (' . $operation->ref_no . ')',
                     'date' => \Illuminate\Support\Carbon::parse($operation->operation_date), 'amount' => $operation->total_fee, 'kind' => 'act']);
             }
         }
         foreach (self::medicineBillsFor($ipd)->orderBy('bill_date')->get() as $medicineBill) {
-            $lines->push(['type' => __('messages.ipd_bill_extra.pharmacy'), 'description' => $medicineBill->bill_number,
+            $lines->push(['key' => 'pharmacy:'.$medicineBill->id, 'type' => __('messages.ipd_bill_extra.pharmacy'), 'description' => $medicineBill->bill_number,
                 'date' => \Illuminate\Support\Carbon::parse($medicineBill->bill_date), 'amount' => (float) $medicineBill->net_amount, 'kind' => 'pharmacy']);
         }
 
@@ -421,8 +421,109 @@ class IpdBillRepository extends BaseRepository
             $first = false;
             $unitPrice = $list ? $list->priceFor($bed, $from) : (float) $bed->charge;
 
-            return ['bed' => $bed, 'from' => $from, 'to' => $to, 'units' => $units, 'basis' => $basis, 'unit_price' => $unitPrice, 'total' => round($units * $unitPrice, 2)];
+            return ['key' => 'bed:'.$bed->id.':'.$from->format('YmdHi'), 'bed' => $bed, 'from' => $from, 'to' => $to, 'units' => $units, 'basis' => $basis, 'unit_price' => $unitPrice, 'total' => round($units * $unitPrice, 2)];
         })->values();
+    }
+
+    /** Lines of the bill as they can be adjusted: key, kind, description and computed amount (before any change). */
+    public static function adjustableLines(array $bill): \Illuminate\Support\Collection
+    {
+        $rows = collect();
+        foreach ($bill['bed_lines'] as $l) {
+            $rows->push(['key' => $l['key'], 'type' => __('messages.bed.bed_charge'), 'description' => ($l['bed']->name ?? '').' · '.$l['units'].' '.__('messages.ipd_bill_extra.bases.'.$l['basis']),
+                'amount' => $l['original'] ?? $l['total']]);
+        }
+        foreach ($bill['charges'] as $c) {
+            $rows->push(['key' => 'charge:'.$c->id, 'type' => $c->charge_type, 'description' => $c->chargecategory->name ?? '', 'amount' => $c->getAttribute('original_amount') ?? (float) $c->applied_charge]);
+        }
+        foreach ($bill['exam_items'] as $e) {
+            $rows->push(['key' => 'exam:'.$e->id, 'type' => __('messages.exam_orders.exam'), 'description' => $e->description, 'amount' => $e->getAttribute('original_amount') ?? (float) $e->total]);
+        }
+        foreach ($bill['extra_lines'] as $l) {
+            if (! str_starts_with($l['key'] ?? '', 'add:')) {
+                $rows->push(['key' => $l['key'], 'type' => $l['type'], 'description' => $l['description'], 'amount' => $l['original'] ?? $l['amount']]);
+            }
+        }
+
+        return $rows->merge($bill['removed_lines'] ?? [])->unique('key')->values();
+    }
+
+    /**
+     * The head of admission's changes (IpdBillAdjustment) on the computed lines: removed lines leave the bill,
+     * repriced ones take the new amount, lines left to the patient get no insurer share; lines added by hand join.
+     */
+    private static function applyAdjustments(IpdPatientDepartment $ipd, array &$bill): void
+    {
+        $all = \App\Models\IpdBillAdjustment::where('ipd_patient_department_id', $ipd->id)->orderBy('id')->get();
+        $bill['adjustments'] = $all;
+        $bill['removed_lines'] = collect();
+        if ($all->isEmpty()) {
+            return;
+        }
+        $byKey = $all->whereNotNull('line_key')->keyBy('line_key');
+        $removed = function (string $key, array $row) use ($byKey, &$bill) {
+            if (($byKey[$key] ?? null)?->removed) {
+                $bill['removed_lines']->push($row + ['key' => $key]);
+
+                return true;
+            }
+
+            return false;
+        };
+        $bill['bed_lines'] = $bill['bed_lines']->reject(fn ($l) => $removed($l['key'], ['type' => __('messages.bed.bed_charge'),
+            'description' => ($l['bed']->name ?? '').' · '.$l['units'].' '.__('messages.ipd_bill_extra.bases.'.$l['basis']), 'amount' => $l['total']]))
+            ->map(function ($l) use ($byKey) {
+                $a = $byKey[$l['key']] ?? null;
+                if ($a) {
+                    $l['original'] = $l['total'];
+                    if ($a->amount !== null) {
+                        $l['total'] = round($a->amount, 2);
+                        $l['unit_price'] = round($a->amount / max(1, (int) $l['units']), 2);
+                    }
+                    $l['not_covered'] = $a->not_covered;
+                    $l['adjusted'] = true;
+                }
+
+                return $l;
+            })->values();
+        $bill['bed_charges'] = $bill['bed_lines']->sum('total');
+        foreach (['charges' => 'charge:', 'exam_items' => 'exam:'] as $part => $prefix) {
+            $bill[$part] = $bill[$part]->reject(fn ($m) => $removed($prefix.$m->id, ['type' => $part === 'charges' ? $m->charge_type : __('messages.exam_orders.exam'),
+                'description' => $part === 'charges' ? ($m->chargecategory->name ?? '') : $m->description, 'amount' => (float) ($part === 'charges' ? $m->applied_charge : $m->total)]))
+                ->each(function ($m) use ($byKey, $prefix, $part) {
+                    $a = $byKey[$prefix.$m->id] ?? null;
+                    if (! $a) {
+                        return;
+                    }
+                    // only on this computed copy: the act itself is never changed
+                    $field = $part === 'charges' ? 'applied_charge' : 'total';
+                    $m->setAttribute('original_amount', (float) $m->{$field});
+                    if ($a->amount !== null) {
+                        $m->setAttribute($field, round($a->amount, 2));
+                    }
+                    $m->setAttribute('adjust_not_covered', $a->not_covered);
+                    $m->setAttribute('adjusted', true);
+                })->values();
+        }
+        $bill['extra_lines'] = $bill['extra_lines']->reject(fn ($l) => $removed($l['key'] ?? '', ['type' => $l['type'], 'description' => $l['description'], 'amount' => $l['amount']]))
+            ->map(function ($l) use ($byKey) {
+                $a = $byKey[$l['key'] ?? ''] ?? null;
+                if ($a) {
+                    $l['original'] = $l['amount'];
+                    if ($a->amount !== null) {
+                        $l['amount'] = round($a->amount, 2);
+                    }
+                    $l['not_covered'] = $a->not_covered || ($l['not_covered'] ?? false);
+                    $l['adjusted'] = true;
+                }
+
+                return $l;
+            })->values();
+        foreach ($all->whereNull('line_key') as $added) {
+            $bill['extra_lines']->push(['key' => 'add:'.$added->id, 'type' => __('messages.bill_adjust.added'), 'description' => (string) $added->description,
+                'date' => $added->created_at ?? now(), 'amount' => round((float) $added->amount, 2), 'units' => 1, 'kind' => 'act',
+                'not_covered' => $added->not_covered, 'adjusted' => true]);
+        }
     }
 
     public function getBillList($ipdPatientDepartment)
@@ -439,6 +540,8 @@ class IpdBillRepository extends BaseRepository
         // the stay's exams; acts added after the discharge (supplementary invoice) are billed apart
         $bill['exam_items'] = \App\Models\ExamOrderItem::with('order')->whereHas('order', fn ($q) => $q->where('ipd_patient_department_id', $ipd->id)->where('supplementary', false))->get();
         $bill['supplementary_items'] = \App\Models\ExamOrderItem::with('order')->whereHas('order', fn ($q) => $q->where('ipd_patient_department_id', $ipd->id)->where('supplementary', true))->get();
+        self::applyAdjustments($ipd, $bill);
+        $bedCharges = $bill['bed_charges'];
         $bill['advances'] = self::advancesFor($ipd)->get();
         $bill['price_list'] = $list;
         $bill['policy'] = $policy;
@@ -454,26 +557,33 @@ class IpdBillRepository extends BaseRepository
         // yearly maximums: this stay's own bill is left out of what was used, its lines already priced count as pending
         $pending = [];
         $options += ['ignore_ipd_id' => $ipd->id];
-        $split = function ($amount, $category, $date, $kind, $units = 1) use ($policy, $departmentId, $ceiling, $options, &$pending) {
+        $split = function ($amount, $category, $date, $kind, $units = 1, $notCovered = false) use ($policy, $departmentId, $ceiling, $options, &$pending) {
             $s = \App\Utils\PriceSplit::compute((float) $amount, $policy, $departmentId,
-                ['price_ceiling' => $ceiling($units), 'units' => $units, 'pending' => $pending] + $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind]);
+                ['price_ceiling' => $ceiling($units), 'units' => $units, 'pending' => $pending] + $options + ['charge_category_id' => $category, 'date' => $date, 'item_kind' => $kind, 'not_covered' => $notCovered]);
             $pending[$kind ?? 'other'] = ($pending[$kind ?? 'other'] ?? 0) + $s['payer_amount'];
 
             return $s;
         };
         // each line keeps its payer share ('payer_amount'), printed line by line on the insurer's invoice
         foreach ($bill['charges'] as $charge) {
-            $s = $split($charge->applied_charge, $charge->charge_category_id, $charge->date, 'act');
+            $s = $split($charge->applied_charge, $charge->charge_category_id, $charge->date, 'act', 1, (bool) $charge->getAttribute('adjust_not_covered'));
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
             $charge->setAttribute('split_payer_amount', $s['payer_amount']);
         }
         foreach ($bill['exam_items'] as $item) {
+            if ($item->getAttribute('adjusted')) {
+                // repriced or left to the patient by hand: its shares are worked out again
+                $s = $split($item->total, null, $item->order?->ordered_at, \App\Models\ExamOrder::ITEM_KINDS[$item->testable_type] ?? null, 1, (bool) $item->getAttribute('adjust_not_covered'));
+                $item->setAttribute('discount_amount', $s['discount_amount']);
+                $item->setAttribute('payer_amount', $s['payer_amount']);
+                $item->setAttribute('patient_amount', round((float) $item->total - $s['discount_amount'] - $s['payer_amount'], 2));
+            }
             $cover += $item->discount_amount + $item->payer_amount; // split when the exam was requested
             $payer += $item->payer_amount;
         }
         $bill['bed_lines'] = $bill['bed_lines']->map(function ($line) use ($split, &$cover, &$payer) {
-            $s = $split($line['total'], null, $line['from'], 'hospitalisation', (int) $line['units']);
+            $s = $split($line['total'], null, $line['from'], 'hospitalisation', (int) $line['units'], (bool) ($line['not_covered'] ?? false));
             $cover += $s['discount_amount'] + $s['payer_amount'];
             $payer += $s['payer_amount'];
 
