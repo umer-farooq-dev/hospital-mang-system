@@ -37,7 +37,7 @@ class OpdPresciptionRepository extends BaseRepository
 
     public function getMedicines($medicineCategoryId)
     {
-        return Medicine::where('category_id', $medicineCategoryId)->pluck('name', 'id');
+        return Medicine::active()->where('category_id', $medicineCategoryId)->pluck('name', 'id');
     }
 
     public function store($input)
@@ -141,7 +141,7 @@ class OpdPresciptionRepository extends BaseRepository
         $data['opdPrescription'] = $opdPrescription->toArray();
         $data['opdPrescription']['medicine'] = $opdPrescription->opdPrescriptionItems->toArray();
         $data['opdPrescriptionItems'] = $opdPrescription->opdPrescriptionItems->toArray();
-        $data['medicines'] = Medicine::pluck('name', 'id');
+        $data['medicines'] = Medicine::active()->pluck('name', 'id');
         $data['medicines_qty'] = Medicine::pluck('available_quantity', 'id');
 
         return $data;

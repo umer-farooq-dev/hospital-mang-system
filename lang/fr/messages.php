@@ -1117,6 +1117,15 @@ return [
     ],
 
     'medicine' => [
+        'active' => 'En service',
+        'active_hint' => 'Visible dans les recherches (décochez pour le désactiver)',
+        'inactive' => 'Désactivé',
+        'activate' => 'Réactiver',
+        'deactivate_hint' => 'Désactiver : le produit ne sort plus dans les recherches, il reste sur les anciennes factures',
+        'activated' => ':name est de nouveau en service.',
+        'deactivated' => ':name est désactivé : il ne sort plus dans les recherches.',
+        'used_deactivate' => 'Ce produit a déjà des achats, des ventes ou du stock : il ne peut pas être supprimé. Désactivez-le (icône œil) pour ne plus le voir dans les recherches.',
+        'states' => ['active' => 'En service', 'inactive' => 'Désactivés', 'all' => 'Tous'],
         'margin' => 'Marge',
         'margin_hint' => "Prix de vente moins prix d'achat ; entre parenthèses, en % du prix d'achat",
         'usage' => 'Section',

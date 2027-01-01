@@ -21,9 +21,13 @@ class MedicineTable extends LivewireTableComponent
     /** Pharmacy section shown: sale or operating (tabs of the page). */
     public string $usage = 'sale';
 
-    public function mount(string $usage = 'sale'): void
+    /** Products shown: in use (default), switched off, or all. */
+    public string $state = 'active';
+
+    public function mount(string $usage = 'sale', string $state = 'active'): void
     {
         $this->usage = in_array($usage, Medicine::USAGES, true) ? $usage : 'sale';
+        $this->state = in_array($state, ['active', 'inactive', 'all'], true) ? $state : 'active';
     }
 
     // public function resetPage($pageName = 'page')
@@ -107,6 +111,7 @@ class MedicineTable extends LivewireTableComponent
     public function builder(): Builder
     {
         /** @var Medicine $query */
-        return Medicine::with('category', 'brand')->where('usage', $this->usage)->select('medicines.*');
+        return Medicine::with('category', 'brand')->where('usage', $this->usage)
+            ->when($this->state !== 'all', fn ($q) => $q->where('medicines.is_active', $this->state === 'active'))->select('medicines.*');
     }
 }

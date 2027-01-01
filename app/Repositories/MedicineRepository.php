@@ -47,7 +47,7 @@ class MedicineRepository extends BaseRepository
 
     public function getMedicineList()
     {
-        $result = Medicine::where('usage', 'sale')->orderBy('name')->pluck('name', 'id')->toArray();
+        $result = Medicine::active()->where('usage', 'sale')->orderBy('name')->pluck('name', 'id')->toArray();
 
         $medicines = [];
         foreach ($result as $key => $item) {

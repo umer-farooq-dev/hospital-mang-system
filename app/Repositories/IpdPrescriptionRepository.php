@@ -38,7 +38,7 @@ class IpdPrescriptionRepository extends BaseRepository
 
     public function getMedicines($medicineCategoryId)
     {
-        return Medicine::where('category_id', $medicineCategoryId)->pluck('name', 'id');
+        return Medicine::active()->where('category_id', $medicineCategoryId)->pluck('name', 'id');
     }
 
     public function store($input)
@@ -102,7 +102,7 @@ class IpdPrescriptionRepository extends BaseRepository
         $data['ipdPrescription'] = $ipdPrescription->toArray();
         $data['ipdPrescription']['medicine'] = $ipdPrescription->ipdPrescriptionItems->toArray();
         $data['ipdPrescriptionItems'] = $ipdPrescription->ipdPrescriptionItems->toArray();
-        $data['medicines'] = Medicine::pluck('name', 'id');
+        $data['medicines'] = Medicine::active()->pluck('name', 'id');
         $data['medicines_qty'] = Medicine::pluck('available_quantity', 'id');
 
         return $data;

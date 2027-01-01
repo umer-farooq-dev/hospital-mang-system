@@ -19,8 +19,15 @@
                     <li class="nav-item me-6"><a class="nav-link p-0 {{ $usage === $tab ? 'active' : '' }}" href="{{ route('medicines.index', ['usage' => $tab]) }}">{{ __('messages.medicine.usages.' . $tab) }}</a></li>
                 @endforeach
             </ul>
-            <div class="text-muted fs-7 mb-4">{{ __('messages.medicine.usage_hints.' . $usage) }}</div>
-            <livewire:medicine-table :usage="$usage" wire:key="medicines-{{ $usage }}"/>
+            <div class="text-muted fs-7 mb-3">{{ __('messages.medicine.usage_hints.' . $usage) }}</div>
+            @php($state = in_array(request('state'), ['active', 'inactive', 'all'], true) ? request('state') : 'active')
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                @foreach (['active', 'inactive', 'all'] as $option)
+                    <a href="{{ route('medicines.index', ['usage' => $usage, 'state' => $option]) }}"
+                       class="btn btn-sm {{ $state === $option ? 'btn-primary' : 'btn-light' }}">{{ __('messages.medicine.states.' . $option) }}</a>
+                @endforeach
+            </div>
+            <livewire:medicine-table :usage="$usage" :state="$state" wire:key="medicines-{{ $usage }}-{{ $state }}"/>
             {{--            @include('medicines.table')--}}
         </div>
         @include('partials.page.templates.templates')

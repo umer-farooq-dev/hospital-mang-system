@@ -121,7 +121,7 @@ class PrescriptionController extends AppBaseController
             $prescription->getMedicine;
             $patients = $this->prescriptionRepository->getPatients();
             $doctors = $this->doctorRepository->getDoctors();
-            $medicines = $this->prescriptionRepository->getMedicines();
+            $medicines = $this->prescriptionRepository->getMedicines(true, false);
             $data = $this->medicineRepository->getSyncList();
             $medicineList = $this->medicineRepository->getMedicineList($medicines['medicines']);
             $mealList = $this->medicineRepository->getMealList();

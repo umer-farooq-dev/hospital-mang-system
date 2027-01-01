@@ -40,7 +40,7 @@ class StockTransferController extends AppBaseController
             'suppliers' => Supplier::options(),
             'services' => \App\Models\MasterListItem::options(StockTransfer::SERVICE_LIST),
             'kits' => \App\Models\StockKit::forForms(),
-            'medicines' => Medicine::orderBy('name')->get(['id', 'name', 'available_quantity'])
+            'medicines' => Medicine::active()->orderBy('name')->get(['id', 'name', 'available_quantity'])
                 ->mapWithKeys(fn ($m) => [$m->id => $m->name.' ('.$m->available_quantity.')'])->all(),
         ]);
     }
