@@ -3141,6 +3141,11 @@ return [
         'days' => 'jour(s)',
     ],
     'caution' => [
+        'before_title' => 'Caution avant hospitalisation',
+        'before_hint' => "Le patient laisse une caution avant d'être hospitalisé : reçu tout de suite ; à l'hospitalisation, la caution est reprise sur le séjour et déduite de sa facture.",
+        'before_save' => 'Encaisser la caution',
+        'saved_cashier' => 'Caution de :amount encaissée : elle sera déduite de la facture du séjour.',
+        'twice_patient' => "Une caution de :amount vient d'être enregistrée pour ce patient (il y a moins de 2 minutes). Elle n'a pas été enregistrée une deuxième fois.",
         'twice' => 'Une caution de :amount vient d\'être enregistrée sur ce séjour (il y a moins de 2 minutes). Elle n\'a pas été enregistrée une deuxième fois. Vérifiez la liste des cautions.',
         'caution' => 'Caution',
         'hint' => 'Montant laissé par le patient pendant l\'hospitalisation. Il est déduit de la facture du séjour ; le reçu est émis à la caisse. Plusieurs cautions sont possibles. S\'il reste de l\'argent à la sortie, cliquez « Rendre au patient » sur la facture du séjour.',

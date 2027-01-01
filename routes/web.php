@@ -556,6 +556,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::post('cashier/close', [CashierController::class, 'closeSession'])->name('cashier.close');
         Route::post('cashier/transfer', [CashierController::class, 'transfer'])->name('cashier.transfer');
         Route::get('receipts/{receipt}/print', [CashierController::class, 'printReceipt'])->name('receipts.print');
+        Route::post('cashier/caution', [CashierController::class, 'caution'])->name('cashier.caution');
         Route::get('receipts/{receipt}/insured-invoice', [CashierController::class, 'printInsuredInvoice'])->name('receipts.insured-invoice');
         Route::get('refunds/{refund}/print', [CashierController::class, 'printRefund'])->name('refunds.print');
         Route::get('cash-sessions/{cashSession}/print', [CashierController::class, 'printSession'])->name('cash-sessions.print');

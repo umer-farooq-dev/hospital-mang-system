@@ -162,6 +162,34 @@
                     </div>
 
                     <div class="col-xl-4 mb-7">
+                        @canroute('cashier.caution')
+                        <div class="card mb-7">
+                            <div class="card-body">
+                                <h3 class="mb-2">{{ __('messages.caution.before_title') }}</h3>
+                                <div class="text-muted fs-7 mb-4">{{ __('messages.caution.before_hint') }}</div>
+                                {{ Form::open(['route' => 'cashier.caution', 'method' => 'post', 'id' => 'cashierCautionForm']) }}
+                                <div class="mb-3">
+                                    <select name="caution_patient_id" class="form-select" data-control="select2" data-placeholder="{{ __('messages.cashier.choose_patient') }}" required>
+                                        <option value=""></option>
+                                        @foreach ($cautionPatients as $id => $label)
+                                            <option value="{{ $id }}" @selected((int) old('caution_patient_id', $patientId) === $id)>{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-6">
+                                        <input type="number" name="caution_amount" class="form-control" min="1" step="any" required value="{{ old('caution_amount') }}" placeholder="{{ __('messages.caution.amount') }}">
+                                    </div>
+                                    <div class="col-6">
+                                        {{ Form::select('caution_method', $paymentMethods, old('caution_method', array_key_first($paymentMethods)), ['class' => 'form-select', 'required']) }}
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-light-primary w-100" onclick="this.disabled=true;this.form.submit();">{{ __('messages.caution.before_save') }}</button>
+                                @error('caution_amount')<div class="text-danger fs-7 mt-2">{{ $message }}</div>@enderror
+                                {{ Form::close() }}
+                            </div>
+                        </div>
+                        @endcanroute
                         <div class="card mb-7">
                             <div class="card-body">
                                 <h3 class="mb-4">{{ __('messages.cashier.session') }}</h3>

@@ -470,6 +470,7 @@ return [
         // Working the register is the cashier's job: opening, collecting and closing go together; prints are reading.
         Controllers\CashierController::class.'@openSession' => ['cashier', 'create'],
         Controllers\CashierController::class.'@collect' => ['cashier', 'create'],
+        Controllers\CashierController::class.'@caution' => ['cashier', 'create'],
         Controllers\CashierController::class.'@closeSession' => ['cashier', 'create'],
         Controllers\CashierController::class.'@transfer' => ['cashier', 'create'],
         Controllers\CashierController::class.'@printReceipt' => ['cashier', 'list'],
