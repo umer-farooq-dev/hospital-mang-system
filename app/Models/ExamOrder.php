@@ -50,6 +50,8 @@ class ExamOrder extends Model
             'ceilings.*' => 'nullable|numeric|min:0',
             'quantities' => 'nullable|array',
             'quantities.*' => 'nullable|integer|min:1|max:10000',
+            'reductions' => 'nullable|array',
+            'reductions.*' => 'nullable|numeric|min:0',
             'notes' => 'nullable|string|max:1000',
             'complement_ipd_id' => 'nullable|integer|exists:ipd_patient_departments,id',
             'tests' => 'required|array|min:1',
@@ -145,11 +147,29 @@ class ExamOrder extends Model
             // an intervention is billed at the price × the doctor's coefficient, quantity unchanged
             $coefficient = $type === 'charge' ? DoctorFeePlan::coefficientFor($input['doctor_id'] ?? null, $test->charge_category_id) : 1.0;
             $gross = ($list ? $list->priceFor($test, $at) : ItemPrice::basePrice($test)) * $qty * $coefficient;
-            $split = PriceSplit::compute($gross, $policy, $departmentId, $options);
+            // a reduction in money typed on this line (e.g. 45 000 with the injection given for 40 000)
+            $cut = $input['reductions'][$key] ?? null;
+            $cut = filled($cut) && is_numeric($cut) && (float) $cut > 0 ? (float) $cut : null;
+            $splitFor = function (float $amount) use ($policy, $departmentId, $options, $cut) {
+                if (! $cut || $amount <= 0) {
+                    return PriceSplit::compute($amount, $policy, $departmentId, $options);
+                }
+                // the line's reduction replaces the request's one and takes exactly that money off what is left
+                $before = PriceSplit::compute($amount, $policy, $departmentId, ['extra_discount' => null] + $options);
+                $left = $amount - $before['discount_amount'];
+                $money = min($cut, $left);
+                if ($money <= 0) {
+                    return $before;
+                }
+                $percent = PriceSplit::rules()['combine'] === 'add' ? $money / $amount * 100 : (1 - ($left - $money) / $left) * 100;
+
+                return PriceSplit::compute($amount, $policy, $departmentId, ['extra_discount' => $percent] + $options);
+            };
+            $split = $splitFor($gross);
             // an exam the insurer does not cover is paid by the patient at the cash (default list) price
             $default = PriceList::defaultList();
             if (in_array('not_covered', $split['warnings'] ?? [], true) && $default && $list && $list->id !== $default->id) {
-                $split = PriceSplit::compute($default->priceFor($test, $at) * $qty * $coefficient, $policy, $departmentId, $options);
+                $split = $splitFor($default->priceFor($test, $at) * $qty * $coefficient);
             }
             $pending[self::ITEM_KINDS[$type] ?? 'other'] = ($pending[self::ITEM_KINDS[$type] ?? 'other'] ?? 0) + $split['payer_amount'];
             $lines[] = [
@@ -162,6 +182,7 @@ class ExamOrder extends Model
                 'quantity' => $qty,
                 'is_act' => $type === 'charge',
                 'coefficient' => $coefficient,
+                'reduction' => $cut,
             ];
         }
 

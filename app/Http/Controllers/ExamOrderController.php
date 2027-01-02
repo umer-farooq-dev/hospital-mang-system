@@ -86,8 +86,20 @@ class ExamOrderController extends AppBaseController
             throw ValidationException::withMessages(['tests' => __('messages.exam_orders.no_valid_test')]);
         }
         \App\Utils\PriceSplit::assertPolicyAllowed($lines[0]['split']);
+        // reductions typed on the lines: within the desk's limit (Settings > Reception) unless the user may approve
+        $max = \App\Repositories\ReceptionDeskRepository::maxDiscountFor(Auth::user());
+        $reduced = array_filter($lines, fn ($l) => ($l['reduction'] ?? 0) > 0);
+        foreach ($reduced as $line) {
+            if ($line['split']['gross'] > 0 && $line['reduction'] / $line['split']['gross'] * 100 > $max + 0.001) {
+                throw ValidationException::withMessages(['reductions' => __('messages.reception_visit.discount_too_high', ['max' => formatPercent($max)])]);
+            }
+        }
 
         $order = DB::transaction(fn () => ExamOrder::place($input, $lines, Auth::id()));
+        if ($reduced) {
+            \App\Models\AuditLog::create(['user_id' => Auth::id(), 'event' => 'discount', 'auditable_type' => ExamOrder::class, 'auditable_id' => $order->id,
+                'new_values' => ['reductions' => collect($reduced)->mapWithKeys(fn ($l) => [$l['description'] => $l['reduction']])->all()]]);
+        }
 
         // the insurer pays everything: the receipt at 0 is printed at once (the patient shows it at the lab)
         $cashier = app(\App\Repositories\CashierRepository::class);
