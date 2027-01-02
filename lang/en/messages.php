@@ -4188,6 +4188,7 @@ return [
         'dispense_hint' => 'Dispensing takes the medicines out of the store, earliest expiry first. A paid bill is dispensed automatically; use the button for a bill charged to an admission.',
         'dispensed_done' => 'Medicines taken out of :store.',
         'not_enough' => 'Only :available of :item available in :store.',
+        'expired_held' => ':qty in stock are past their expiry date (:date) and cannot be sold: check the batch date (typing mistake?) in Stock.',
         'already_used' => 'Stock received by this document has already been used (:item).',
         'no_store' => 'No active store. Add one under Pharmacy > Stores.',
         'quantity_positive' => 'The quantity must be more than zero.',

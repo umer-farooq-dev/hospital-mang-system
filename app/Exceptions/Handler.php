@@ -148,6 +148,13 @@ class Handler extends ExceptionHandler
                 ], $code);
             }
 
+            // a form refused by a business rule (stock, closed register...): back to the form with the reason, not an error page
+            if ($exception instanceof \Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException && ! $request->isMethod('get') && $message !== '') {
+                \Laracasts\Flash\Flash::error($message);
+
+                return Redirect::back()->withInput();
+            }
+
             return parent::render($request, $exception);
         }
     }
