@@ -15,13 +15,14 @@ class ConsultationRate extends Model
 {
     protected $table = 'consultation_rates';
 
-    protected $fillable = ['name', 'doctor_department_id', 'doctor_id', 'specialty', 'price_list_id', 'pregnancy', 'urgent', 'age_min', 'age_max', 'days', 'holidays', 'start_time', 'end_time', 'price', 'sort_order', 'is_active'];
+    protected $fillable = ['name', 'doctor_department_id', 'doctor_id', 'specialty', 'price_list_id', 'pregnancy', 'insured', 'urgent', 'age_min', 'age_max', 'days', 'holidays', 'start_time', 'end_time', 'price', 'sort_order', 'is_active'];
 
     protected $casts = [
         'doctor_department_id' => 'integer',
         'price_list_id' => 'integer',
         'doctor_id' => 'integer',
         'pregnancy' => 'boolean',
+        'insured' => 'boolean',
         'urgent' => 'boolean',
         'age_min' => 'integer',
         'age_max' => 'integer',
@@ -41,6 +42,7 @@ class ConsultationRate extends Model
             'specialty' => 'nullable|string|max:100',
             'price_list_id' => 'nullable|integer|exists:price_lists,id',
             'pregnancy' => 'nullable|in:0,1',
+            'insured' => 'nullable|in:0,1',
             'age_min' => 'nullable|integer|min:0|max:150',
             'age_max' => 'nullable|integer|min:0|max:150|gte:age_min',
             'days' => 'nullable|array',
@@ -77,8 +79,12 @@ class ConsultationRate extends Model
     }
 
     /** No day ticked = every day, unless only "public holidays" is ticked. */
-    public function matches(?int $departmentId, ?int $age, Carbon $at, bool $holiday, ?string $specialist = null, ?int $priceListId = null, bool $pregnant = false, bool $urgent = false, ?int $doctorId = null): bool
+    public function matches(?int $departmentId, ?int $age, Carbon $at, bool $holiday, ?string $specialist = null, ?int $priceListId = null, bool $pregnant = false, bool $urgent = false, ?int $doctorId = null, ?bool $insured = null): bool
     {
+        // for insured patients only, or only for those without an insurance on file
+        if ($this->insured !== null && $this->insured !== (bool) $insured) {
+            return false;
+        }
         if ($this->urgent !== null && $this->urgent !== $urgent) {
             return false;
         }
@@ -143,7 +149,11 @@ class ConsultationRate extends Model
         $dob = $patientId ? Patient::with('patientUser')->find($patientId)?->patientUser?->dob : null;
         $age = $dob ? (int) Carbon::parse($dob)->diffInYears($at) : null;
         $holiday = PublicHoliday::isHoliday($at);
+        // insured = an active insurance on file for the day, whatever the price list of the visit
+        $insured = $patientId && $rates->contains(fn (self $rate) => $rate->insured !== null) && PatientInsurance::where('patient_id', $patientId)->where('is_active', true)
+            ->where(fn ($q) => $q->whereNull('valid_from')->orWhereDate('valid_from', '<=', $at))
+            ->where(fn ($q) => $q->whereNull('valid_to')->orWhereDate('valid_to', '>=', $at))->exists();
 
-        return $rates->first(fn (self $rate) => $rate->matches($departmentId ? (int) $departmentId : null, $age, $at, $holiday, $doctor?->specialist, $priceListId, $pregnant, $urgent, $doctorId))?->price;
+        return $rates->first(fn (self $rate) => $rate->matches($departmentId ? (int) $departmentId : null, $age, $at, $holiday, $doctor?->specialist, $priceListId, $pregnant, $urgent, $doctorId, $insured))?->price;
     }
 }

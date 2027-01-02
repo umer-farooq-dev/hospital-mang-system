@@ -3063,6 +3063,11 @@ return [
         ],
     ],
     'consultation_rate' => [
+        'insured' => 'Patient',
+        'insured_any' => 'Insured or not',
+        'insured_no' => 'Without insurance only',
+        'insured_yes' => 'Insured only',
+        'insured_hint' => 'Insured = the patient has an active insurance on file, whatever the visit price list.',
         'doctor' => 'Doctor',
         'all_doctors' => 'All doctors',
         'urgent' => 'Emergency',
