@@ -128,6 +128,7 @@ class Insurance extends Model implements \Spatie\MediaLibrary\HasMedia
 
     public $fillable = [
         'covered_acts',
+        'covers_all_acts',
         'annual_limit',
         'coverage_modules',
         'name',
@@ -163,6 +164,7 @@ class Insurance extends Model implements \Spatie\MediaLibrary\HasMedia
 
     protected $casts = [
         'covered_acts' => 'array',
+        'covers_all_acts' => 'boolean',
         'coverage_modules' => 'array',
         'annual_limit' => 'float',
         'claim_columns' => 'array',

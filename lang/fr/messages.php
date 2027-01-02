@@ -3292,6 +3292,8 @@ return [
         ],
     ],
     'coverage' => [
+        'covers_all_acts' => 'Prend en charge tous les actes',
+        'covers_all_acts_hint' => "Même les actes marqués « non pris en charge » dans les tarifs (ex. ONG à 100 %). Le taux et les plafonds du payeur s'appliquent toujours.",
         'price_ceiling' => 'Plafond / acte ou jour',
         'annual_max' => 'Max assureur / an',
         'annual_limit' => 'Plafond annuel par personne (toutes prestations)',
@@ -3334,6 +3336,7 @@ return [
         'regards' => 'Cordialement,',
     ],
     'cashier' => [
+        'covered_receipt' => 'Pris en charge en totalité par l’assureur : reçu N° :number à 0 FCFA à remettre au patient.',
         'products_title' => 'produits payés maintenant',
         'products_hint' => 'Décochez les produits que le patient ne paie pas maintenant : ils restent à payer sur une nouvelle facture.',
         'second_add' => 'Payer avec deux moyens de paiement',

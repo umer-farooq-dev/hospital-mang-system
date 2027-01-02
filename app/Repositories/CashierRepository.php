@@ -460,6 +460,46 @@ class CashierRepository
         });
     }
 
+    /**
+     * Receipt at 0 for acts the insurer pays in full (the patient pays nothing but needs his receipt to see the
+     * doctor): each line carries its total and the insurer's share. Acts already on a receipt are left out.
+     *
+     * @param  string[]  $keys  e.g. "opd_visit:12", "exam_item:4"
+     */
+    public function coveredReceipt(CashSession $session, User $user, int $patientId, array $keys): ?Receipt
+    {
+        $lines = [];
+        foreach ($keys as $key) {
+            [$type, $id] = array_pad(explode(':', $key, 2), 2, null);
+            $act = match ($type) {
+                'opd_visit' => OpdPatientDepartment::with('doctor.doctorUser')->find($id),
+                'exam_item' => ExamOrderItem::find($id),
+                default => null,
+            };
+            if (! $act || (float) $act->patient_amount > 0.004 || (float) $act->payer_amount <= 0
+                || ReceiptLine::where('payable_type', $type)->where('payable_id', $id)->exists()) {
+                continue;
+            }
+            $lines[] = ['payable_type' => $type, 'payable_id' => (int) $id,
+                'description' => $type === 'opd_visit' ? trim(__('messages.cashier.consultation').' · '.($act->doctor->doctorUser->full_name ?? ''), ' ·') : (string) $act->description,
+                'total' => (float) ($type === 'opd_visit' ? $act->standard_charge : $act->total), 'discount_amount' => (float) ($act->discount_amount ?? 0),
+                'payer_amount' => (float) $act->payer_amount, 'amount' => 0];
+        }
+        if (! $lines) {
+            return null;
+        }
+
+        return DB::transaction(function () use ($session, $user, $patientId, $lines) {
+            $receipt = Receipt::create(['receipt_number' => Receipt::nextNumber(), 'cash_session_id' => $session->id, 'cash_counter_id' => $session->cash_counter_id,
+                'user_id' => $user->id, 'patient_id' => $patientId, 'payment_method' => self::cashMethod(), 'amount' => 0, 'amount_received' => 0]);
+            foreach ($lines as $line) {
+                $receipt->lines()->create($line);
+            }
+
+            return $receipt;
+        });
+    }
+
     /** The payment method counted as cash in the drawer (Settings), Espèces by default. */
     public static function cashMethod(): int
     {
