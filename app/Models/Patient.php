@@ -215,6 +215,31 @@ class Patient extends Model
     }
 
     /**
+     * A new registration with exactly the same name and phone as an existing patient is the same person registered
+     * twice: refused unless the desk ticks that it is another person (a child on a parent's phone has another name).
+     */
+    public static function blockSameNameAndPhone(\Illuminate\Validation\Validator $validator, array $input): void
+    {
+        if (! empty($input['not_duplicate']) || $validator->errors()->isNotEmpty()) {
+            return;
+        }
+        $digits = preg_replace('/\D/', '', (string) ($input['phone'] ?? ''));
+        $first = mb_strtolower(trim((string) ($input['first_name'] ?? '')));
+        $last = mb_strtolower(trim((string) ($input['last_name'] ?? '')));
+        if (strlen($digits) < 6 || $first === '' || $last === '') {
+            return;
+        }
+        $phone = preparePhoneNumber(['phone' => $digits, 'prefix_code' => $input['prefix_code'] ?? ''], 'phone');
+        $same = self::with('patientUser')->whereHas('patientUser', fn ($u) => $u->where('phone', $phone)
+            ->where(fn ($q) => $q->where(fn ($w) => $w->whereRaw('LOWER(TRIM(first_name)) = ?', [$first])->whereRaw('LOWER(TRIM(last_name)) = ?', [$last]))
+                ->orWhere(fn ($w) => $w->whereRaw('LOWER(TRIM(first_name)) = ?', [$last])->whereRaw('LOWER(TRIM(last_name)) = ?', [$first]))))->limit(3)->get();
+        if ($same->isNotEmpty()) {
+            $validator->errors()->add('duplicate_same', __('messages.reception.same_patient', [
+                'patients' => $same->map(fn ($p) => $p->patientUser->full_name.' ('.$p->patient_unique_id.')')->implode(', ')]));
+        }
+    }
+
+    /**
      * In "block" mode a registration that matches an existing patient is refused.
      */
     public static function blockDuplicates(\Illuminate\Validation\Validator $validator, array $input, ?int $ignorePatientId = null): void

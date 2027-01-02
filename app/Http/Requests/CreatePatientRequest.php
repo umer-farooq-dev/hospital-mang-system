@@ -30,6 +30,7 @@ class CreatePatientRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(fn (Validator $validator) => Patient::blockDuplicates($validator, $this->all()));
+        $validator->after(fn (Validator $validator) => Patient::blockSameNameAndPhone($validator, $this->all()));
     }
 
     /**
