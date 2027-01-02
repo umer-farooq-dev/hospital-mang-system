@@ -4114,6 +4114,12 @@ return [
         'report' => 'Report',
     ],
     'stock' => [
+        'opening_form_button' => 'Ajouter un stock initial',
+        'opening_form_title' => 'Ajouter un stock initial (produit oublié)',
+        'opening_form_hint' => 'Pour un produit en rayon oublié dans le fichier du stock initial : il est ajouté au dépôt comme le stock initial. Pour corriger une quantité déjà saisie, faites un inventaire.',
+        'opening_form_saved' => ':qty × :item ajouté(s) au stock de :store.',
+        'opening_form_existing' => ":item a déjà ce stock initial (même dépôt, lot et péremption) : rien n'a été ajouté. Pour corriger la quantité, faites un inventaire.",
+        'opening_form_run' => 'Formulaire stock initial : :item × :qty',
         'scan_placeholder' => 'Scanner le code-barres ou QR du produit',
         'scan_added' => 'Produit ajouté.',
         'scan_unknown' => 'Code inconnu (à saisir dans la fiche du produit pharmaceutique) :',
