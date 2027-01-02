@@ -89,8 +89,10 @@ class ReceptionDeskController extends AppBaseController
             app(\App\Repositories\CashierRepository::class));
 
         if ($result['receipt']) {
-            Flash::success(__('messages.reception_visit.paid', ['number' => $result['receipt']->receipt_number,
-                'change' => formatMoney($result['receipt']->change_given)]));
+            (float) $result['receipt']->amount <= 0
+                ? Flash::success(__('messages.cashier.covered_receipt', ['number' => $result['receipt']->receipt_number]))
+                : Flash::success(__('messages.reception_visit.paid', ['number' => $result['receipt']->receipt_number,
+                    'change' => formatMoney($result['receipt']->change_given)]));
 
             return redirect(route('reception-desk.index', ['printed' => $result['receipt']->id]));
         }

@@ -3282,6 +3282,8 @@ return [
         ],
     ],
     'coverage' => [
+        'covers_all_acts' => 'Covers every act',
+        'covers_all_acts_hint' => 'Even the acts marked "not covered" in the tariff (e.g. an NGO at 100 %). The payer rate and ceilings still apply.',
         'price_ceiling' => 'Ceiling / act or day',
         'annual_max' => 'Insurer max per year',
         'annual_limit' => 'Yearly maximum per person (all benefits)',
@@ -3324,6 +3326,7 @@ return [
         'regards' => 'Kind regards,',
     ],
     'cashier' => [
+        'covered_receipt' => 'Fully paid by the insurer: receipt N° :number at 0 to give to the patient.',
         'products_title' => 'products paid now',
         'products_hint' => 'Untick the products the patient does not pay now: they stay to pay on a new bill.',
         'second_add' => 'Pay with two payment methods',

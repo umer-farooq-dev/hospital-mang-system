@@ -249,8 +249,12 @@ class ReceptionDeskRepository
                     'auditable_id' => $visit?->id ?? $order->id, 'new_values' => ['percent' => $percent, 'receipt' => $receipt?->receipt_number]]);
             }
 
-            // nothing left for the patient to pay (price 0 or all on the insurer): no receipt to print
-            return ['visit' => $visit, 'order' => $order, 'receipt' => $receipt, 'nothing_due' => $session && ! $due];
+            // all on the insurer: a receipt at 0 with the insurer's share; a price not set (0) gives none
+            if ($session && $keys && ! $due) {
+                $receipt = $cashier->coveredReceipt($session, $user, $patient->id, $keys);
+            }
+
+            return ['visit' => $visit, 'order' => $order, 'receipt' => $receipt, 'nothing_due' => $session && ! $due && ! $receipt];
         });
     }
 }

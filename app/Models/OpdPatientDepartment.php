@@ -59,6 +59,14 @@ class OpdPatientDepartment extends Model
 {
     protected static function booted(): void
     {
+        // another doctor on the visit: its receipt lines name the new one (the receipt's header already does)
+        static::updated(function (self $visit) {
+            if ($visit->wasChanged('doctor_id')) {
+                $name = \App\Models\Doctor::with('doctorUser')->find($visit->doctor_id)?->doctorUser?->full_name;
+                \App\Models\ReceiptLine::where('payable_type', 'opd_visit')->where('payable_id', $visit->id)
+                    ->update(['description' => trim(__('messages.cashier.consultation').' · '.($name ?? ''), ' ·')]);
+            }
+        });
         // who registered the visit (receptionist's day list)
         static::creating(function (self $visit) {
             $visit->created_by ??= auth()->id();

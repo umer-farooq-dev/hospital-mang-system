@@ -203,6 +203,12 @@
                 </tr>
             </template>
         </div>
+        <div class="mt-6 form-check form-switch">
+            <input type="hidden" name="covers_all_acts" value="0">
+            <input class="form-check-input" type="checkbox" name="covers_all_acts" value="1" id="coversAllActs" {{ isset($insurance) && $insurance->covers_all_acts ? 'checked' : '' }}>
+            <label class="form-check-label fw-bold" for="coversAllActs">{{ __('messages.coverage.covers_all_acts') }}</label>
+            <div class="form-text">{{ __('messages.coverage.covers_all_acts_hint') }}</div>
+        </div>
         @if ($notCoveredActs = \App\Models\ItemPrice::notCoveredOptions())
             <div class="mt-6">
                 {{ Form::label('covered_acts', __('messages.coverage.covered_acts') . ':', ['class' => 'form-label']) }}

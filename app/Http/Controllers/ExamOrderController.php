@@ -31,18 +31,23 @@ class ExamOrderController extends AppBaseController
 
     public function create(Request $request)
     {
+        // the price shown next to each exam is the cash (default list) price, the one charged to a paying patient
+        $default = PriceList::defaultList();
+        $own = $default ? \App\Models\ItemPrice::where('price_list_id', $default->id)->get()->keyBy(fn ($p) => $p->priceable_type.':'.$p->priceable_id) : collect();
+        $price = fn ($item) => ($own[\App\Models\ItemPrice::typeOf($item).':'.$item->getKey()] ?? null)?->price
+            ?? \App\Models\ItemPrice::basePrice($item) * (1 + (float) ($default->adjustment_percent ?? 0) / 100);
         $tests = [
             __('messages.exam_orders.laboratory') => PathologyTest::orderBy('test_name')->get()
-                ->mapWithKeys(fn ($t) => ['pathology_test:'.$t->id => $t->test_name.' · '.formatMoney($t->standard_charge)])->all(),
+                ->mapWithKeys(fn ($t) => ['pathology_test:'.$t->id => $t->test_name.' · '.formatMoney($price($t))])->all(),
             __('messages.exam_orders.imaging') => RadiologyTest::orderBy('test_name')->get()
-                ->mapWithKeys(fn ($t) => ['radiology_test:'.$t->id => $t->test_name.' · '.formatMoney($t->standard_charge)])->all(),
+                ->mapWithKeys(fn ($t) => ['radiology_test:'.$t->id => $t->test_name.' · '.formatMoney($price($t))])->all(),
             __('messages.exam_orders.packages') => \App\Models\Package::orderBy('name')->get()
-                ->mapWithKeys(fn ($p) => ['package:'.$p->id => $p->name.' · '.formatMoney($p->total_amount)])->all(),
+                ->mapWithKeys(fn ($p) => ['package:'.$p->id => $p->name.' · '.formatMoney($price($p))])->all(),
         ];
         // acts of the tariff by category (e.g. Service Extra: bags, health booklets, ambulance per km)
         foreach (\App\Models\Charge::with('chargeCategory:id,name')->orderBy('code')->get()
             ->groupBy(fn ($c) => $c->chargeCategory->name ?? __('messages.exam_orders.acts'))->sortKeys() as $category => $acts) {
-            $tests[__('messages.exam_orders.acts').' · '.$category] = $acts->mapWithKeys(fn ($c) => ['charge:'.$c->id => $c->code.' · '.formatMoney($c->standard_charge)])->all();
+            $tests[__('messages.exam_orders.acts').' · '.$category] = $acts->mapWithKeys(fn ($c) => ['charge:'.$c->id => $c->code.' · '.formatMoney($price($c))])->all();
         }
         $tests = array_filter($tests);
         $patients = Patient::with('patientUser')->get()->where('patientUser.status', 1)
@@ -79,6 +84,17 @@ class ExamOrderController extends AppBaseController
         \App\Utils\PriceSplit::assertPolicyAllowed($lines[0]['split']);
 
         $order = DB::transaction(fn () => ExamOrder::place($input, $lines, Auth::id()));
+
+        // the insurer pays everything: the receipt at 0 is printed at once (the patient shows it at the lab)
+        $cashier = app(\App\Repositories\CashierRepository::class);
+        if (! $order->ipd_patient_department_id && (float) $order->items()->sum('patient_amount') <= 0 && ($session = $cashier->openSessionFor(Auth::user()))) {
+            $receipt = $cashier->coveredReceipt($session, Auth::user(), (int) $order->patient_id, $order->items()->pluck('id')->map(fn ($id) => 'exam_item:'.$id)->all());
+            if ($receipt) {
+                Flash::success(__('messages.cashier.covered_receipt', ['number' => $receipt->receipt_number]));
+
+                return redirect(route('cashier.index', ['print' => $receipt->id]));
+            }
+        }
 
         Flash::success(__('messages.exam_orders.saved', ['amount' => formatMoney($order->items()->sum('patient_amount'))]));
         if (canAccessRoute('cashier.index')) {

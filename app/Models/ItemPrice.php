@@ -65,7 +65,7 @@ class ItemPrice extends Model
     public static function notCovered(?Model $item, ?Insurance $insurer = null): bool
     {
         $default = $item ? PriceList::defaultList() : null;
-        if (! $default || ! self::where(['priceable_type' => self::typeOf($item), 'priceable_id' => $item->getKey(), 'price_list_id' => $default->id])->value('not_covered')) {
+        if ($insurer?->covers_all_acts || ! $default || ! self::where(['priceable_type' => self::typeOf($item), 'priceable_id' => $item->getKey(), 'price_list_id' => $default->id])->value('not_covered')) {
             return false;
         }
 
