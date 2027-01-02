@@ -208,6 +208,14 @@
                                         <option value="0" {{ $rate && $rate->pregnancy === false ? 'selected' : '' }}>{{ __('messages.consultation_rate.pregnancy_no') }}</option>
                                     </select>
                                 </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label fs-7 mb-1">{{ __('messages.consultation_rate.insured') }} <i class="fas fa-info-circle text-muted ms-1" title="{{ __('messages.consultation_rate.insured_hint') }}"></i></label>
+                                    <select class="form-select" name="{{ $field }}[insured]" {{ $off }}>
+                                        <option value="">{{ __('messages.consultation_rate.insured_any') }}</option>
+                                        <option value="0" {{ $rate && $rate->insured === false ? 'selected' : '' }}>{{ __('messages.consultation_rate.insured_no') }}</option>
+                                        <option value="1" {{ $rate && $rate->insured === true ? 'selected' : '' }}>{{ __('messages.consultation_rate.insured_yes') }}</option>
+                                    </select>
+                                </div>
                                 <div class="col-12 col-md-2 d-flex gap-4 justify-content-md-end pb-3 order-md-last ms-md-auto">
                                     @if ($rate)
                                         <label class="form-check form-check-custom form-check-sm m-0">

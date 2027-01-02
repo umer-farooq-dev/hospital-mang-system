@@ -3073,6 +3073,11 @@ return [
         ],
     ],
     'consultation_rate' => [
+        'insured' => 'Patient',
+        'insured_any' => 'Assurés ou non',
+        'insured_no' => 'Sans assurance seulement',
+        'insured_yes' => 'Assurés seulement',
+        'insured_hint' => 'Assuré = le patient a une assurance active à son dossier, quelle que soit la grille de la visite.',
         'doctor' => 'Médecin',
         'all_doctors' => 'Tous les médecins',
         'urgent' => 'Urgence',
