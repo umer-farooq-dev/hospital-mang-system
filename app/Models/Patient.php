@@ -223,20 +223,34 @@ class Patient extends Model
         if (! empty($input['not_duplicate']) || $validator->errors()->isNotEmpty()) {
             return;
         }
-        $digits = preg_replace('/\D/', '', (string) ($input['phone'] ?? ''));
-        $first = mb_strtolower(trim((string) ($input['first_name'] ?? '')));
-        $last = mb_strtolower(trim((string) ($input['last_name'] ?? '')));
-        if (strlen($digits) < 6 || $first === '' || $last === '') {
-            return;
-        }
-        $phone = preparePhoneNumber(['phone' => $digits, 'prefix_code' => $input['prefix_code'] ?? ''], 'phone');
-        $same = self::with('patientUser')->whereHas('patientUser', fn ($u) => $u->where('phone', $phone)
-            ->where(fn ($q) => $q->where(fn ($w) => $w->whereRaw('LOWER(TRIM(first_name)) = ?', [$first])->whereRaw('LOWER(TRIM(last_name)) = ?', [$last]))
-                ->orWhere(fn ($w) => $w->whereRaw('LOWER(TRIM(first_name)) = ?', [$last])->whereRaw('LOWER(TRIM(last_name)) = ?', [$first]))))->limit(3)->get();
+        $same = self::sameNameAndPhone((string) ($input['first_name'] ?? ''), (string) ($input['last_name'] ?? ''), (string) ($input['phone'] ?? ''));
         if ($same->isNotEmpty()) {
             $validator->errors()->add('duplicate_same', __('messages.reception.same_patient', [
                 'patients' => $same->map(fn ($p) => $p->patientUser->full_name.' ('.$p->patient_unique_id.')')->implode(', ')]));
         }
+    }
+
+    /** Name for comparing: lower case, no accents, spaces of any kind collapsed, words sorted (order of first/last name ignored). */
+    public static function nameKey(string $first, string $last): string
+    {
+        $words = preg_split('/[\s\x{00A0}\x{2007}\x{202F}]+/u', mb_strtolower(\Illuminate\Support\Str::ascii(trim($first.' '.$last))), -1, PREG_SPLIT_NO_EMPTY);
+        sort($words);
+
+        return implode(' ', $words);
+    }
+
+    /** Patients with the same name (any case, spacing, order) and the same phone (last 8 digits). */
+    public static function sameNameAndPhone(string $first, string $last, string $phone): Collection
+    {
+        $digits = preg_replace('/\D/', '', $phone);
+        $key = self::nameKey($first, $last);
+        if (strlen($digits) < 6 || $key === '') {
+            return collect();
+        }
+        $tail = substr($digits, -8);
+
+        return self::with('patientUser')->whereHas('patientUser', fn ($u) => $u->where('phone', 'like', '%'.$tail))->get()
+            ->filter(fn ($p) => self::nameKey((string) $p->patientUser->first_name, (string) $p->patientUser->last_name) === $key)->take(3)->values();
     }
 
     /**
