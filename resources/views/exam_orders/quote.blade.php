@@ -42,7 +42,11 @@
                                        class="form-control form-control-sm text-end exam-line-ceiling" placeholder="{{ __('messages.exam_orders.line_ceiling_none') }}">
                             </td>
                         @endif
-                        <td class="text-end text-nowrap">{{ formatMoney($line['split']['discount_amount']) }}</td>
+                        <td class="text-end" style="width:130px">
+                            <input type="number" min="0" step="1" name="reductions[{{ $line['key'] }}]" value="{{ $line['reduction'] ? (float) $line['reduction'] : '' }}"
+                                   class="form-control form-control-sm text-end exam-line-reduction" placeholder="0" title="{{ __('messages.exam_orders.line_reduction_hint') }}">
+                            @if ($line['split']['discount_amount'] > 0)<div class="text-muted fs-8 text-nowrap mt-1">{{ formatMoney($line['split']['discount_amount']) }}</div>@endif
+                        </td>
                         <td class="text-end text-nowrap">{{ formatMoney($line['split']['payer_amount']) }}</td>
                         <td class="text-end text-nowrap fw-bold">{{ formatMoney($line['split']['patient_amount']) }}</td>
                     </tr>

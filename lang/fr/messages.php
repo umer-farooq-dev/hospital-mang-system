@@ -3613,6 +3613,7 @@ return [
         'signature' => 'Signature et cachet du médecin',
     ],
     'exam_orders' => [
+        'line_reduction_hint' => 'Réduction en FCFA sur cette ligne (ex. 45 000 ramené à 40 000 : saisir 5 000)',
         'quantity' => 'Qté',
         'line_ceiling' => 'Plafond assureur',
         'line_ceiling_none' => 'Aucun',

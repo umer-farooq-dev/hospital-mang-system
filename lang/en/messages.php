@@ -3603,6 +3603,7 @@ return [
         'signature' => 'Doctor\'s signature and stamp',
     ],
     'exam_orders' => [
+        'line_reduction_hint' => 'Reduction in money on this line (e.g. 45,000 brought to 40,000: type 5,000)',
         'quantity' => 'Qty',
         'line_ceiling' => 'Insurer ceiling',
         'line_ceiling_none' => 'None',
