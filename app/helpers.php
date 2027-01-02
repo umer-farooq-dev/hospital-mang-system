@@ -468,6 +468,22 @@ function formatPercent($value): string
 /**
  * An amount with its currency symbol on the side chosen in settings.
  */
+/** Big amounts shortened for dashboards: 609,9 K FCFA, 1,24 M FCFA (under 10 000 the full amount). */
+function formatMoneyShort($amount, ?string $symbol = null): string
+{
+    $value = (float) $amount;
+    if (abs($value) < 10000) {
+        return formatMoney($value, $symbol);
+    }
+    [$divisor, $unit, $decimals] = abs($value) >= 1e9 ? [1e9, 'Md', 2] : (abs($value) >= 1e6 ? [1e6, 'M', 2] : [1e3, 'K', 1]);
+    $separator = currencyFormatSettings()['decimal_separator'] ?? ',';
+    $number = number_format($value / $divisor, $decimals, $separator, '');
+    $number = str_contains($number, $separator) ? rtrim(rtrim($number, '0'), $separator) : $number;
+    $symbol = $symbol ?? getCurrencySymbol();
+
+    return trim($number.' '.$unit.' '.$symbol);
+}
+
 function formatMoney($amount, ?string $symbol = null): string
 {
     $symbol = $symbol ?? getCurrencySymbol();
