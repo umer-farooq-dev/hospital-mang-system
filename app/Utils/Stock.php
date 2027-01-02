@@ -137,8 +137,15 @@ class Stock
         $batches = $query->orderBy('id')->get();
         $usable = (int) $batches->sum('quantity');
         if ($usable < $qty && ! self::allowNegative()) {
-            throw new UnprocessableEntityHttpException(__('messages.stock.not_enough', ['available' => max(0, $usable),
-                'item' => self::name($item->getMorphClass(), $item->getKey()), 'store' => Store::whereKey($storeId)->value('name')]));
+            $message = __('messages.stock.not_enough', ['available' => max(0, $usable),
+                'item' => self::name($item->getMorphClass(), $item->getKey()), 'store' => Store::whereKey($storeId)->value('name')]);
+            // stock there but past its expiry date: say so, the batch date may be a typing mistake
+            $expired = self::sellExpired() ? null : self::batches($item->getMorphClass(), $item->getKey(), $storeId)->where('quantity', '>', 0)
+                ->whereNotNull('expiry_date')->where('expiry_date', '<', now()->toDateString())->orderByDesc('expiry_date')->get();
+            if ($expired && $expired->isNotEmpty()) {
+                $message .= ' '.__('messages.stock.expired_held', ['qty' => (int) $expired->sum('quantity'), 'date' => \Illuminate\Support\Carbon::parse($expired->first()->expiry_date)->format('d/m/Y')]);
+            }
+            throw new UnprocessableEntityHttpException($message);
         }
 
         $moves = collect();

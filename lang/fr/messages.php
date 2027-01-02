@@ -4198,6 +4198,7 @@ return [
         'dispense_hint' => "La délivrance sort les médicaments du dépôt, premier périmé en premier. Une facture payée est délivrée automatiquement ; le bouton sert pour une facture portée sur l'hospitalisation.",
         'dispensed_done' => 'Produits pharmaceutiques sortis de :store.',
         'not_enough' => 'Seulement :available de :item disponible(s) dans :store.',
+        'expired_held' => ':qty en stock sont périmés (péremption :date) et ne peuvent pas être vendus : vérifiez la date du lot (erreur de saisie ?) dans Stock.',
         'already_used' => 'Le stock reçu par ce document a déjà été utilisé (:item).',
         'no_store' => 'Aucun dépôt actif. Ajoutez-en un dans Pharmacie > Dépôts.',
         'quantity_positive' => 'La quantité doit être supérieure à zéro.',
