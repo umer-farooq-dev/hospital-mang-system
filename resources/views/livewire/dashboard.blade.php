@@ -27,7 +27,7 @@
                                 </div>
                                 <div class="dash-text">
                                     <h2 class="dash-value">
-                                        {{ formatMoney($invoiceAmount) }}</h2>
+                                        <span title="{{ formatMoney($invoiceAmount) }}">{{ formatMoneyShort($invoiceAmount) }}</span></h2>
                                     <h3 class="dash-label">
                                         {{ __('messages.dashboard.cash_today') }}
                                     </h3>
@@ -48,7 +48,7 @@
                                 </div>
                                 <div class="dash-text">
                                     <h2 class="dash-value">
-                                        {{ formatMoney($billAmount) }}</h2>
+                                        <span title="{{ formatMoney($billAmount) }}">{{ formatMoneyShort($billAmount) }}</span></h2>
                                     <h3 class="dash-label">
                                         {{ __('messages.dashboard.cash_month') }}</h3>
                                 </div>
@@ -68,7 +68,7 @@
                                 </div>
                                 <div class="dash-text">
                                     <h2 class="dash-value">
-                                        {{ formatMoney($paymentAmount) }}</h2>
+                                        <span title="{{ formatMoney($paymentAmount) }}">{{ formatMoneyShort($paymentAmount) }}</span></h2>
                                     <h3 class="dash-label">
                                         {{ __('messages.dashboard.insurers_month') }}</h3>
                                 </div>
@@ -88,7 +88,7 @@
                                 </div>
                                 <div class="dash-text">
                                     <h2 class="dash-value">
-                                        {{ formatMoney($advancePaymentAmount) }}</h2>
+                                        <span title="{{ formatMoney($advancePaymentAmount) }}">{{ formatMoneyShort($advancePaymentAmount) }}</span></h2>
                                     <h3 class="dash-label">
                                         {{ __('messages.dashboard.deposits_taken') }}</h3>
                                 </div>
