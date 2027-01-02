@@ -1,4 +1,17 @@
 <div>
+{{-- compact cards: small green icon, value and label side by side, left aligned --}}
+<style>
+    .widget { display: flex; }
+    .widget > a { display: flex; flex: 1; }
+    .widget .dash-card { flex: 1; }
+    .dash-card { padding: 1.1rem 1.25rem; gap: 1rem; border: 1px solid #e9efe9; box-shadow: 0 2px 8px rgba(16, 24, 40, .05); min-height: 92px; transition: box-shadow .15s; }
+    .dash-card:hover { box-shadow: 0 6px 16px rgba(16, 24, 40, .09); }
+    .dash-icon { width: 48px; height: 48px; }
+    .dash-icon i { font-size: 1.25rem; }
+    .dash-text { min-width: 0; text-align: start; }
+    .dash-value { font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: #1f2937; margin: 0 0 .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dash-label { font-size: .9rem; font-weight: 500; color: #6b7280; margin: 0; line-height: 1.3; }
+</style>
     <div class="row">
         <div class="col-12 mb-4">
             <div class="row">
@@ -7,15 +20,15 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a class="text-decoration-none" href="{{ route('cash-journal.index') }}">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-money-check fs-1 text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-money-check text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                <div class="dash-text">
+                                    <h2 class="dash-value">
                                         {{ formatMoney($invoiceAmount) }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">
+                                    <h3 class="dash-label">
                                         {{ __('messages.dashboard.cash_today') }}
                                     </h3>
                                 </div>
@@ -28,15 +41,15 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('receipts.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-file-invoice fs-1 text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-file-invoice text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                <div class="dash-text">
+                                    <h2 class="dash-value">
                                         {{ formatMoney($billAmount) }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">
+                                    <h3 class="dash-label">
                                         {{ __('messages.dashboard.cash_month') }}</h3>
                                 </div>
                             </div>
@@ -48,15 +61,15 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('insured-bills.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-money-bill fs-1 text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-money-bill text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                <div class="dash-text">
+                                    <h2 class="dash-value">
                                         {{ formatMoney($paymentAmount) }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">
+                                    <h3 class="dash-label">
                                         {{ __('messages.dashboard.insurers_month') }}</h3>
                                 </div>
                             </div>
@@ -68,15 +81,15 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('advanced-payments.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-money-bills fs-1 text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-money-bills text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">
+                                <div class="dash-text">
+                                    <h2 class="dash-value">
                                         {{ formatMoney($advancePaymentAmount) }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">
+                                    <h3 class="dash-label">
                                         {{ __('messages.dashboard.deposits_taken') }}</h3>
                                 </div>
                             </div>
@@ -88,14 +101,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('beds.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-bed fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-bed text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $availableBeds }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $availableBeds }}</h2>
+                                    <h3 class="dash-label">
                                         {{ __('messages.dashboard.available_beds') }}</h3>
                                 </div>
                             </div>
@@ -107,14 +120,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('doctors.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-user-doctor fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-user-doctor text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $doctors }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.dashboard.doctors') }}
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $doctors }}</h2>
+                                    <h3 class="dash-label">{{ __('messages.dashboard.doctors') }}
                                     </h3>
                                 </div>
                             </div>
@@ -126,14 +139,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('patients.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-user-injured fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-user-injured text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $patients }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.dashboard.patients') }}
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $patients }}</h2>
+                                    <h3 class="dash-label">{{ __('messages.dashboard.patients') }}
                                     </h3>
                                 </div>
                             </div>
@@ -145,14 +158,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('nurses.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-user-nurse fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-user-nurse text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $nurses }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.nurses') }}</h3>
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $nurses }}</h2>
+                                    <h3 class="dash-label">{{ __('messages.nurses') }}</h3>
                                 </div>
                             </div>
                         </a>
@@ -163,14 +176,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('admins.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-lock fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-lock text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $admins }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.admin') }}</h3>
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $admins }}</h2>
+                                    <h3 class="dash-label">{{ __('messages.admin') }}</h3>
                                 </div>
                             </div>
                         </a>
@@ -181,14 +194,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('accountants.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-file-invoice-dollar fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-file-invoice-dollar text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $accountants }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.accountants') }}</h3>
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $accountants }}</h2>
+                                    <h3 class="dash-label">{{ __('messages.accountants') }}</h3>
                                 </div>
                             </div>
                         </a>
@@ -199,14 +212,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('lab-technicians.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-vial-virus fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-vial-virus text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $labTechnicians }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.lab_technicians') }}
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $labTechnicians }}</h2>
+                                    <h3 class="dash-label">{{ __('messages.lab_technicians') }}
                                     </h3>
                                 </div>
                             </div>
@@ -218,14 +231,14 @@
                     <div class="col-xxl-3 col-xl-4 col-sm-6 widget">
                         <a href="{{ route('pharmacists.index') }}" class="text-decoration-none">
                             <div
-                                class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between my-3">
+                                class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                                 <div
-                                    class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-prescription fs-1-xl text-white"></i>
+                                    class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                    <i class="fa-solid fa-prescription text-white"></i>
                                 </div>
-                                <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                    <h2 class="fs-1-xxl fw-bolder text-primary">{{ $pharmacists }}</h2>
-                                    <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.pharmacists') }}</h3>
+                                <div class="dash-text">
+                                    <h2 class="dash-value">{{ $pharmacists }}</h2>
+                                    <h3 class="dash-label">{{ __('messages.pharmacists') }}</h3>
                                 </div>
                             </div>
                         </a>
@@ -249,14 +262,14 @@
                 <div class="widget">
                     <a href="{{ route('receptionists.index') }}" class="text-decoration-none">
                         <div
-                            class="bg-white shadow-md rounded-10 p-xxl-10 px-7 py-10 d-flex align-items-center justify-content-between">
+                            class="dash-card bg-white rounded-10 d-flex align-items-center my-3">
                             <div
-                                class="bg-primary widget-icon rounded-10 d-flex align-items-center justify-content-center">
-                                <i class="fa-solid fa-user-tie fs-1-xl text-white"></i>
+                                class="bg-primary dash-icon rounded-10 d-flex align-items-center justify-content-center flex-shrink-0">
+                                <i class="fa-solid fa-user-tie text-white"></i>
                             </div>
-                            <div class="{{ getCurrentLoginUserLanguageName() == 'ar' ? 'text-start' : 'text-end' }}">
-                                <h2 class="fs-1-xxl fw-bolder text-primary">{{ $receptionists }}</h2>
-                                <h3 class="mb-0 fs-5 fw-bold text-dark">{{ __('messages.receptionists') }}</h3>
+                            <div class="dash-text">
+                                <h2 class="dash-value">{{ $receptionists }}</h2>
+                                <h3 class="dash-label">{{ __('messages.receptionists') }}</h3>
                             </div>
                         </div>
                     </a>
