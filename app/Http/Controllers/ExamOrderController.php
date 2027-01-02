@@ -34,8 +34,12 @@ class ExamOrderController extends AppBaseController
         // the price shown next to each exam is the cash (default list) price, the one charged to a paying patient
         $default = PriceList::defaultList();
         $own = $default ? \App\Models\ItemPrice::where('price_list_id', $default->id)->get()->keyBy(fn ($p) => $p->priceable_type.':'.$p->priceable_id) : collect();
-        $price = fn ($item) => ($own[\App\Models\ItemPrice::typeOf($item).':'.$item->getKey()] ?? null)?->price
-            ?? \App\Models\ItemPrice::basePrice($item) * (1 + (float) ($default->adjustment_percent ?? 0) / 100);
+        // with today's period surcharge (week-end, night) where it applies, as on the bill
+        $periods = \App\Models\PricePeriod::where('is_active', true)->get()->filter->matches(now());
+        $surcharge = fn ($item) => $item instanceof \App\Models\Charge && $item->no_period_surcharge ? 0.0 : (float) $periods
+            ->filter(fn ($p) => ! $p->charge_category_id || ($item instanceof \App\Models\Charge && (int) $item->charge_category_id === (int) $p->charge_category_id))->max('surcharge_percent');
+        $price = fn ($item) => round((($own[\App\Models\ItemPrice::typeOf($item).':'.$item->getKey()] ?? null)?->price
+            ?? \App\Models\ItemPrice::basePrice($item) * (1 + (float) ($default->adjustment_percent ?? 0) / 100)) * (1 + $surcharge($item) / 100), 2);
         $tests = [
             __('messages.exam_orders.laboratory') => PathologyTest::orderBy('test_name')->get()
                 ->mapWithKeys(fn ($t) => ['pathology_test:'.$t->id => $t->test_name.' · '.formatMoney($price($t))])->all(),
