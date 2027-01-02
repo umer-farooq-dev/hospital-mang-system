@@ -87,4 +87,37 @@ class StockController extends AppBaseController
 
         return view('stock.movements', compact('medicine', 'stores', 'storeId', 'moves', 'balance'));
     }
+
+    /**
+     * Stock found at the start and forgotten in the opening file, one product at a time: recorded like the
+     * "Stock initial" import (same history in Import des données, a line already entered is not added twice).
+     */
+    public function storeOpening(Request $request)
+    {
+        $data = $request->validate([
+            'medicine_id' => 'required|integer|exists:medicines,id',
+            'store_id' => ['required', 'integer', \Illuminate\Validation\Rule::in(array_keys(Store::options()))],
+            'quantity' => 'required|integer|min:1|max:1000000',
+            'batch_no' => 'nullable|string|max:100',
+            'expiry_date' => 'nullable|date',
+            'unit_cost' => 'nullable|numeric|min:0',
+        ], [], ['medicine_id' => __('messages.medicine.medicine'), 'store_id' => __('messages.stock.store'), 'quantity' => __('messages.stock.quantity')]);
+        $medicine = Medicine::findOrFail($data['medicine_id']);
+        $store = Store::findOrFail($data['store_id']);
+        $row = array_filter(['Produit' => $medicine->name, 'Dépôt' => $store->name, 'Lot' => $data['batch_no'] ?? null,
+            'Péremption' => $data['expiry_date'] ?? null, 'Quantité' => (string) $data['quantity'],
+            'Prix achat' => isset($data['unit_cost']) ? (string) $data['unit_cost'] : null], fn ($v) => $v !== null && $v !== '');
+        $run = \App\Models\DataImportRun::create(['kind' => 'opening_stock', 'file_name' => mb_substr(__('messages.stock.opening_form_run', ['item' => $medicine->name, 'qty' => $data['quantity']]), 0, 255),
+            'user_id' => auth()->id(), 'options' => ['store_id' => $store->id]]);
+        $run = (new \App\Utils\DataImport('opening_stock', ['store_id' => $store->id]))->run([$row], $run);
+        if ($run->created) {
+            \Laracasts\Flash\Flash::success(__('messages.stock.opening_form_saved', ['qty' => $data['quantity'], 'item' => $medicine->name, 'store' => $store->name]));
+        } elseif ($run->existing) {
+            \Laracasts\Flash\Flash::error(__('messages.stock.opening_form_existing', ['item' => $medicine->name]));
+        } else {
+            \Laracasts\Flash\Flash::error(collect($run->errors)->pluck('message')->implode(' ') ?: __('messages.common.something_went_wrong'));
+        }
+
+        return redirect()->route('stock.index', ['store_id' => $store->id, 'search' => $medicine->name]);
+    }
 }

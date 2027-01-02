@@ -802,6 +802,7 @@ Route::middleware('auth', 'verified', 'xss', 'checkUserStatus')->group(function 
         Route::get('get-medicine-category/{category}', [MedicineBillController::class, 'getMedicineCategory'])->name('get-medicine-category');
         Route::post('medicine-bills/{medicineBill}/dispense', [MedicineBillController::class, 'dispense'])->name('medicine-bills.dispense');
         Route::get('stock', [\App\Http\Controllers\StockController::class, 'index'])->name('stock.index')->middleware('modules');
+        Route::post('stock/opening', [\App\Http\Controllers\StockController::class, 'storeOpening'])->name('stock.opening.store');
         Route::get('stock/{medicine}/movements', [\App\Http\Controllers\StockController::class, 'movements'])->name('stock.movements');
         Route::get('stock/{medicine}/card', [\App\Http\Controllers\StockController::class, 'card'])->name('stock.card');
         Route::get('stock/items/{item}/movements', [\App\Http\Controllers\StockController::class, 'itemMovements'])->name('stock.items.movements');

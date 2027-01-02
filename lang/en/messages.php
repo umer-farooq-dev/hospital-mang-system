@@ -4104,6 +4104,12 @@ return [
         'report' => 'Brought forward',
     ],
     'stock' => [
+        'opening_form_button' => 'Add opening stock',
+        'opening_form_title' => 'Add opening stock (forgotten product)',
+        'opening_form_hint' => 'For a product on the shelf forgotten in the opening stock file: it is added to the store like the opening stock. To correct a quantity already entered, do an inventory count.',
+        'opening_form_saved' => ':qty × :item added to the stock of :store.',
+        'opening_form_existing' => ':item already has this opening stock (same store, batch and expiry): nothing added. To correct the quantity, do an inventory count.',
+        'opening_form_run' => 'Opening stock form: :item × :qty',
         'scan_placeholder' => 'Scan the product barcode or QR code',
         'scan_added' => 'Product added.',
         'scan_unknown' => 'Unknown code (enter it on the medicine page):',
