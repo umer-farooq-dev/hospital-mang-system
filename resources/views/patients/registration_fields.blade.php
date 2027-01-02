@@ -13,6 +13,19 @@
         <div class="alert {{ $reception['duplicate_check'] === 'block' ? 'alert-danger' : 'alert-warning' }} alert-important mb-5">
             <div class="fw-bold mb-2">{{ __('messages.reception.possible_duplicates') }}</div>
             <ul class="mb-0 patient-duplicate-list"></ul>
+            @unless ($editing)
+                <label class="form-check mt-3 mb-0"><input type="checkbox" class="form-check-input" name="not_duplicate" value="1" @checked(old('not_duplicate'))>
+                    <span class="form-check-label">{{ __('messages.reception.not_duplicate') }}</span></label>
+            @endunless
+        </div>
+    </div>
+@endif
+@if (! $editing && $errors->has('duplicate_same'))
+    <div class="col-12">
+        <div class="alert alert-danger mb-5">
+            <div class="fw-bold mb-2">{{ $errors->first('duplicate_same') }}</div>
+            <label class="form-check mb-0"><input type="checkbox" class="form-check-input" name="not_duplicate" value="1">
+                <span class="form-check-label">{{ __('messages.reception.not_duplicate') }}</span></label>
         </div>
     </div>
 @endif

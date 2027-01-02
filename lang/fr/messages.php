@@ -2937,6 +2937,8 @@ return [
         'patient_portal_login' => 'Connexion au portail patient',
         'patient_portal_login_hint' => 'Si activé, un patient ayant un e-mail peut recevoir un mot de passe pour se connecter au portail patient. Si désactivé, les patients sont enregistrés sans mot de passe.',
         'password_hint' => 'Le mot de passe n\'est nécessaire que si le patient se connectera au portail patient.',
+        'same_patient' => "Ce patient existe déjà avec le même nom et le même téléphone : :patients. Recherchez-le au Bureau d'accueil au lieu de le recréer.",
+        'not_duplicate' => "C'est une autre personne (même nom et même téléphone) : l'enregistrer quand même",
         'duplicate_check' => 'Contrôle des doublons',
         'duplicate_action' => 'Quand un doublon possible est trouvé',
         'duplicate_off' => 'Ne rien faire',

@@ -2927,6 +2927,8 @@ return [
         'patient_portal_login' => 'Patient portal login',
         'patient_portal_login_hint' => 'When on, a patient with an e-mail can be given a password to log in to the patient portal. When off, patients are registered without a password.',
         'password_hint' => 'A password is only needed if the patient will log in to the patient portal.',
+        'same_patient' => 'This patient already exists with the same name and phone: :patients. Find them on the reception desk instead of registering again.',
+        'not_duplicate' => 'It is another person (same name and phone): register anyway',
         'duplicate_check' => 'Duplicate patient check',
         'duplicate_action' => 'When a possible duplicate is found',
         'duplicate_off' => 'Do nothing',
