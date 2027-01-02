@@ -34,6 +34,7 @@
         .sign { margin-top: 14px; display: flex; justify-content: space-between; }
         .void { color: #b91c1c; font-weight: bold; text-align: center; border: 2px solid #b91c1c; padding: 4px; margin-top: 6px; }
         @media print { .no-print { display: none; } }
+        .product-row td { font-size: 0.92em; color: #333; }
     </style>
 </head>
 <body>
@@ -97,17 +98,36 @@
         </thead>
         <tbody>
             @foreach ($receipt->lines as $line)
-                <tr>
-                    <td>
-                        {{ $line->description }}
-                        @if ($line->payable_type === 'medicine_bill' && ($products = optional($line->payable)->itemsSummary()))
-                            <div class="products">{{ $products }}</div>
-                        @endif
-                    </td>
-                    <td class="num">{{ formatAmount($line->total) }}</td>
-                    <td class="num">1</td>
-                    <td class="num">{{ formatAmount($line->total) }}</td>
-                </tr>
+                @php($sold = $line->payable_type === 'medicine_bill' ? optional($line->payable)->saleMedicine()?->with('medicine')->get() : null)
+                @if ($sold && $sold->isNotEmpty())
+                    {{-- pharmacy: the bill, then each product served with its quantity --}}
+                    <tr>
+                        <td><b>{{ $line->description }}</b></td>
+                        <td class="num"></td>
+                        <td class="num"></td>
+                        <td class="num"><b>{{ formatAmount($line->total) }}</b></td>
+                    </tr>
+                    @foreach ($sold as $item)
+                        <tr class="product-row">
+                            <td style="padding-left:12px">{{ $item->medicine->name ?? '' }}</td>
+                            <td class="num">{{ formatAmount($item->sale_price) }}</td>
+                            <td class="num">{{ rtrim(rtrim(number_format((float) $item->sale_quantity, 2, ',', ''), '0'), ',') }}</td>
+                            <td class="num">{{ formatAmount((float) $item->sale_price * (float) $item->sale_quantity) }}</td>
+                        </tr>
+                    @endforeach
+                @else
+                    <tr>
+                        <td>
+                            {{ $line->description }}
+                            @if ($line->payable_type === 'medicine_bill' && ($products = optional($line->payable)->itemsSummary()))
+                                <div class="products">{{ $products }}</div>
+                            @endif
+                        </td>
+                        <td class="num">{{ formatAmount($line->total) }}</td>
+                        <td class="num">1</td>
+                        <td class="num">{{ formatAmount($line->total) }}</td>
+                    </tr>
+                @endif
             @endforeach
         </tbody>
     </table>
